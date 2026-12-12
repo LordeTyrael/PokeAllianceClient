@@ -48,6 +48,6 @@ Inventory of the decrypted client tree, counted as stored: the SPR is 13 parts.
   Result: 1,247,904,213 B, sha256
   `7e4fdf3fb8e6cd2dd47503f9c7ff0060541a8ce7622b9c293a02b26fa4a8ff8f`.
 - No `.lua` / `.otmod` in this build: module logic is compiled into the packed
-  executables, so `modules/` carries only `.otui` trees and images.
+  executables (since 14/10/26 build), so `modules/` carries only `.otui` trees and images.
 - Version resources are stripped by Themida on `gl`, `dx` and `Launcher`; only
   `Launcher_Console.exe` and `uninstall.exe` report `1.0.0`.
