@@ -2,7 +2,7 @@
 
 `PokeAlliance 1.0 rev 0 (dev)` · otclient.net · x64 · client-version 854 (protocol 8.54)
 
-Inventory of the decrypted client tree, counted as stored: the SPR is 13 parts.
+Inventory of the decrypted client tree, counted as stored: the SPR is split into 13 parts.
 
 ## By type
 
