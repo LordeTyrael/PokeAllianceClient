@@ -1,0 +1,177 @@
+ShadowedWindow
+  id: hostWindow
+  size: 360 236
+  anchors.centerIn: parent
+  draggable: true
+  focusable: true
+  opacity: 1
+  visible: false
+  UIWidget
+    id: windowSurface
+    anchors.fill: parent
+    margin-top: 14
+    margin-left: 18
+    margin-right: 18
+    margin-bottom: 18
+    image-source: /images/pka/theme/window/newui/window_fill
+    image-border: 15
+    phantom: true
+    focusable: false
+
+  AllianceTitleBar
+    id: titleBarBackground
+    height: 32
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    anchors.right: windowSurface.right
+
+  UIWidget
+    id: base_name
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    size: 160 32
+
+    UIWidget
+      id: base_icon
+      size: 16 16
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: parent.left
+      margin-left: 10
+      image-source: /modules/game_spectate/images/channel_list/title_icon
+      phantom: true
+
+    Label
+      id: base_text
+      anchors.left: base_icon.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 6
+      font: poppins semiboldflat 14
+      color: #ffffff
+      text-auto-resize: true
+      !text: tr("TV Channel")
+
+  NewRedCloseButton
+    id: closeButton
+    anchors.verticalCenter: base_name.verticalCenter
+    anchors.right: windowSurface.right
+    size: 18 18
+    margin-right: 8
+    !tooltip: tr("Close")
+  Label
+    id: nameLabel
+    font: poppins semiboldoutline 11
+    color: #8fb7d6
+    anchors.top: base_name.bottom
+    anchors.left: windowSurface.left
+    margin-top: 10
+    margin-left: 16
+    text-auto-resize: true
+    !text: tr("Channel Name")
+
+  EntergameTextEdit
+    id: description
+    height: 32
+    anchors.top: nameLabel.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    margin-top: 4
+    margin-left: 16
+    margin-right: 16
+    font: poppins semiboldflat 12
+    color: #ffffff
+    placeholder-color: #64748b
+    !placeholder: tr("Channel Name")
+    text-offset: 32 6
+    placeholder-offset: 32 6
+    max-length: 60
+    focusable: true
+    image-source: /images/pka/theme/panel/modules/client_entergame/new_images/input
+    image-border: 4
+    $focus:
+      image-source: /images/pka/theme/panel/modules/client_entergame/new_images/input_focused
+      image-border: 4
+
+    UIWidget
+      id: icon
+      size: 14 14
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 10
+      image-source: /modules/game_spectate/images/channel_open/edit
+      phantom: true
+
+  Label
+    id: passwordLabel
+    font: poppins semiboldoutline 11
+    color: #8fb7d6
+    anchors.top: description.bottom
+    anchors.left: windowSurface.left
+    margin-top: 8
+    margin-left: 16
+    text-auto-resize: true
+    !text: tr("Password")
+
+  EntergameTextEdit
+    id: password
+    height: 32
+    anchors.top: passwordLabel.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    margin-top: 4
+    margin-left: 16
+    margin-right: 16
+    font: poppins semiboldflat 12
+    color: #ffffff
+    placeholder-color: #64748b
+    !placeholder: tr("Empty for no Password")
+    text-offset: 32 6
+    placeholder-offset: 32 6
+    text-hidden: true
+    max-length: 30
+    focusable: true
+    image-source: /images/pka/theme/panel/modules/client_entergame/new_images/input
+    image-border: 4
+    $focus:
+      image-source: /images/pka/theme/panel/modules/client_entergame/new_images/input_focused
+      image-border: 4
+
+    UIWidget
+      id: icon
+      size: 14 16
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 10
+      image-source: /modules/game_spectate/images/lock
+      phantom: true
+
+    UIButton
+      id: viewButton
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-right: 8
+      size: 20 16
+      image-source: /modules/game_spectate/images/view
+      cursor: pointer
+      $hover:
+        image-source: /modules/game_spectate/images/view_hover
+      $pressed:
+        opacity: 0.7
+
+  AllianceOkButton
+    id: startButton
+    size: 140 32
+    anchors.bottom: windowSurface.bottom
+    anchors.right: windowSurface.horizontalCenter
+    margin-right: 6
+    margin-bottom: 12
+    font: poppins semiboldoutline 11
+    !text: tr("Start Host")
+  AllianceCancelButton
+    id: cancelButton
+    size: 140 32
+    anchors.bottom: windowSurface.bottom
+    anchors.left: windowSurface.horizontalCenter
+    margin-left: 6
+    margin-bottom: 12
+    font: poppins semiboldoutline 11
+    !text: tr("Cancel")

@@ -1,0 +1,3 @@
+ConversionMenuButton < TopButton
+  icon-source: @fa solid 22 f362
+  icon-color: #5fcfff

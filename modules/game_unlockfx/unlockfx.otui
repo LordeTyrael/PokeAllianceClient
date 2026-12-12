@@ -1,0 +1,418 @@
+UnlockFree < UIWidget
+  anchors.top: parent.top
+  anchors.left: parent.left
+  phantom: true
+  focusable: false
+  image-smooth: true
+
+UnlockRing < UnlockFree
+  image-source: /modules/game_unlockfx/images/ring
+  image-color: #7cc4ff
+  size: 48 48
+
+UnlockSpark < UnlockFree
+  image-source: /modules/game_unlockfx/images/dot
+  image-color: #7cc4ff
+  size: 8 8
+
+UnlockGlow < UnlockFree
+  image-source: /modules/game_unlockfx/images/glow
+  image-color: #249ddf
+  size: 120 120
+
+UnlockShine < UnlockFree
+  image-source: /modules/game_unlockfx/images/shine
+  width: 60
+
+UnlockRays < UnlockFree
+  image-source: /modules/game_unlockfx/images/rays
+  image-color: #7cc4ff
+  size: 320 320
+
+UnlockStar < UnlockFree
+  image-source: /modules/game_stars/images/yellow_star
+
+UnlockWash < UnlockFree
+  background-color: #249ddf59
+
+UnlockTip < Label
+  anchors.top: parent.top
+  anchors.left: parent.left
+  phantom: true
+  focusable: false
+  height: 24
+  padding: 0 12 0 12
+  image-source: /images/pka/theme/indigo/cell
+  image-border: 10
+  font: poppins semibold 12
+  color: #ffffff
+  text-align: center
+  text-auto-resize: true
+
+UnlockMedal < UnlockFree
+  image-source: /modules/game_unlockfx/images/medal
+  size: 112 112
+
+  UIWidget
+    id: glyph
+    size: 52 52
+    anchors.centerIn: parent
+    icon-source: @fa solid 46 f091
+    icon-color: #ffffff
+    phantom: true
+
+UnlockDim < UIWidget
+  anchors.fill: parent
+  background-color: #050b14
+  phantom: true
+  focusable: false
+
+UnlockLabel < Label
+  anchors.top: parent.top
+  anchors.left: parent.left
+  phantom: true
+  focusable: false
+  text-auto-resize: true
+  font: poppins semibold 14
+  color: #ffffff
+
+UnlockCard < UnlockFree
+  size: 176 216
+  image-source: /images/pka/theme/indigo/card_focused
+  image-border: 18
+  clipping: true
+
+  UIWidget
+    id: iconCell
+    size: 92 92
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 26
+    image-source: /images/pka/theme/indigo/cell
+    image-border: 10
+    phantom: true
+
+    UIWidget
+      id: icon
+      size: 64 64
+      anchors.centerIn: parent
+      image-smooth: true
+      phantom: true
+
+  Label
+    id: title
+    anchors.top: iconCell.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 14
+    font: poppins semiboldoutline 11
+    color: #7cc4ff
+    text-auto-resize: true
+    phantom: true
+
+  Label
+    id: name
+    anchors.top: title.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 3
+    font: poppins semibold 14
+    color: #ffffff
+    text-auto-resize: true
+    phantom: true
+
+  Label
+    id: sub
+    anchors.top: name.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 3
+    font: poppins semiboldoutline 11
+    color: #8fa3bd
+    text-auto-resize: true
+    phantom: true
+
+  UIWidget
+    id: front
+    anchors.fill: parent
+    image-source: /images/pka/theme/indigo/card
+    image-border: 18
+    phantom: true
+
+    UIWidget
+      id: lock
+      size: 44 44
+      anchors.centerIn: parent
+      icon-source: @fa solid 40 f023
+      icon-color: #5b7394
+      phantom: true
+
+UnlockPreviewButton < AllianceNeutralButton
+  size: 124 34
+
+UnlockPreviewWindow < ShadowedWindow
+  id: unlockFxPreview
+  size: 470 598
+  anchors.centerIn: parent
+  visible: false
+  focusable: true
+  draggable: true
+
+  UIWidget
+    id: windowSurface
+    anchors.fill: parent
+    margin-top: 16
+    margin-left: 20
+    margin-right: 20
+    margin-bottom: 24
+    image-source: /images/pka/theme/window/newui/window_fill
+    image-border: 15
+    phantom: true
+    focusable: false
+
+  AllianceTitleBar
+    id: titleBarBackground
+    height: 36
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    anchors.right: windowSurface.right
+
+  Label
+    id: title
+    anchors.left: windowSurface.left
+    anchors.verticalCenter: titleBarBackground.verticalCenter
+    margin-left: 14
+    font: poppins semiboldflatoutline 18
+    color: #ffffff
+    text-auto-resize: true
+    !text: tr("Unlock animations")
+    phantom: true
+
+  NewRedCloseButton
+    id: closeButton
+    size: 20 20
+    anchors.verticalCenter: titleBarBackground.verticalCenter
+    anchors.right: windowSurface.right
+    margin-right: 10
+
+  Label
+    id: hint
+    anchors.top: titleBarBackground.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    margin-top: 12
+    margin-left: 18
+    margin-right: 18
+    font: poppins semiboldoutline 11
+    color: #8fa3bd
+    text-wrap: true
+    text-auto-resize: true
+    !text: tr("Click a variant to play it. The last one you play becomes the default.")
+
+  Label
+    id: talentsLabel
+    anchors.top: hint.bottom
+    anchors.left: windowSurface.left
+    margin-top: 16
+    margin-left: 18
+    font: poppins semibold 13
+    color: #ffffff
+    text-auto-resize: true
+    !text: tr("Talents")
+
+  UIWidget
+    id: talentsRow
+    height: 34
+    anchors.top: talentsLabel.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    margin-top: 8
+    margin-left: 18
+    margin-right: 18
+    layout:
+      type: horizontalBox
+      spacing: 8
+
+    UnlockPreviewButton
+      id: talentsA
+      !text: tr("A  Pulse")
+
+    UnlockPreviewButton
+      id: talentsB
+      !text: tr("B  Crystal")
+
+    UnlockPreviewButton
+      id: talentsC
+      !text: tr("C  Notice")
+
+  Label
+    id: achievementLabel
+    anchors.top: talentsRow.bottom
+    anchors.left: windowSurface.left
+    margin-top: 16
+    margin-left: 18
+    font: poppins semibold 13
+    color: #ffffff
+    text-auto-resize: true
+    !text: tr("Achievements")
+
+  UIWidget
+    id: achievementRow
+    height: 34
+    anchors.top: achievementLabel.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    margin-top: 8
+    margin-left: 18
+    margin-right: 18
+    layout:
+      type: horizontalBox
+      spacing: 8
+
+    UnlockPreviewButton
+      id: achievementA
+      !text: tr("A  Notice")
+
+    UnlockPreviewButton
+      id: achievementB
+      !text: tr("B  Card flip")
+
+    UnlockPreviewButton
+      id: achievementC
+      !text: tr("C  Medal")
+
+  Label
+    id: pokelogLabel
+    anchors.top: achievementRow.bottom
+    anchors.left: windowSurface.left
+    margin-top: 16
+    margin-left: 18
+    font: poppins semibold 13
+    color: #ffffff
+    text-auto-resize: true
+    !text: tr("PokeLog")
+
+  UIWidget
+    id: pokelogRow
+    height: 34
+    anchors.top: pokelogLabel.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    margin-top: 8
+    margin-left: 18
+    margin-right: 18
+    layout:
+      type: horizontalBox
+      spacing: 8
+
+    UnlockPreviewButton
+      id: pokelogRune
+      !text: tr("Rune")
+
+    UnlockPreviewButton
+      id: pokelogEntry
+      !text: tr("Entry")
+
+    UnlockPreviewButton
+      id: pokelogClaim
+      !text: tr("Collect")
+
+  Label
+    id: starsLabel
+    anchors.top: pokelogRow.bottom
+    anchors.left: windowSurface.left
+    margin-top: 16
+    margin-left: 18
+    font: poppins semibold 13
+    color: #ffffff
+    text-auto-resize: true
+    !text: tr("Star Ascension")
+
+  UIWidget
+    id: starsRow
+    height: 34
+    anchors.top: starsLabel.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    margin-top: 8
+    margin-left: 18
+    margin-right: 18
+    layout:
+      type: horizontalBox
+      spacing: 8
+
+    UnlockPreviewButton
+      id: starsPlay
+      !text: tr("Stars")
+
+  Label
+    id: extrasLabel
+    anchors.top: starsRow.bottom
+    anchors.left: windowSurface.left
+    margin-top: 16
+    margin-left: 18
+    font: poppins semibold 13
+    color: #ffffff
+    text-auto-resize: true
+    !text: tr("Held, Boost and Battle Pass")
+
+  UIWidget
+    id: extrasRow
+    height: 34
+    anchors.top: extrasLabel.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    margin-top: 8
+    margin-left: 18
+    margin-right: 18
+    layout:
+      type: horizontalBox
+      spacing: 8
+
+    UnlockPreviewButton
+      id: extrasHeld
+      !text: tr("Held")
+
+    UnlockPreviewButton
+      id: extrasBoost
+      !text: tr("Boost")
+
+    UnlockPreviewButton
+      id: extrasPass
+      !text: tr("Battle Pass")
+
+  Label
+    id: soundsLabel
+    anchors.top: extrasRow.bottom
+    anchors.left: windowSurface.left
+    margin-top: 16
+    margin-left: 18
+    font: poppins semibold 13
+    color: #ffffff
+    text-auto-resize: true
+    !text: tr("Sounds")
+
+  UIWidget
+    id: soundsRow
+    height: 34
+    anchors.top: soundsLabel.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    margin-top: 8
+    margin-left: 18
+    margin-right: 18
+    layout:
+      type: horizontalBox
+      spacing: 8
+
+    UnlockPreviewButton
+      id: soundsPlay
+      width: 160
+      !text: tr("Play all sounds")
+
+  Label
+    id: current
+    anchors.top: soundsRow.bottom
+    anchors.left: windowSurface.left
+    margin-top: 14
+    margin-left: 18
+    font: poppins semiboldoutline 11
+    color: #8fa3bd
+    text-auto-resize: true

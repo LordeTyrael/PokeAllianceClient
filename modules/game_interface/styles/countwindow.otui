@@ -1,0 +1,310 @@
+CountWindow < ShadowedWindow
+  id: countWindow
+  size: 400 270
+  anchors.centerIn: parent
+  focusable: true
+  opacity: 1
+
+  UIWidget
+    id: windowSurface
+    anchors.fill: parent
+    margin-top: 16
+    margin-left: 20
+    margin-right: 20
+    margin-bottom: 24
+    image-source: /images/pka/theme/window/newui/window_fill
+    image-border: 20
+    phantom: true
+    focusable: false
+
+  AllianceTitleBar
+    id: titleBarBackground
+    height: 36
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    anchors.right: windowSurface.right
+
+  UIWidget
+    id: base_name
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    size: 320 36
+
+    phantom: true
+    focusable: false
+
+  PoppinsSemibold18
+    color: #ffffff
+    id: title
+    anchors.verticalCenter: base_name.verticalCenter
+    anchors.left: base_name.left
+    margin-left: 14
+    !text: tr('Move Stackable Item')
+
+  NewRedCloseButton
+    id: closeBtn
+    anchors.verticalCenter: base_name.verticalCenter
+    anchors.right: windowSurface.right
+    size: 20 20
+    margin-right: 10
+
+  UIWidget
+    id: itemTile
+    size: 64 64
+    anchors.top: base_name.bottom
+    anchors.horizontalCenter: windowSurface.horizontalCenter
+    margin-top: 16
+    image-source: /images/pka/theme/indigo/cell
+    image-border: 10
+    phantom: true
+
+  Item
+    id: item
+    size: 48 48
+    anchors.centerIn: itemTile
+    focusable: false
+    virtual: true
+    forceShowCount: true
+
+  AllianceAmountSpinner
+    id: countSpinner
+    anchors.top: itemTile.bottom
+    anchors.horizontalCenter: windowSurface.horizontalCenter
+    margin-top: 16
+
+  AllianceOkButton
+    id: buttonOk
+    size: 120 34
+    !text: tr('Confirm')
+    anchors.right: windowSurface.horizontalCenter
+    margin-right: 6
+    anchors.bottom: windowSurface.bottom
+    margin-bottom: 14
+    focusable: false
+
+  AllianceCancelButton
+    id: buttonCancel
+    size: 120 34
+    !text: tr('Cancel')
+    anchors.left: windowSurface.horizontalCenter
+    margin-left: 6
+    anchors.bottom: windowSurface.bottom
+    margin-bottom: 14
+    focusable: false
+
+DepotStashCountWindow < ShadowedWindow
+  id: countWindow
+  size: 400 270
+  anchors.centerIn: parent
+  focusable: true
+  opacity: 1
+
+  UIWidget
+    id: windowSurface
+    anchors.fill: parent
+    margin-top: 16
+    margin-left: 20
+    margin-right: 20
+    margin-bottom: 24
+    image-source: /images/pka/theme/window/newui/window_fill
+    image-border: 20
+    phantom: true
+    focusable: false
+
+  AllianceTitleBar
+    id: titleBarBackground
+    height: 36
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    anchors.right: windowSurface.right
+
+  UIWidget
+    id: base_name
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    size: 320 36
+
+    phantom: true
+    focusable: false
+
+  PoppinsSemibold18
+    color: #ffffff
+    id: title
+    anchors.verticalCenter: base_name.verticalCenter
+    anchors.left: base_name.left
+    margin-left: 14
+    !text: tr('Withdraw from Depot Stash')
+
+  NewRedCloseButton
+    id: closeBtn
+    anchors.verticalCenter: base_name.verticalCenter
+    anchors.right: windowSurface.right
+    size: 20 20
+    margin-right: 10
+
+  UIWidget
+    id: itemTile
+    size: 64 64
+    anchors.top: base_name.bottom
+    anchors.horizontalCenter: windowSurface.horizontalCenter
+    margin-top: 16
+    image-source: /images/pka/theme/indigo/cell
+    image-border: 10
+    phantom: true
+
+  Item
+    id: item
+    size: 48 48
+    anchors.centerIn: itemTile
+    focusable: false
+    virtual: true
+    forceShowCount: true
+
+  AllianceAmountSpinner
+    id: countSpinner
+    anchors.top: itemTile.bottom
+    anchors.horizontalCenter: windowSurface.horizontalCenter
+    margin-top: 16
+
+  AllianceOkButton
+    id: buttonOk
+    size: 120 34
+    !text: tr('Confirm')
+    anchors.right: windowSurface.horizontalCenter
+    margin-right: 6
+    anchors.bottom: windowSurface.bottom
+    margin-bottom: 14
+    focusable: false
+
+  AllianceCancelButton
+    id: buttonCancel
+    size: 120 34
+    !text: tr('Cancel')
+    anchors.left: windowSurface.horizontalCenter
+    margin-left: 6
+    anchors.bottom: windowSurface.bottom
+    margin-bottom: 14
+    focusable: false
+
+BuyItemCountWindow < ShadowedWindow
+  id: countWindow
+  size: 420 300
+  anchors.centerIn: parent
+  focusable: true
+  opacity: 1
+
+  UIWidget
+    id: windowSurface
+    anchors.fill: parent
+    margin-top: 16
+    margin-left: 20
+    margin-right: 20
+    margin-bottom: 24
+    image-source: /images/pka/theme/window/newui/window_fill
+    image-border: 20
+    phantom: true
+    focusable: false
+
+  AllianceTitleBar
+    id: titleBarBackground
+    height: 36
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    anchors.right: windowSurface.right
+
+  UIWidget
+    id: base_name
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    size: 290 36
+
+    phantom: true
+    focusable: false
+
+  PoppinsSemibold18
+    color: #ffffff
+    id: title
+    anchors.verticalCenter: base_name.verticalCenter
+    anchors.left: base_name.left
+    margin-left: 14
+    !text: tr('Confirm Buy')
+
+  NewRedCloseButton
+    id: closeBtn
+    anchors.verticalCenter: base_name.verticalCenter
+    anchors.right: windowSurface.right
+    size: 20 20
+    margin-right: 10
+
+  Item
+    id: item
+    size: 48 48
+    anchors.top: base_name.bottom
+    anchors.horizontalCenter: windowSurface.horizontalCenter
+    margin-top: 10
+    focusable: false
+    virtual: true
+    forceShowCount: true
+
+  UIWidget
+    id: priceLabel
+    anchors.top: item.bottom
+    anchors.horizontalCenter: windowSurface.horizontalCenter
+    margin-top: 8
+    width: 100
+    height: 25
+    layout:
+      type: horizontalBox
+      spacing: 5
+      fit-children: true
+
+    UIWidget
+      id: priceIcon
+      size: 18 18
+      fixed-size: true
+
+    Label
+      id: priceCost
+      text-auto-resize: true
+      font: poppins semibold 14
+      text-align: center
+      !text: tr("0")
+
+  AllianceAmountSpinner
+    id: countSpinner
+    anchors.top: priceLabel.bottom
+    anchors.horizontalCenter: windowSurface.horizontalCenter
+    margin-top: 10
+
+  Label
+    id: quantityLabel
+    anchors.top: countSpinner.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    margin-top: 6
+    margin-left: 14
+    margin-right: 14
+    height: 18
+    font: poppins semibold 12
+    text-align: center
+    color: #b8c9de
+    visible: false
+    phantom: true
+
+  AllianceOkButton
+    id: buttonOk
+    !text: tr('Buy')
+    anchors.right: windowSurface.horizontalCenter
+    margin-right: 6
+    anchors.bottom: windowSurface.bottom
+    margin-bottom: 10
+    focusable: false
+
+  AllianceCancelButton
+    id: buttonCancel
+    !text: tr('Cancel')
+    anchors.left: windowSurface.horizontalCenter
+    margin-left: 6
+    anchors.bottom: windowSurface.bottom
+    margin-bottom: 10
+    focusable: false

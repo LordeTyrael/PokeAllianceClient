@@ -1,0 +1,63 @@
+GamePassMissionCategoryTabBar < TabBar
+  anchors.fill: parent
+
+GamePassMissionCategoryTabBarButton < UIButton
+  anchors.left: parent.left
+  anchors.right: parent.right
+  height: 36
+  image-source: /images/pka/theme/indigo/category
+  image-border: 15
+  image-color: #ffffff
+  font: poppins semiboldflat 14
+  color: #b8c9de
+  icon-color: #b8c9de
+  icon-align: left
+  icon-offset: 14 0
+  text-align: left
+  text-offset: 43 0
+  cursor: pointer
+  change-cursor-image: true
+
+  $first:
+    anchors.top: parent.top
+
+  $!first:
+    anchors.top: prev.bottom
+    margin-top: 3
+
+  $hover !checked:
+    color: #ffffff
+    icon-color: #ffffff
+
+  $pressed !checked:
+    image-color: #ccd4de
+
+  $checked:
+    image-source: /images/pka/theme/indigo/category_selected
+    color: #ffffff
+    icon-color: #9bb8d4
+
+Panel
+  id: missionsPanel
+  padding: 8
+
+  ProfilePanel
+    id: missionsCategoryPanel
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.bottom: parent.bottom
+    width: 192
+    padding: 8
+
+  GamePassMissionCategoryTabBar
+    id: categoryTabBar
+    anchors.fill: missionsCategoryPanel
+    margin: 8
+
+  Panel
+    id: missionsCategoryContent
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    anchors.left: missionsCategoryPanel.right
+    anchors.right: parent.right
+    margin-left: 12

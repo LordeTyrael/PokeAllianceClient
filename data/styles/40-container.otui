@@ -1,0 +1,72 @@
+BackpackSlot < UIItem
+  size: 32 32
+  image-source: /modules/game_playeractionbar/images/slot
+  image-color: #9aa1aa
+  background-color: #00000000
+  font: roboto stackcount 10
+  count-font: roboto stackcount 12
+  color: white
+
+  $hover:
+    image-color: #ffffff
+
+  $disabled:
+    color: #646464
+
+  UIWidget
+    id: emptyIcon
+    size: 22 22
+    anchors.centerIn: parent
+    image-source: /modules/game_playeractionbar/images/slot_ball
+    opacity: 0.45
+    phantom: true
+
+
+ContainerWindow < ContainerMiniWindow
+  height: 150
+  save: true
+  containerWindow: true
+  image-source: /images/general_ui/bordered_background
+  opacity: 1
+
+  UIItem
+    id: containerItemWidget
+    virtual: true
+    size: 16 16    
+    anchors.top: parent.top
+    anchors.left: parent.left    
+    margin-left: 7
+    margin-top: 7
+    background: alpha
+
+  NewButton
+    id: upButton
+    anchors.verticalCenter: optionsButton.verticalCenter
+    anchors.right: optionsButton.left
+    margin-right: 5
+    size: 12 13
+    image-source: /images/newui/containers/up_button
+    opacity: 0.5
+
+    $hover:
+      opacity: 0.8
+
+    $pressed:
+      opacity: 1.0
+
+  AlliancePagination
+    id: pagePanel
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.top: miniwindowTopBar.bottom
+    margin: 1 3 0 3
+    background: #00000066
+    visible: false
+
+  MiniWindowContents
+    padding-right: 0
+    layout:
+      type: grid
+      cell-size: 32 32
+      cell-spacing: 4
+      flow: true

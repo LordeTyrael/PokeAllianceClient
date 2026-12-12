@@ -1,0 +1,8 @@
+NewStraightGrayButton
+  id: mysteryDungeonSkip
+  anchors.horizontalCenter: parent.horizontalCenter
+  anchors.bottom: parent.bottom
+  margin-bottom: 52
+  size: 220 36
+  font: poppins semibold 13
+  !text: tr("Skip intro")

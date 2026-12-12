@@ -1,0 +1,74 @@
+OptionPanel
+  OptionCheckBox
+    id: hideTipsMessages
+    !text: tr('Hide server tip messages')
+    $mobile:
+      visible: false
+
+  OptionCheckBox
+    id: ignorePaymentsAlerts
+    !text: tr('Ignore Payments Alerts')
+
+  Label
+    text-auto-resize: true
+    margin-top: 12
+    !text: tr('Chat History')
+    font: poppins semiboldflat 14
+    color: #aaffaa
+
+  OptionCheckBox
+    id: chatHistoryEnabled
+    !text: tr('Enable chat history')
+    !tooltip: tr('Save your private messages locally so they reappear after relog')
+
+  Label
+    margin-top: 2
+    margin-left: 4
+    text-wrap: true
+    text-auto-resize: true
+    font: poppins semiboldoutline 11
+    color: #ffff00
+    !text: tr('Only private messages are saved, and history is kept for 2 days. It is stored locally - you lose it if you reinstall, format, or sign in from another PC.')
+
+  Label
+    text-auto-resize: true
+    margin-top: 12
+    !text: tr('Notifications')
+    font: poppins semiboldflat 14
+    color: #aaffaa
+
+  Panel
+    height: 23
+    margin-top: 8
+
+    UILabel
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      !text: tr("Notifications Position")
+      text-offset: 5 0
+      font: poppins semiboldflat 14
+      text-auto-resize: true
+
+    OptionsComboBox
+      id: notificationPosition
+      width: 200
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+  Panel
+    height: 23
+    margin-top: 8
+
+    UILabel
+      id: notificationDurationLabel
+      font: poppins semiboldflat 14
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      text-auto-resize: true
+      text-offset: 5 0
+    AllianceHorizontalScrollBar
+      id: notificationDuration
+      size: 200 26
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+      minimum: 3
+      maximum: 20

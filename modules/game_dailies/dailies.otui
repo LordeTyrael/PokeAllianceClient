@@ -1,0 +1,394 @@
+DailyStar < UIWidget
+  size: 13 13
+  icon-source: @fa solid 12 f005
+  icon-color: #ffe584
+  phantom: true
+
+DailyDifficultyTile < UIButton
+  size: 104 64
+  image-source: /modules/game_dailies/images/tile
+  image-border: 9
+  font: poppins semibold 12
+  color: #b8c9de
+  text-offset: 0 18
+  focusable: false
+  cursor: pointer
+
+  $hover:
+    image-source: /modules/game_dailies/images/tile_hover
+    image-border: 9
+    color: #ffffff
+
+DailyRefreshItem < UIItem
+  size: 34 34
+  background-color: #00000000
+  image-color: #ffffff
+  icon-color: #ffffff
+  visible: false
+  focusable: false
+  forceShowCount: true
+  change-cursor-image: true
+  cursor: pointer
+
+  $hover !disabled:
+    background-color: #ffffff14
+
+  $disabled:
+    image-color: #dfdfdf66
+    icon-color: #dfdfdf
+    change-cursor-image: false
+
+MissionWidget < UIWidget
+  size: 428 140
+  background-color: #00000000
+  border-width-bottom: 1
+  border-color: #314865
+  focusable: false
+
+  UIWidget
+    id: iconPlate
+    size: 64 64
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 6
+    image-source: /modules/game_dailies/images/icon_plate
+    phantom: true
+
+  UIWidget
+    id: taskIcon
+    size: 40 40
+    image-smooth: true
+    anchors.centerIn: iconPlate
+    phantom: true
+
+  UICreature
+    id: outfit
+    size: 56 56
+    anchors.centerIn: iconPlate
+    scale: 1
+    old-scaling: true
+    focusable: false
+    phantom: true
+    visible: false
+
+  Label
+    id: taskTitle
+    anchors.left: iconPlate.right
+    anchors.right: parent.right
+    anchors.top: parent.top
+    margin-left: 18
+    margin-right: 14
+    margin-top: 12
+    height: 22
+    font: poppins semibold 15
+    text-auto-resize: false
+    text-align: left
+    color: #ffffff
+    phantom: true
+
+  Label
+    id: description
+    anchors.left: taskTitle.left
+    anchors.right: parent.right
+    anchors.top: taskTitle.bottom
+    margin-right: 14
+    margin-top: 4
+    font: poppins semibold 12
+    text-auto-resize: true
+    text-wrap: true
+    text-align: left
+    color: #b8c9de
+    phantom: true
+
+  Label
+    id: difficultyHint
+    anchors.left: taskTitle.left
+    anchors.right: parent.right
+    anchors.top: taskTitle.bottom
+    margin-right: 14
+    margin-top: 4
+    height: 18
+    font: poppins semibold 12
+    text-auto-resize: false
+    text-align: left
+    color: #8fa3bd
+    !text: tr('Choose a difficulty')
+    phantom: true
+
+  ProfileProgressBar
+    id: taskProgress
+    height: 8
+    anchors.left: taskTitle.left
+    anchors.right: taskCount.left
+    anchors.top: description.bottom
+    margin-top: 10
+    margin-right: 12
+    visible: false
+
+  Label
+    id: taskCount
+    width: 56
+    height: 22
+    anchors.right: parent.right
+    anchors.top: description.bottom
+    margin-top: 3
+    margin-right: 14
+    font: poppins semiboldoutline 12
+    text-align: right
+    color: #b8c9de
+    visible: false
+    phantom: true
+
+  Label
+    id: refreshLabel
+    anchors.left: taskTitle.left
+    anchors.bottom: parent.bottom
+    margin-bottom: 19
+    font: poppins semiboldoutline 11
+    color: #8fa3bd
+    text-auto-resize: true
+    visible: false
+    phantom: true
+    !text: tr('Refresh')
+
+  DailyRefreshItem
+    id: refreshDiamond
+    item-id: 3028
+    item-count: 1
+    anchors.left: refreshLabel.right
+    anchors.bottom: parent.bottom
+    margin-left: 14
+    margin-bottom: 10
+    !tooltip: tr("Refresh this daily for 1 Diamond")
+  DailyRefreshItem
+    id: refreshOnlinePoints
+    item-id: 42301
+    item-count: 50
+    anchors.left: refreshDiamond.right
+    anchors.verticalCenter: refreshDiamond.verticalCenter
+    margin-left: 16
+    !tooltip: tr("Refresh this daily for 50 Online Points")
+  DailyRefreshItem
+    id: refreshCash
+    item-id: 42302
+    item-count: 200000
+    anchors.left: refreshOnlinePoints.right
+    anchors.verticalCenter: refreshDiamond.verticalCenter
+    margin-left: 16
+    !tooltip: tr("Refresh this daily for 200k")
+  UIWidget
+    id: difficultySelector
+    height: 64
+    anchors.left: taskTitle.left
+    anchors.right: parent.right
+    anchors.top: difficultyHint.bottom
+    margin-top: 6
+    margin-right: 14
+    focusable: false
+    phantom: false
+
+    DailyDifficultyTile
+      id: easy
+      anchors.left: parent.left
+      anchors.top: parent.top
+      !text: tr('Easy')
+      DailyStar
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.top: parent.top
+        margin-top: 12
+
+    DailyDifficultyTile
+      id: medium
+      anchors.horizontalCenter: parent.horizontalCenter
+      anchors.top: parent.top
+      !text: tr('Medium')
+      DailyStar
+        anchors.right: parent.horizontalCenter
+        anchors.top: parent.top
+        margin-top: 12
+        margin-right: 2
+
+      DailyStar
+        anchors.left: parent.horizontalCenter
+        anchors.top: parent.top
+        margin-top: 12
+        margin-left: 2
+
+    DailyDifficultyTile
+      id: hard
+      anchors.right: parent.right
+      anchors.top: parent.top
+      !text: tr('Hard')
+      DailyStar
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.top: parent.top
+        margin-top: 6
+
+      DailyStar
+        anchors.right: parent.horizontalCenter
+        anchors.top: parent.top
+        margin-top: 19
+        margin-right: 2
+
+      DailyStar
+        anchors.left: parent.horizontalCenter
+        anchors.top: parent.top
+        margin-top: 19
+        margin-left: 2
+
+  AllianceOkButton
+    id: completeDaily
+    size: 140 32
+    anchors.right: parent.right
+    anchors.top: parent.top
+    margin-right: 14
+    margin-top: 14
+    visible: false
+    focusable: false
+    !text: tr('Collect')
+ShadowedWindow
+  id: mainDailyTaskWindow
+  size: 500 464
+  anchors.centerIn: parent
+  draggable: true
+  focusable: true
+  UIWidget
+    id: windowSurface
+    anchors.fill: parent
+    margin-top: 16
+    margin-left: 20
+    margin-right: 20
+    margin-bottom: 24
+    image-source: /images/pka/theme/window/newui/window_fill
+    image-border: 15
+    phantom: true
+    focusable: false
+
+  AllianceTitleBar
+    id: titleBarBackground
+    height: 36
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    anchors.right: windowSurface.right
+
+  UIWidget
+    id: base_name
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    size: 220 36
+
+    UIWidget
+      id: titleIcon
+      size: 16 16
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: parent.left
+      margin-left: 12
+      icon-source: @fa solid 16 f017
+      icon-color: #ffffff
+      phantom: true
+
+    Label
+      id: base_text
+      anchors.left: titleIcon.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 8
+      font: poppins semiboldflatoutline 18
+      color: #ffffff
+      text-auto-resize: true
+      !text: tr("Daily Tasks")
+
+  NewRedCloseButton
+    id: closeButton
+    anchors.verticalCenter: base_name.verticalCenter
+    anchors.right: windowSurface.right
+    size: 20 20
+    margin-right: 10
+    !tooltip: tr("Close")
+  UIWidget
+    id: summary
+    size: 428 34
+    anchors.top: base_name.bottom
+    anchors.horizontalCenter: windowSurface.horizontalCenter
+    margin-top: 12
+    border-width-bottom: 1
+    border-color: #314865
+    focusable: false
+
+    Label
+      id: summaryLabel
+      anchors.left: parent.left
+      anchors.top: parent.top
+      margin-left: 6
+      font: poppins semibold 13
+      color: #b8c9de
+      text-auto-resize: true
+      !text: tr('Completed today')
+      phantom: true
+
+    Label
+      id: summaryCount
+      anchors.right: parent.right
+      anchors.verticalCenter: summaryLabel.verticalCenter
+      margin-right: 6
+      font: poppins semibold 13
+      color: #ffffff
+      text-auto-resize: true
+      text: 0/2
+      phantom: true
+
+    ProfileProgressBar
+      id: summaryBar
+      height: 8
+      anchors.left: summaryLabel.right
+      anchors.right: summaryCount.left
+      anchors.verticalCenter: summaryLabel.verticalCenter
+      margin-left: 14
+      margin-right: 12
+
+  UIWidget
+    id: tasksPanel
+    size: 428 280
+    anchors.top: summary.bottom
+    anchors.horizontalCenter: windowSurface.horizontalCenter
+    focusable: false
+
+    layout:
+      type: verticalBox
+      spacing: 0
+
+  AllianceNeutralButton
+    id: shopButton
+    size: 150 32
+    anchors.left: windowSurface.left
+    anchors.bottom: windowSurface.bottom
+    margin-left: 16
+    margin-bottom: 14
+    !text: tr("Daily Shop")
+  UIWidget
+    id: pointsIcon
+    size: 26 26
+    anchors.right: windowSurface.right
+    anchors.verticalCenter: shopButton.verticalCenter
+    margin-right: 16
+    image-source: /modules/game_dailies/images/daily_coin
+    !tooltip: tr("Daily Points")
+
+  Label
+    id: playerPoints
+    text-auto-resize: true
+    anchors.right: pointsIcon.left
+    anchors.verticalCenter: pointsIcon.verticalCenter
+    margin-right: 8
+    font: poppins semiboldoutline 16
+    color: #ffe584
+    text: 0
+
+  Label
+    id: pointsLabel
+    text-auto-resize: true
+    anchors.right: playerPoints.left
+    anchors.verticalCenter: pointsIcon.verticalCenter
+    margin-right: 10
+    font: poppins semibold 12
+    color: #8fa3bd
+    !text: tr('Daily Points')

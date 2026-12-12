@@ -1,0 +1,141 @@
+ChannelListLabel < PoppinsSemibold12
+  height: 28
+  text-align: left
+  text-auto-resize: false
+  text-offset: 10 0
+  color: #b8c9de
+  background-color: alpha
+  focusable: true
+  phantom: false
+  cursor: pointer
+
+  $hover !focus:
+    background-color: #233a52
+    color: #ffffff
+
+  $focus:
+    background-color: #2b506e
+    color: #ffffff
+
+NewOpaqueWindow
+  id: channelsWindow
+  size: 380 404
+  anchors.centerIn: parent
+
+  AllianceTitleBar
+    id: titleBar
+    height: 40
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+
+    UIWidget
+      id: titleIcon
+      size: 18 18
+      icon-source: @fa solid 16 f086
+      icon-size: 16 16
+      icon-color: #b8c9de
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 16
+      phantom: true
+      focusable: false
+
+    PoppinsSemibold18
+      id: title
+      !text: tr('Channels')
+      anchors.left: titleIcon.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 10
+
+  NewRedCloseButton
+    id: closeButton
+    size: 20 20
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin-top: 10
+    margin-right: 16
+    !tooltip: tr('Close')
+
+  TextList
+    id: channelList
+    vertical-scrollbar: channelsScrollBar
+    anchors.top: channelsScrollBar.top
+    anchors.bottom: channelsScrollBar.bottom
+    anchors.left: parent.left
+    anchors.right: channelsScrollBar.left
+    margin-left: 16
+    margin-right: 8
+    padding: 2
+    border-width: 0
+    background-color: #15283f
+    focusable: false
+    layout:
+      type: verticalBox
+      spacing: 2
+
+  NewScrollBar
+    id: channelsScrollBar
+    anchors.top: titleBar.bottom
+    anchors.bottom: openPrivateChannelWithLabel.top
+    anchors.right: parent.right
+    margin-top: 14
+    margin-bottom: 16
+    margin-right: 16
+    step: 30
+
+  PoppinsSemibold12
+    id: openPrivateChannelWithLabel
+    !text: tr('Open a private message channel:')
+    height: 20
+    text-auto-resize: false
+    text-align: left
+    color: #b8c9de
+    anchors.left: openPrivateChannelWith.left
+    anchors.right: openPrivateChannelWith.right
+    anchors.bottom: openPrivateChannelWith.top
+    margin-bottom: 6
+
+  EntergameTextEdit
+    id: openPrivateChannelWith
+    height: 32
+    font: poppins semiboldplain 12
+    color: #ffffff
+    text-offset: 10 9
+    image-source: /images/pka/theme/panel/modules/client_entergame/new_images/input
+    image-border: 4
+    image-border-repeated: false
+    image-smooth: true
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: buttonOpen.top
+    margin-left: 16
+    margin-right: 16
+    margin-bottom: 16
+
+    $focus:
+      image-source: /images/pka/theme/panel/modules/client_entergame/new_images/input_focused
+
+  AllianceStraightBlueButton
+    id: buttonOpen
+    !text: tr('Open')
+    font: poppins semibold 12
+    height: 32
+    anchors.left: parent.left
+    anchors.right: parent.horizontalCenter
+    anchors.bottom: parent.bottom
+    margin-left: 16
+    margin-right: 6
+    margin-bottom: 16
+
+  NewStraightGrayButton
+    id: buttonCancel
+    !text: tr('Cancel')
+    font: poppins semibold 12
+    height: 32
+    anchors.left: parent.horizontalCenter
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin-left: 6
+    margin-right: 16
+    margin-bottom: 16

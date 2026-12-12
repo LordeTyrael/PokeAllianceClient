@@ -1,0 +1,74 @@
+NewOpaqueWindow
+  id: addWindow
+  size: 380 150
+  anchors.centerIn: parent
+  opacity: 0.9
+  focusable: true
+
+  AllianceTitleBar
+    id: titleBarBackground
+    height: 36
+    anchors.left: parent.left
+    anchors.top: parent.top
+    anchors.right: parent.right
+
+  UIWidget
+    id: base_name
+    anchors.left: parent.left
+    anchors.top: parent.top
+    size: 240 36
+
+    Label
+      color: #ffffff
+      text-auto-resize: true
+      anchors.left: parent.left
+      margin-left: 15
+      anchors.verticalCenter: parent.verticalCenter
+      margin-top: 2
+      font: poppins semiboldoutline 16
+      !text: tr('Add to Friend List')
+
+  NewRedCloseButton
+    id: buttonCancel
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin-top: 13
+    margin-right: 16
+
+  Label
+    id: nameTitle
+    !text: tr('Character name') .. ':'
+    font: poppins semibold 12
+    color: #a0b0c0
+    text-auto-resize: true
+    anchors.top: base_name.bottom
+    anchors.left: parent.left
+    margin-top: 24
+    margin-left: 15
+
+  EntergameTextEdit
+    id: name
+    height: 25
+    font: poppins semibold 12
+    text-offset: 10 2
+    color: white
+    focusable: true
+    image-source: /modules/client_entergame/images/labelbox_noselect
+    anchors.verticalCenter: nameTitle.verticalCenter
+    anchors.left: nameTitle.right
+    anchors.right: parent.right
+    margin-left: 10
+    margin-right: 15
+
+    $focus:
+      image-source: /modules/client_entergame/images/labelbox_select
+
+  AllianceStraightBlueButton
+    id: buttonOK
+    size: 120 30
+    font: poppins semibold 12
+    text-align: center
+    anchors.bottom: parent.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-bottom: 15
+    !text: tr('Ok')

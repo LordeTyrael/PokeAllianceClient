@@ -1,0 +1,191 @@
+ShopItemCard < UIWidget
+  size: 175 160
+  opacity: 0.90
+  focusable: false
+
+  UIWidget
+    id: cardBackground
+    size: 175 145
+    anchors.horizontalCenter: parent.horizontalCenter
+    anchors.top: parent.top
+    image-source: /images/pka/theme/panel/modules/store_ui/item_background
+    phantom: true
+
+  UIItem
+    id: item
+    size: 48 48
+    anchors.top: parent.top
+    margin-top: 25
+    anchors.horizontalCenter: parent.horizontalCenter
+    phantom: true
+
+  UIItem
+    id: priceIcon
+    size: 24 24
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 10
+    margin-top: 11
+
+  Label
+    id: oldPrice
+    anchors.verticalCenter: priceIcon.verticalCenter
+    anchors.left: priceIcon.right
+    color: #ff3b30
+    text-auto-resize: true
+    visible: false
+    phantom: true
+
+  UIWidget
+    id: oldPriceStrike
+    height: 1
+    anchors.left: oldPrice.left
+    anchors.right: oldPrice.right
+    anchors.verticalCenter: oldPrice.verticalCenter
+    background-color: #ff3b30
+    visible: false
+    phantom: true
+
+  UIWidget
+    id: price
+    width: 25
+    text-align: center
+    text-auto-resize: true
+    anchors.verticalCenter: priceIcon.verticalCenter
+    anchors.left: oldPrice.right
+    margin-left: 4
+
+  UIWidget
+    id: buy_background
+    size: 175 45
+    image-source: /images/pka/theme/panel/modules/store_ui/buy_background
+    anchors.horizontalCenter: parent.horizontalCenter
+    anchors.bottom: parent.bottom
+
+  AllianceGreenButton
+    id: buyWidget
+    anchors.horizontalCenter: parent.horizontalCenter
+    size: 100 32
+    anchors.bottom: parent.bottom
+    margin-bottom: 8
+    !text: tr("Buy")
+
+  Label
+    id: name
+    size: 175 60
+    anchors.top: item.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: buy_background.top
+    margin-left: 10
+    margin-right: 10
+    margin-top: 3
+    text-wrap: true
+    text-align: center
+    font: poppins semibold 12
+    text-auto-resize: false
+    phantom: true
+
+ShopCell < UIWidget
+  size: 175 160
+  background-color: #00000000
+  opacity: 1.0
+  border-width-right: 1
+  border-width-bottom: 1
+  border-color: #314865
+  focusable: false
+
+  $hover !disabled:
+    background-color: #ffffff0f
+
+  $disabled:
+    opacity: 0.5
+
+  UIItem
+    id: item
+    size: 48 48
+    anchors.top: parent.top
+    margin-top: 28
+    anchors.horizontalCenter: parent.horizontalCenter
+    phantom: true
+
+  UIItem
+    id: priceIcon
+    size: 22 22
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 12
+    margin-top: 10
+
+  Label
+    id: oldPrice
+    anchors.verticalCenter: priceIcon.verticalCenter
+    anchors.left: priceIcon.right
+    margin-left: 4
+    font: poppins semibold 12
+    color: #8a96a3
+    text-auto-resize: true
+    visible: false
+    phantom: true
+
+  UIWidget
+    id: oldPriceStrike
+    height: 1
+    anchors.left: oldPrice.left
+    anchors.right: oldPrice.right
+    anchors.verticalCenter: oldPrice.verticalCenter
+    background-color: #8a96a3
+    visible: false
+    phantom: true
+
+  UIWidget
+    id: price
+    font: poppins semibold 14
+    color: #ffffff
+    text-auto-resize: true
+    anchors.verticalCenter: priceIcon.verticalCenter
+    anchors.left: oldPrice.right
+    margin-left: 4
+    phantom: true
+
+  AllianceOkButton
+    id: buyWidget
+    size: 100 30
+    anchors.horizontalCenter: parent.horizontalCenter
+    anchors.bottom: parent.bottom
+    margin-bottom: 10
+    !text: tr("Buy")
+
+  Label
+    id: name
+    anchors.top: item.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: buyWidget.top
+    margin-left: 10
+    margin-right: 10
+    margin-top: 4
+    margin-bottom: 4
+    text-wrap: true
+    text-align: center
+    font: poppins semibold 12
+    color: #e8f0f8
+    text-auto-resize: false
+    phantom: true
+
+DonateFieldLabel < Label
+  height: 14
+  anchors.left: parent.left
+  margin-left: 30
+  text-auto-resize: true
+
+DonateField < TextEdit
+  height: 32
+  anchors.left: parent.left
+  anchors.right: parent.right
+  margin-left: 30
+  margin-right: 30
+  margin-top: 3
+  image-source: /images/pka/theme/panel/modules/game_store/newimages/label_search
+  image-border: 10
+  color: white

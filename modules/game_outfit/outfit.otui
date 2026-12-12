@@ -1,0 +1,551 @@
+OutfitToList < UICreature
+  id: outfitToList
+  image-source: /images/pka/theme/panel/modules/game_outfit/new_images/outfit_base
+  image-border: 5
+  scale: 0.8
+  old-scaling: true
+  creature-offset: 6 6
+  change-cursor-image: true
+  cursor: pointer
+  $focus:
+    image-source: /images/pka/theme/panel/modules/game_outfit/new_images/outfit_base_selected
+
+LevelUpEffectWidget < UICreature
+  id: levelUpEffect
+  image-source: /images/pka/theme/panel/modules/game_outfit/new_images/outfit_base
+  image-border: 5
+  scale: 0.8
+  old-scaling: true
+  creature-offset: 6 6
+  change-cursor-image: true
+  cursor: pointer
+  $focus:
+    image-source: /images/pka/theme/panel/modules/game_outfit/new_images/outfit_base_selected
+  UIWidget
+    id: defaultImage
+    anchors.fill: parent
+    image-source: /images/newui/portrait
+    visible: false
+
+LevelEffect < UIEffect
+  anchors.fill: parent
+  margin-left: 16
+  margin-bottom: 10
+  phantom: true
+  clipping: true
+
+LootEffect < UIEffect
+  anchors.fill: parent
+  effect-centered: true
+  phantom: true
+  clipping: true
+
+LootEffectNone < Label
+  anchors.centerIn: parent
+  font: poppins semiboldoutline 11
+  text-auto-resize: true
+  color: #8fb7d6
+  phantom: true
+  !text: tr("None")
+
+LootCategoryLabel < Label
+  font: poppins semiboldoutline 11
+  text-wrap: true
+  text-align: center
+  color: #8fb7d6
+  phantom: true
+  text-vertical-auto-resize: true
+
+LootCategoryRow < UIWidget
+  height: 75
+  image-source: /images/pka/theme/panel/modules/game_outfit/new_images/outfit_base
+  image-border: 5
+  change-cursor-image: true
+  cursor: pointer
+  LootCategoryLabel
+    id: categoryName
+    height: 30
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-left: 4
+    margin-right: 4
+    margin-top: 4
+  UIWidget
+    id: effectPreview
+    size: 48 48
+    anchors.bottom: parent.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-bottom: 2
+    phantom: true
+
+LootPopupOption < UIWidget
+  image-source: /images/pka/theme/window/modules/game_outfit/new_images/outfit_base
+  image-border: 5
+  change-cursor-image: true
+  cursor: pointer
+  $focus:
+    image-source: /images/pka/theme/window/modules/game_outfit/new_images/outfit_base_selected
+
+LootEffectPopup < FramedWindow
+  size: 300 120
+  opacity: 1
+  image-source: /images/pka/theme/window/modules/game_outfit/new_images/outfits_background
+  anchors.centerIn: parent
+  focusable: true
+  phantom: false
+  LootCategoryLabel
+    id: popupTitle
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 8
+  ScrollablePanel
+    id: popupGrid
+    anchors.top: popupTitle.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin-top: 5
+    margin-left: 10
+    margin-right: 10
+    margin-bottom: 10
+    layout:
+      type: grid
+      cell-size: 65 65
+      num-columns: 4
+      cell-spacing: 5
+      flow: true
+
+OutfitChannelTab < UICheckBox
+  width: 70
+  anchors.top: parent.top
+  anchors.bottom: parent.bottom
+  font: poppins semiboldoutline 11
+  color: #8da4be
+  text-align: bottom
+  text-offset: 0 -5
+  icon-align: top
+  icon-offset: 0 6
+  background-color: #00000000
+  border-width: 1
+  border-color: #00000000
+  cursor: pointer
+  change-cursor-image: true
+  $hover !checked:
+    color: #ffffff
+    background-color: #14263f
+  $checked:
+    color: #ffffff
+    background-color: #14263f
+    border-color: #385980
+
+OutfitActionButton < UIButton
+  size: 57 44
+  font: poppins semiboldoutline 9
+  color: #dce6f3
+  text-align: bottom
+  text-offset: 0 -4
+  text-auto-resize: false
+  text-ellipsis: true
+  icon-align: top
+  icon-offset: 0 5
+  icon-color: #ffffff
+  cursor: pointer
+  change-cursor-image: true
+  background-color: #00000000
+
+  $hover !disabled:
+    background-color: #ffffff14
+
+  $pressed !disabled:
+    background-color: #249ddf55
+
+OutfitPanel < UIWidget
+  id: outfitPanel
+  size: 304 392
+  anchors.top: parent.top
+  anchors.right: parent.right
+  margin-top: 70
+  margin-right: 20
+  phantom: false
+  focusable: false
+  UIWidget
+    id: stage
+    height: 214
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    image-source: /images/pka/theme/indigo/panel
+    image-border: 10
+    phantom: true
+    focusable: false
+  UIWidget
+    id: name
+    anchors.top: stage.top
+    anchors.left: stage.left
+    anchors.right: rotate.left
+    margin-left: 8
+    margin-right: 6
+    margin-top: 10
+    height: 26
+    text-align: center
+    text-auto-resize: false
+    text-ellipsis: true
+    font: poppins semiboldflatoutline 16
+    color: #ffffff
+    phantom: true
+  UICreature
+    id: outfit
+    size: 104 104
+    anchors.top: name.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 6
+    fixed-creature-size: true
+    old-scaling: true
+    phantom: true
+  UIWidget
+    id: actionBar
+    height: 50
+    anchors.left: stage.left
+    anchors.right: stage.right
+    anchors.bottom: stage.bottom
+    margin-left: 4
+    margin-right: 4
+    margin-bottom: 6
+    background-color: #0b1422d9
+    phantom: true
+    focusable: false
+  OutfitActionButton
+    id: taunt
+    anchors.left: actionBar.left
+    anchors.verticalCenter: actionBar.verticalCenter
+    margin-left: 5
+    !text: tr('Taunt')
+    !tooltip: tr("Use Outfit Taunt")
+    icon-source: /modules/game_outfit/new_images/taunt
+  NewButton
+    id: rotate
+    size: 24 24
+    anchors.top: stage.top
+    anchors.right: stage.right
+    margin-top: 10
+    margin-right: 8
+    !tooltip: tr("Rotate Character")
+    icon-source: @fa solid 16 f2f1
+    icon-color: #b8c9de
+  OutfitActionButton
+    id: walk
+    anchors.left: taunt.right
+    margin-left: 2
+    anchors.verticalCenter: actionBar.verticalCenter
+    !text: tr('Walk')
+    !tooltip: tr("Walk")
+    icon-source: /modules/game_outfit/new_images/walk
+  OutfitActionButton
+    id: randomize
+    anchors.left: walk.right
+    margin-left: 2
+    anchors.verticalCenter: actionBar.verticalCenter
+    !text: tr('Colors')
+    !tooltip: tr("Randomize colors")
+    icon-source: /modules/game_outfit/new_images/randomize
+  OutfitActionButton
+    id: idle
+    anchors.left: randomize.right
+    margin-left: 2
+    anchors.verticalCenter: actionBar.verticalCenter
+    !text: tr('Idle')
+    !tooltip: tr("Start Idle Animation")
+    icon-source: @fa solid 14 f04b
+    icon-color: #ffffff
+  OutfitActionButton
+    id: transformation
+    anchors.left: idle.right
+    margin-left: 2
+    anchors.verticalCenter: actionBar.verticalCenter
+    !text: tr('Transform')
+    !tooltip: tr("Transformation")
+    icon-source: @fa solid 14 f0d0
+    icon-color: #ffffff
+  Label
+    id: stylesLabel
+    size: 152 18
+    !text: tr('Styles')
+    font: poppins semiboldflat 12
+    color: #8fb7d6
+    anchors.top: outfit.top
+    anchors.right: parent.right
+    margin-right: 28
+    text-align: center
+    visible: false
+  ScrollablePanel
+    id: stylesPanel
+    size: 152 76
+    anchors.top: stylesLabel.bottom
+    anchors.right: parent.right
+    margin-top: 6
+    margin-right: 28
+    vertical-scrollbar: stylesAllianceScrollBar
+    visible: false
+    layout:
+      type: grid
+      cell-size: 70 70
+      num-columns: 2
+      cell-spacing: 6
+      flow: true
+  AllianceVerticalScrollBar
+    id: stylesAllianceScrollBar
+    anchors.top: stylesPanel.top
+    anchors.bottom: stylesPanel.bottom
+    anchors.left: stylesPanel.right
+    margin-left: 4
+    step: 30
+    pixels-scroll: true
+    visible: false
+  UIWidget
+    id: template
+    height: 46
+    anchors.top: stage.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 10
+    background-color: #14263f
+    border-width: 1
+    border-color: #1a273a
+    padding: 3
+    OutfitChannelTab
+      id: head
+      anchors.left: parent.left
+      !tooltip: tr('Head')
+      !text: tr('Head')
+      icon-source: @fa solid 14 f8c0
+      icon-color: #ff8a4c
+      checked: true
+      auto-focus: first
+    OutfitChannelTab
+      id: primary
+      anchors.left: head.right
+      margin-left: 3
+      !tooltip: tr('Primary')
+      !text: tr('Primary')
+      icon-source: @fa solid 14 f553
+      icon-color: #a6cf5f
+    OutfitChannelTab
+      id: secondary
+      width: 80
+      anchors.left: primary.right
+      margin-left: 3
+      !tooltip: tr('Secondary')
+      !text: tr('Secondary')
+      icon-source: @fa solid 14 e085
+      icon-color: #4fb0e6
+    OutfitChannelTab
+      id: detail
+      anchors.left: secondary.right
+      anchors.right: parent.right
+      margin-left: 3
+      !tooltip: tr('Detail')
+      !text: tr('Detail')
+      icon-source: @fa solid 14 e2ca
+      icon-color: #e06a6a
+  Panel
+    id: colorBoxPanel
+    size: 304 112
+    anchors.top: template.bottom
+    anchors.left: parent.left
+    margin-top: 10
+    layout:
+      type: grid
+      cell-size: 16 16
+      cell-spacing: 0
+      num-columns: 19
+      num-lines: 7
+
+NewOpaqueWindow
+  size: 700 524
+  focusable: true
+  draggable: true
+  anchors.centerIn: parent
+  AllianceTitleBar
+    id: titleBarBackground
+    height: 36
+    anchors.left: parent.left
+    anchors.top: parent.top
+    anchors.right: parent.right
+  UIWidget
+    id: titleBackground
+    size: 368 36
+    anchors.top: parent.top
+    anchors.left: parent.left
+    phantom: true
+    UIWidget
+      id: titleIcon
+      size: 16 16
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: parent.left
+      margin-left: 12
+      icon-source: @fa solid 16 f553
+      icon-color: #ffffff
+      phantom: true
+    Label
+      id: titleName
+      font: poppins semiboldflatoutline 18
+      color: #ffffff
+      !text: tr("Character Customization")
+      text-auto-resize: true
+      anchors.left: titleIcon.right
+      margin-left: 8
+      anchors.verticalCenter: parent.verticalCenter
+  NewRedCloseButton
+    id: closeButton
+    size: 20 20
+    anchors.verticalCenter: titleBackground.verticalCenter
+    anchors.right: parent.right
+    margin-right: 12
+  Label
+    id: outfits
+    !text: tr("Outfits")
+    font: poppins semiboldflat 13
+    color: #8fb7d6
+    anchors.left: outfitList.left
+    anchors.bottom: outfitList.top
+    margin-bottom: 5
+    text-auto-resize: true
+  UIWidget
+    id: outfitListBackground
+    size: 320 320
+    anchors.left: parent.left
+    anchors.top: titleBackground.bottom
+    margin-left: 20
+    margin-top: 40
+    image-source: /images/pka/theme/panel/modules/game_outfit/new_images/outfits_background
+    opacity: 0.95
+    phantom: true
+  ScrollablePanel
+    id: outfitList
+    anchors.fill: outfitListBackground
+    vertical-scrollbar: outfitAllianceScrollBar
+    margin-left: 10
+    margin-top: 10
+    margin-bottom: 10
+    layout:
+      type: grid
+      cell-size: 65 65
+      num-columns: 4
+      cell-spacing: 5
+      flow: true
+  ScrollablePanel
+    id: levelUpList
+    anchors.fill: outfitListBackground
+    vertical-scrollbar: levelUpAllianceScrollBar
+    margin-left: 10
+    margin-top: 10
+    margin-bottom: 10
+    visible: false
+    layout:
+      type: grid
+      cell-size: 65 65
+      num-columns: 4
+      cell-spacing: 5
+      flow: true
+  ScrollablePanel
+    id: lootEffectList
+    anchors.fill: outfitListBackground
+    vertical-scrollbar: lootEffectAllianceScrollBar
+    margin-left: 10
+    margin-top: 10
+    margin-bottom: 10
+    visible: false
+    layout:
+      type: grid
+      cell-size: 65 75
+      num-columns: 4
+      cell-spacing: 5
+      flow: true
+  UIWidget
+    id: optionsButton
+    size: 132 42
+    anchors.horizontalCenter: outfitListBackground.horizontalCenter
+    anchors.top: outfitListBackground.bottom
+    image-source: /images/pka/theme/panel/modules/game_outfit/new_images/options_base
+    NewButton
+      id: outfitCircle
+      size: 28 28
+      anchors.left: parent.left
+      margin-left: 15
+      anchors.verticalCenter: parent.verticalCenter
+      image-source: /modules/game_outfit/new_images/blue_circle
+      !tooltip: tr("Outfit")
+      UIWidget
+        size: 22 22
+        anchors.centerIn: parent
+        image-source: /modules/game_outfit/new_images/outfit
+        phantom: true
+    NewButton
+      id: levelUpCircle
+      size: 28 28
+      anchors.horizontalCenter: parent.horizontalCenter
+      anchors.verticalCenter: parent.verticalCenter
+      image-source: /modules/game_outfit/new_images/circle
+      opacity: 0.5
+      !tooltip: tr("Level Up")
+      UIWidget
+        size: 22 22
+        anchors.centerIn: parent
+        image-source: /modules/game_outfit/new_images/levelup
+        phantom: true
+    NewButton
+      id: lootEffectCircle
+      size: 28 28
+      anchors.right: parent.right
+      margin-right: 15
+      anchors.verticalCenter: parent.verticalCenter
+      image-source: /modules/game_outfit/new_images/circle
+      opacity: 0.5
+      !tooltip: tr("Loot Effects")
+      UIWidget
+        size: 22 22
+        anchors.centerIn: parent
+        image-source: /modules/game_outfit/new_images/teleport
+        phantom: true
+  AllianceVerticalScrollBar
+    id: outfitAllianceScrollBar
+    anchors.top: outfitList.top
+    anchors.bottom: outfitList.bottom
+    anchors.right: outfitList.right
+    margin-right: 13
+    margin-top: 5
+    margin-bottom: 5
+    step: 30
+    pixels-scroll: true
+  AllianceVerticalScrollBar
+    id: levelUpAllianceScrollBar
+    anchors.top: outfitList.top
+    anchors.bottom: outfitList.bottom
+    anchors.right: outfitList.right
+    margin-right: 13
+    margin-top: 5
+    margin-bottom: 5
+    step: 30
+    pixels-scroll: true
+    visible: false
+  OutfitPanel
+  AllianceOkButton
+    id: confirm
+    size: 156 32
+    anchors.horizontalCenter: outfitPanel.horizontalCenter
+    anchors.top: outfitPanel.bottom
+    margin-top: 14
+    font: poppins semiboldflat 13
+    !text: tr('Confirm')
+  AllianceVerticalScrollBar
+    id: lootEffectAllianceScrollBar
+    anchors.top: outfitList.top
+    anchors.bottom: outfitList.bottom
+    anchors.right: outfitList.right
+    margin-right: 13
+    margin-top: 5
+    margin-bottom: 5
+    step: 30
+    pixels-scroll: true
+    visible: false

@@ -1,0 +1,413 @@
+BlackButton < UIWidget
+  size: 139 32
+  image-source: /images/pka/theme/category/modules/store_ui/category
+  image-border: 15
+  color: #ffffff
+
+TopBlackButton < UIWidget
+  size: 139 32
+  phantom: false
+  focusable: false
+  cursor: pointer
+
+BrokesColumnDivider < UIWidget
+  width: 1
+  background-color: #14263f
+  phantom: true
+
+PokeballBrokesWidget < UIWidget
+  size: 70 20
+  UIWidget
+    id: icon
+    size: 16 16
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.left: parent.left
+  PoppinsSemibold12
+    id: count
+    anchors.left: prev.right
+    anchors.verticalCenter: prev.verticalCenter
+    margin-left: 2
+    size: 50 16
+    !text: tr("0")
+
+BrokesLoadingRow < UIWidget
+  height: 54
+  margin-bottom: 4
+  background-color: #152842
+  phantom: true
+
+  UIWidget
+    size: 36 36
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 8
+    background-color: #213652
+    phantom: true
+
+  UIWidget
+    height: 8
+    anchors.left: prev.right
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 12
+    margin-right: 64
+    background-color: #213652
+    phantom: true
+
+PokemonBrokeWidget < UIWidget
+  size: 800 70
+  anchors.top: parent.top
+  anchors.horizontalCenter: parent.horizontalCenter
+  image-source: /images/pka/theme/panel/modules/pokemon_background
+  $!first:
+    anchors.top: prev.bottom
+    margin-top: 5
+  UIWidget
+    id: pokemonsInfo
+    size: 210 70
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    padding: 5
+    PoppinsSemibold12
+      id: pokemonName
+      anchors.left: parent.left
+      anchors.top: parent.top
+    PoppinsSemibold12
+      id: pokemonId
+      anchors.left: parent.left
+      anchors.top: prev.bottom
+    NewButton
+      id: favoriteButton
+      size: 15 15
+      anchors.left: parent.left
+      anchors.top: prev.bottom
+      image-source: /images/modules/empty_star
+    UIWidget
+      id: trackerButton
+      size: 15 15
+      anchors.left: favoriteButton.right
+      anchors.verticalCenter: favoriteButton.verticalCenter
+      margin-left: 3
+      icon-source: @fa solid 12 f05b
+      icon-color: #666666
+      phantom: false
+      focusable: false
+      cursor: pointer
+    UIWidget
+      id: copyButton
+      size: 15 15
+      anchors.left: trackerButton.right
+      anchors.verticalCenter: trackerButton.verticalCenter
+      margin-left: 3
+      icon-source: @fa solid 12 f0c5
+      icon-color: #666666
+      phantom: false
+      focusable: false
+      cursor: pointer
+      !tooltip: tr('Copy brokes')
+      $hover:
+        icon-color: #55bbff
+    UIWidget
+      id: dexButton
+      size: 15 15
+      anchors.left: copyButton.right
+      anchors.verticalCenter: copyButton.verticalCenter
+      margin-left: 3
+      icon-source: @fa solid 12 f02d
+      icon-color: #666666
+      phantom: false
+      focusable: false
+      cursor: pointer
+      !tooltip: tr('Open in PokeDex')
+      $hover:
+        icon-color: #55bbff
+    UIWidget
+      id: pokemonBackground
+      size: 51 51
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.right: parent.right
+      image-source: /images/pka/theme/panel/modules/pokeball_background
+    UIWidget
+      id: pokemon
+      size: 50 50
+      anchors.centerIn: pokemonBackground
+  Panel
+    id: pokeballPanel
+    size: 490 50
+    anchors.left: pokemonsInfo.right
+    margin-left: 20
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    margin-top: 10
+    layout:
+      type: grid
+      cell-size: 70 20
+      num-columns: 7
+    PokeballBrokesWidget
+      id: pokeballCount
+    PokeballBrokesWidget
+      id: greatballCount
+    PokeballBrokesWidget
+      id: superballCount
+    PokeballBrokesWidget
+      id: ultraballCount
+    PokeballBrokesWidget
+      id: safariballCount
+    PokeballBrokesWidget
+      id: moonballCount
+    PokeballBrokesWidget
+      id: tinkerballCount
+    PokeballBrokesWidget
+      id: yumeballCount
+    PokeballBrokesWidget
+      id: duskballCount
+    PokeballBrokesWidget
+      id: heavyballCount
+    PokeballBrokesWidget
+      id: janguruballCount
+    PokeballBrokesWidget
+      id: maguballCount
+    PokeballBrokesWidget
+      id: netballCount
+    PokeballBrokesWidget
+      id: soraballCount
+    PokeballBrokesWidget
+      id: taleballCount
+    PokeballBrokesWidget
+      id: fastballCount
+    PokeballBrokesWidget
+      id: premierballCount
+    PokeballBrokesWidget
+      id: allianceballCount
+  BrokesColumnDivider
+    id: totalDivider
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    anchors.right: totalPokeballs.left
+    margin-top: 12
+    margin-bottom: 12
+    margin-right: 8
+  PoppinsSemibold12
+    id: totalPokeballs
+    size: 50 50
+    anchors.right: parent.right
+    margin-right: 8
+    anchors.verticalCenter: parent.verticalCenter
+    text-auto-resize: false
+    !text: tr("0")
+    text-align: center
+
+ShadowedWindow
+  id: brokesWindow
+  size: 870 570
+  anchors.centerIn: parent
+  phantom: false
+  focusable: true
+  draggable: true
+  opacity: 1
+  UIWidget
+    id: windowSurface
+    anchors.fill: parent
+    margin-top: 16
+    margin-left: 20
+    margin-right: 20
+    margin-bottom: 24
+    image-source: /images/pka/theme/window/newui/window_fill
+    image-border: 15
+    phantom: true
+    focusable: false
+  AllianceTitleBar
+    id: titleBarBackground
+    height: 36
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    anchors.right: windowSurface.right
+  UIWidget
+    id: base_name
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    size: 368 36
+    UIWidget
+      id: base_icon
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: parent.left
+      margin-left: 10
+      size: 32 32
+      image-source: /images/game/icons/brokes
+    PoppinsSemibold20
+      color: #ffffff
+      id: base_text
+      text-auto-resize: true
+      anchors.left: base_icon.right
+      margin-left: 10
+      anchors.verticalCenter: parent.verticalCenter
+      !text: tr("Pokéball Brokes")
+  NewRedCloseButton
+    id: close
+    anchors.verticalCenter: base_name.verticalCenter
+    anchors.right: windowSurface.right
+    size: 20 20
+    margin-right: 10
+  UIWidget
+    id: header
+    height: 35
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    anchors.top: base_name.bottom
+    margin: 8 8 0 8
+    image-source: /images/modules/header_blue
+    UIWidget
+      id: topPokemonInfo
+      anchors.fill: parent
+      TopBlackButton
+        id: pokemonId
+        anchors.verticalCenter: parent.verticalCenter
+        anchors.left: parent.left
+        margin-left: 10
+        size: 100 40
+        !text: tr("Pokémon")
+        font: poppins semiboldoutline 16
+      TopBlackButton
+        id: pokemonName
+        anchors.verticalCenter: prev.verticalCenter
+        anchors.left: prev.right
+        margin-left: 250
+        size: 190 40
+        !text: tr("Pokéballs")
+        font: poppins semiboldoutline 16
+      TopBlackButton
+        id: total
+        anchors.verticalCenter: parent.verticalCenter
+        anchors.right: parent.right
+        margin-right: 14
+        size: 60 40
+        !text: tr("Total")
+        text-align: center
+        font: poppins semiboldoutline 16
+      BrokesColumnDivider
+        id: totalDivider
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
+        anchors.right: total.left
+        margin-top: 8
+        margin-bottom: 8
+        margin-right: 6
+  ScrollablePanel
+    id: pokemonBrokesPanel
+    anchors.top: header.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    anchors.bottom: searchPokemon.top
+    margin: 8 8 8 8
+    vertical-scrollbar: brokesPanelScrollBar
+  UIWidget
+    id: emptyState
+    anchors.centerIn: pokemonBrokesPanel
+    size: 320 96
+    phantom: true
+    visible: true
+    UIWidget
+      id: emptyIcon
+      size: 31 31
+      anchors.horizontalCenter: parent.horizontalCenter
+      anchors.top: parent.top
+      image-source: /images/game/icons/brokes
+      image-size: 31 31
+      image-fixed-ratio: true
+      image-color: #b8c9de
+      phantom: true
+    PoppinsSemibold14
+      id: emptyLabel
+      anchors.top: emptyIcon.bottom
+      anchors.horizontalCenter: parent.horizontalCenter
+      margin-top: 10
+      color: #b8c9de
+      text-align: center
+      text-auto-resize: true
+      !text: tr('You have not broken any Pokeballs yet.')
+  AllianceVerticalScrollBar
+    id: brokesPanelScrollBar
+    anchors.top: pokemonBrokesPanel.top
+    anchors.bottom: pokemonBrokesPanel.bottom
+    anchors.right: pokemonBrokesPanel.right
+    margin-top: 5
+    margin-right: 5
+    margin-bottom: 5
+    visible: true
+    step: 48
+    pixels-scroll: true
+  UIWidget
+    id: lupa
+    anchors.bottom: windowSurface.bottom
+    anchors.left: windowSurface.left
+    margin-left: 8
+    margin-bottom: 10
+    size: 32 32
+    image-source: /images/game/icons/lupa
+  EntergameTextEdit
+    id: searchPokemon
+    max-length: 64
+    text-offset: 0 0
+    size: 175 32
+    anchors.bottom: windowSurface.bottom
+    anchors.left: lupa.right
+    margin-left: 5
+    margin-bottom: 10
+    text-align: center
+    color: white
+    image-source: /modules/client_entergame/images/labelbox_noselect
+    $focus:
+      image-source: /modules/client_entergame/images/labelbox_select
+  NewButton
+    id: prev
+    anchors.verticalCenter: pageIndex.verticalCenter
+    anchors.right: pageIndex.left
+    margin-right: 10
+    size: 16 26
+    image-source: /images/modules/arrow_left
+  UIWidget
+    id: pageIndex
+    anchors.verticalCenter: searchPokemon.verticalCenter
+    anchors.horizontalCenter: windowSurface.horizontalCenter
+    height: 32
+    text-auto-resize: true
+    font: poppins semiboldoutline 16
+    text-align: center
+    !text: tr("Page %d of %d", 1, 1)
+  NewButton
+    id: next
+    anchors.verticalCenter: pageIndex.verticalCenter
+    anchors.left: pageIndex.right
+    margin-left: 10
+    size: 16 26
+    image-source: /images/modules/arrow_right
+  UICheckBox
+    id: showAllPokeballs
+    anchors.right: showAllPokeballsText.left
+    margin-right: 5
+    anchors.verticalCenter: searchPokemon.verticalCenter
+    size: 38 20
+    image-source: /images/general_ui/icons/base_slider
+    cursor: pointer
+    checked: false
+    UIWidget
+      id: sliderButton
+      size: 16 16
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: parent.left
+      margin-left: 2
+      image-source: /images/general_ui/icons/slider
+      phantom: true
+  PoppinsSemibold12
+    id: showAllPokeballsText
+    anchors.right: windowSurface.right
+    anchors.verticalCenter: searchPokemon.verticalCenter
+    margin-right: 8
+    !text: tr("Show all Pokéball")
+  AllianceNeutralButton
+    id: openTrackerButton
+    anchors.verticalCenter: searchPokemon.verticalCenter
+    anchors.right: showAllPokeballs.left
+    margin-right: 12
+    size: 120 32
+    !text: tr("Open Tracker")

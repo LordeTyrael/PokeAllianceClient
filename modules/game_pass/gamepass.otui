@@ -1,0 +1,306 @@
+GamePassTabBar < TabBar
+  height: 52
+  padding: 8
+  image-source: /images/pka/theme/indigo/panel
+  image-border: 10
+
+GamePassTabBarButton < UIButton
+  width: 168
+  height: 36
+  anchors.top: parent.top
+  image-source: /images/pka/theme/indigo/category
+  image-border: 15
+  image-color: #ffffff
+  font: poppins semiboldflat 14
+  color: #b8c9de
+  icon-color: #b8c9de
+  icon-align: left
+  icon-offset: 14 0
+  text-align: left
+  text-offset: 43 0
+  cursor: pointer
+  change-cursor-image: true
+
+  $first:
+    anchors.left: parent.left
+
+  $!first:
+    anchors.left: prev.right
+    margin-left: 6
+
+  $hover !checked:
+    color: #ffffff
+    icon-color: #ffffff
+
+  $pressed !checked:
+    image-color: #ccd4de
+
+  $checked:
+    image-source: /images/pka/theme/indigo/category_selected
+    color: #ffffff
+    icon-color: #9bb8d4
+
+GamePassProgress < Panel
+  size: 200 22
+
+  UIWidget
+    id: expIcon
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    size: 15 19
+    image-source: /modules/game_pass/images/exp
+    phantom: true
+
+  Label
+    id: progressLabel
+    height: 22
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    width: 58
+    font: poppins semiboldoutline 11
+    text-align: right
+    color: #b8c9de
+    text:
+
+  ProfileProgressBar
+    id: progress
+    anchors.left: expIcon.right
+    anchors.right: progressLabel.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 8
+    margin-right: 8
+
+GamePassExpLabel < UILabel
+  text-align: left
+  text-auto-resize: true
+  text-offset: 16 0
+  icon-source: /modules/game_pass/images/exp
+  icon-align: left
+  color: #ffe584
+
+GamePassAccumulateCheckBox < UICheckBox
+  size: 18 18
+  icon-source: @fa solid 18 f5fd
+  checked: true
+  enabled: false
+  cursor: pointer
+
+  $checked !disabled:
+    icon-color: #ffffff
+    !tooltip: tr("Deaccumulate")
+
+  $!checked:
+    icon-color: #a8aab7
+    !tooltip: tr("Accumulate")
+
+  $disabled:
+    icon-color: #a8aab7
+
+GamePassInfoLabel < UILabel
+  font: poppins semiboldflat 14
+  color: #8fa3bd
+  text-auto-resize: true
+  text-offset: 26 0
+  icon-source: @fa solid 16 f05a
+  icon-color: #8fa3bd
+  icon-align: left
+  visible: false
+
+  $on:
+    text:
+  $!on:
+    !text: tr("You have no missions available.")
+
+ShadowedWindow
+  id: gamePassWindow
+  size: 880 588
+  visible: false
+  anchors.centerIn: parent
+  draggable: true
+  focusable: true
+  opacity: 1
+
+  UIWidget
+    id: windowSurface
+    anchors.fill: parent
+    margin-top: 16
+    margin-left: 20
+    margin-right: 20
+    margin-bottom: 20
+    image-source: /images/pka/theme/window/newui/window_fill
+    image-border: 15
+    phantom: true
+    focusable: false
+
+  AllianceTitleBar
+    id: titleBarBackground
+    height: 36
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    anchors.right: windowSurface.right
+
+  UIWidget
+    id: base_name
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    size: 200 36
+
+    UIWidget
+      id: titleIcon
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: parent.left
+      margin-left: 12
+      icon-source: @fa solid 16 f091
+      icon-color: #ffffff
+      phantom: true
+
+    Label
+      id: title
+      anchors.left: titleIcon.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 8
+      font: poppins semiboldflatoutline 18
+      color: #ffffff
+      text-auto-resize: true
+      !text: tr('Battle Pass')
+
+  Label
+    id: subtitleLabel
+    font: poppins semiboldoutline 11
+    color: #8fb7d6
+    !text: tr("Complete missions and unlock exclusive rewards")
+    anchors.right: close.left
+    anchors.verticalCenter: base_name.verticalCenter
+    margin-right: 14
+    text-auto-resize: true
+    phantom: true
+
+  NewRedCloseButton
+    id: close
+    anchors.verticalCenter: base_name.verticalCenter
+    anchors.right: windowSurface.right
+    size: 20 20
+    margin-right: 10
+    !tooltip: tr("Close")
+  UIWidget
+    id: topPanel
+    anchors.top: tabBar.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    margin-top: 0
+    margin-left: 16
+    margin-right: 16
+    height: 48
+    border-width-bottom: 1
+    border-color: #314865
+
+    Label
+      id: levelLabel
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: parent.left
+      margin-left: 14
+      font: poppins bold 16
+      color: #ffffff
+      text-auto-resize: true
+      text:
+
+    GamePassProgress
+      id: progressPanel
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: levelLabel.right
+      margin-left: 12
+
+    UIButton
+      id: buyLevelButton
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: progressPanel.right
+      margin-left: 6
+      size: 24 24
+      icon-source: @fa solid 14 2b
+      icon-color: #ffe584
+      cursor: pointer
+      !tooltip: tr("Buy Level")
+      $hover !disabled:
+        icon-color: #ffffff
+      $!hover:
+        icon-color: #ffe584
+      $disabled:
+        icon-color: #555555
+
+    UIWidget
+      id: endsAt
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.right: points.left
+      margin-right: 24
+      font: poppins semiboldoutline 11
+      color: #8fb7d6
+      text:
+      text-auto-resize: true
+      phantom: true
+
+    Label
+      id: points
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.right: status.left
+      margin-right: 16
+      icon-source: /modules/game_pass/images/points
+      icon-align: left
+      font: poppins semiboldflat 14
+      color: #ffcc00
+      text-auto-resize: true
+      text-align-left: true
+      text-offset: 22 0
+      text:
+
+    UIButton
+      id: status
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.right: info.left
+      margin-right: 12
+      size: 96 28
+      image-source: /images/pka/theme/indigo/secondary
+      image-border: 13
+      image-border-repeated: false
+      font: poppins semibold 12
+      color: #ffffff
+      text-align: center
+      cursor: pointer
+      $checked:
+        image-source: /images/pka/buttons/primary
+
+    UIWidget
+      id: info
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.right: parent.right
+      margin-right: 14
+      size: 18 18
+      icon-source: @fa solid 16 f05a
+      icon-color: #8fb7d6
+      cursor: pointer
+      !tooltip: tr("Help")
+
+      $hover:
+        icon-color: #ffffff
+      $!hover:
+        icon-color: #8fb7d6
+
+  GamePassTabBar
+    id: tabBar
+    anchors.top: base_name.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    margin-top: 6
+    margin-left: 16
+    margin-right: 16
+    height: 52
+
+  Panel
+    id: tabContent
+    anchors.top: topPanel.bottom
+    anchors.bottom: windowSurface.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    margin-top: 12
+    margin-bottom: 12
+    margin-left: 16
+    margin-right: 16

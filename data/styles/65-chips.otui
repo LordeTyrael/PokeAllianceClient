@@ -1,0 +1,25 @@
+AllianceChip < UIWidget
+  height: 22
+  font: poppins semibold 12
+  text-align: center
+  text-offset: 0 2
+  color: #e8eaed
+  image-source: /modules/game_pokedex/images/ui/chip
+  image-border: 10
+  image-border-left: 12
+  image-border-right: 12
+  phantom: true
+
+AllianceTypeChip < AllianceChip
+  text-align: left
+  text-offset: 28 2
+
+  UIWidget
+    id: icon
+    size: 16 16
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 8
+    image-source: /modules/game_pokedex/elements
+    image-clip: 0 0 24 24
+    image-smooth: true

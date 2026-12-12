@@ -1,0 +1,110 @@
+ShadowedWindow
+  id: preyRemoveWindow
+  size: 460 470
+  anchors.centerIn: parent
+  draggable: true
+  focusable: true
+  opacity: 1
+  UIWidget
+    id: windowSurface
+    anchors.fill: parent
+    margin-top: 16
+    margin-left: 20
+    margin-right: 20
+    margin-bottom: 24
+    image-source: /images/pka/theme/window/newui/window_fill
+    image-border: 15
+    phantom: true
+    focusable: false
+  AllianceWindowEmblem
+    id: preyEmblem
+    size: 250 250
+    anchors.right: windowSurface.right
+    anchors.bottom: windowSurface.bottom
+    margin-right: 10
+    margin-bottom: 10
+  AllianceTitleBar
+    id: titleBarBackground
+    height: 36
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    anchors.right: windowSurface.right
+  UIWidget
+    id: base_name
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    size: 240 36
+    Label
+      id: titleName
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: parent.left
+      margin-left: 14
+      font: poppins semiboldflatoutline 18
+      color: #ffffff
+      text-auto-resize: true
+      !text: tr("Remove Prey")
+  NewRedCloseButton
+    id: closeButton
+    anchors.verticalCenter: base_name.verticalCenter
+    anchors.right: windowSurface.right
+    size: 20 20
+    margin-right: 10
+  UIWidget
+    id: portraitWell
+    size: 156 156
+    anchors.horizontalCenter: windowSurface.horizontalCenter
+    anchors.top: base_name.bottom
+    margin-top: 16
+    image-source: /images/pka/theme/indigo/panel
+    image-border: 10
+    phantom: true
+  UIWidget
+    id: pokemonImage
+    size: 140 140
+    anchors.centerIn: portraitWell
+    image-smooth: true
+    phantom: true
+  Label
+    id: confirmDescription
+    size: 320 56
+    font: poppins semiboldflat 12
+    color: #ffffff
+    anchors.horizontalCenter: windowSurface.horizontalCenter
+    anchors.top: portraitWell.bottom
+    margin-top: 12
+    text-wrap: true
+    text-align: center
+    phantom: true
+  UIWidget
+    id: buffWidget
+    size: 30 30
+    anchors.horizontalCenter: windowSurface.horizontalCenter
+    anchors.top: confirmDescription.bottom
+    margin-top: 12
+    image-smooth: true
+    phantom: true
+  Label
+    id: buffLabel
+    anchors.horizontalCenter: windowSurface.horizontalCenter
+    anchors.top: buffWidget.bottom
+    margin-top: 6
+    font: poppins semibold 12
+    color: #b8c9de
+    text-auto-resize: true
+    phantom: true
+  AllianceCancelButton
+    id: cancelButton
+    size: 112 32
+    anchors.bottom: windowSurface.bottom
+    margin-bottom: 12
+    !text: tr("Cancel")
+    anchors.left: windowSurface.horizontalCenter
+    margin-left: 6
+  AllianceOkButton
+    id: confirmButton
+    size: 112 32
+    anchors.bottom: windowSurface.bottom
+    margin-bottom: 12
+    !text: tr("Confirm")
+    anchors.right: windowSurface.horizontalCenter
+    margin-right: 6

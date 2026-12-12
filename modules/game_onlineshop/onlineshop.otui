@@ -1,0 +1,129 @@
+OnlineShopItem < ShopCell
+ShadowedWindow
+  id: mainWindow
+  size: 820 560
+  focusable: true
+  opacity: 1
+  anchors.centerIn: parent
+
+  UIWidget
+    id: windowSurface
+    anchors.fill: parent
+    margin-top: 16
+    margin-left: 20
+    margin-right: 20
+    margin-bottom: 24
+    image-source: /images/pka/theme/window/newui/window_fill
+    image-border: 15
+    phantom: true
+    focusable: false
+
+  AllianceTitleBar
+    id: titleBarBackground
+    height: 36
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    anchors.right: windowSurface.right
+
+  UIWidget
+    id: base_name
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    size: 368 36
+
+    PoppinsSemibold20
+      color: #ffffff
+      id: base_text
+      text-auto-resize: true
+      anchors.left: parent.left
+      margin-left: 14
+      anchors.verticalCenter: parent.verticalCenter
+      !text: tr("Online Shop")
+
+    Label
+      id: subtitleLabel
+      font: poppins semiboldoutline 11
+      color: #8fb7d6
+      !text: tr("Exchange Online Points for items")
+      anchors.left: base_text.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 16
+      text-auto-resize: true
+      phantom: true
+
+  NewRedCloseButton
+    id: closeButton
+    anchors.verticalCenter: base_name.verticalCenter
+    anchors.right: windowSurface.right
+    size: 20 20
+    margin-right: 10
+  ProfilePanel
+    id: shopBackground
+    anchors.top: base_name.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    anchors.bottom: windowSurface.bottom
+    margin-top: 10
+    margin-left: 12
+    margin-right: 12
+    margin-bottom: 54
+    phantom: true
+
+  ScrollablePanel
+    id: shopPanel
+    anchors.top: shopBackground.top
+    anchors.left: shopBackground.left
+    anchors.right: shopPanelScrollBar.left
+    anchors.bottom: shopBackground.bottom
+    margin-top: 6
+    margin-left: 6
+    margin-right: 6
+    margin-bottom: 6
+    vertical-scrollbar: shopPanelScrollBar
+    auto-focus: none
+    layout:
+      type: grid
+      num-columns: 4
+      cell-size: 182 160
+      cell-spacing: 0
+
+  AllianceVerticalScrollBar
+    id: shopPanelScrollBar
+    width: 10
+    anchors.top: shopBackground.top
+    anchors.bottom: shopBackground.bottom
+    anchors.right: shopBackground.right
+    margin-top: 6
+    margin-bottom: 6
+    margin-right: 6
+    step: 40
+    pixels-scroll: true
+
+  Label
+    id: pointsCaption
+    anchors.left: windowSurface.left
+    anchors.verticalCenter: playerPoints.verticalCenter
+    margin-left: 22
+    font: poppins semibold 12
+    color: #b8c9de
+    !text: tr("Your Online Points")
+    text-auto-resize: true
+    phantom: true
+
+  UIWidget
+    id: coinItem
+    size: 30 25
+    anchors.verticalCenter: playerPoints.verticalCenter
+    anchors.right: playerPoints.left
+    margin-right: 6
+    image-source: /modules/game_onlineshop/images/item_currency_icon
+
+  Label
+    id: playerPoints
+    font: poppins semiboldoutline 16
+    text-auto-resize: true
+    anchors.bottom: windowSurface.bottom
+    anchors.right: windowSurface.right
+    margin-bottom: 14
+    margin-right: 22
+    color: #ffffff

@@ -1,0 +1,308 @@
+OptionPanel
+  OptionCheckBox
+    id: classicView
+    !text: tr('Classic view')
+    margin-top: 5
+
+    $mobile:
+      visible: false
+
+  OptionCheckBox
+    id: displayNames
+    !text: tr('Display creature names')
+
+  OptionCheckBox
+    id: displayHealth
+    !text: tr('Display creature health bars')
+
+  OptionCheckBox
+    id: displayHealthOnTop
+    !text: tr('Display creature health bars above texts')
+    $mobile:
+      visible: false
+
+  OptionCheckBox
+    id: hidePlayerBars
+    !text: tr('Show player health bar')
+
+  Panel
+    height: 23
+    margin-top: 8
+
+    UILabel
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      id: healthColor
+      !text: tr("Health Color")
+      text-offset: 5 0
+      font: poppins semiboldflat 14
+      text-auto-resize: true
+
+    OptionsComboBox
+      id: healthColorLabel
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+  Panel
+    height: 40
+    margin-top: 3
+
+    UILabel
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      id: leftPanelsLabel
+      !text: tr("Left panels")
+      text-offset: 5 0
+      font: poppins semiboldflat 14
+      text-auto-resize: true
+
+    OptionsComboBox
+      id: leftPanels
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+  Panel
+    height: 40
+    margin-top: 3
+
+    UILabel
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      id: rightPanelsLabel
+      !text: tr("Right panels")
+      text-offset: 5 0
+      font: poppins semiboldflat 14
+      text-auto-resize: true
+
+    OptionsComboBox
+      id: rightPanels
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+  OptionCheckBox
+    id: topLeftPanel
+    !text: tr('Top left panel')
+    margin-top: 5
+
+    $mobile:
+      visible: false
+
+  OptionCheckBox
+    id: topRightPanel
+    !text: tr('Top right panel')
+    margin-top: 5
+
+    $mobile:
+      visible: false
+
+  HorizontalSeparator
+    id: itemInspectSeparator
+    margin: 8 5 6 5
+
+  Panel
+    id: floorFadingLabelPanel
+    height: 40
+
+    UILabel
+      id: floorFadingLabel
+      font: poppins semibold 14
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      text-auto-resize: true
+      text-offset: 5 0
+
+    AllianceHorizontalScrollBar
+      id: floorFading
+      size: 200 26
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+      minimum: 0
+      maximum: 2000
+      step: 100
+
+  Panel
+    id: fadeInLabelPanel
+    height: 40
+
+    UILabel
+      id: fadeInLabel
+      font: poppins semiboldflat 14
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      text-auto-resize: true
+      text-offset: 5 0
+
+    AllianceHorizontalScrollBar
+      id: fadeInTime
+      size: 200 26
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+      minimum: 0
+      maximum: 500
+      step: 25
+
+  Panel
+    id: fadeOutLabelPanel
+    height: 40
+
+    UILabel
+      id: fadeOutLabel
+      font: poppins semiboldflat 14
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      text-auto-resize: true
+      text-offset: 5 0
+
+    AllianceHorizontalScrollBar
+      id: fadeOutTime
+      size: 200 26
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+      minimum: 0
+      maximum: 500
+      step: 25
+
+  Panel
+    id: itemInspectDelayPanel
+    height: 40
+
+    UILabel
+      id: itemInspectDelayLabel
+      font: poppins semibold 14
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      text-auto-resize: true
+      text-offset: 5 0
+      !text: tr('Item Window Delay')
+
+    OptionsComboBox
+      id: itemInspectDelay
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+
+  Panel
+    id: itemInspectFadeInLabelPanel
+    height: 40
+
+    UILabel
+      id: itemInspectFadeInLabel
+      font: poppins semibold 14
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      text-auto-resize: true
+      text-offset: 5 0
+
+    AllianceHorizontalScrollBar
+      id: itemInspectFadeInTime
+      size: 200 26
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+      minimum: 0
+      maximum: 500
+      step: 25
+
+  Panel
+    id: itemInspectFadeOutLabelPanel
+    height: 40
+
+    UILabel
+      id: itemInspectFadeOutLabel
+      font: poppins semibold 14
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      text-auto-resize: true
+      text-offset: 5 0
+
+    AllianceHorizontalScrollBar
+      id: itemInspectFadeOutTime
+      size: 200 26
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+      minimum: 0
+      maximum: 500
+      step: 25
+
+  Panel
+    id: actionBarLabelPanel
+    height: 40
+
+    UILabel
+      id: actionBarLabel
+      font: poppins semiboldflat 14
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      text-auto-resize: true
+      text-offset: 5 0
+
+    AllianceHorizontalScrollBar
+      id: actionBarSize
+      size: 200 26
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+      minimum: 12
+      maximum: 50
+
+  Panel
+    height: 40
+
+    $mobile:
+      visible: false
+
+    UILabel
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      text-auto-resize: true
+      text-offset: 5 0
+      font: poppins semiboldflat 14
+      !text: tr("Side panel background")
+
+    OptionsComboBox
+      id: sidePanelBackground
+      width: 160
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+
+  Panel
+    id: sidePanelOpacityPanel
+    height: 40
+
+    $mobile:
+      visible: false
+
+    UILabel
+      id: sidePanelOpacityLabel
+      font: poppins semiboldflat 14
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      text-auto-resize: true
+      text-offset: 5 0
+
+    AllianceHorizontalScrollBar
+      id: sidePanelOpacity
+      size: 200 26
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+      minimum: 20
+      maximum: 100
+      step: 5
+
+  Panel
+    id: sidePanelFadeDelayPanel
+    height: 40
+
+    $mobile:
+      visible: false
+
+    UILabel
+      id: sidePanelFadeDelayLabel
+      font: poppins semiboldflat 14
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      text-auto-resize: true
+      text-offset: 5 0
+
+    AllianceHorizontalScrollBar
+      id: sidePanelFadeDelay
+      size: 200 26
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+      minimum: 0
+      maximum: 10
+      step: 1

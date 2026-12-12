@@ -1,0 +1,116 @@
+ChallengeMissionPanel < Panel
+  size: 135 150
+  border-width-right: 1
+  border-width-bottom: 1
+  border-color: #314865
+  font: poppins semiboldflat 13
+  color: #ffffff
+  text-align: top
+  text-offset: 0 12
+  text: Elite Hunter
+
+  UIWidget
+    id: accumulate
+    anchors.verticalCenter: exp.verticalCenter
+    anchors.right: parent.right
+    margin-right: 8
+    size: 23 23
+    font: poppins bold 12
+    icon-source: @fa solid 23 f1ce
+    icon-color: #616b77
+    text-align: center
+    text-offset: 2 3
+    text: 1
+    visible: false
+
+  GamePassExpLabel
+    id: exp
+    anchors.bottom: parent.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-bottom: 12
+    font: poppins semiboldflat 12
+    color: #ffe584
+    text: 50
+
+  Label
+    id: progress
+    anchors.bottom: exp.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-bottom: 4
+    font: poppins semiboldflat 12
+    color: #8fb7d6
+    text-auto-resize: true
+
+  Label
+    id: description
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: progress.top
+    margin-top: 38
+    margin-left: 12
+    margin-right: 12
+    margin-bottom: 8
+    font: poppins semiboldoutline 11
+    color: #b8c9de
+    text-align: center
+    text-wrap: true
+    clipping: true
+    text: ""
+
+Panel
+  id: challenges
+  text-align: center
+
+  GamePassAccumulateCheckBox
+    id: accumulate
+    anchors.top: parent.top
+    anchors.left: parent.left
+    margin-left: 8
+
+  UIWidget
+    id: missionsBackground
+    anchors.top: accumulate.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin-top: 6
+    image-source: /images/pka/theme/indigo/panel
+    image-border: 10
+    phantom: true
+
+  ScrollablePanel
+    id: missions
+    anchors.fill: missionsBackground
+    margin-top: 6
+    margin-left: 6
+    margin-right: 20
+    margin-bottom: 6
+    vertical-scrollbar: scrollBar
+    padding: 0 6
+
+    layout:
+      type: grid
+      cell-size: 135 150
+      flow: true
+      cell-spacing: 0
+
+  AllianceVerticalScrollBar
+    id: scrollBar
+    anchors.top: missions.top
+    anchors.bottom: missions.bottom
+    anchors.right: missionsBackground.right
+    margin-right: 4
+    step: 25
+    pixels-scroll: true
+
+  GamePassInfoLabel
+    id: info
+    anchors.centerIn: parent
+
+  UIWidget
+    id: loading
+    anchors.centerIn: parent
+    size: 120 120
+    image-source: /modules/game_pass/images/loading
+    visible: false

@@ -1,0 +1,145 @@
+ShadowedWindow
+  id: assignHotkeyWindow
+  size: 460 320
+  anchors.centerIn: parent
+
+  UIWidget
+    id: windowSurface
+    anchors.fill: parent
+    margin-top: 16
+    margin-left: 20
+    margin-right: 20
+    margin-bottom: 24
+    image-source: /images/pka/theme/window/newui/window_fill
+    image-border: 15
+    phantom: true
+    focusable: false
+
+  AllianceTitleBar
+    id: titleBarBackground
+    height: 36
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    anchors.right: windowSurface.right
+
+  UIWidget
+    id: base_name
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    size: 368 36
+
+    Label
+      id: base_text
+      text-auto-resize: true
+      anchors.left: parent.left
+      margin-left: 14
+      anchors.verticalCenter: parent.verticalCenter
+      font: poppins semiboldflatoutline 16
+      color: #ffffff
+      !text: tr("Edit Hotkey")
+
+    Label
+      id: base_action_name
+      text-auto-resize: true
+      anchors.left: base_text.right
+      margin-left: 6
+      anchors.verticalCenter: parent.verticalCenter
+      font: poppins semiboldflatoutline 16
+      color: #ffffff
+
+  FlatLabel
+    id: display
+    height: 33
+    text-align: center
+    font: poppins semiboldflat 14
+    anchors.top: base_name.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    margin-top: 15
+    margin-left: 16
+    margin-right: 16
+
+  Label
+    id: desc
+    text-align: center
+    font: poppins semiboldflat 12
+    anchors.top: prev.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    margin-top: 10
+    margin-left: 16
+    margin-right: 16
+    multi-line: true
+    height: 40
+    text-wrap: true
+
+  Label
+    id: warning
+    text-align: center
+    font: poppins semiboldflat 12
+    anchors.top: prev.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    margin-left: 16
+    margin-right: 16
+    multi-line: true
+    height: 40
+    text-wrap: true
+    color: #ff4444
+
+  Label
+    id: keyBindLabel
+    text-auto-resize: true
+    !text: tr('Key Bind Type')
+    font: poppins semiboldflat 12
+    anchors.top: prev.bottom
+    anchors.left: windowSurface.left
+    margin-top: 5
+    margin-left: 16
+
+  OptionsComboBox
+    id: keyBindType
+    anchors.top: prev.top
+    anchors.left: prev.right
+    anchors.right: windowSurface.right
+    margin-left: 10
+    margin-top: -4
+    margin-right: 16
+
+  HorizontalSeparator
+    anchors.top: prev.bottom
+    margin-top: 10
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    margin-left: 16
+    margin-right: 16
+
+  AllianceNeutralButton
+    id: buttonClose
+    anchors.right: windowSurface.right
+    anchors.bottom: windowSurface.bottom
+    size: 80 32
+    text-offset: 0 3
+    !text: tr('Close')
+    margin-right: 16
+    margin-bottom: 12
+
+  AllianceNeutralButton
+    id: buttonClear
+    anchors.right: prev.left
+    margin-right: 8
+    anchors.bottom: windowSurface.bottom
+    size: 80 32
+    text-offset: 0 3
+    !text: tr('Clear')
+    margin-bottom: 12
+
+  AllianceOkButton
+    id: buttonOk
+    anchors.right: prev.left
+    margin-right: 8
+    anchors.bottom: windowSurface.bottom
+    size: 80 32
+    text-offset: 0 3
+    text: Ok
+    margin-bottom: 12

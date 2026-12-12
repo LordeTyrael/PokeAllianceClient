@@ -1,0 +1,181 @@
+BrokesTrackerEntry < UIWidget
+  height: 42
+  margin-left: 2
+  margin-right: 2
+  UIWidget
+    id: pokemonIcon
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 4
+    size: 30 30
+    phantom: true
+  Label
+    id: nameLabel
+    anchors.left: pokemonIcon.right
+    anchors.right: parent.right
+    anchors.top: parent.top
+    margin-left: 3
+    margin-right: 1
+    margin-top: 1
+    font: poppins semiboldoutline 10
+    color: white
+    text-auto-resize: false
+    text-vertical-auto-resize: true
+    text-ellipsis: false
+    phantom: true
+  Label
+    id: countLabel
+    anchors.left: pokemonIcon.right
+    anchors.right: removeButton.left
+    anchors.top: nameLabel.bottom
+    margin-left: 6
+    margin-right: 8
+    margin-top: 2
+    font: poppins semiboldoutline 11
+    color: #8899aa
+    text-auto-resize: false
+    text-vertical-auto-resize: true
+    text-ellipsis: true
+    phantom: true
+  NewRedCloseButton
+    id: removeButton
+    !tooltip: tr('Stop tracking brokes')
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin-bottom: 4
+    margin-right: 6
+    size: 14 14
+    cursor: pointer
+
+UIMiniWindow
+  id: brokesTrackerWindow
+  height: 120
+  image-source: /images/general_ui/bordered_background
+  focusable: false
+  image-border: 12
+  ContainerMiniWindowTopbar
+    id: miniwindowTopBar
+    padding: 3
+  UIWidget
+    id: miniwindowNameClip
+    height: 20
+    anchors.left: miniwindowTopBar.left
+    margin-left: 8
+    anchors.verticalCenter: miniwindowTopBar.verticalCenter
+    anchors.right: copyAllButton.left
+    margin-right: 6
+    clipping: true
+    phantom: true
+    Label
+      id: miniwindowName
+      text-auto-resize: false
+      text-ellipsis: true
+      anchors.fill: parent
+      font: poppins semiboldoutline 12
+      !text: tr('Brokes Tracker')
+      text-offset: 0 0
+      phantom: true
+      text-align: left
+      focusable: false
+  NewButton
+    id: closeButton
+    anchors.top: miniwindowTopBar.top
+    anchors.right: miniwindowTopBar.right
+    margin-top: 8
+    margin-right: 7
+    size: 11 11
+    image-source: /images/newui/miniwindow/close
+    opacity: 1.0
+    $hover:
+      opacity: 0.5
+    $pressed:
+      opacity: 0.75
+  NewButton
+    id: minimizeButton
+    anchors.right: closeButton.left
+    margin-right: 5
+    anchors.verticalCenter: closeButton.verticalCenter
+    size: 11 7
+    image-source: /images/newui/miniwindow/arrows
+    image-clip: 0 0 11 7
+    opacity: 1.0
+    $hover:
+      opacity: 0.5
+    $on:
+      image-clip: 0 7 11 7
+  NewButton
+    id: lockButton
+    anchors.right: minimizeButton.left
+    anchors.verticalCenter: closeButton.verticalCenter
+    margin-right: 5
+    size: 13 15
+    image-source: /images/newui/miniwindow/lock
+    image-clip: 0 15 13 15
+    opacity: 1.0
+    $hover:
+      opacity: 0.5
+    $on:
+      image-clip: 0 0 13 15
+  DockableOptionsButton
+    id: optionsButton
+    anchors.right: lockButton.left
+    anchors.verticalCenter: closeButton.verticalCenter
+    margin-right: 5
+  UIWidget
+    id: copyAllButton
+    anchors.right: optionsButton.left
+    anchors.verticalCenter: closeButton.verticalCenter
+    margin-right: 6
+    size: 13 13
+    icon-source: @fa solid 12 f0c5
+    icon-color: #cfd6df
+    phantom: false
+    focusable: false
+    cursor: pointer
+    !tooltip: tr('Copy tracked brokes')
+    $hover:
+      icon-color: #55bbff
+  ResizeBorder
+    id: bottomResizeBorder
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    height: 3
+    minimum: 48
+    margin-left: 3
+    margin-right: 3
+    background: #ffffff88
+  AllianceVerticalScrollBar
+    id: miniwindowScrollBar
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    anchors.right: parent.right
+    step: 48
+    margin-top: 28
+    margin-bottom: 5
+    margin-right: 4
+    pixels-scroll: true
+  HorizontalSeparator
+    anchors.top: miniwindowTopBar.bottom
+    anchors.left: parent.left
+    anchors.right: miniwindowScrollBar.left
+    margin-right: 5
+    margin-left: 5
+    margin-top: 5
+    height: 2
+    image-source: /images/newui/horizontal_separator
+  MiniWindowContents
+    anchors.top: prev.bottom
+    margin-top: 6
+    Panel
+      id: trackerList
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.top: parent.top
+      padding: 2
+      layout:
+        type: verticalBox
+        spacing: 2
+        fit-children: true
+  save: true
+  minimizedHeight: 26

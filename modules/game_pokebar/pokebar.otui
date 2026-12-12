@@ -1,0 +1,254 @@
+UIPokeBarItem < UIWidget
+  height: 56
+  draggable: true
+  focusable: false
+
+  UIWidget
+    id: bar
+    draggable: true
+    anchors.fill: parent
+    image-source: /images/modules/pokebar/background
+    phantom: true
+
+  UIWidget
+    id: portraitClip
+    size: 50 50
+    anchors.verticalCenter: bar.verticalCenter
+    anchors.left: bar.left
+    margin-left: 3
+    phantom: true
+
+    UIWidget
+      id: portrait
+      anchors.fill: parent
+      image-smooth: true
+      image-fixed-ratio: true
+      phantom: true
+
+  UIWidget
+    id: lifeBackground
+    height: 19
+    anchors.top: parent.top
+    anchors.left: portraitClip.right
+    anchors.right: parent.right
+    margin-top: 10
+    margin-left: 4
+    margin-right: 8
+    image-source: /modules/game_pokebar/images/hp_track
+    phantom: true
+
+  UIWidget
+    id: life
+    draggable: true
+    anchors.fill: lifeBackground
+    margin: 1
+    image-source: /modules/game_pokebar/images/hp_fill
+    image-color: #4ade80
+    phantom: true
+
+  Label
+    id: percent
+    font: poppins semiboldcompact 12
+    draggable: true
+    text-auto-resize: true
+    text-offset: 0 2
+    color: #f1f5f9
+    anchors.centerIn: lifeBackground
+    phantom: true
+
+  UIWidget
+    id: cooldownBackground
+    height: 15
+    anchors.top: lifeBackground.bottom
+    anchors.left: lifeBackground.left
+    anchors.right: parent.right
+    margin-right: 40
+    margin-top: 4
+    image-source: /modules/game_pokebar/images/cd_track
+    phantom: true
+
+  UIWidget
+    id: cooldownProgress
+    anchors.fill: cooldownBackground
+    margin: 1
+    image-source: /modules/game_pokebar/images/cd_fill
+    image-color: #5cc8f2
+    phantom: true
+
+  Label
+    id: cooldownText
+    text-auto-resize: true
+    color: #ffffff
+    font: poppins semiboldcompact 12
+    anchors.left: cooldownBackground.right
+    anchors.verticalCenter: cooldownBackground.verticalCenter
+    margin-left: 5
+    phantom: true
+
+  Label
+    id: hotkeyLabel
+    visible: false
+    text-auto-resize: true
+    color: #ffffff
+    font: poppins semiboldoutline 13
+    anchors.centerIn: cooldownBackground
+    phantom: true
+    margin-top: 1
+
+UIMiniWindow
+  id: pokeBar
+  focusable: false
+  draggable: true
+  image-source: /images/general_ui/bordered_background
+  image-color: #ffffff00
+  image-border: 12
+  minimizedHeight: 26
+  save: true
+
+  ContainerMiniWindowTopbar
+    id: miniwindowTopBar
+    padding: 3
+    image-source: /images/general_ui/bordered_background
+    image-border: 12
+
+  UIWidget
+    id: miniwindowIcon
+    icon: @fa solid 14 f0ca
+    icon-size: 14 14
+    icon-color: #b8c9de
+    size: 16 16
+    anchors.left: miniwindowTopBar.left
+    margin-left: 7
+    anchors.verticalCenter: miniwindowTopBar.verticalCenter
+    phantom: true
+
+  Label
+    id: miniwindowName
+    text-auto-resize: true
+    anchors.left: miniwindowIcon.right
+    margin-left: 6
+    anchors.verticalCenter: miniwindowIcon.verticalCenter
+    font: poppins semiboldoutline 12
+    !text: tr('Pokebar')
+    text-offset: 0 4
+    phantom: true
+
+  NewButton
+    id: closeButton
+    anchors.top: miniwindowTopBar.top
+    anchors.right: miniwindowTopBar.right
+    margin-top: 8
+    margin-right: 7
+    size: 11 11
+    image-source: /images/newui/miniwindow/close
+    opacity: 1.0
+
+    $hover:
+      opacity: 0.5
+
+    $pressed:
+      opacity: 0.75
+
+  NewButton
+    id: minimizeButton
+    anchors.right: closeButton.left
+    margin-right: 5
+    anchors.verticalCenter: closeButton.verticalCenter
+    size: 11 7
+    image-source: /images/newui/miniwindow/arrows
+    image-clip: 0 0 11 7
+    opacity: 1.0
+
+    $hover:
+      opacity: 0.5
+
+    $on:
+      image-clip: 0 7 11 7
+
+  NewButton
+    id: lockButton
+    anchors.right: minimizeButton.left
+    anchors.verticalCenter: closeButton.verticalCenter
+    margin-right: 5
+    size: 13 15
+    image-source: /images/newui/miniwindow/lock
+    image-clip: 0 15 13 15
+    opacity: 1.0
+
+    $hover:
+      opacity: 0.5
+
+    $on:
+      image-clip: 0 0 13 15
+
+  DockableOptionsButton
+    id: optionsButton
+    anchors.right: lockButton.left
+    anchors.verticalCenter: closeButton.verticalCenter
+    margin-right: 5
+
+  Panel
+    id: contentsPanel
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin-top: 30
+    margin-left: 6
+    margin-right: 6
+
+    UIPokeBarItem
+      id: poke1
+      draggable: true
+      anchors.top: parent.top
+      anchors.left: parent.left
+      anchors.right: parent.right
+
+    UIPokeBarItem
+      id: poke2
+      draggable: true
+      anchors.top: poke1.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 4
+
+    UIPokeBarItem
+      id: poke3
+      draggable: true
+      anchors.top: poke2.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 4
+
+    UIPokeBarItem
+      id: poke4
+      draggable: true
+      anchors.top: poke3.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 4
+
+    UIPokeBarItem
+      id: poke5
+      draggable: true
+      anchors.top: poke4.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 4
+
+    UIPokeBarItem
+      id: poke6
+      draggable: true
+      anchors.top: poke5.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 4
+
+  ResizeBorder
+    id: bottomResizeBorder
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    height: 1
+    minimum: 26
+    visible: false

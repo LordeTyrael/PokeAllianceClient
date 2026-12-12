@@ -1,0 +1,143 @@
+TradeOfferPanel < ScrollablePanel
+  image-source: /images/pka/theme/panel/general_ui/flatpanel
+  image-border: 10
+  image-border-repeated: false
+  padding: 4
+  auto-focus: none
+  focusable: false
+  layout:
+    type: grid
+    cell-size: 34 34
+    cell-spacing: 4
+    flow: true
+
+TradeNameLabel < Label
+  height: 18
+  text-auto-resize: false
+  text-align: center
+  text-ellipsis: true
+  font: poppins semiboldflat 12
+
+TradeCountLabel < TradeNameLabel
+  height: 16
+  font: poppins semiboldoutline 11
+  color: #b8c9de
+  margin-top: 2
+
+TradeWindow < MiniWindow
+  id: tradeWindow
+  !text: tr('Trade')
+  size: 206 232
+  image-border: 12
+  image-border-top: 12
+  image-border-bottom: 12
+  save: true
+
+  ResizeBorder
+    id: bottomResizeBorder
+    minimum: 156
+
+  UIItem
+    id: tradeItem
+    virtual: true
+    size: 16 16
+    anchors.top: parent.top
+    anchors.left: parent.left
+    margin-top: 4
+    margin-left: 4
+
+  Panel
+    id: contentsPanel
+    anchors.fill: parent
+    margin: 28 8 8 8
+    
+    TradeNameLabel
+      id: ownTradeLabel
+      anchors.top: parent.top
+      anchors.left: parent.left
+      anchors.right: parent.horizontalCenter
+      margin-right: 3
+
+    TradeNameLabel
+      id: counterTradeLabel
+      anchors.top: parent.top
+      anchors.left: parent.horizontalCenter
+      anchors.right: parent.right
+      margin-left: 3
+
+    TradeCountLabel
+      id: ownTradeCountLabel
+      anchors.top: ownTradeLabel.bottom
+      anchors.left: ownTradeLabel.left
+      anchors.right: ownTradeLabel.right
+
+    TradeCountLabel
+      id: counterTradeCountLabel
+      anchors.top: counterTradeLabel.bottom
+      anchors.left: counterTradeLabel.left
+      anchors.right: counterTradeLabel.right
+
+    TradeOfferPanel
+      id: ownTradeContainer
+      anchors.top: ownTradeCountLabel.bottom
+      anchors.bottom: acceptButton.top
+      anchors.left: ownTradeCountLabel.left
+      anchors.right: ownTradeScrollBar.left
+      margin-top: 6
+      margin-bottom: 8
+      margin-right: 4
+      vertical-scrollbar: ownTradeScrollBar
+
+    VerticalScrollBar
+      id: ownTradeScrollBar
+      visible: true
+      anchors.top: ownTradeCountLabel.bottom
+      anchors.bottom: acceptButton.top
+      anchors.right: ownTradeCountLabel.right
+      margin-top: 6
+      margin-bottom: 8
+      step: 38
+      pixels-scroll: true
+      $!on:
+        visible: false
+
+    TradeOfferPanel
+      id: counterTradeContainer
+      anchors.top: counterTradeCountLabel.bottom
+      anchors.bottom: acceptButton.top
+      anchors.left: counterTradeCountLabel.left
+      anchors.right: counterTradeScrollBar.left
+      margin-top: 6
+      margin-bottom: 8
+      margin-right: 4
+      vertical-scrollbar: counterTradeScrollBar
+
+    VerticalScrollBar
+      id: counterTradeScrollBar
+      visible: true
+      anchors.top: counterTradeCountLabel.bottom
+      anchors.bottom: acceptButton.top
+      anchors.right: counterTradeCountLabel.right
+      margin-top: 6
+      margin-bottom: 8
+      step: 38
+      pixels-scroll: true
+      $!on:
+        visible: false
+
+    Button
+      !text: tr('Accept')
+      id: acceptButton
+      anchors.bottom: parent.bottom
+      anchors.left: parent.left
+      anchors.right: parent.horizontalCenter
+      margin-right: 2
+      enabled: false
+
+    Button
+      !text: tr('Reject')
+      id: rejectButton
+      anchors.bottom: parent.bottom
+      anchors.right: parent.right
+      anchors.left: parent.horizontalCenter
+      margin-left: 2

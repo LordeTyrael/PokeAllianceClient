@@ -1,0 +1,694 @@
+NewSkillWidget < UIWidget
+  size: 266 44
+  image-source: /images/pka/theme/indigo/cell
+  image-border: 10
+
+  UIWidget
+    id: skillIcon
+    size: 22 22
+    anchors.left: parent.left
+    margin-left: 10
+    anchors.verticalCenter: parent.verticalCenter
+
+  Label
+    id: skillName
+    anchors.left: prev.right
+    anchors.top: parent.top
+    margin-left: 10
+    margin-top: 6
+    text-auto-resize: true
+    text-align: left
+    font: poppins semiboldflat 13
+    color: #b8c9de
+
+  Label
+    id: skillValue
+    anchors.top: prev.top
+    !text: "0"
+    anchors.right: parent.right
+    margin-right: 12
+    text-auto-resize: true
+    text-align: right
+    font: poppins semiboldflat 13
+    color: #ffffff
+
+  UIWidget
+    id: skillProgressBase
+    anchors.left: skillName.left
+    anchors.top: skillName.bottom
+    margin-top: 5
+    size: 206 4
+    image-source: /modules/client_entergame/character_list/empty_stats
+
+  UIWidget
+    id: skillProgressValue
+    anchors.left: skillName.left
+    anchors.top: skillName.bottom
+    margin-top: 5
+    size: 206 4
+
+NewCharacterWidget < UIWidget
+  size: 136 152
+  image-source: /images/pka/theme/indigo/card
+  image-border: 18
+  padding: 2
+  UIWidget
+    id: icon
+    size: 84 86
+    anchors.centerIn: parent
+    margin-top: 4
+    image-source: /modules/client_entergame/character_list/icons/default_icon
+    phantom: true
+
+  Label
+    id: level
+    font: poppins semiboldflat 12
+    color: #b8c9de
+    anchors.horizontalCenter: parent.horizontalCenter
+    anchors.bottom: parent.bottom
+    margin-bottom: 8
+    text-auto-resize: true
+    text-align: center
+
+  Label
+    id: name
+    text-vertical-auto-resize: true
+    font: poppins semiboldflat 12
+    color: #ffffff
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.top: parent.top
+    margin-left: 6
+    margin-right: 6
+    margin-top: 8
+    text-align: center
+
+  NewButton
+    id: newCharacter
+    anchors.fill: parent
+    visible: false
+    image-source: /modules/client_entergame/character_list/b3/card_new
+    image-border: 18
+    $hover !disabled:
+      image-source: /images/pka/theme/indigo/card_hover
+
+    UIWidget
+      id: plusIcon
+      size: 16 16
+      anchors.horizontalCenter: parent.horizontalCenter
+      anchors.verticalCenter: parent.verticalCenter
+      margin-top: -14
+      image-source: /modules/client_entergame/character_list/b3/plus
+      phantom: true
+
+    Label
+      id: plusLabel
+      !text: tr('Create Character')
+      font: poppins semiboldflat 12
+      color: #b9c8e2
+      anchors.horizontalCenter: parent.horizontalCenter
+      anchors.top: plusIcon.bottom
+      margin-top: 8
+      size: 110 36
+      text-wrap: true
+      text-align: top
+      phantom: true
+
+B3Button < AllianceNeutralButton
+  height: 42
+  font: poppins semiboldflat 13
+  color: #ffffff
+
+B3IconButton < B3Button
+  size: 42 42
+
+  UIWidget
+    id: buttonIcon
+    anchors.centerIn: parent
+    phantom: true
+
+CreateCharacterWidget < NewButton
+  width: 420
+  height: 100
+  image-source: /modules/client_entergame/images/box_createcharacter
+  margin-top: 30
+  !tooltip: tr('Create Character')
+  UIWidget
+    id: iconMore
+    anchors.centerIn: parent
+    image-source: /modules/client_entergame/images/icon_more
+    phantom: true
+    focusable: false
+
+CharacterWidget < UIWidget
+  width: 420
+  height: 100
+
+  $first:
+    margin-top: 20
+
+  $!first:
+    margin-top: 30
+
+  UIWidget
+    id: characterWidgetBackground
+    anchors.fill: parent
+    image-source: /modules/client_entergame/images/character_widget
+
+  UIWidget
+    id: characterWidgetTop
+    anchors.bottom: characterWidgetBackground.top
+    margin-bottom: -5
+    image-source: /modules/client_entergame/images/topbox_selectcharacter
+
+  UIWidget
+    id: characterWidgetBottom
+    anchors.top: characterWidgetBackground.bottom
+    margin-top: -5
+    image-source: /modules/client_entergame/images/downbox_selectcharacter
+
+  UIWidget
+    id: characterInformations
+    size: 100 60
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.left: icon.right
+    margin-left: 25
+
+    Label
+      id: name
+      !text: ("Name")
+      color: #bbbbbb
+      anchors.top: parent.top
+      anchors.left: parent.left
+      font: poppins semibold 13
+      text-auto-resize: true
+      background-color: alpha
+      margin-top: 3
+      color: #F3E1BB
+
+    Label
+      id: level
+      !text: ("Level")
+      color: #bbbbbb
+      anchors.top: name.bottom
+      anchors.left: parent.left
+      font: poppins semibold 13
+      text-auto-resize: true
+      background-color: alpha
+      margin-top: 3
+      color: #F3E1BB
+
+    Label
+      id: worldName
+      !text: ("World Name")
+      color: #bbbbbb
+      anchors.top: level.bottom
+      anchors.left: parent.left
+      font: poppins semibold 13
+      text-auto-resize: true
+      background-color: alpha
+      margin-top: 3
+      color: #F3E1BB
+
+  UIWidget
+    id: pokeballsInformation
+    size: 90 60
+    anchors.right: parent.right
+    margin-right: 10
+    anchors.verticalCenter: parent.verticalCenter
+
+    layout:
+      type: grid
+      cell-size: 25 25
+      num-columns: 3
+      cell-spacing: 5
+
+  UIWidget
+    id: icon
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.left: parent.left
+    margin-left: 30
+    image-size: 50 50
+    image-source: /modules/client_entergame/images/image_slot
+
+  UIWidget
+    id: guildIcon
+    anchors.right: parent.right
+    image-size: 50 50
+
+PokeballWidget < UIWidget
+  size: 85 85
+  image-source: /modules/client_entergame/character_list/empty_poke
+
+  UIWidget
+    id: pokemonImage
+    anchors.fill: parent
+
+UIWindow
+  id: charactersWindow
+  visible: false
+  anchors.fill: parent
+  image-source: /modules/client_entergame/character_list/list_background
+
+  UIWidget
+    id: backgroundLabel
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    height: 210
+    background-color: #1b304b99
+    border-width-top: 1
+    border-color-top: #405b7880
+
+    UIScrollArea
+      id: characterList
+      size: 876 152
+      anchors.verticalCenter: parent.verticalCenter
+      margin-bottom: 12
+      anchors.horizontalCenter: parent.horizontalCenter
+      horizontal-scrollbar: scrollableBar
+      auto-focus: first
+      layout:
+        type: horizontal-grid
+        cell-size: 136 152
+        cell-spacing: 12
+        flow: true
+        num-lines: 1
+
+    NewButton
+      id: previousCharacter
+      !tooltip: tr('Previous character')
+      size: 40 40
+      anchors.right: characterList.left
+      anchors.verticalCenter: characterList.verticalCenter
+      margin-right: 16
+      image-source: /modules/client_entergame/character_list/b3/nav_left
+      $hover !disabled:
+        image-source: /modules/client_entergame/character_list/b3/nav_left_hover
+
+      $pressed:
+        image-source: /modules/client_entergame/character_list/b3/nav_left_pressed
+
+    NewButton
+      id: nextCharacter
+      !tooltip: tr('Next character')
+      size: 40 40
+      anchors.left: characterList.right
+      anchors.verticalCenter: characterList.verticalCenter
+      margin-left: 16
+      image-source: /modules/client_entergame/character_list/b3/nav_right
+      $hover !disabled:
+        image-source: /modules/client_entergame/character_list/b3/nav_right_hover
+
+      $pressed:
+        image-source: /modules/client_entergame/character_list/b3/nav_right_pressed
+
+    AllianceHorizontalScrollBar
+      id: scrollableBar
+      anchors.top: characterList.bottom
+      anchors.left: characterList.left
+      anchors.right: characterList.right
+      margin-top: 12
+      step: 100
+
+  UIWidget
+    id: gameLogo
+    anchors.horizontalCenter: parent.horizontalCenter
+    anchors.bottom: selectedCharacterInfo.top
+    margin-bottom: 4
+    size: 190 190
+    image-source: /images/pka/logo
+
+  UIWidget
+    id: selectedCharacterInfo
+    size: 1100 340
+    anchors.horizontalCenter: parent.horizontalCenter
+    anchors.verticalCenter: parent.verticalCenter
+    margin-bottom: 40
+    image-source: /modules/client_entergame/character_list/b3/panel
+    image-border: 26
+
+    UIWidget
+      id: portraitPanel
+      size: 260 276
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 32
+      image-source: /modules/client_entergame/character_list/b3/portrait
+      image-border: 22
+
+    UIWidget
+      id: playerIcon
+      size: 158 161
+      anchors.centerIn: portraitPanel
+
+    UIWidget
+      id: guildIcon
+      anchors.left: portraitPanel.right
+      anchors.top: parent.top
+      margin-left: 36
+      margin-top: 62
+      size: 20 20
+      image-source: /images/guildIcons/0
+
+    Label
+      id: guildName
+      text-auto-resize: true
+      anchors.left: guildIcon.right
+      anchors.verticalCenter: guildIcon.verticalCenter
+      margin-left: 8
+      font: poppins semiboldflatoutline 16
+      color: #ffc680
+      !text: ('No Guild')
+
+    Label
+      id: name
+      text-auto-resize: true
+      anchors.left: guildIcon.left
+      anchors.top: guildIcon.bottom
+      margin-top: 2
+      !text: ('PlayerName')
+      font: poppins bold 42
+
+    Label
+      id: level
+      anchors.horizontalCenter: portraitPanel.horizontalCenter
+      anchors.verticalCenter: portraitPanel.bottom
+      height: 36
+      padding: 0 24
+      text-horizontal-auto-resize: true
+      text-align: center
+      image-source: /modules/client_entergame/character_list/b3/level_pill
+      image-border: 10
+      image-color: #249ddf
+      font: poppins semiboldplain 19
+      color: #ffffff
+      !text: ('Nv. 1')
+
+    UIWidget
+      id: worldIcon
+      anchors.left: name.left
+      anchors.top: name.bottom
+      margin-top: 4
+      size: 20 20
+      image-source: /images/ui/topbuttons/icons/world_change
+
+    Label
+      id: worldName
+      text-auto-resize: true
+      anchors.left: worldIcon.right
+      anchors.verticalCenter: worldIcon.verticalCenter
+      margin-left: 7
+      font: poppins semiboldflatoutline 17
+      color: #7fc0ff
+      !text: ('PokeAlliance')
+
+    UIWidget
+      id: accountInfo
+      anchors.left: worldName.right
+      anchors.verticalCenter: worldIcon.verticalCenter
+      margin-left: 12
+      size: 360 24
+
+      Label
+        id: worldSeparator
+        text-auto-resize: true
+        anchors.left: parent.left
+        anchors.verticalCenter: parent.verticalCenter
+        font: poppins semiboldflatoutline 16
+        color: #4a5a78
+        text: ·
+
+      Label
+        id: accountStatusCaption
+        !text: tr('Free Account')
+        anchors.left: worldSeparator.right
+        anchors.verticalCenter: parent.verticalCenter
+        margin-left: 12
+        text-auto-resize: true
+        font: poppins semiboldflat 15
+        color: #b8c9de
+
+      Label
+        id: diamondSeparator
+        text-auto-resize: true
+        anchors.left: accountStatusCaption.right
+        anchors.verticalCenter: parent.verticalCenter
+        margin-left: 12
+        font: poppins semiboldflatoutline 16
+        color: #4a5a78
+        text: ·
+
+      UIWidget
+        id: itemBackground
+        size: 32 32
+        anchors.left: diamondSeparator.right
+        anchors.verticalCenter: parent.verticalCenter
+        margin-left: 12
+
+        UIItem
+          id: diamondIcon
+          anchors.fill: parent
+          item-id: 3028
+          fixed-item-frame: true
+          virtual: true
+          draggable: false
+          phantom: true
+
+      Label
+        id: diamondCount
+        !text: "0"
+        text-auto-resize: true
+        anchors.left: itemBackground.right
+        margin-left: 6
+        anchors.verticalCenter: parent.verticalCenter
+        font: poppins semiboldflat 15
+        color: #9fd4ff
+
+    UIWidget
+      id: divider
+      anchors.left: name.left
+      anchors.right: characterSkills.left
+      anchors.top: worldIcon.bottom
+      margin-top: 16
+      margin-right: 36
+      height: 1
+      background-color: #7896d229
+      phantom: true
+
+    Label
+      id: teamLabel
+      anchors.left: name.left
+      anchors.top: divider.bottom
+      margin-top: 14
+      size: 200 18
+      font: poppins semiboldflat 12
+      color: #8a9bb8
+      !text: tr('Team')
+
+    UIWidget
+      id: pokemonWindow
+      size: 398 58
+      anchors.left: name.left
+      anchors.top: teamLabel.bottom
+      margin-top: 6
+
+      UIWidget
+        id: slotRing1
+        size: 58 58
+        anchors.left: parent.left
+        anchors.top: parent.top
+        image-source: /modules/client_entergame/character_list/b3/slot_ring
+
+      UIWidget
+        id: slotRing2
+        size: 58 58
+        anchors.left: prev.right
+        margin-left: 10
+        anchors.top: parent.top
+        image-source: /modules/client_entergame/character_list/b3/slot_ring
+
+      UIWidget
+        id: slotRing3
+        size: 58 58
+        anchors.left: prev.right
+        margin-left: 10
+        anchors.top: parent.top
+        image-source: /modules/client_entergame/character_list/b3/slot_ring
+
+      UIWidget
+        id: slotRing4
+        size: 58 58
+        anchors.left: prev.right
+        margin-left: 10
+        anchors.top: parent.top
+        image-source: /modules/client_entergame/character_list/b3/slot_ring
+
+      UIWidget
+        id: slotRing5
+        size: 58 58
+        anchors.left: prev.right
+        margin-left: 10
+        anchors.top: parent.top
+        image-source: /modules/client_entergame/character_list/b3/slot_ring
+
+      UIWidget
+        id: slotRing6
+        size: 58 58
+        anchors.left: prev.right
+        margin-left: 10
+        anchors.top: parent.top
+        image-source: /modules/client_entergame/character_list/b3/slot_ring
+
+      PokeballWidget
+        id: pokeball1
+        size: 46 46
+        anchors.centerIn: slotRing1
+
+      PokeballWidget
+        id: pokeball2
+        size: 46 46
+        anchors.centerIn: slotRing2
+
+      PokeballWidget
+        id: pokeball3
+        size: 46 46
+        anchors.centerIn: slotRing3
+
+      PokeballWidget
+        id: pokeball4
+        size: 46 46
+        anchors.centerIn: slotRing4
+
+      PokeballWidget
+        id: pokeball5
+        size: 46 46
+        anchors.centerIn: slotRing5
+
+      PokeballWidget
+        id: pokeball6
+        size: 46 46
+        anchors.centerIn: slotRing6
+
+    UIWidget
+      id: characterSkills
+      size: 266 252
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-right: 32
+
+      NewSkillWidget
+        id: experience
+        anchors.left: parent.left
+        anchors.top: parent.top
+
+      NewSkillWidget
+        id: fishing
+        anchors.left: parent.left
+        anchors.top: prev.bottom
+        margin-top: 8
+
+      NewSkillWidget
+        id: headbutt
+        anchors.left: parent.left
+        anchors.top: prev.bottom
+        margin-top: 8
+
+      NewSkillWidget
+        id: rockSmash
+        anchors.left: parent.left
+        anchors.top: prev.bottom
+        margin-top: 8
+
+      NewSkillWidget
+        id: balance
+        anchors.left: parent.left
+        anchors.top: prev.bottom
+        margin-top: 8
+
+  NewButton
+    id: enterGame
+    font: poppins boldplain 17
+    !text: tr("Login")
+    size: 380 60
+    anchors.horizontalCenter: parent.horizontalCenter
+    anchors.top: selectedCharacterInfo.bottom
+    margin-top: 40
+    image-source: /images/pka/buttons/primary
+    image-border: 13
+    image-border-repeated: false
+    color: #ffffff
+    $hover !disabled:
+      image-source: /images/pka/buttons/primary_hover
+
+    $focus !disabled !pressed !on !checked:
+      image-source: /images/pka/buttons/primary_focus
+
+    $pressed !disabled:
+      image-source: /images/pka/buttons/primary_pressed
+
+    $disabled:
+      image-source: /images/pka/buttons/primary_disabled
+
+  B3Button
+    id: logoutButton
+    width: 90
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin-right: 24
+    margin-top: 24
+    image-source: /images/pka/buttons/danger
+    image-border: 13
+    image-border-repeated: false
+    !text: tr('Logout')
+    $hover !disabled:
+      image-source: /images/pka/buttons/danger_hover
+
+    $focus !disabled !pressed !on !checked:
+      image-source: /images/pka/buttons/danger_focus
+
+    $pressed !disabled:
+      image-source: /images/pka/buttons/danger_pressed
+
+    $disabled:
+      image-source: /images/pka/buttons/danger_disabled
+
+  B3IconButton
+    id: hiddenBackground
+    anchors.top: logoutButton.top
+    anchors.right: logoutButton.left
+    margin-right: 8
+    !tooltip: tr("Hidden/Show Selected Character")
+  B3IconButton
+    id: buttonBackground
+    anchors.top: logoutButton.top
+    anchors.right: hiddenBackground.left
+    margin-right: 8
+    !tooltip: tr('Options')
+  B3Button
+    id: changeEmail
+    width: 140
+    anchors.top: logoutButton.top
+    anchors.right: buttonBackground.left
+    margin-right: 8
+    !text: tr('Change Email')
+  B3Button
+    id: accountManagement
+    width: 140
+    anchors.top: logoutButton.top
+    anchors.right: changeEmail.left
+    margin-right: 8
+    !text: tr('Change Password')
+  NewButton
+    id: changePassword
+    width: 148
+    height: 50
+    anchors.horizontalCenter: parent.horizontalCenter
+    anchors.top: parent.top
+    !text: tr('Change Password')
+    !tooltip: tr('Change Password')
+    image-source: /images/newui/btngreen_large
+    font: poppins semibold 13
+    image-size: 148 50
+    margin-top: 10
+    visible: false

@@ -1,0 +1,2306 @@
+HistoricRowPanel < UIWidget
+  size: 944 48
+  focusable: false
+  image-source: /modules/game_market/new_images/row_divider
+  image-border: 10
+
+  $hover:
+    image-source: /modules/game_market/new_images/row_hover
+
+  UIWidget
+    id: background
+    anchors.fill: parent
+    image-border: 30
+    phantom: true
+
+  Label
+    id: time
+    width: 150
+    anchors.left: parent.left
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    font: poppins semiboldoutline 11
+    color: #8ea4c2
+    text-align: left
+    text-offset: 12 0
+    text-auto-resize: false
+    phantom: true
+    !text: tr("Date")
+
+  Label
+    id: transactionType
+    width: 110
+    anchors.left: prev.right
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    font: poppins semibold 12
+    color: #b8c9de
+    text-align: left
+    text-offset: 12 0
+    text-auto-resize: false
+    phantom: true
+    !text: tr("Type")
+
+  Label
+    id: item_name
+    width: 290
+    anchors.left: prev.right
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    font: poppins boldplain 13
+    color: #ffffff
+    text-align: left
+    text-offset: 45 0
+    text-auto-resize: false
+    phantom: true
+    !text: tr("Name")
+
+    UIItem
+      id: historicIcon
+      virtual: true
+      size: 32 32
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 6
+      focusable: false
+
+  Label
+    id: count
+    width: 100
+    anchors.left: prev.right
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    font: poppins semibold 12
+    color: #ffffff
+    text-align: left
+    text-offset: 12 0
+    text-auto-resize: false
+    phantom: true
+    !text: tr("Count")
+
+  Label
+    id: price
+    width: 140
+    anchors.left: prev.right
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    font: poppins semibold 12
+    color: #dce6f3
+    text-align: left
+    text-offset: 12 0
+    text-auto-resize: false
+    phantom: true
+    !text: tr("Unit price")
+
+  Label
+    id: total
+    width: 154
+    anchors.left: prev.right
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    font: poppins boldplain 13
+    color: #e8c66a
+    text-align: left
+    text-offset: 12 0
+    text-auto-resize: false
+    phantom: true
+    !text: tr("Total")
+
+HistoricHeaderRow < UIWidget
+  size: 944 36
+  focusable: false
+  phantom: true
+
+  UIWidget
+    id: background
+    anchors.fill: parent
+    image-border: 30
+    phantom: true
+
+  Label
+    id: time
+    width: 150
+    anchors.left: parent.left
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    font: poppins semiboldoutline 11
+    color: #8ea4c2
+    text-align: left
+    text-offset: 12 0
+    text-auto-resize: false
+    phantom: true
+    !text: tr("Date")
+
+  Label
+    id: transactionType
+    width: 110
+    anchors.left: prev.right
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    font: poppins semiboldoutline 11
+    color: #8ea4c2
+    text-align: left
+    text-offset: 12 0
+    text-auto-resize: false
+    phantom: true
+    !text: tr("Type")
+
+  Label
+    id: item_name
+    width: 290
+    anchors.left: prev.right
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    font: poppins semiboldoutline 11
+    color: #8ea4c2
+    text-align: left
+    text-offset: 12 0
+    text-auto-resize: false
+    phantom: true
+    !text: tr("Name")
+
+  Label
+    id: count
+    width: 100
+    anchors.left: prev.right
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    font: poppins semiboldoutline 11
+    color: #8ea4c2
+    text-align: left
+    text-offset: 12 0
+    text-auto-resize: false
+    phantom: true
+    !text: tr("Count")
+
+  Label
+    id: price
+    width: 140
+    anchors.left: prev.right
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    font: poppins semiboldoutline 11
+    color: #8ea4c2
+    text-align: left
+    text-offset: 12 0
+    text-auto-resize: false
+    phantom: true
+    !text: tr("Unit price")
+
+  Label
+    id: total
+    width: 154
+    anchors.left: prev.right
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    font: poppins semiboldoutline 11
+    color: #8ea4c2
+    text-align: left
+    text-offset: 12 0
+    text-auto-resize: false
+    phantom: true
+    !text: tr("Total")
+
+MarketSearchEdit < EntergameTextEdit
+  font: poppins semibold 12
+  color: #ffffff
+  text-align: left
+  text-offset: 12 0
+  placeholder-offset: 12 0
+  image-source: /images/pka/theme/indigo/cell
+  image-border: 10
+
+MarketComboBox < NewComboBox
+  font: poppins semibold 12
+  color: #ffffff
+  image-source: /images/general_ui/combobox_background
+  image-border: 6
+
+MarketComboBoxPopupMenu < NewComboBoxPopupMenu
+
+MarketComboBoxPopupMenuButton < NewComboBoxPopupMenuButton
+
+RequestItemWidget < UIWidget
+  size: 250 35
+  focusable: true
+  background-color: #00000000
+  border-width: 0
+  border-color: #249ddf
+  cursor: pointer
+
+  UIItem
+    id: itemIcon
+    virtual: true
+    size: 32 32
+    anchors.centerIn: parent
+    phantom: true
+
+  $hover !focus:
+    background-color: #ffffff14
+
+  $focus:
+    background-color: #249ddf14
+    border-width: 1
+
+MarketRowCell < UIWidget
+  image-source: /modules/game_market/new_images/row_divider
+  image-border: 10
+  focusable: true
+
+  $hover !focus:
+    image-source: /modules/game_market/new_images/row_hover
+    image-color: #ffffff
+
+  $focus:
+    image-source: /modules/game_market/new_images/row_selected
+    image-color: #ffffff
+
+MarketLabel < UILabel
+  font: poppins semibold 12
+  color: #ffffff
+  text-align: center
+  text-auto-resize: false
+  phantom: true
+
+MarketMarketRowBase < MarketRowCell
+  height: 48
+
+  UIWidget
+    id: background
+    anchors.fill: parent
+
+  MarketLabel
+    id: itemNumber
+    width: 0
+    visible: false
+    anchors.left: parent.left
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    !text: tr("#")
+    color: #8fa3bd
+
+  MarketLabel
+    id: item_image
+    width: 60
+    anchors.left: parent.left
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    !text: tr("Item")
+
+    UIWidget
+      id: itemTile
+      size: 38 38
+      anchors.centerIn: parent
+      image-source: /modules/game_market/new_images/item_tile
+      image-border: 8
+      phantom: true
+
+    UIItem
+      id: item
+      virtual: true
+      size: 32 32
+      anchors.centerIn: parent
+
+  MarketLabel
+    id: time
+    width: 96
+    anchors.right: parent.right
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    margin-right: 8
+    !text: tr("Time")
+    text-align: left
+    text-offset: 8 0
+    font: poppins semiboldoutline 11
+    color: #8ea4c2
+
+  MarketLabel
+    id: price
+    width: 120
+    anchors.right: time.left
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    !text: tr("Price")
+    text-align: left
+    text-offset: 8 0
+    font: poppins boldplain 13
+    color: #e8c66a
+
+  MarketLabel
+    id: count
+    width: 100
+    anchors.right: price.left
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    !text: tr("Count")
+    text-align: left
+    text-offset: 8 0
+
+  MarketLabel
+    id: seller_name
+    width: 134
+    anchors.right: count.left
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    !text: tr("Seller")
+    text-align: left
+    text-offset: 8 0
+    font: poppins semiboldoutline 11
+    color: #8ea4c2
+
+  MarketLabel
+    id: item_name
+    anchors.left: item_image.right
+    anchors.right: seller_name.left
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    font: poppins boldplain 13
+    !text: tr("Name")
+    text-align: left
+    text-wrap: true
+    text-offset: 8 0
+
+MarketHeaderRow < UIWidget
+  size: 760 40
+  focusable: false
+  phantom: true
+
+  UIWidget
+    id: background
+    anchors.fill: parent
+
+  MarketLabel
+    id: itemNumber
+    font: poppins semiboldoutline 11
+    color: #8ea4c2
+    width: 0
+    visible: false
+    anchors.left: parent.left
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    !text: tr("#")
+
+  MarketLabel
+    id: item_image
+    font: poppins semiboldoutline 11
+    color: #8ea4c2
+    width: 60
+    anchors.left: parent.left
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    !text: tr("Item")
+
+    UIItem
+      id: item
+      virtual: true
+      size: 1 1
+      anchors.centerIn: parent
+      visible: false
+
+  MarketLabel
+    id: time
+    font: poppins semiboldoutline 11
+    color: #8ea4c2
+    width: 96
+    anchors.right: parent.right
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    margin-right: 8
+    !text: tr("Time")
+    text-align: left
+    text-offset: 8 0
+
+  MarketLabel
+    id: price
+    font: poppins semiboldoutline 11
+    color: #8ea4c2
+    width: 120
+    anchors.right: time.left
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    !text: tr("Price")
+    text-align: left
+    text-offset: 8 0
+
+  MarketLabel
+    id: count
+    font: poppins semiboldoutline 11
+    color: #8ea4c2
+    width: 100
+    anchors.right: price.left
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    !text: tr("Count")
+    text-align: left
+    text-offset: 8 0
+
+  MarketLabel
+    id: seller_name
+    font: poppins semiboldoutline 11
+    color: #8ea4c2
+    width: 134
+    anchors.right: count.left
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    !text: tr("Seller")
+    text-align: left
+    text-offset: 8 0
+
+  MarketLabel
+    id: item_name
+    font: poppins semiboldoutline 11
+    color: #8ea4c2
+    anchors.left: item_image.right
+    anchors.right: seller_name.left
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    !text: tr("Name")
+    text-align: left
+    text-wrap: true
+    text-offset: 8 0
+
+MarketItemPanel < MarketMarketRowBase
+
+  UIWidget
+    id: favorite
+    size: 20 20
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 4
+    focusable: false
+    visible: false
+    cursor: pointer
+    icon-source: @fa regular 13 f005
+    icon-color: #5f7796
+
+    $on:
+      icon-source: @fa solid 13 f005
+      icon-color: #e8b84a
+
+MyItemsPanel < MarketRowCell
+  size: 968 48
+  UIWidget
+    id: background
+    anchors.fill: parent
+  MarketLabel
+    id: itemNumber
+    width: 44
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    anchors.top: parent.top
+    !text: tr("#")
+    text-align: center
+    text-auto-resize: false
+
+  MarketLabel
+    id: item_image
+    width: 60
+    anchors.bottom: parent.bottom
+    anchors.left: prev.right
+    anchors.top: parent.top
+    !text: tr("Item")
+    text-align: center
+    text-auto-resize: false
+    UIItem
+      id: item
+      virtual: true
+      size: 32 32
+      anchors.centerIn: parent
+
+  MarketLabel
+    id: item_name
+    width: 322
+    anchors.bottom: parent.bottom
+    anchors.left: prev.right
+    anchors.top: parent.top
+    !text: tr("Name")
+    text-align: left
+    text-auto-resize: false
+    text-wrap: true
+    text-offset: 8 0
+
+  MarketLabel
+    id: count
+    width: 104
+    anchors.bottom: parent.bottom
+    anchors.left: prev.right
+    anchors.top: parent.top
+    !text: tr("Count")
+    text-align: center
+    text-auto-resize: false
+  MarketLabel
+    id: price
+    width: 130
+    anchors.bottom: parent.bottom
+    anchors.left: prev.right
+    anchors.top: parent.top
+    !text: tr("Unit price")
+    text-align: center
+    text-auto-resize: false
+  MarketLabel
+    id: total
+    width: 130
+    anchors.bottom: parent.bottom
+    anchors.left: prev.right
+    anchors.top: parent.top
+    !text: tr("Total")
+    text-align: center
+    text-auto-resize: false
+  MarketLabel
+    id: time
+    width: 100
+    anchors.bottom: parent.bottom
+    anchors.left: prev.right
+    anchors.top: parent.top
+    !text: tr("Time")
+    text-align: center
+    text-auto-resize: false
+
+  UIWidget
+    id: actions
+    width: 72
+    anchors.bottom: parent.bottom
+    anchors.left: prev.right
+    anchors.top: parent.top
+    MarketLabel
+      id: actionsLabel
+      anchors.centerIn: parent
+      !text: tr("Actions")
+      visible: false
+    UIWidget
+      id: cancelButton
+      size: 24 24
+      anchors.centerIn: parent
+      icon-source: @fa solid 14 f00d
+      icon-color: #8fa3bd
+      focusable: true
+      cursor: pointer
+      $hover:
+        icon-color: #ffffff
+
+      !tooltip: tr("Cancel Offer")
+MarketSummaryBar < UIWidget
+  height: 24
+  anchors.left: parent.left
+  anchors.right: parent.right
+  anchors.bottom: parent.bottom
+  margin-left: 12
+  margin-right: 16
+  margin-bottom: 6
+
+MarketSummaryValue < Label
+  anchors.right: parent.right
+  anchors.verticalCenter: parent.verticalCenter
+  font: poppins boldplain 13
+  color: #e8c66a
+  text-auto-resize: true
+
+MarketSummaryCaption < Label
+  anchors.right: prev.left
+  anchors.verticalCenter: parent.verticalCenter
+  margin-right: 6
+  font: poppins semibold 12
+  color: #8ea4c2
+  text-auto-resize: true
+
+SellItemsPanel < UIWidget
+  id: sellItemsBackground
+  height: 214
+  image-source: /images/pka/theme/indigo/panel
+  image-border: 10
+
+  MyItemsPanel
+    id: sellTitlePanelBackground
+    height: 40
+    anchors.right: parent.right
+    margin-right: 20
+    anchors.top: parent.top
+    anchors.left: parent.left
+    margin-left: 6
+    margin-top: 4
+    focusable: false
+    phantom: true
+    image-color: #00000000
+
+  ScrollablePanel
+    id: sellItemArea
+    anchors.left: parent.left
+    anchors.right: sellMarketScroll.left
+    anchors.top: sellTitlePanelBackground.bottom
+    anchors.bottom: sellProfitBar.top
+    margin-left: 6
+    margin-right: 4
+    margin-bottom: 4
+    vertical-scrollbar: sellMarketScroll
+    auto-focus: first
+
+    layout:
+      type: verticalBox
+      spacing: 0
+
+  MarketSummaryBar
+    id: sellProfitBar
+    MarketSummaryValue
+      id: sellProfitValue
+    MarketSummaryCaption
+      id: sellProfitLabel
+      !text: tr("Total profit:")
+
+  AllianceVerticalScrollBar
+    id: sellMarketScroll
+    width: 10
+    anchors.top: sellTitlePanelBackground.bottom
+    anchors.bottom: sellProfitBar.top
+    anchors.right: parent.right
+    margin-bottom: 6
+    margin-right: 6
+    step: 30
+    pixels-scroll: true
+
+  UIWidget
+    id: emptyState
+    size: 260 80
+    anchors.centerIn: parent
+    margin-top: 20
+    visible: false
+    phantom: true
+
+    UIWidget
+      id: emptyIcon
+      size: 32 32
+      anchors.top: parent.top
+      anchors.horizontalCenter: parent.horizontalCenter
+      icon-source: @fa solid 28 f07a
+      icon-color: #5a6f8c
+      phantom: true
+
+    Label
+      id: emptyLabel
+      anchors.top: emptyIcon.bottom
+      anchors.horizontalCenter: parent.horizontalCenter
+      margin-top: 10
+      font: poppins semibold 12
+      color: #8fa3bd
+      text-auto-resize: true
+      phantom: true
+      !text: tr("No active listings")
+
+BuyRequestsPanel < UIWidget
+  id: buyRequestsBackground
+  height: 214
+  image-source: /images/pka/theme/indigo/panel
+  image-border: 10
+
+  MyItemsPanel
+    id: requestsTitlePanelBackground
+    height: 40
+    anchors.right: parent.right
+    margin-right: 20
+    anchors.top: parent.top
+    anchors.left: parent.left
+    margin-left: 6
+    margin-top: 4
+    focusable: false
+    phantom: true
+    image-color: #00000000
+
+  ScrollablePanel
+    id: buyRequestsArea
+    anchors.left: parent.left
+    anchors.right: requestsMarketScroll.left
+    anchors.top: requestsTitlePanelBackground.bottom
+    anchors.bottom: requestsTotalBar.top
+    margin-left: 6
+    margin-right: 4
+    margin-bottom: 6
+    vertical-scrollbar: requestsMarketScroll
+    auto-focus: first
+
+    layout:
+      type: verticalBox
+      spacing: 0
+
+  MarketSummaryBar
+    id: requestsTotalBar
+    MarketSummaryValue
+      id: requestsTotalValue
+    MarketSummaryCaption
+      id: requestsTotalLabel
+      !text: tr("Total in requests:")
+
+  AllianceVerticalScrollBar
+    id: requestsMarketScroll
+    width: 10
+    anchors.top: requestsTitlePanelBackground.bottom
+    anchors.bottom: requestsTotalBar.top
+    anchors.right: parent.right
+    margin-bottom: 6
+    margin-right: 6
+    step: 30
+    pixels-scroll: true
+
+  UIWidget
+    id: emptyState
+    size: 260 80
+    anchors.centerIn: parent
+    margin-top: 20
+    visible: false
+    phantom: true
+
+    UIWidget
+      id: emptyIcon
+      size: 32 32
+      anchors.top: parent.top
+      anchors.horizontalCenter: parent.horizontalCenter
+      icon-source: @fa solid 28 f07a
+      icon-color: #5a6f8c
+      phantom: true
+
+    Label
+      id: emptyLabel
+      anchors.top: emptyIcon.bottom
+      anchors.horizontalCenter: parent.horizontalCenter
+      margin-top: 10
+      font: poppins semibold 12
+      color: #8fa3bd
+      text-auto-resize: true
+      phantom: true
+      !text: tr("No active requests")
+
+MarketCategoryButton < UIButton
+  height: 28
+  margin-left: 0
+  focusable: false
+  cursor: pointer
+  change-cursor-image: true
+  background-color: #00000000
+  border-width-left: 0
+  border-color-left: #00000000
+
+  $hover !on:
+    background-color: #ffffff0a
+
+  $on:
+    background-color: #249ddf14
+    border-width-left: 2
+    border-color-left: #249ddf
+
+  UIWidget
+    id: icon
+    size: 18 18
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.left: parent.left
+    margin-left: 12
+    image-smooth: true
+    phantom: true
+
+  Label
+    id: name
+    anchors.left: icon.right
+    anchors.right: parent.right
+    margin-left: 10
+    margin-right: 8
+    anchors.verticalCenter: parent.verticalCenter
+    font: poppins semibold 12
+    color: #d6e4f0
+    text-align: left
+    phantom: true
+
+MarketCategoryLabel < UILabel
+  font: poppins semiboldflat 14
+  color: #ffffff
+  text-auto-resize: true
+
+MarketAlertSlider < UIScrollBar
+  orientation: horizontal
+  height: 14
+
+  ScrollBarArrowLeft
+    id: decrementButton
+    size: 1 14
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.left: parent.left
+    opacity: 0
+
+  ScrollBarArrowRight
+    id: incrementButton
+    size: 1 14
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.right: parent.right
+    opacity: 0
+
+  UIWidget
+    id: backgroundImage
+    height: 4
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    image-source: /modules/game_market/new_images/alert_track
+    image-border: 2
+
+  AllianceScrollBarSlider
+  AllianceScrollBarValueLabel
+    visible: false
+
+MarketTopTabButton < UIButton
+  height: 40
+  font: poppins semibold 14
+  color: #8fa3bd
+  text-align: left
+  text-offset: 32 0
+  cursor: pointer
+  change-cursor-image: true
+  border-width-bottom: 3
+  border-color-bottom: #00000000
+
+  $hover !on:
+    color: #ffffff
+
+  $on:
+    color: #ffffff
+    border-color-bottom: #249ddf
+
+MarketCreateOfferButton < AllianceNeutralButton
+  height: 36
+  text-horizontal-auto-resize: true
+  padding-right: 12
+  icon-source: @fa solid 14 f02b
+  icon-rect: 12 11 14 14
+  icon-color: #ffffff
+  text-align: left
+  text-offset: 34 0
+
+MarketModal < UIWindow
+  anchors.centerIn: parent
+  visible: false
+  image-source: /modules/game_market/new_images/modal_window_shadow
+  image-border-left: 38
+  image-border-right: 38
+  image-border-top: 34
+  image-border-bottom: 42
+  clipping: false
+
+MarketModalTitleBar < UIWidget
+  anchors.top: parent.top
+  anchors.left: parent.left
+  anchors.right: parent.right
+  margin-top: 1
+  margin-left: 1
+  margin-right: 1
+  height: 38
+  image-source: /modules/game_market/new_images/modal_title
+  image-border: 12
+  image-border-repeated: false
+  phantom: true
+  focusable: false
+
+MarketModalTitle < Label
+  anchors.left: parent.left
+  anchors.verticalCenter: parent.verticalCenter
+  margin-left: 16
+  font: poppins boldplain 17
+  text-auto-resize: true
+  color: #ffffff
+
+MarketModalClose < NewRedCloseButton
+  anchors.top: parent.top
+  anchors.right: parent.right
+  margin-top: 9
+  margin-right: 12
+
+MarketModalCard < UIWidget
+  height: 76
+  anchors.left: parent.left
+  anchors.right: parent.right
+  margin-top: 14
+  margin-left: 14
+  margin-right: 14
+  image-source: /modules/game_market/new_images/modal_card
+  image-border: 10
+  phantom: true
+
+MarketModalItemTile < UIWidget
+  size: 56 56
+  anchors.left: parent.left
+  anchors.verticalCenter: parent.verticalCenter
+  margin-left: 10
+  image-source: /images/pka/theme/indigo/cell
+  image-border: 10
+  phantom: true
+
+MarketModalItemName < Label
+  anchors.right: parent.right
+  margin-left: 14
+  margin-right: 14
+  font: poppins boldplain 15
+  color: #ffffff
+  text-align: left
+  text-auto-resize: true
+  phantom: true
+
+MarketModalFieldLabel < Label
+  anchors.left: parent.left
+  margin-left: 24
+  font: poppins semibold 12
+  color: #8ea4c2
+  text-auto-resize: true
+
+MarketModalFooter < UIWidget
+  height: 106
+  anchors.left: parent.left
+  anchors.right: parent.right
+  anchors.bottom: parent.bottom
+  margin-left: 1
+  margin-right: 1
+  margin-bottom: 1
+  image-source: /modules/game_market/new_images/modal_footer
+  image-border: 14
+  phantom: true
+
+MarketPriceHint < Label
+  anchors.centerIn: parent
+  color: #5f7796
+  font: poppins semibold 13
+  text-auto-resize: true
+  text: 0
+  id: priceHint
+  phantom: true
+  focusable: false
+
+MarketModalTotal < Label
+  anchors.left: parent.left
+  anchors.bottom: parent.bottom
+  margin-left: 24
+  margin-bottom: 66
+  font: poppins boldplain 18
+  color: #e8c66a
+  text-auto-resize: true
+
+MarketModalPrimary < AllianceOkButton
+  size: 150 38
+  anchors.right: parent.horizontalCenter
+  anchors.bottom: parent.bottom
+  margin-right: 6
+  margin-bottom: 17
+  font: poppins semibold 14
+
+MarketModalSecondary < AllianceCancelButton
+  size: 150 38
+  anchors.left: parent.horizontalCenter
+  anchors.bottom: parent.bottom
+  margin-left: 6
+  margin-bottom: 17
+  font: poppins semibold 14
+
+MarketSellDropDialog < UIWindow
+  id: sellDropWindow
+  modal-grab-mouse: false
+  draggable: false
+  size: 350 150
+  image-rect: -24 -20 398 198
+  anchors.centerIn: parent
+  visible: false
+  image-source: /modules/game_market/new_images/modal_window_shadow
+  image-border-left: 38
+  image-border-right: 38
+  image-border-top: 34
+  image-border-bottom: 42
+  clipping: false
+
+  Label
+    id: sellDropTitle
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 15
+
+  UIWidget
+    id: sellDropArea
+    size: 350 150
+    anchors.centerIn: parent
+    image-source: /images/pka/theme/indigo/cell
+    image-border: 10
+
+    Label
+      id: dropLabel
+      anchors.centerIn: parent
+      text-align: center
+      font: poppins semiboldoutline 16
+      !text: tr("Drop an item here to sell")
+      color: #ffffff
+
+  NewRedCloseButton
+    id: closeSellDropButton
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin-top: 20
+    margin-right: 24
+
+MarketSellConfigDialog < MarketModal
+  id: sellConfigPanel
+  modal-grab-mouse: false
+  size: 440 450
+  image-rect: -24 -20 488 498
+
+  MarketModalTitleBar
+    id: sellConfigTitleBar
+
+    MarketModalTitle
+      id: sellConfigTitle
+      !text: tr("Sell Item")
+
+  MarketModalClose
+    id: closeSellConfigButton
+
+  MarketModalCard
+    id: configItemCard
+    anchors.top: sellConfigTitleBar.bottom
+
+  MarketModalItemTile
+    id: configItemTile
+    anchors.left: configItemCard.left
+    anchors.verticalCenter: configItemCard.verticalCenter
+
+  UIItem
+    id: configSelectedItem
+    virtual: true
+    size: 40 40
+    anchors.centerIn: configItemTile
+
+  MarketModalItemName
+    id: configItemName
+    anchors.left: configItemTile.right
+    anchors.right: configItemCard.right
+    anchors.top: configItemCard.top
+    anchors.bottom: maxQuantityLabel.top
+    margin-bottom: 2
+    text-wrap: true
+    text-auto-resize: false
+
+  Label
+    id: maxQuantityLabel
+    anchors.left: configItemTile.right
+    margin-left: 14
+    anchors.bottom: configItemCard.bottom
+    margin-bottom: 8
+    font: poppins semiboldoutline 11
+    color: #8ea4c2
+    text-auto-resize: true
+    cursor: pointer
+    phantom: false
+    !text: tr("Max: 0")
+
+  MarketModalFieldLabel
+    id: quantityLabel
+    anchors.top: configItemCard.bottom
+    margin-top: 16
+    !text: tr("Quantity")
+
+  AllianceNeutralButton
+    id: maxQuantityButton
+    size: 60 34
+    anchors.top: quantityLabel.bottom
+    anchors.right: parent.right
+    margin-top: 6
+    margin-right: 24
+    font: poppins semibold 12
+    !text: tr("Max")
+
+  AllianceAmountSpinner
+    id: quantityEdit
+    height: 34
+    anchors.top: quantityLabel.bottom
+    anchors.left: parent.left
+    anchors.right: maxQuantityButton.left
+    margin-top: 6
+    margin-left: 24
+    margin-right: 10
+    image-source: /images/pka/theme/indigo/cell
+    image-border: 10
+
+
+
+  MarketModalFieldLabel
+    id: priceLabel
+    anchors.top: quantityEdit.bottom
+    margin-top: 14
+    !text: tr("Price per unit:")
+
+  EntergameTextEdit
+    id: priceEdit
+    height: 34
+    anchors.top: priceLabel.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 6
+    margin-left: 24
+    margin-right: 24
+    font: poppins semibold 13
+    text-offset: 0 0
+    text-align: center
+    color: #ffffff
+    image-source: /images/pka/theme/indigo/cell
+    image-border: 10
+
+    MarketPriceHint
+
+  UIWidget
+    id: priceCurrencyIcon
+    size: 16 16
+    anchors.left: priceEdit.left
+    anchors.verticalCenter: priceEdit.verticalCenter
+    margin-left: 12
+    icon-source: @fa solid 16 f155
+    icon-color: #5f7796
+    phantom: true
+
+  CheckBox
+    id: anonymousCheckBox
+    size: 20 20
+    anchors.top: priceEdit.bottom
+    anchors.left: parent.left
+    margin-top: 16
+    margin-left: 24
+
+  Label
+    id: anonymousLabel
+    anchors.left: anonymousCheckBox.right
+    anchors.verticalCenter: anonymousCheckBox.verticalCenter
+    margin-left: 10
+    font: poppins semibold 13
+    color: #dce6f3
+    text-auto-resize: true
+    !text: tr("Sell as anonymous")
+
+  MarketModalFooter
+
+
+  MarketModalTotal
+    id: totalPriceLabel
+    text: $0
+
+  MarketModalPrimary
+    id: confirmSellButton
+    !text: tr("Sell")
+
+  MarketModalSecondary
+    id: cancelSellButton
+    !text: tr("Cancel")
+
+MarketCreateRequestDialog < MarketModal
+  id: createRequestWindow
+  draggable: false
+  size: 600 540
+  image-rect: -24 -20 648 588
+
+  MarketModalTitleBar
+    id: createRequestTitleBar
+
+    MarketModalTitle
+      id: createRequestTitle
+      !text: tr("Create Buy Request")
+
+  MarketModalClose
+    id: closeRequestButton
+
+  PoppinsSemibold14
+    id: categoryLabel
+    anchors.top: createRequestTitleBar.bottom
+    anchors.left: parent.left
+    margin-top: 14
+    margin-left: 30
+    color: #ffffff
+    !text: tr("Category:")
+
+  NewComboBox
+    id: categoryComboBox
+    size: 200 32
+    anchors.top: categoryLabel.bottom
+    anchors.left: parent.left
+    margin-left: 30
+    margin-top: 5
+    font: poppins semibold 12
+    color: #ffffff
+    image-source: /images/pka/theme/indigo/cell
+    image-border: 10
+    cursor: pointer
+
+    UIWidget
+      size: 12 12
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-right: 12
+      icon-source: @fa solid 12 f078
+      icon-color: #8ea4c2
+      phantom: true
+      focusable: false
+
+  UIWidget
+    id: createSearchPanel
+    size: 300 30
+    anchors.right: parent.right
+    anchors.top: categoryComboBox.top
+    margin-right: 20
+    image-border: 3
+
+    EntergameTextEdit
+      id: createSearchEdit
+      anchors.fill: parent
+      font: poppins semibold 14
+      !placeholder: tr("Search items...")
+      placeholder-offset: 15 5
+      image-source: /images/pka/theme/indigo/cell
+      image-border: 10
+      color: #ffffff
+      text-offset: 15 5
+
+  PoppinsSemibold14
+    id: itemLabel
+    anchors.top: categoryComboBox.bottom
+    anchors.left: parent.left
+    margin-top: 15
+    margin-left: 30
+    color: #ffffff
+    !text: tr("Item:")
+
+  MarketCategoryLabel
+    id: listedItemCount
+    anchors.right: itemListPanel.right
+    anchors.verticalCenter: itemLabel.verticalCenter
+    color: #8ea4c2
+
+  ScrollablePanel
+    id: itemListPanel
+    size: 540 180
+    anchors.top: itemLabel.bottom
+    anchors.left: parent.left
+    margin-left: 30
+    margin-top: 5
+    vertical-scrollbar: itemListScroll
+    image-source: /images/pka/theme/indigo/cell
+    image-border: 10
+
+    layout:
+      type: grid
+      cell-size: 40 40
+      cell-spacing: 5
+      flow: true
+
+  AllianceVerticalScrollBar
+    id: itemListScroll
+    anchors.top: itemListPanel.top
+    anchors.bottom: itemListPanel.bottom
+    anchors.right: parent.right
+    margin-right: 14
+    width: 10
+    step: 20
+    pixels-scroll: true
+
+  PoppinsSemibold14
+    id: requestQuantityLabel
+    anchors.top: itemListPanel.bottom
+    anchors.left: parent.left
+    margin-top: 15
+    margin-left: 30
+    color: #ffffff
+    !text: tr("Quantity:")
+
+  AllianceAmountSpinner
+    id: requestQuantityEdit
+    height: 32
+    anchors.top: requestQuantityLabel.bottom
+    anchors.left: parent.left
+    anchors.right: parent.horizontalCenter
+    margin-top: 6
+    margin-left: 30
+    margin-right: 10
+    image-source: /images/pka/theme/indigo/cell
+    image-border: 10
+
+  PoppinsSemibold14
+    id: requestPriceLabel
+    anchors.top: requestQuantityLabel.top
+    anchors.left: parent.horizontalCenter
+    margin-left: 10
+    color: #ffffff
+    !text: tr("Price per unit:")
+
+  EntergameTextEdit
+    id: requestPriceEdit
+    height: 32
+    anchors.left: parent.horizontalCenter
+    margin-left: 10
+    margin-top: 6
+    anchors.top: requestPriceLabel.bottom
+    anchors.right: parent.right
+    margin-right: 30
+    font: poppins semibold 12
+    text-offset: 0 0
+    text-align: center
+    color: #ffffff
+    image-source: /images/pka/theme/indigo/cell
+    image-border: 10
+
+    MarketPriceHint
+
+  UIWidget
+    id: requestPriceCurrencyIcon
+    size: 16 16
+    anchors.verticalCenter: requestPriceEdit.verticalCenter
+    anchors.left: requestPriceEdit.left
+    margin-left: 8
+    icon-source: @fa solid 16 f155
+    icon-color: #b8c9de
+    phantom: true
+
+  MarketModalFooter
+
+  MarketModalTotal
+    id: requestTotal
+
+  MarketModalPrimary
+    id: confirmRequestButton
+    !text: tr("Create")
+
+  MarketModalSecondary
+    id: cancelRequestButton
+    !text: tr("Cancel")
+
+MarketBuyConfirmDialog < MarketModal
+  id: buyConfirmWindow
+  size: 440 420
+  image-rect: -24 -20 488 468
+
+  MarketModalTitleBar
+    id: buyConfirmTitleBar
+
+    MarketModalTitle
+      id: buyConfirmTitle
+      !text: tr("Confirm Purchase")
+
+  MarketModalClose
+    id: closeBuyConfirmButton
+
+  MarketModalCard
+    id: buyConfirmItemCard
+    anchors.top: buyConfirmTitleBar.bottom
+
+  MarketModalItemTile
+    id: buyConfirmItemTile
+    anchors.left: buyConfirmItemCard.left
+    anchors.verticalCenter: buyConfirmItemCard.verticalCenter
+
+  UIItem
+    id: buyConfirmItem
+    virtual: true
+    size: 40 40
+    anchors.centerIn: buyConfirmItemTile
+
+  MarketModalItemName
+    id: buyConfirmItemName
+    anchors.left: buyConfirmItemTile.right
+    anchors.right: buyConfirmItemCard.right
+    anchors.verticalCenter: buyConfirmItemCard.verticalCenter
+    text-wrap: true
+    text-auto-resize: false
+    height: 44
+
+  MarketModalFieldLabel
+    id: buyConfirmQuantityLabel
+    anchors.top: buyConfirmItemCard.bottom
+    margin-top: 16
+    !text: tr("Quantity")
+
+  AllianceAmountSpinner
+    id: buyConfirmQuantityEdit
+    height: 34
+    anchors.top: buyConfirmQuantityLabel.bottom
+    anchors.left: parent.left
+    anchors.right: buyConfirmMaxButton.left
+    margin-top: 6
+    margin-left: 24
+    margin-right: 8
+    image-source: /images/pka/theme/indigo/cell
+    image-border: 10
+
+  AllianceNeutralButton
+    id: buyConfirmMaxButton
+    size: 58 34
+    anchors.top: buyConfirmQuantityLabel.bottom
+    anchors.right: parent.right
+    margin-top: 6
+    margin-right: 24
+    !text: tr("Max")
+
+  Label
+    id: buyConfirmPriceValue
+    anchors.top: buyConfirmQuantityEdit.bottom
+    anchors.right: parent.right
+    margin-top: 18
+    margin-right: 24
+    font: poppins boldplain 14
+    color: #ffffff
+    text-auto-resize: true
+    text: $0
+
+  MarketModalFieldLabel
+    id: buyConfirmPriceLabel
+    anchors.verticalCenter: buyConfirmPriceValue.verticalCenter
+    font: poppins semibold 13
+    color: #dce6f3
+    !text: tr("Price per unit:")
+
+  Label
+    id: buyConfirmPriceAlert
+    anchors.top: buyConfirmPriceValue.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 12
+    margin-left: 24
+    margin-right: 24
+    font: poppins semiboldoutline 11
+    color: #ff5555
+    text-align: left
+    text-wrap: true
+    text-auto-resize: true
+    visible: false
+
+  MarketModalFooter
+
+
+  MarketModalTotal
+    id: buyConfirmTotalLabel
+    text: $0
+
+  MarketModalPrimary
+    id: confirmBuyButton
+    !text: tr("Buy")
+
+  MarketModalSecondary
+    id: cancelBuyButton
+    !text: tr("Cancel")
+
+MarketSellNowConfirmDialog < MarketModal
+  id: sellNowConfirmWindow
+  size: 440 380
+  image-rect: -24 -20 488 428
+
+  MarketModalTitleBar
+    id: sellNowConfirmTitleBar
+
+    MarketModalTitle
+      id: sellNowConfirmTitle
+      !text: tr("Confirm Sale")
+
+  MarketModalClose
+    id: closeSellNowConfirmButton
+
+  MarketModalCard
+    id: sellNowConfirmItemCard
+    anchors.top: sellNowConfirmTitleBar.bottom
+
+  MarketModalItemTile
+    id: sellNowConfirmItemTile
+    anchors.left: sellNowConfirmItemCard.left
+    anchors.verticalCenter: sellNowConfirmItemCard.verticalCenter
+
+  UIItem
+    id: sellNowConfirmItem
+    virtual: true
+    size: 40 40
+    anchors.centerIn: sellNowConfirmItemTile
+
+  MarketModalItemName
+    id: sellNowConfirmItemName
+    anchors.left: sellNowConfirmItemTile.right
+    anchors.right: sellNowConfirmItemCard.right
+    anchors.verticalCenter: sellNowConfirmItemCard.verticalCenter
+    text-wrap: true
+    text-auto-resize: false
+    height: 44
+
+  MarketModalFieldLabel
+    id: sellNowConfirmQuantityLabel
+    anchors.top: sellNowConfirmItemCard.bottom
+    margin-top: 16
+    !text: tr("Quantity")
+
+  AllianceAmountSpinner
+    id: sellNowConfirmQuantityEdit
+    height: 34
+    anchors.top: sellNowConfirmQuantityLabel.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 6
+    margin-left: 24
+    margin-right: 24
+    image-source: /images/pka/theme/indigo/cell
+    image-border: 10
+
+
+
+  Label
+    id: sellNowConfirmPriceValue
+    anchors.top: sellNowConfirmQuantityEdit.bottom
+    anchors.right: parent.right
+    margin-top: 18
+    margin-right: 24
+    font: poppins boldplain 14
+    color: #ffffff
+    text-auto-resize: true
+    text: $0
+
+  MarketModalFieldLabel
+    id: sellNowConfirmPriceLabel
+    anchors.verticalCenter: sellNowConfirmPriceValue.verticalCenter
+    font: poppins semibold 13
+    color: #dce6f3
+    !text: tr("Price per unit:")
+
+  MarketModalFooter
+
+
+  MarketModalTotal
+    id: sellNowConfirmTotalLabel
+    text: $0
+
+  MarketModalPrimary
+    id: confirmSellNowButton
+    !text: tr("Sell")
+
+  MarketModalSecondary
+    id: cancelSellNowButton
+    !text: tr("Cancel")
+
+MarketCancelOfferDialog < MarketModal
+  id: cancelOfferConfirmWindow
+  size: 400 300
+  image-rect: -24 -20 448 348
+
+  MarketModalTitleBar
+    id: cancelOfferTitleBar
+
+    MarketModalTitle
+      id: cancelOfferTitle
+      !text: tr("Cancel Offer")
+
+  MarketModalClose
+    id: closeCancelOfferButton
+
+  MarketModalCard
+    id: cancelOfferItemCard
+    anchors.top: cancelOfferTitleBar.bottom
+
+  MarketModalItemTile
+    id: cancelOfferItemTile
+    anchors.left: cancelOfferItemCard.left
+    anchors.verticalCenter: cancelOfferItemCard.verticalCenter
+
+  UIItem
+    id: cancelOfferItem
+    virtual: true
+    size: 40 40
+    anchors.centerIn: cancelOfferItemTile
+
+  MarketModalItemName
+    id: cancelOfferItemName
+    anchors.left: cancelOfferItemTile.right
+    anchors.right: cancelOfferItemCard.right
+    anchors.verticalCenter: cancelOfferItemCard.verticalCenter
+    text-wrap: true
+    text-auto-resize: false
+    height: 44
+
+  Label
+    id: cancelOfferMessage
+    anchors.top: cancelOfferItemCard.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 18
+    margin-left: 24
+    margin-right: 24
+    font: poppins semibold 13
+    text-auto-resize: true
+    text-wrap: true
+    text-align: left
+    color: #dce6f3
+    !text: tr("This offer will be removed from the market.")
+
+  MarketModalFooter
+
+  MarketModalPrimary
+    id: confirmCancelOfferButton
+    size: 150 38
+    anchors.right: parent.horizontalCenter
+    anchors.bottom: parent.bottom
+    margin-right: 6
+    margin-bottom: 17
+    font: poppins semibold 14
+    !text: tr("Remove")
+
+  MarketModalSecondary
+    id: keepCancelOfferButton
+    !text: tr("Keep")
+
+ShadowedWindow
+  id: market
+  size: 1060 686
+  anchors.centerIn: parent
+  focusable: true
+
+  UIWidget
+    id: windowSurface
+    anchors.fill: parent
+    margin-top: 16
+    margin-left: 20
+    margin-right: 20
+    margin-bottom: 24
+    image-source: /images/pka/theme/window/newui/window_fill
+    image-border: 15
+    phantom: true
+    focusable: false
+
+  UIWidget
+    id: titleBarBackground
+    height: 36
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    anchors.right: windowSurface.right
+    image-source: /images/pka/title_bar
+    phantom: true
+
+  UIWidget
+    id: base_name
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    size: 206 36
+
+    UIWidget
+      id: base_icon
+      size: 16 16
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: parent.left
+      margin-left: 12
+      icon-source: @fa solid 16 f07a
+      icon-color: #ffffff
+      phantom: true
+
+    Label
+      id: base_text
+      text-auto-resize: true
+      anchors.left: base_icon.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 8
+      font: poppins semiboldflatoutline 18
+      color: #ffffff
+      !text: tr("Market")
+
+  MarketTopTabButton
+    id: buy_button
+    width: 124
+    anchors.left: windowSurface.left
+    anchors.top: titleBarBackground.bottom
+    margin-top: 6
+    margin-left: 16
+    !text: tr("Buy")
+
+    UIWidget
+      id: icon
+      size: 16 16
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: parent.left
+      margin-left: 8
+      icon-source: @fa solid 14 f07a
+      icon-color: #b8c9de
+      phantom: true
+
+  MarketTopTabButton
+    id: sell_button
+    width: 112
+    anchors.left: buy_button.right
+    anchors.top: titleBarBackground.bottom
+    margin-top: 6
+    margin-left: 6
+    !text: tr("Sell")
+
+    UIWidget
+      id: icon
+      size: 16 16
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: parent.left
+      margin-left: 8
+      icon-source: @fa solid 14 f4c0
+      icon-color: #b8c9de
+      phantom: true
+
+  MarketTopTabButton
+    id: items_button
+    width: 200
+    anchors.left: sell_button.right
+    anchors.top: titleBarBackground.bottom
+    margin-top: 6
+    margin-left: 6
+    !text: tr("My Transactions")
+
+    UIWidget
+      id: icon
+      size: 16 16
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: parent.left
+      margin-left: 8
+      icon-source: @fa solid 14 f46d
+      icon-color: #b8c9de
+      phantom: true
+
+  MarketTopTabButton
+    id: historic_button
+    width: 136
+    anchors.left: items_button.right
+    anchors.top: titleBarBackground.bottom
+    margin-top: 6
+    margin-left: 6
+    !text: tr("Historic")
+
+    UIWidget
+      id: icon
+      size: 16 16
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: parent.left
+      margin-left: 8
+      icon-source: @fa solid 14 f1da
+      icon-color: #b8c9de
+      phantom: true
+
+  UIWidget
+    id: tabDivider
+    height: 1
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    anchors.top: buy_button.bottom
+    margin-left: 16
+    margin-right: 16
+    background-color: #314865
+    phantom: true
+
+  MarketCategoryLabel
+    id: categoryLabel
+    anchors.left: windowSurface.left
+    margin-left: 18
+    anchors.top: base_name.bottom
+    margin-top: 68
+    !text: tr("Categories")
+    visible: false
+    opacity: 0
+
+  ProfilePanel
+    id: categoryArea
+    width: 190
+    anchors.left: windowSurface.left
+    anchors.top: base_name.bottom
+    margin-left: 16
+    margin-top: 62
+    padding: 2
+    auto-focus: first
+    visible: false
+
+    layout:
+      type: verticalBox
+      fit-children: true
+
+  UIWidget
+    id: searchPanel
+    size: 240 32
+    anchors.right: windowSurface.right
+    anchors.verticalCenter: buy_button.verticalCenter
+    margin-right: 56
+    image-source: /images/pka/theme/indigo/cell
+    image-border: 10
+    visible: false
+
+    ProfileSearchEdit
+      id: searchEdit
+      anchors.fill: parent
+      border-width-bottom: 0
+      padding-left: 36
+      padding-right: 8
+      text-offset: 0 0
+      placeholder-offset: 0 0
+      placeholder-align: left
+      text-align: left
+      font: poppins semibold 12
+      focusable: true
+      !placeholder: tr("Search items...")
+
+    UIWidget
+      id: lupa
+      size: 16 16
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 12
+      icon-source: @fa solid 14 f002
+      icon-size: 14 14
+      icon-color: #8fb7d6
+      phantom: true
+
+  UIWidget
+    id: refreshButton
+    size: 32 32
+    anchors.left: searchPanel.right
+    anchors.verticalCenter: searchPanel.verticalCenter
+    margin-left: 8
+    image-source: /images/pka/theme/indigo/cell
+    image-border: 10
+    icon-source: @fa solid 13 f021
+    icon-color: #8fb7d6
+    !tooltip: tr("Refresh")
+    cursor: pointer
+    focusable: false
+    $hover:
+      icon-color: white
+    $disabled:
+      opacity: 0.5
+
+  UIWidget
+    id: priceAlertPanel
+    height: 44
+    anchors.left: categoryArea.left
+    anchors.right: categoryArea.right
+    anchors.bottom: balanceBar.top
+    margin-bottom: 8
+    image-source: /images/pka/theme/indigo/cell
+    image-border: 10
+    visible: false
+    !tooltip: tr('Prices more than this percentage above the 30-day trade average are highlighted in red.')
+
+    Label
+      id: priceAlertTitle
+      anchors.left: parent.left
+      anchors.right: priceAlertValue.left
+      anchors.verticalCenter: priceAlertValue.verticalCenter
+      margin-left: 10
+      margin-right: 5
+      height: 20
+      font: poppins semibold 12
+      color: #d8e4f2
+      text-align: left
+      text-auto-resize: false
+      !text: tr('Price alert:')
+
+    Label
+      id: priceAlertValue
+      anchors.right: parent.right
+      anchors.top: parent.top
+      margin-right: 10
+      margin-top: 4
+      width: 48
+      height: 20
+      text-auto-resize: false
+      font: poppins boldplain 12
+      color: #e8907e
+      text-align: right
+      text: +100%
+
+    MarketAlertSlider
+      id: priceAlertSlider
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.bottom: parent.bottom
+      margin-left: 10
+      margin-right: 10
+      margin-bottom: 4
+      focusable: false
+
+  ProfilePanel
+    id: categoryBackground
+    anchors.left: categoryArea.right
+    anchors.right: windowSurface.right
+    anchors.top: base_name.bottom
+    anchors.bottom: windowSurface.bottom
+    margin-left: 12
+    margin-right: 16
+    margin-top: 62
+    margin-bottom: 52
+
+    MarketHeaderRow
+      id: titlePanelBackground
+      anchors.top: parent.top
+      anchors.left: parent.left
+      anchors.right: marketScroll.left
+      margin-left: 6
+      margin-right: 4
+      margin-top: 4
+      height: 40
+      focusable: false
+      phantom: false
+
+    ScrollablePanel
+      id: itemArea
+      anchors.left: parent.left
+      anchors.right: marketScroll.left
+      anchors.top: titlePanelBackground.bottom
+      anchors.bottom: parent.bottom
+      margin-left: 6
+      margin-right: 4
+      margin-bottom: 6
+      vertical-scrollbar: marketScroll
+      auto-focus: first
+
+      layout:
+        type: verticalBox
+        spacing: 0
+
+    AllianceVerticalScrollBar
+      id: marketScroll
+      width: 10
+      anchors.top: parent.top
+      anchors.bottom: parent.bottom
+      anchors.right: parent.right
+      margin-top: 44
+      margin-bottom: 6
+      margin-right: 6
+      step: 30
+      pixels-scroll: true
+
+    UIWidget
+      id: emptyState
+      size: 260 80
+      anchors.centerIn: parent
+      margin-top: 20
+      visible: false
+      phantom: true
+
+      UIWidget
+        id: emptyIcon
+        size: 32 32
+        anchors.top: parent.top
+        anchors.horizontalCenter: parent.horizontalCenter
+        icon-source: @fa solid 28 f07a
+        icon-color: #5a6f8c
+        phantom: true
+
+      Label
+        id: emptyLabel
+        anchors.top: emptyIcon.bottom
+        anchors.horizontalCenter: parent.horizontalCenter
+        margin-top: 10
+        font: poppins semibold 12
+        color: #8fa3bd
+        text-auto-resize: true
+        phantom: true
+        !text: tr("No items found")
+
+  MarketCreateOfferButton
+    id: selectItemButton
+    anchors.bottom: windowSurface.bottom
+    anchors.right: windowSurface.right
+    margin-bottom: 12
+    margin-right: 16
+    !text: tr("Create Announcement")
+
+  AllianceOkButton
+    id: buyButton
+    size: 150 36
+    anchors.bottom: windowSurface.bottom
+    anchors.right: selectItemButton.left
+    margin-bottom: 12
+    margin-right: 10
+    !text: tr("Buy Now")
+    icon-source: @fa solid 14 f07a
+    icon-size: 14 14
+    icon-color: #ffffff
+    icon-align: left
+    icon-offset: 12 11
+    text-offset: 14 0
+
+  AllianceOkButton
+    id: sellNowButton
+    size: 150 36
+    anchors.bottom: windowSurface.bottom
+    anchors.right: windowSurface.right
+    margin-bottom: 12
+    margin-right: 16
+    !text: tr("Sell Now")
+    icon-source: @fa solid 14 f07a
+    icon-size: 14 14
+    icon-color: #ffffff
+    icon-align: left
+    icon-offset: 12 11
+    text-offset: 14 0
+    visible: false
+
+  MarketCreateOfferButton
+    id: createRequestButton
+    anchors.bottom: windowSurface.bottom
+    anchors.right: sellNowButton.left
+    margin-bottom: 12
+    margin-right: 10
+    !text: tr("Create Request")
+    visible: false
+
+  AlliancePagination
+    id: buyPaginationPanel
+    width: 180
+    anchors.right: buyButton.left
+    anchors.bottom: windowSurface.bottom
+    margin-right: 24
+    margin-bottom: 19
+
+  AlliancePagination
+    id: sellPaginationPanel
+    width: 180
+    anchors.right: createRequestButton.left
+    anchors.bottom: windowSurface.bottom
+    margin-right: 24
+    margin-bottom: 19
+
+
+
+
+
+
+
+
+
+
+
+
+
+  UIWidget
+    id: myItemsView
+    anchors.top: tabDivider.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    anchors.bottom: balanceBar.top
+    margin-top: 12
+    margin-left: 16
+    margin-right: 16
+    margin-bottom: 10
+    visible: false
+
+    layout:
+      type: verticalBox
+      spacing: 8
+
+    UIWidget
+      id: myItemsToolbar
+      height: 32
+
+      MarketCategoryLabel
+        id: geralLabel
+        anchors.left: parent.left
+        anchors.verticalCenter: parent.verticalCenter
+        !text: tr("My Items")
+
+      Label
+        id: postsCounter
+        size: 144 26
+        anchors.left: geralLabel.right
+        anchors.verticalCenter: parent.verticalCenter
+        margin-left: 10
+        image-source: /images/pka/theme/indigo/cell
+        image-border: 10
+        icon-source: @fa solid 12 f02b
+        icon-align: left
+        icon-offset: 8 0
+        text-offset: 19 0
+        text-align: center
+        text-auto-resize: false
+        font: poppins semibold 12
+
+      MarketCategoryLabel
+        id: toolbarRequestCount
+        anchors.left: geralLabel.right
+        anchors.verticalCenter: parent.verticalCenter
+        margin-left: 10
+        visible: false
+        color: #8ea4c2
+
+      MarketSearchEdit
+        id: myItemsNameFilter
+        size: 220 32
+        anchors.right: parent.right
+        anchors.verticalCenter: parent.verticalCenter
+        !placeholder: tr("Filter by item")
+
+      MarketComboBox
+        id: myItemsTypeFilter
+        size: 190 32
+        anchors.right: myItemsNameFilter.left
+        anchors.verticalCenter: parent.verticalCenter
+        margin-right: 10
+
+    SellItemsPanel
+
+    UIWidget
+      id: requestsRow
+      height: 28
+
+      MarketCategoryLabel
+        id: requestsLabel
+        anchors.left: parent.left
+        anchors.verticalCenter: parent.verticalCenter
+        !text: tr("My Requests")
+
+      MarketCategoryLabel
+        id: requestCount
+        anchors.left: requestsLabel.right
+        anchors.verticalCenter: parent.verticalCenter
+        margin-left: 10
+        color: #8ea4c2
+
+    BuyRequestsPanel
+
+  UIWidget
+    id: historicWindow
+    anchors.top: tabDivider.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    anchors.bottom: windowSurface.bottom
+    margin-top: 12
+    margin-left: 16
+    margin-right: 16
+    margin-bottom: 52
+    image-source: /images/pka/theme/window/newui/window_fill
+    image-border: 15
+    visible: false
+
+    UIWidget
+      id: closeHistoricButton
+      size: 1 1
+      visible: false
+
+    UIWidget
+      id: historicTitleBar
+      height: 34
+      anchors.top: parent.top
+      anchors.left: parent.left
+      anchors.right: parent.right
+      phantom: true
+
+      Label
+        id: historicTitle
+        anchors.left: parent.left
+        anchors.verticalCenter: parent.verticalCenter
+        margin-left: 2
+        font: poppins boldplain 17
+        color: #ffffff
+        text-auto-resize: true
+        !text: tr("Market Historic")
+
+    MarketSearchEdit
+      id: historicNameFilter
+      size: 240 34
+      anchors.top: parent.top
+      anchors.right: parent.right
+      !placeholder: tr("Filter by item")
+
+    MarketComboBox
+      id: historicTypeFilter
+      size: 180 34
+      anchors.top: parent.top
+      anchors.right: historicNameFilter.left
+      margin-right: 10
+
+    MarketCategoryLabel
+      id: historicShowing
+      anchors.left: parent.left
+      anchors.bottom: parent.bottom
+      margin-left: 8
+      margin-bottom: 6
+
+    AllianceNeutralButton
+      id: historicMore
+      size: 160 30
+      anchors.bottom: parent.bottom
+      anchors.right: parent.right
+
+    ProfilePanel
+      id: historicListBackground
+      anchors.top: historicNameFilter.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.bottom: historicMore.top
+      margin-top: 12
+      margin-bottom: 10
+
+      HistoricHeaderRow
+        id: historicHeader
+        anchors.top: parent.top
+        anchors.left: parent.left
+        margin-left: 8
+        margin-top: 4
+
+      ScrollablePanel
+        id: historicListPanel
+        anchors.top: historicHeader.bottom
+        anchors.left: parent.left
+        anchors.right: historicScroll.left
+        anchors.bottom: parent.bottom
+        margin-left: 8
+        margin-right: 6
+        margin-bottom: 8
+        vertical-scrollbar: historicScroll
+
+        layout:
+          type: verticalBox
+          spacing: 0
+
+      AllianceVerticalScrollBar
+        id: historicScroll
+        width: 10
+        anchors.top: historicHeader.bottom
+        anchors.bottom: parent.bottom
+        anchors.right: parent.right
+        margin-bottom: 8
+        margin-right: 6
+        step: 24
+        pixels-scroll: true
+
+  UIWidget
+    id: balanceBar
+    height: 24
+    anchors.left: categoryArea.left
+    anchors.right: categoryArea.right
+    anchors.bottom: windowSurface.bottom
+    margin-bottom: 12
+    phantom: true
+
+    UIWidget
+      id: balanceIcon
+      size: 16 16
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 9
+      icon-source: @fa solid 16 f155
+      icon-color: #e8c66a
+
+    Label
+      id: balanceLabel
+      font: poppins boldplain 14
+      color: #e8c66a
+      anchors.left: balanceIcon.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 6
+      text-auto-resize: true
+      text: 0
+
+  NewRedCloseButton
+    id: closeButton
+    anchors.verticalCenter: base_name.verticalCenter
+    anchors.right: windowSurface.right
+    size: 20 20
+    margin-right: 10
+    !tooltip: tr("Close")
+
+  UIWidget
+    id: dragSellHint
+    anchors.fill: parent
+    phantom: true
+    visible: false
+    background-color: #000000b3
+
+    PoppinsSemibold18
+      id: dragSellHintLabel
+      anchors.centerIn: parent
+      color: #ffffff
+      text-align: center
+      !text: tr("Drop here to sell")

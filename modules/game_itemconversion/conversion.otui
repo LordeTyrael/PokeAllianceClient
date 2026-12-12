@@ -1,0 +1,705 @@
+ConversionOwnedItem < UIItem
+  size: 52 52
+  padding: 10
+  virtual: true
+  draggable: false
+  focusable: false
+  image-source: /images/pka/theme/indigo/cell
+  image-border: 10
+  opacity: 1
+  cursor: pointer
+  $hover:
+    image-source: /images/pka/theme/indigo/cell_focus
+
+ConversionSelectionRing < UIWidget
+  size: 52 52
+  anchors.centerIn: parent
+  phantom: true
+  focusable: false
+  image-source: /images/modules/circle_clip
+  image-shader: conversionSelection
+
+ConversionItemCount < UIWidget
+  anchors.right: parent.right
+  anchors.bottom: parent.bottom
+  margin-right: 4
+  margin-bottom: 2
+  padding: 1 0
+  font: poppins boldbordered 10
+  color: #ffffff
+  text-align: center
+  text-auto-resize: true
+  phantom: true
+  focusable: false
+
+ConversionResultItem < UIConversionParticles
+  size: 40 40
+  focusable: false
+  draggable: false
+  clipping: true
+  image-source: /images/pka/theme/indigo/cell
+  image-border: 10
+
+  UIItem
+    id: item
+    anchors.fill: parent
+    margin: 4
+    virtual: true
+    draggable: false
+    focusable: false
+    phantom: true
+
+ConversionHint < PoppinsSemibold11
+  text-auto-resize: false
+  text-wrap: true
+  text-align: center
+  color: #8fa3bd
+
+ConversionPanel < UIWidget
+  image-source: /images/pka/theme/indigo/panel
+  image-border: 10
+  focusable: false
+
+ConversionChanceCard < UIWidget
+  size: 60 66
+  focusable: false
+  image-source: /images/pka/theme/indigo/cell
+  image-border: 10
+
+  UIItem
+    id: item
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 4
+    size: 40 40
+    virtual: true
+    draggable: false
+    focusable: false
+    phantom: true
+
+  PoppinsSemibold10
+    id: chance
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-bottom: 2
+    height: 20
+    text-auto-resize: false
+    text-align: center
+    color: #ffe584
+
+ConversionResultsTooltip < UITooltip
+  size: 444 390
+  follow-mouse: false
+  phantom: false
+  focusable: false
+  image-source: /images/newui/background_3
+  image-border: 15
+  background-color: #101f34
+
+  PoppinsSemibold14
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin: 12 16 0 16
+    height: 24
+    color: #ffffff
+    text-auto-resize: false
+    text-align: left
+    !text: tr('Possible results')
+
+  UIItem
+    id: source
+    anchors.top: parent.top
+    anchors.left: parent.left
+    margin: 48 0 0 16
+    size: 32 32
+    virtual: true
+    draggable: false
+    focusable: false
+    phantom: true
+
+  PoppinsSemibold11
+    id: sourceName
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin: 46 16 0 56
+    height: 36
+    color: #8fa3bd
+    text-auto-resize: false
+    text-wrap: true
+    text-align: left
+
+  ScrollablePanel
+    id: outcomes
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.bottom: parent.bottom
+    margin: 96 0 16 16
+    width: 396
+    focusable: false
+    vertical-scrollbar: outcomeScroll
+    layout:
+      type: grid
+      cell-size: 60 66
+      cell-spacing: 7
+      num-columns: 6
+
+  AllianceVerticalScrollBar
+    id: outcomeScroll
+    anchors.top: parent.top
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin: 96 12 16 0
+    width: 8
+    pixels-scroll: true
+    step: 73
+    focusable: false
+
+NewOpaqueWindow
+  id: itemConversionWindow
+  size: 848 664
+  anchors.centerIn: parent
+  focusable: true
+
+  UIWidget
+    id: titleBar
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    height: 40
+    image-source: /images/pka/title_bar
+    image-border: 8
+    image-border-bottom: 0
+    image-border-repeated: false
+    phantom: true
+    focusable: false
+
+    UIWidget
+      id: titleIcon
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 16
+      size: 20 20
+      icon-source: @fa solid 16 f362
+      icon-color: #ffffff
+      phantom: true
+      focusable: false
+
+    PoppinsSemibold18
+      id: titleLabel
+      anchors.left: titleIcon.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 8
+      font: poppins semiboldflatoutline 18
+      color: #ffffff
+      text-auto-resize: true
+      phantom: true
+      !text: tr('Item Conversion')
+
+  ConversionHint
+    id: subtitle
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin: 0 48 0 296
+    height: 40
+    text-align: right
+    phantom: true
+    !text: tr('Choose items and quantities, then review your conversion.')
+
+  NewRedCloseButton
+    id: close
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin: 10 16 0 0
+
+  ConversionPanel
+    id: ownedPanel
+    anchors.top: parent.top
+    anchors.left: parent.left
+    margin: 56 0 0 16
+    size: 400 392
+    focusable: true
+
+    PoppinsSemibold14
+      id: ownedTitle
+      anchors.top: parent.top
+      anchors.left: parent.left
+      margin: 16 0 0 16
+      size: 168 24
+      color: #ffffff
+      text-auto-resize: false
+      text-align: left
+      !text: tr('Your items')
+
+    PoppinsSemibold11
+      id: unitCost
+      anchors.top: parent.top
+      anchors.right: parent.right
+      margin: 16 48 0 0
+      size: 168 24
+      color: #8fa3bd
+      text-auto-resize: false
+      text-align: right
+
+    AllianceSoftBlackButton
+      id: refresh
+      anchors.top: parent.top
+      anchors.right: parent.right
+      margin: 16 16 0 0
+      size: 24 24
+      image-color: alpha
+      icon-source: @fa solid 15 f021
+      icon-color: #8fa3bd
+      !tooltip: tr('Refresh')
+      opacity: 1
+      $hover !disabled:
+        icon-color: #ffffff
+      $disabled:
+        opacity: 0.4
+
+    OptionsComboBox
+      id: category
+      anchors.top: parent.top
+      anchors.left: parent.left
+      margin: 48 0 0 16
+      size: 176 32
+      font: poppins semibold 12
+      text-offset: 12 0
+      !tooltip: tr('Category')
+
+    OptionsComboBox
+      id: tier
+      anchors.top: category.top
+      anchors.right: parent.right
+      margin-right: 16
+      size: 176 32
+      font: poppins semibold 12
+      text-offset: 12 0
+      !tooltip: tr('Level')
+
+    EntergameTextEdit
+      id: search
+      anchors.top: parent.top
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin: 88 16 0 16
+      height: 32
+      color: #ffffff
+      placeholder-color: #8fa3bd
+      image-source: /images/pka/theme/panel/modules/game_pokedex/images/ui/input
+      image-border: 10
+      image-border-repeated: false
+      selection-color: #ffffff
+      selection-background-color: #249ddf
+      !placeholder: tr('Search items...')
+      text-align: left
+      placeholder-align: left
+      text-offset: 34 0
+      placeholder-offset: 34 0
+      $disabled:
+        color: #8fa3bd
+
+      UIWidget
+        id: searchIcon
+        anchors.left: parent.left
+        anchors.verticalCenter: parent.verticalCenter
+        margin-left: 10
+        size: 16 16
+        icon-source: @fa solid 14 f002
+        icon-color: #8fa3bd
+        phantom: true
+        focusable: false
+
+    ScrollablePanel
+      id: owned
+      anchors.top: parent.top
+      anchors.left: parent.left
+      anchors.bottom: parent.bottom
+      margin: 136 0 16 16
+      width: 352
+      focusable: false
+      vertical-scrollbar: ownedScroll
+      layout:
+        type: grid
+        cell-size: 52 52
+        cell-spacing: 8
+        num-columns: 6
+
+    AllianceVerticalScrollBar
+      id: ownedScroll
+      anchors.top: parent.top
+      anchors.right: parent.right
+      anchors.bottom: parent.bottom
+      margin: 136 4 16 0
+      width: 8
+      pixels-scroll: true
+      step: 60
+
+    ConversionHint
+      id: ownedEmpty
+      anchors.fill: owned
+      margin: 24
+
+  ConversionPanel
+    id: batchPanel
+    anchors.top: ownedPanel.top
+    anchors.left: ownedPanel.right
+    margin-left: 16
+    size: 400 392
+    focusable: true
+    auto-focus: none
+
+    PoppinsSemibold14
+      id: selectionTitle
+      anchors.top: parent.top
+      anchors.left: parent.left
+      margin: 16 0 0 16
+      height: 24
+      color: #ffffff
+      text-auto-resize: false
+      text-horizontal-auto-resize: true
+      text-align: left
+      !text: tr('Your selection')
+
+    PoppinsSemibold11
+      id: batchCount
+      anchors.left: selectionTitle.right
+      anchors.verticalCenter: selectionTitle.verticalCenter
+      margin-left: 8
+      height: 24
+      padding-left: 10
+      padding-right: 10
+      font: poppins bold 11
+      color: #249ddf
+      image-source: /modules/game_itemconversion/images/pill
+      image-border: 11
+      text-auto-resize: false
+      text-horizontal-auto-resize: true
+      text-align: center
+
+    AllianceSoftBlackButton
+      id: clearSelection
+      anchors.top: parent.top
+      anchors.right: parent.right
+      margin: 16 16 0 0
+      size: 72 24
+      image-source: /images/pka/theme/indigo/secondary
+      image-border: 11
+      image-border-repeated: false
+      font: poppins semiboldoutline 11
+      color: #ffffff
+      !text: tr('Clear')
+      !tooltip: tr('Clear selection')
+      opacity: 1
+      $hover !disabled:
+        image-source: /images/pka/theme/indigo/secondary_hover
+      $disabled:
+        opacity: 0.4
+
+    ScrollablePanel
+      id: batchList
+      anchors.top: parent.top
+      anchors.left: parent.left
+      margin: 48 0 0 16
+      size: 352 172
+      focusable: false
+      auto-focus: none
+      vertical-scrollbar: batchScroll
+      layout:
+        type: grid
+        cell-size: 52 52
+        cell-spacing: 8
+        num-columns: 6
+
+    AllianceVerticalScrollBar
+      id: batchScroll
+      anchors.top: parent.top
+      anchors.right: parent.right
+      margin: 48 4 0 0
+      size: 8 172
+      pixels-scroll: true
+      step: 60
+
+    ConversionHint
+      id: selectionEmpty
+      anchors.top: batchList.top
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.bottom: parent.bottom
+      margin: 0 32 16 32
+      !text: tr('Choose items on the left, then set quantities here.')
+
+    UIWidget
+      id: selectionEditor
+      anchors.top: parent.top
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin: 232 16 0 16
+      height: 144
+      focusable: true
+      auto-focus: none
+      visible: false
+
+      UIWidget
+        id: editorCard
+        anchors.top: parent.top
+        anchors.left: parent.left
+        anchors.right: parent.right
+        height: 104
+        image-source: /images/pka/theme/indigo/cell
+        image-border: 10
+        phantom: true
+        focusable: false
+
+      UIWidget
+        id: sourceFrame
+        anchors.top: parent.top
+        anchors.left: parent.left
+        margin: 12 0 0 12
+        size: 40 40
+        image-source: /images/pka/theme/indigo/panel
+        image-border: 10
+        phantom: true
+        focusable: false
+
+      UIItem
+        id: source
+        anchors.centerIn: sourceFrame
+        size: 32 32
+        virtual: true
+        draggable: false
+        focusable: false
+        !tooltip: tr('Select an item. Its level is preserved; the result is always a different variant.')
+
+      PoppinsSemibold13
+        id: sourceName
+        anchors.top: parent.top
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin: 12 44 0 64
+        height: 40
+        color: #ffffff
+        text-wrap: true
+        text-auto-resize: false
+        text-align: left
+
+      UIWidget
+        id: possibleResults
+        anchors.top: parent.top
+        anchors.right: parent.right
+        margin: 20 12 0 0
+        size: 24 24
+        icon-source: @fa solid 16 f05a
+        icon-color: #249ddf
+        cursor: pointer
+        focusable: false
+        $hover:
+          icon-color: #5fcfff
+
+        !tooltip: tr('Possible results')
+
+      AllianceAmountSpinner
+        id: amount
+        anchors.top: parent.top
+        anchors.left: parent.left
+        margin: 60 0 0 12
+        width: 128
+        focusable: true
+        auto-focus: none
+
+      PoppinsSemibold14
+        id: selectionCost
+        anchors.top: amount.top
+        anchors.left: amount.right
+        anchors.right: parent.right
+        margin: 0 40 0 8
+        height: 32
+        font: poppins bold 14
+        color: #ffe584
+        text-auto-resize: false
+        text-align: right
+
+      NewRedCloseButton
+        id: remove
+        anchors.right: parent.right
+        anchors.verticalCenter: amount.verticalCenter
+        margin-right: 12
+        size: 16 16
+        !tooltip: tr('Remove from batch')
+        focusable: false
+
+      ConversionHint
+        id: editorHint
+        anchors.top: parent.top
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin: 112 0 0 0
+        height: 32
+        text-align: left
+        !text: tr('Click a selected item to edit its quantity.')
+
+  ConversionPanel
+    id: resultsPanel
+    anchors.top: ownedPanel.bottom
+    anchors.left: ownedPanel.left
+    margin-top: 16
+    size: 816 104
+
+    UIWidget
+      id: resultsIcon
+      anchors.top: parent.top
+      anchors.left: parent.left
+      margin: 16 0 0 16
+      size: 24 24
+      icon-source: @fa solid 15 f1da
+      icon-color: #8fa3bd
+      phantom: true
+      focusable: false
+
+    PoppinsSemibold14
+      id: resultsTitle
+      anchors.top: parent.top
+      anchors.left: parent.left
+      margin: 16 0 0 48
+      size: 192 24
+      color: #ffffff
+      text-auto-resize: false
+      text-align: left
+      !text: tr('Last conversion')
+
+    PoppinsSemibold11
+      id: resultSummary
+      anchors.top: parent.top
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin: 8 16 0 248
+      height: 36
+      color: #8fa3bd
+      text-auto-resize: false
+      text-wrap: true
+      text-align: right
+
+    ScrollablePanel
+      id: results
+      anchors.top: parent.top
+      anchors.left: parent.left
+      anchors.bottom: parent.bottom
+      margin: 48 0 16 16
+      width: 760
+      focusable: false
+      vertical-scrollbar: resultsScroll
+      layout:
+        type: grid
+        cell-size: 40 40
+        cell-spacing: 8
+        num-columns: 16
+
+    AllianceVerticalScrollBar
+      id: resultsScroll
+      anchors.top: parent.top
+      anchors.right: parent.right
+      anchors.bottom: parent.bottom
+      margin: 48 4 16 0
+      width: 8
+      pixels-scroll: true
+      step: 48
+
+    ConversionHint
+      id: resultsEmpty
+      anchors.fill: results
+      !text: tr('Your results will appear here.')
+
+  UIWidget
+    id: summaryDivider
+    anchors.top: resultsPanel.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin: 16 16 0 16
+    height: 1
+    background-color: #314865
+    phantom: true
+    focusable: false
+
+  PoppinsSemibold11
+    id: status
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin: 0 352 16 280
+    height: 48
+    color: #8fa3bd
+    text-align: left
+    text-wrap: true
+    text-auto-resize: false
+
+  ConversionPanel
+    id: summaryPanel
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin: 0 16 16 16
+    height: 48
+    image-color: alpha
+
+    UIWidget
+      id: costIcon
+      anchors.top: parent.top
+      anchors.left: parent.left
+      margin-top: 2
+      size: 24 24
+      icon-source: @fa solid 18 f155
+      icon-color: #ffe584
+      phantom: true
+      focusable: false
+
+    PoppinsSemibold14
+      id: cost
+      anchors.top: parent.top
+      anchors.left: parent.left
+      margin-left: 32
+      size: 216 26
+      font: poppins bold 16
+      color: #ffe584
+      text-align: left
+      text-auto-resize: false
+
+    PoppinsSemibold11
+      id: balance
+      anchors.top: parent.top
+      anchors.left: parent.left
+      margin: 26 0 0 32
+      size: 216 22
+      color: #8fa3bd
+      text-align: left
+      text-auto-resize: false
+
+    UIWidget
+      id: actions
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.right: parent.right
+      size: 320 40
+      focusable: false
+
+      AllianceStraightBlueButton
+        id: convert
+        anchors.top: parent.top
+        anchors.left: parent.left
+        size: 208 40
+        font: poppins semibold 14
+        opacity: 1
+        !text: tr('Review conversion')
+        !tooltip: tr('Review selected items and total cost.')
+        $disabled:
+          opacity: 0.45
+
+      NewRedButton
+        id: cancel
+        anchors.top: parent.top
+        anchors.left: convert.right
+        margin-left: 8
+        size: 104 40
+        font: poppins semibold 14
+        !text: tr('Close')

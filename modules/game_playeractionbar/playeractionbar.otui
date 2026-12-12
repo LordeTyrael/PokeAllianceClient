@@ -1,0 +1,386 @@
+ActionLabel < UILabel
+  font: poppins semiboldoutline 11
+  color: white
+
+ActionBarProfileArrow < NewButton
+  anchors.left: parent.left
+  anchors.right: parent.right
+  focusable: false
+  icon-color: #aabed3
+  $hover:
+    icon-color: white
+  $pressed:
+    icon-color: #70c9ff
+  $disabled:
+    opacity: 0.35
+
+ActionItem < UIItem
+  size: 32 32
+  font: poppins semiboldoutline 10
+  image-source: /modules/game_playeractionbar/images/slot
+  border: 0 alpha
+  virtual: true
+  selectable: true
+
+  $hover:
+    border: 1 lightGray
+
+  UIWidget
+    size: 22 22
+    anchors.centerIn: parent
+    phantom: true
+    image-source: /modules/game_playeractionbar/images/slot_ball
+
+ActionButton < UIButton
+  size: 34 34
+  margin: 1
+
+  ActionItem
+    id: item
+    anchors.centerIn: parent
+
+  UIProgressRect
+    id: progress
+    phantom: true
+    font: poppins semibold 15
+    background: #585858AA
+    percent: 100
+    focusable: false
+    anchors.fill: item
+    textColor: #0398e2
+
+  ActionLabel
+    id: hotkeyLabel
+    font: poppins semiboldoutline 10
+    anchors.top: parent.top
+    anchors.horizontalCenter: prev.horizontalCenter
+    text-auto-resize: true
+    phantom: true
+    margin-top: 1
+
+  ActionLabel
+    id: text
+    anchors.centerIn: parent
+    text-auto-resize: true
+    text-wrap: true
+    phantom: true
+
+ActionBarTauntButton < UIButton
+  size: 24 24
+  focusable: false
+  image-source: /modules/game_playeractionbar/images/taunt_bubble
+  cursor: pointer
+  change-cursor-image: true
+  !tooltip: tr("Outfit Actions")
+
+  $hover:
+    image-source: /modules/game_playeractionbar/images/taunt_bubble_hover
+
+  $pressed:
+    image-source: /modules/game_playeractionbar/images/taunt_bubble_pressed
+
+  UIWidget
+    id: icon
+    size: 16 16
+    anchors.centerIn: parent
+    image-source: /modules/game_outfit/new_images/taunt
+    phantom: true
+
+ActionBarTauntMenuButton < UIButton
+  size: 24 24
+  anchors.top: parent.top
+  anchors.left: parent.left
+  focusable: false
+  image-source: /modules/game_playeractionbar/images/taunt_bubble
+  cursor: pointer
+  change-cursor-image: true
+
+  $hover:
+    image-source: /modules/game_playeractionbar/images/taunt_bubble_hover
+
+  $pressed:
+    image-source: /modules/game_playeractionbar/images/taunt_bubble_pressed
+
+  $disabled:
+    image-source: /modules/game_playeractionbar/images/taunt_bubble
+
+  UIWidget
+    id: icon
+    size: 14 14
+    anchors.centerIn: parent
+    phantom: true
+
+ActionBarTauntMenu < UIWidget
+  size: 60 72
+  phantom: false
+  focusable: false
+  visible: false
+
+  ActionBarTauntMenuButton
+    id: taunt
+    margin-left: 36
+    margin-top: 14
+    !tooltip: tr("Use Outfit Taunt")
+
+  ActionBarTauntMenuButton
+    id: idle
+    margin-left: 12
+    margin-top: 24
+    !tooltip: tr("Start Idle Animation")
+
+  ActionBarTauntMenuButton
+    id: transform
+    margin-left: 2
+    margin-top: 48
+    !tooltip: tr("Transformation")
+
+FixedActionButton < UIButton
+  width: 34
+
+  UIWidget
+    id: background
+    size: 22 22
+    anchors.bottom: parent.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-bottom: 8
+    phantom: true
+
+  ActionLabel
+    id: hotkeyLabel
+    font: poppins semiboldoutline 11
+    anchors.top: parent.top
+    anchors.horizontalCenter: prev.horizontalCenter
+    text-auto-resize: true
+    phantom: true
+    margin-top: -4
+    margin-left: 4
+
+// PAUSE/PLAY of the daily energy. The icon is set from C++ and names what a click does; the look outside a
+// protection zone is dimmed from C++ too, because the button has to stay clickable to say why it is locked.
+EnergyToggleButton < NewButton
+  size: 14 14
+  focusable: false
+  icon-color: #4fd2f5
+
+UIMiniWindow
+  __class: UIActionBarWindow
+  id: playerActionBar
+  focusable: false
+  anchors.bottom: parent.bottom
+  anchors.horizontalCenter: parent.horizontalCenter
+  phantom: false
+  image-border: 10
+  image-source: /images/general_ui/background
+  draggable: false
+
+  Panel
+    id: panel
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    anchors.right: parent.right
+    anchors.left: parent.left
+
+  Panel
+    id: statsRow
+    height: 16
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 3
+    margin-left: 5
+    // clears the collapse button parked in the window's top-right corner
+    margin-right: 24
+
+    // grows leftwards off the bar's edge, so a changing HP value never shifts the bar itself
+    // UILabel.create() turns phantom on: clear it or the value can't carry the bar's tooltip
+    Label
+      id: playerHealthValue
+      phantom: false
+      anchors.right: playerHealth.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-right: 6
+      text-auto-resize: true
+      font: poppins semiboldoutline 11
+      color: #8ef06a
+
+    UIWidget
+      id: playerHealth
+      size: 200 13
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 52
+      image-source: /modules/game_playeractionbar/images/progress_background
+      // 2px outline around a flat interior: 9-slice it so the outline stays crisp as the bar widens
+      image-border: 2
+      // per-channel multiplier, not a display colour: the source is teal (45,69,69), so green and
+      // blue are pulled down harder than red to land on the action bar's neutral dark
+      image-color: #88606b
+
+      UIWidget
+        id: healthProgress
+        size: 196 9
+        anchors.centerIn: parent
+        image-source: /modules/game_playeractionbar/images/lifebar
+        // the art is a 1px outline around a flat interior: 9-slicing keeps that outline crisp
+        // instead of squashing it as the fill shrinks
+        image-border: 1
+        phantom: true
+
+    Label
+      id: playerEnergyValue
+      phantom: false
+      anchors.right: playerEnergy.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-right: 6
+      text-auto-resize: true
+      font: poppins semiboldoutline 11
+      color: #4fd2f5
+
+    UIWidget
+      id: playerEnergy
+      size: 120 13
+      anchors.left: playerHealth.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 52
+      image-source: /modules/game_playeractionbar/images/progress_background
+      image-border: 2
+      image-color: #88606b
+
+      // energybar is lifebar hue-rotated to cyan, so it 9-slices exactly like its siblings
+      UIWidget
+        id: energyProgress
+        size: 116 9
+        anchors.centerIn: parent
+        image-source: /modules/game_playeractionbar/images/energybar
+        image-border: 1
+        phantom: true
+
+    EnergyToggleButton
+      id: energyToggle
+      anchors.left: playerEnergy.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 4
+
+    Label
+      id: playerLevel
+      anchors.left: energyToggle.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 20
+      text-auto-resize: true
+      font: poppins semiboldoutline 11
+      color: #ffe27a
+      phantom: true
+
+    UIWidget
+      id: playerExperience
+      size: 350 13
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: playerLevel.right
+      margin-left: 6
+      image-source: /modules/game_playeractionbar/images/progress_background
+      // 2px outline around a flat interior: 9-slice it so the outline stays crisp as the bar widens
+      image-border: 2
+      // per-channel multiplier, not a display colour: the source is teal (45,69,69), so green and
+      // blue are pulled down harder than red to land on the action bar's neutral dark
+      image-color: #88606b
+
+      UIWidget
+        id: experienceProgress
+        anchors.fill: parent
+        margin-top: 2
+        margin-left: 2
+        margin-bottom: 2
+        margin-right: 2
+        image-source: /modules/game_playeractionbar/images/xpbar
+        // the art is a 1px outline around a flat interior: 9-slicing keeps that outline crisp
+        // instead of squashing it as the fill shrinks
+        image-border: 1
+        phantom: true
+
+  FixedActionButton
+    id: ACTION_BAR_DEX
+    anchors.top: statsRow.bottom
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    margin-left: 5
+    !tooltip: tr("Use PokéDex")
+
+  FixedActionButton
+    id: ACTION_BAR_ORDER
+    anchors.top: statsRow.bottom
+    anchors.bottom: parent.bottom
+    anchors.left: prev.right
+    margin-left: 5
+    !tooltip: tr("Order your Pokémon")
+
+  FixedActionButton
+    id: ACTION_BAR_AUTOCOMBO
+    anchors.top: statsRow.bottom
+    anchors.bottom: parent.bottom
+    anchors.left: prev.right
+    margin-left: 5
+    !tooltip: tr("Send Smart Combo")
+
+  UIWidget
+    id: slotsSeparator
+    width: 22
+    anchors.top: statsRow.bottom
+    anchors.bottom: parent.bottom
+    anchors.left: prev.right
+    margin-left: 2
+
+    NewButton
+      id: pageBadge
+      size: 22 16
+      anchors.centerIn: parent
+      font: poppins semiboldoutline 11
+      color: #a6d8fb
+      text-align: center
+      text: 1
+      !tooltip: tr('Action bar profiles')
+      focusable: false
+      $on:
+        color: #f1cb79
+
+    ActionBarProfileArrow
+      id: profileUp
+      anchors.top: parent.top
+      anchors.bottom: pageBadge.top
+      margin-bottom: 1
+      icon-source: @fa solid 9 f077
+      !tooltip: tr('Next action bar profile')
+
+    ActionBarProfileArrow
+      id: profileDown
+      anchors.top: pageBadge.bottom
+      anchors.bottom: parent.bottom
+      margin-top: 1
+      icon-source: @fa solid 9 f078
+      !tooltip: tr('Previous action bar profile')
+
+  Panel
+    id: slotsPanel
+    height: 40
+    anchors.bottom: parent.bottom
+    anchors.left: prev.right
+    anchors.right: panel.right
+    layout: horizontalBox
+    margin-left: 2
+
+  NewButton
+    id: hideButtonBackground
+    size: 16 16
+    focusable: false
+    anchors.right: parent.right
+    anchors.top: parent.top
+    margin-top: 2
+    image-border: 10
+    image-source: /images/general_ui/close_base
+  
+    UIWidget
+      id: hideButton
+      phantom: true
+      size: 10 10
+      anchors.centerIn: parent
+      image-source: /images/newui/containers/up_button

@@ -1,0 +1,217 @@
+ScrollBarSlider < UIButton
+  id: sliderButton
+  anchors.centerIn: parent
+  size: 8 17
+  image-source: /images/ui/scrollbar/pka_slider
+  image-border: 4
+  image-color: #ffffffff
+  cursor: pointer
+  $hover:
+    image-source: /images/ui/scrollbar/pka_slider_hover
+  $pressed:
+    image-source: /images/ui/scrollbar/pka_slider_pressed
+  $disabled:
+    image-color: #ffffff66
+
+ScrollBarValueLabel < Label
+  id: valueLabel
+  anchors.fill: parent
+  color: white
+  text-align: center
+
+ScrollBarArrowUp < UIButton
+  image-source: /images/ui/scrollbar/pka_arrow_up
+  image-color: #ffffffff
+  cursor: pointer
+  $hover:
+    image-source: /images/ui/scrollbar/pka_arrow_up_hover
+  $pressed:
+    image-source: /images/ui/scrollbar/pka_arrow_up_pressed
+  $disabled:
+    image-color: #ffffff66
+
+ScrollBarArrowDown < UIButton
+  image-source: /images/ui/scrollbar/pka_arrow_down
+  image-color: #ffffffff
+  cursor: pointer
+  $hover:
+    image-source: /images/ui/scrollbar/pka_arrow_down_hover
+  $pressed:
+    image-source: /images/ui/scrollbar/pka_arrow_down_pressed
+  $disabled:
+    image-color: #ffffff66
+
+ScrollBarArrowLeft < UIButton
+  image-source: /images/ui/scrollbar/pka_arrow_left
+  image-color: #ffffffff
+  cursor: pointer
+  $hover:
+    image-source: /images/ui/scrollbar/pka_arrow_left_hover
+  $pressed:
+    image-source: /images/ui/scrollbar/pka_arrow_left_pressed
+  $disabled:
+    image-color: #ffffff66
+
+ScrollBarArrowRight < UIButton
+  image-source: /images/ui/scrollbar/pka_arrow_right
+  image-color: #ffffffff
+  cursor: pointer
+  $hover:
+    image-source: /images/ui/scrollbar/pka_arrow_right_hover
+  $pressed:
+    image-source: /images/ui/scrollbar/pka_arrow_right_pressed
+  $disabled:
+    image-color: #ffffff66
+
+VerticalScrollBar < UIScrollBar
+  orientation: vertical
+  width: 8
+  height: 39
+  image-source: /images/ui/scrollbar/pka_track
+  image-color: #000000ff
+  image-border: 3
+  pixels-scroll: true
+
+  ScrollBarArrowUp
+    id: decrementButton
+    visible: false
+    anchors.top: parent.top
+    anchors.left: parent.left
+    size: 1 1
+
+  ScrollBarArrowDown
+    id: incrementButton
+    visible: false
+    anchors.bottom: parent.bottom
+    anchors.right: parent.right
+    size: 1 1
+
+  ScrollBarSlider
+  ScrollBarValueLabel
+
+HorizontalScrollBar < UIScrollBar
+  orientation: horizontal
+  height: 13
+  width: 39
+  image-source: /images/ui/scrollbar/pka_track
+  image-color: #000000ff
+  image-border: 3
+
+  $disabled:
+    color: #bbbbbb88
+
+  ScrollBarArrowLeft
+    id: decrementButton
+    visible: false
+    anchors.top: parent.top
+    anchors.left: parent.left
+    size: 1 1
+
+  ScrollBarArrowRight
+    id: incrementButton
+    visible: false
+    anchors.bottom: parent.bottom
+    anchors.right: parent.right
+    size: 1 1
+
+  ScrollBarSlider
+  ScrollBarValueLabel
+
+
+NewScrollBar < UIScrollBar
+  orientation: vertical
+  width: 8
+  height: 39
+  image-source: /images/ui/scrollbar/pka_track
+  image-color: #000000ff
+  image-border: 3
+  pixels-scroll: true
+
+  ScrollBarArrowUp
+    id: decrementButton
+    visible: false
+    anchors.top: parent.top
+    anchors.left: parent.left
+    size: 1 1
+
+  ScrollBarArrowDown
+    id: incrementButton
+    visible: false
+    anchors.bottom: parent.bottom
+    anchors.right: parent.right
+    size: 1 1
+
+  ScrollBarSlider
+  ScrollBarValueLabel
+
+AllianceVerticalScrollBarSlider < UIButton
+  id: sliderButton
+  anchors.centerIn: parent
+  size: 8 53
+  image-source: /images/ui/scrollbar/pka_slider
+  image-border: 4
+  image-color: #ffffffff
+  cursor: pointer
+  $hover:
+    image-source: /images/ui/scrollbar/pka_slider_hover
+  $pressed:
+    image-source: /images/ui/scrollbar/pka_slider_pressed
+  $disabled:
+    image-color: #ffffff66
+
+AllianceScrollBarSlider < UIButton
+  id: sliderButton
+  anchors.centerIn: parent
+  size: 50 8
+  image-source: /images/ui/scrollbar/pka_slider
+  image-border: 4
+  image-color: #ffffffff
+  cursor: pointer
+  $hover:
+    image-source: /images/ui/scrollbar/pka_slider_hover
+  $pressed:
+    image-source: /images/ui/scrollbar/pka_slider_pressed
+  $disabled:
+    image-color: #ffffff66
+
+AllianceScrollBarValueLabel < Label
+  id: valueLabel
+  anchors.fill: parent
+  color: white
+  text-align: center
+
+AllianceHorizontalScrollBar < UIScrollBar
+  orientation: horizontal
+  size: 382 12
+
+  ScrollBarArrowLeft
+    id: decrementButton
+    size: 12 12
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.left: parent.left
+    margin-right: 6
+
+  ScrollBarArrowRight
+    id: incrementButton
+    size: 12 12
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.right: parent.right
+    margin-left: 6
+
+  UIWidget
+    id: backgroundImage
+    height: 6
+    image-source: /images/ui/scrollbar/pka_track
+    image-color: #000000ff
+    anchors.left: decrementButton.right
+    anchors.right: incrementButton.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 6
+    margin-right: 6
+    image-border: 3
+
+    $disabled:
+      color: #bbbbbb88
+
+  AllianceScrollBarSlider
+  AllianceScrollBarValueLabel

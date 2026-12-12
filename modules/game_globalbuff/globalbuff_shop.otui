@@ -1,0 +1,144 @@
+ShopItemWidget < ShopCell
+ShadowedWindow
+  id: globalBuffShopWindow
+  anchors.centerIn: parent
+  size: 780 602
+  draggable: false
+  focusable: true
+  UIWidget
+    id: windowSurface
+    anchors.fill: parent
+    margin-top: 16
+    margin-left: 20
+    margin-right: 20
+    margin-bottom: 24
+    image-source: /images/pka/theme/window/newui/window_fill
+    image-border: 15
+    phantom: true
+    focusable: false
+
+  AllianceTitleBar
+    id: titleBarBackground
+    height: 36
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    anchors.right: windowSurface.right
+
+  UIWidget
+    id: base_name
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    size: 320 36
+
+    UIWidget
+      id: base_icon
+      size: 16 16
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: parent.left
+      margin-left: 12
+      icon-source: @fa solid 16 f005
+      icon-color: #ffffff
+      phantom: true
+
+    Label
+      id: base_text
+      anchors.left: base_icon.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 8
+      font: poppins semiboldflatoutline 18
+      color: #ffffff
+      text-auto-resize: true
+      !text: tr("Community Shop")
+
+  NewRedCloseButton
+    id: closeButton
+    anchors.verticalCenter: base_name.verticalCenter
+    anchors.right: windowSurface.right
+    size: 20 20
+    margin-right: 10
+    !tooltip: tr("Close")
+  ProfilePanel
+    id: shopBackground
+    anchors.top: base_name.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    anchors.bottom: windowSurface.bottom
+    margin-top: 10
+    margin-left: 12
+    margin-right: 12
+    margin-bottom: 54
+    phantom: true
+
+  ScrollablePanel
+    id: shopItemsPanel
+    anchors.top: shopBackground.top
+    anchors.left: shopBackground.left
+    anchors.right: shopScrollBar.left
+    anchors.bottom: shopBackground.bottom
+    margin-top: 6
+    margin-left: 6
+    margin-right: 6
+    margin-bottom: 6
+    vertical-scrollbar: shopScrollBar
+    auto-focus: none
+    layout:
+      type: grid
+      num-columns: 4
+      cell-size: 172 160
+      cell-spacing: 0
+
+  AllianceVerticalScrollBar
+    id: shopScrollBar
+    width: 10
+    anchors.top: shopBackground.top
+    anchors.bottom: shopBackground.bottom
+    anchors.right: shopBackground.right
+    margin-top: 6
+    margin-bottom: 6
+    margin-right: 6
+    step: 40
+    pixels-scroll: true
+
+  ProfileSearchEdit
+    id: shopSearchField
+    size: 240 32
+    anchors.left: windowSurface.left
+    anchors.bottom: windowSurface.bottom
+    margin-left: 16
+    margin-bottom: 14
+    text-offset: 30 2
+    placeholder-offset: 30 -2
+    text-align: left
+    font: poppins semibold 12
+    focusable: true
+    !placeholder: tr("Search")
+  UIWidget
+    id: lupa
+    size: 16 16
+    anchors.left: shopSearchField.left
+    anchors.verticalCenter: shopSearchField.verticalCenter
+    margin-left: 4
+    icon-source: @fa solid 14 f002
+    icon-size: 14 14
+    icon-color: #8fb7d6
+    phantom: true
+
+  Label
+    id: shopPointsLabel
+    anchors.verticalCenter: shopSearchField.verticalCenter
+    anchors.right: windowSurface.right
+    margin-right: 22
+    font: poppins semibold 14
+    color: #ffffff
+    text-auto-resize: true
+    !text: tr("Community Points: 0")
+
+  UIWidget
+    id: pointsIcon
+    size: 16 16
+    anchors.verticalCenter: shopSearchField.verticalCenter
+    anchors.right: shopPointsLabel.left
+    margin-right: 8
+    icon-source: @fa solid 16 f005
+    icon-color: #b8c9de
+    phantom: true

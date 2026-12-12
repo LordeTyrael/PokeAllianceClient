@@ -1,0 +1,42 @@
+SmallScrollBar < UIScrollBar
+  orientation: vertical
+  margin-bottom: 1
+  step: 20
+  width: 8
+  image-source: /images/ui/scrollbar/pka_track
+  image-color: #000000ff
+  image-border: 3
+  pixels-scroll: true
+
+  ScrollBarArrowUp
+    id: decrementButton
+    anchors.top: parent.top
+    anchors.left: parent.left
+    size: 8 8
+
+  ScrollBarArrowDown
+    id: incrementButton
+    anchors.bottom: parent.bottom
+    anchors.right: parent.right
+    size: 8 8
+
+  UIButton
+    id: sliderButton
+    anchors.centerIn: parent
+    size: 8 11
+    image-source: /images/ui/scrollbar/pka_slider
+    image-border: 4
+    image-color: #ffffffff
+    cursor: pointer
+    $hover:
+      image-source: /images/ui/scrollbar/pka_slider_hover
+    $pressed:
+      image-source: /images/ui/scrollbar/pka_slider_pressed
+    $disabled:
+      image-color: #ffffff66
+
+  Label
+    id: valueLabel
+    anchors.fill: parent
+    color: white
+    text-align: center

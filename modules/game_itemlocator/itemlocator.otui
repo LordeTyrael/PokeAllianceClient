@@ -1,0 +1,213 @@
+ItemLocatorPointer < UIWidget
+  size: 24 24
+  icon-source: @fa solid 22 f063
+  icon-color: #ffd700
+  phantom: true
+
+ItemLocatorRow < UIWidget
+  height: 46
+  focusable: false
+  cursor: pointer
+  background-color: alpha
+  border-width-bottom: 1
+  border-color-bottom: #263b57
+
+  $hover:
+    background-color: #ffffff0d
+
+  UIWidget
+    id: iconCell
+    size: 38 38
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 6
+    image-source: /images/pka/theme/indigo/cell
+    image-border: 10
+    phantom: true
+
+  UIItem
+    id: icon
+    size: 32 32
+    anchors.centerIn: iconCell
+    phantom: true
+    virtual: true
+
+  Label
+    id: count
+    height: 22
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 10
+    padding: 0 8 0 8
+    background-color: #12355a
+    text-horizontal-auto-resize: true
+    text-align: center
+    color: #7cc4ff
+    font: poppins semiboldoutline 12
+    text-offset: 0 1
+    phantom: true
+
+  Label
+    id: name
+    text-wrap: true
+    text-vertical-auto-resize: true
+    anchors.left: iconCell.right
+    anchors.right: count.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 12
+    margin-right: 10
+    color: #ffffff
+    font: poppins semibold 13
+    text-offset: 0 -3
+    phantom: true
+
+ShadowedWindow
+  id: itemLocatorWindow
+  size: 460 520
+  anchors.centerIn: parent
+  focusable: true
+  visible: false
+  UIWidget
+    id: windowSurface
+    anchors.fill: parent
+    margin-top: 16
+    margin-left: 20
+    margin-right: 20
+    margin-bottom: 24
+    image-source: /images/pka/theme/window/newui/window_fill
+    image-border: 15
+    phantom: true
+    focusable: false
+
+  AllianceTitleBar
+    id: titleBarBackground
+    height: 36
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    anchors.right: windowSurface.right
+
+  UIWidget
+    id: base_name
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    size: 260 36
+
+    UIWidget
+      id: titleIcon
+      size: 16 16
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: parent.left
+      margin-left: 12
+      icon-source: @fa solid 16 f002
+      icon-color: #ffffff
+      phantom: true
+
+    Label
+      id: base_text
+      anchors.left: titleIcon.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 8
+      font: poppins semiboldflatoutline 18
+      color: #ffffff
+      text-auto-resize: true
+      !text: tr("Item Locator")
+
+  NewRedCloseButton
+    id: closeButton
+    anchors.verticalCenter: base_name.verticalCenter
+    anchors.right: windowSurface.right
+    size: 20 20
+    margin-right: 10
+  ProfileSearchEdit
+    id: searchEdit
+    height: 34
+    anchors.top: base_name.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    margin-top: 12
+    margin-left: 16
+    margin-right: 16
+    text-offset: 30 2
+    placeholder-offset: 30 -2
+    text-align: left
+    font: poppins semibold 13
+    focusable: true
+    !placeholder: tr("Search for an item")
+
+  UIWidget
+    id: lupa
+    size: 16 16
+    anchors.left: searchEdit.left
+    anchors.verticalCenter: searchEdit.verticalCenter
+    margin-left: 6
+    icon-source: @fa solid 14 f002
+    icon-color: #b8c9de
+    phantom: true
+
+  Label
+    id: hintLabel
+    anchors.top: searchEdit.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    margin-top: 8
+    margin-left: 18
+    margin-right: 18
+    font: poppins semiboldoutline 11
+    color: #8fa3bd
+    text-wrap: true
+    text-vertical-auto-resize: true
+    !text: tr("Includes the Trainer Backpack and Pokemon bags.")
+
+  ProfilePanel
+    id: listBackground
+    anchors.top: hintLabel.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    anchors.bottom: windowSurface.bottom
+    margin-top: 10
+    margin-left: 16
+    margin-right: 16
+    margin-bottom: 16
+    phantom: true
+
+  ScrollablePanel
+    id: itemList
+    anchors.top: listBackground.top
+    anchors.left: listBackground.left
+    anchors.right: itemListScrollBar.left
+    anchors.bottom: listBackground.bottom
+    margin: 6 4 6 6
+    vertical-scrollbar: itemListScrollBar
+    layout:
+      type: verticalBox
+
+  AllianceVerticalScrollBar
+    id: itemListScrollBar
+    width: 10
+    anchors.top: listBackground.top
+    anchors.bottom: listBackground.bottom
+    anchors.right: listBackground.right
+    margin-top: 10
+    margin-bottom: 10
+    margin-right: 6
+    step: 46
+    pixels-scroll: true
+
+  Label
+    id: emptyState
+    anchors.centerIn: listBackground
+    width: 300
+    font: poppins semibold 13
+    color: #8fa3bd
+    text-align: center
+    text-wrap: true
+    text-auto-resize: true
+
+  UIWidget
+    id: loadingIcon
+    size: 44 44
+    anchors.centerIn: itemList
+    icon-source: @fa solid 40 f1ce
+    icon-color: #b8c9de
+    phantom: true
+    visible: false

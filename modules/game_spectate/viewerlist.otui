@@ -1,0 +1,107 @@
+// Linha da lista de viewers. Os botoes precisam receber o clique, entao nada aqui e phantom
+// alem dos rotulos, que o UILabel ja marca por padrao.
+ViewerRow < UIWidget
+  height: 28
+  focusable: false
+  background-color: #ffffff08
+
+  Label
+    id: name
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 8
+    font: poppins semibold 12
+    color: #e8eaed
+    text-auto-resize: true
+
+  Label
+    id: level
+    anchors.left: name.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 6
+    font: poppins semiboldoutline 10
+    color: #8a9099
+    text-auto-resize: true
+
+  NewButton
+    id: banButton
+    size: 64 20
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 8
+    image-source: /images/newui/btnred_small
+    font: poppins semiboldoutline 10
+    !text: tr("Ban")
+    !tooltip: tr("Ban from the channel for good")
+
+  NewButton
+    id: kickButton
+    size: 64 20
+    anchors.right: banButton.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 6
+    image-source: /images/newui/btnblue_small
+    font: poppins semiboldoutline 10
+    !text: tr("Kick")
+    !tooltip: tr("Remove from the channel now")
+
+FramedWindow
+  id: viewerList
+  size: 320 300
+  anchors.centerIn: parent
+  image-source: /images/ui/newpanel2
+  opacity: 0.9
+  focusable: true
+
+  Label
+    id: title
+    !text: tr("Viewers")
+    font: poppins boldplain 16
+    text-align: center
+    anchors.horizontalCenter: parent.horizontalCenter
+    anchors.top: parent.top
+    margin-top: 14
+    text-auto-resize: true
+
+  ScrollablePanel
+    id: viewers
+    anchors.top: title.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: closeButton.top
+    margin-top: 12
+    margin-left: 14
+    margin-right: 20
+    margin-bottom: 12
+    vertical-scrollbar: viewersScroll
+    focusable: false
+    auto-focus: none
+
+    Panel
+      id: content
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.top: parent.top
+      focusable: false
+      layout:
+        type: verticalBox
+        spacing: 4
+        fit-children: true
+
+  AllianceVerticalScrollBar
+    id: viewersScroll
+    anchors.top: viewers.top
+    anchors.bottom: viewers.bottom
+    anchors.right: parent.right
+    margin-right: 6
+    step: 32
+    pixels-scroll: true
+
+  NewButton
+    id: closeButton
+    size: 150 32
+    anchors.horizontalCenter: parent.horizontalCenter
+    anchors.bottom: parent.bottom
+    margin-bottom: 14
+    image-source: /images/newui/btnblue_small
+    !text: tr("Close")

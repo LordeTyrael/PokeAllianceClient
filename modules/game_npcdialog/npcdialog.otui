@@ -1,0 +1,220 @@
+OptionWidget < UIWidget
+  height: 34
+  focusable: false
+
+  NewButton
+    id: optionButton
+    anchors.fill: parent
+    image-source: /images/pka/theme/indigo/cell
+    image-border: 8
+    image-border-repeated: false
+    $hover:
+      image-source: /images/pka/theme/indigo/card_hover
+
+  UIWidget
+    id: chevron
+    size: 12 12
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 12
+    icon-source: @fa solid 10 f054
+    icon-color: #8fa3bd
+    phantom: true
+
+  Label
+    id: optionText
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.left: parent.left
+    anchors.right: chevron.left
+    margin-top: 8
+    margin-bottom: 8
+    margin-left: 14
+    margin-right: 10
+    font: poppins semibold 12
+    color: #e8eef5
+    text-align: left
+    text-wrap: true
+    text-auto-resize: true
+    phantom: true
+
+DialogCreature < UIWidget
+  size: 64 64
+  font: poppins semiboldflatoutline 12
+  image-source: /images/pka/theme/indigo/cell
+  image-border: 8
+
+  UICreature
+    id: creature
+    size: 64 64
+    phantom: true
+
+  Label
+    id: count
+    text-auto-resize: true
+    anchors.right: creature.right
+    anchors.bottom: creature.bottom
+    margin-right: 5
+    margin-bottom: 4
+    font: poppins semiboldoutline 12
+    phantom: true
+
+UIWindow
+  id: npcDialogWindow
+  size: 520 220
+  anchors.centerIn: parent
+  draggable: true
+  focusable: true
+
+  AllianceTitleBar
+    id: titleBarBackground
+    height: 52
+    anchors.left: parent.left
+    anchors.top: parent.top
+    anchors.right: parent.right
+    visible: false
+
+  UIWidget
+    id: titleBackground
+    height: 33
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+
+    UIWidget
+      id: avatarPlate
+      size: 64 64
+      anchors.top: parent.top
+      anchors.left: parent.left
+      image-source: /modules/game_npcdialog/images/npc_avatar
+      image-smooth: true
+      phantom: true
+
+    UICreature
+      id: npcOutfit
+      size: 64 64
+      anchors.centerIn: avatarPlate
+      margin-bottom: 8
+      old-scaling: true
+      phantom: true
+
+    UIWidget
+      id: npcPortrait
+      size: 56 56
+      anchors.centerIn: avatarPlate
+      image-smooth: true
+      visible: false
+      phantom: true
+
+    UIWidget
+      id: bubble
+      anchors.top: parent.top
+      anchors.bottom: parent.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-left: 78
+      margin-bottom: -18
+      image-source: /images/pka/theme/indigo/card
+      image-border: 18
+      phantom: true
+
+    UIWidget
+      id: tail
+      size: 10 18
+      anchors.right: bubble.left
+      anchors.top: bubble.top
+      margin-right: -1
+      margin-top: 23
+      image-source: /modules/game_npcdialog/images/bubble_tail
+      image-smooth: true
+      phantom: true
+
+    Label
+      id: npcName
+      anchors.top: bubble.top
+      anchors.left: bubble.left
+      anchors.right: close.left
+      margin-right: 10
+      margin-top: 12
+      margin-left: 16
+      color: #39b2ed
+      font: poppins semibold 13
+      text-auto-resize: true
+      phantom: true
+
+    NewRedCloseButton
+      id: close
+      size: 14 14
+      anchors.top: bubble.top
+      anchors.right: bubble.right
+      margin-top: 12
+      margin-right: 12
+
+  UIWidget
+    id: messageBackground
+    anchors.top: titleBackground.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-left: 78
+    focusable: false
+    layout:
+      type: verticalBox
+      fit-children: true
+
+    Label
+      id: npcMessage
+      margin-left: 16
+      margin-right: 16
+      background-color: #182e4a
+      font: poppins semibold 13
+      color: #ffffff
+      text-align: left
+      text-wrap: true
+      text-auto-resize: true
+
+      UIWidget
+        id: bubbleLeft
+        width: 16
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
+        anchors.right: parent.left
+        background-color: #182e4a
+        phantom: true
+
+      UIWidget
+        id: bubbleRight
+        width: 16
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
+        anchors.left: parent.right
+        background-color: #182e4a
+        phantom: true
+
+    UIWidget
+      id: bubbleBottom
+      height: 16
+      image-source: /modules/game_npcdialog/images/bubble_bottom
+      image-border-left: 18
+      image-border-right: 18
+      phantom: true
+
+    UIWidget
+      id: tasksPanel
+      margin-top: 10
+      focusable: false
+      visible: false
+      layout:
+        type: grid
+        num-columns: 6
+        cell-size: 64 64
+        cell-spacing: 8
+        fit-children: true
+
+    UIWidget
+      id: optionsPanel
+      margin-top: 10
+      focusable: false
+      visible: false
+      layout:
+        type: verticalBox
+        spacing: 6
+        fit-children: true

@@ -1,0 +1,1476 @@
+GuildIconButton < UIButton
+  size: 24 24
+  icon-size: 16 16
+  focusable: false
+  icon-color: #b8c9de
+  cursor: pointer
+  change-cursor-image: true
+  $hover !disabled:
+    icon-color: #ffffff
+  $pressed !disabled:
+    icon-color: #249ddf
+  $disabled:
+    icon-color: #4a5f7a
+    change-cursor-image: false
+
+GuildShopItem < UIWidget
+  size: 192 84
+  image-source: /images/pka/theme/indigo/card
+  image-border: 12
+  cursor: pointer
+  $hover !focus:
+    image-source: /images/pka/theme/indigo/card_hover
+  $focus:
+    image-source: /images/pka/theme/indigo/card_focused
+  UIItem
+    id: item
+    size: 40 40
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 12
+    phantom: true
+  Label
+    id: itemName
+    anchors.left: item.right
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin-left: 12
+    margin-top: 12
+    margin-right: 12
+    font: poppins semiboldflat 12
+    color: #ffffff
+    text-align: topLeft
+    text-wrap: true
+    text-auto-resize: true
+    phantom: true
+  UIWidget
+    id: priceInfo
+    height: 22
+    anchors.left: item.right
+    anchors.bottom: parent.bottom
+    anchors.right: parent.right
+    margin-left: 12
+    margin-bottom: 12
+    margin-right: 12
+    phantom: true
+    UIItem
+      size: 20 20
+      item-id: 39993
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: parent.left
+      phantom: true
+    Label
+      id: itemPrice
+      font: poppins semiboldflat 12
+      color: #abffbb
+      text-auto-resize: true
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: prev.right
+      margin-left: 6
+      phantom: true
+
+GuildTabButton < ProfileTab
+  width: 96
+
+BuffUpgradeButton < UIButton
+  size: 24 24
+  image-source: /images/pka/theme/indigo/primary
+  image-border: 8
+  image-border-repeated: false
+  icon-source: @fa solid 12 f062
+  icon-align: center
+  icon-color: #ffffff
+  cursor: pointer
+  opacity: 1
+  focusable: false
+  !tooltip: tr('Upgrade Buff')
+  $hover !disabled:
+    image-source: /images/pka/theme/indigo/primary_hover
+  $disabled:
+    opacity: 0.3
+    cursor: default
+
+BuffWidget < UIWidget
+  size: 294 104
+  image-source: /images/pka/theme/indigo/card
+  image-border: 12
+  focusable: false
+  draggable: false
+  UIWidget
+    id: background
+    size: 48 48
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 12
+    margin-top: 14
+    phantom: true
+    focusable: false
+  Label
+    id: buffLevel
+    size: 26 16
+    anchors.right: background.right
+    anchors.bottom: background.bottom
+    margin-right: -6
+    margin-bottom: -4
+    font: poppins boldbordered 11
+    color: #abffbb
+    text-align: center
+    phantom: true
+  Label
+    id: buffName
+    height: 18
+    text-auto-resize: false
+    anchors.left: background.right
+    anchors.right: parent.right
+    anchors.top: parent.top
+    margin-left: 12
+    margin-right: 12
+    margin-top: 12
+    text-align: left
+    font: poppins semiboldflat 12
+    color: #ffffff
+    phantom: true
+  ProfileProgressBar
+    id: progressPercent
+    height: 8
+    visible: false
+    anchors.left: background.right
+    anchors.right: parent.right
+    anchors.top: buffName.bottom
+    margin-left: 12
+    margin-right: 12
+    margin-top: 22
+  PoppinsSemibold11
+    id: progressLabel
+    height: 18
+    text-auto-resize: false
+    text-align: center
+    color: #d6e4f0
+    visible: false
+    anchors.left: progressPercent.left
+    anchors.right: progressPercent.right
+    anchors.bottom: progressPercent.top
+    margin-bottom: 2
+  UIWidget
+    id: buffLocked
+    anchors.left: progressPercent.left
+    anchors.right: progressPercent.right
+    anchors.top: progressLabel.top
+    anchors.bottom: progressPercent.bottom
+    icon-source: @fa solid 16 f023
+    icon-align: center
+    icon-color: #b8c9de
+    visible: true
+    phantom: true
+    focusable: false
+  BuffUpgradeButton
+    id: buffImprovement
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin-right: 12
+    margin-bottom: 8
+  PoppinsSemibold12
+    id: buffAmountLabel
+    size: 54 18
+    text-auto-resize: false
+    anchors.right: buffImprovement.left
+    anchors.verticalCenter: buffImprovement.verticalCenter
+    margin-right: 8
+    color: #ffffff
+    text-align: right
+    phantom: true
+    focusable: false
+    visible: false
+    text: 1
+  AllianceHorizontalScrollBar
+    id: buffAmount
+    height: 12
+    anchors.left: background.right
+    anchors.right: buffAmountLabel.left
+    anchors.verticalCenter: buffImprovement.verticalCenter
+    margin-left: 12
+    margin-right: 8
+    minimum: 1
+    maximum: 1
+    value: 1
+    step: 1
+    focusable: false
+    visible: false
+    !tooltip: tr('Points to use')
+
+RankMembers < UIWidget
+  id: rankRow
+  margin-top: 16
+  focusable: false
+  $first:
+    margin-top: 0
+  UIWidget
+    id: rankTitle
+    focusable: false
+    font: poppins semibold 13
+    color: #b8c9de
+    anchors.top: parent.top
+    anchors.left: parent.left
+    text-auto-resize: true
+  ProfileDivider
+    id: rankDivider
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 23
+  UIWidget
+    id: members
+    focusable: false
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin-top: 28
+    layout:
+      type: grid
+      cell-size: 294 60
+      num-columns: 2
+      cell-spacing: 8
+
+RankMember < UIWidget
+  width: 294
+  height: 60
+  focusable: false
+  draggable: false
+  image-source: /images/pka/theme/indigo/card
+  image-border: 12
+  cursor: pointer
+  $hover:
+    image-source: /images/pka/theme/indigo/card_hover
+  UIWidget
+    id: emblem
+    size: 32 32
+    focusable: false
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.left: parent.left
+    margin-left: 10
+  UIWidget
+    focusable: false
+    id: infoHolder
+    anchors.top: parent.top
+    anchors.left: emblem.right
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin-left: 8
+    margin-top: 12
+    margin-bottom: 12
+    margin-right: 8
+    UIWidget
+      id: name
+      focusable: false
+      height: 20
+      font: poppins semiboldflat 12
+      color: #ffffff
+      text-align: left
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.top: parent.top
+      margin-right: 20
+    UIWidget
+      id: level
+      focusable: false
+      font: poppins semiboldoutline 10
+      color: #8fa3bd
+      text-align: left
+      text-auto-resize: true
+      anchors.left: parent.left
+      anchors.bottom: parent.bottom
+    UIWidget
+      id: lastLogin
+      focusable: false
+      size: 14 14
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+      UIWidget
+        id: loginIcon
+        focusable: false
+        size: 10 10
+        anchors.centerIn: parent
+        icon-source: /modules/game_guild/images/status_dot
+        icon-size: 10 10
+        icon-color: #5c6f89
+        phantom: true
+      UIWidget
+        id: lastLoginTime
+        focusable: false
+        size: 0 0
+        visible: false
+        anchors.top: parent.top
+        anchors.right: parent.right
+        phantom: true
+
+CommonCell < Label
+  height: 30
+  font: poppins semiboldoutline 11
+  color: #d0d4d8
+  anchors.top: parent.top
+  anchors.left: parent.left
+  border-width-bottom: 1
+  border-color: #232a35
+  text-offset: 8 0
+  phantom: true
+
+MemberRow < UIWidget
+  height: 30
+  focusable: true
+  border-width-bottom: 1
+  border-color: #2F3239
+  CommonCell
+    id: name
+    width: 160
+    text-align: left
+    color: #e8eaed
+    anchors.left: parent.left
+  CommonCell
+    id: rank
+    width: 100
+    color: #b6bcc4
+    anchors.left: prev.right
+  CommonCell
+    id: level
+    width: 56
+    color: #b6bcc4
+    anchors.left: prev.right
+  CommonCell
+    id: status
+    width: 80
+    color: #b6bcc4
+    anchors.left: prev.right
+    phantom: false
+  CommonCell
+    id: dailies
+    width: 76
+    color: #b6bcc4
+    anchors.left: prev.right
+  CommonCell
+    id: contribution
+    text-align: right
+    text-offset: 0 0
+    margin-right: 8
+    color: #b6bcc4
+    anchors.left: prev.right
+    anchors.right: parent.right
+
+MemberSortArrow < UIWidget
+  size: 10 10
+  phantom: true
+  icon-color: #35c1ee
+
+MembersToolButton < UIWidget
+  size: 28 28
+  cursor: pointer
+  image-source: /images/modules/guild/button_background
+  image-border: 10
+  icon-color: #b8c9de
+  $hover:
+    icon-color: #ffffff
+  $on:
+    image-source: /images/newui/blueSoft
+    image-border: 8
+    icon-color: #ffffff
+
+GuildListCell < Label
+  height: 34
+  font: poppins semiboldoutline 11
+  color: #d0d4d8
+  anchors.top: parent.top
+  anchors.left: parent.left
+  border-width-bottom: 1
+  border-color: #314865
+  text-offset: 8 0
+  phantom: true
+
+AuditRow < UIWidget
+  height: 34
+  GuildListCell
+    id: time
+    width: 160
+    text-align: left
+    anchors.left: parent.left
+    color: #8fa3bd
+  GuildListCell
+    id: action
+    text-align: left
+    anchors.left: prev.right
+    anchors.right: parent.right
+    text-offset: 8 0
+    text-wrap: true
+
+AuditHeaderRow < UIWidget
+  height: 32
+  GuildListCell
+    id: time
+    width: 160
+    text-align: left
+    anchors.left: parent.left
+    color: #b8c9de
+    font: poppins semiboldoutline 11
+    border-color: #3d5578
+  GuildListCell
+    id: action
+    text-align: left
+    anchors.left: prev.right
+    anchors.right: parent.right
+    text-offset: 8 0
+    color: #b8c9de
+    font: poppins semiboldoutline 11
+    border-color: #3d5578
+
+AuditEmptyRow < UIWidget
+  height: 36
+  CommonCell
+    id: text
+    text-align: center
+    color: #8fb7d6
+    anchors.left: parent.left
+    anchors.right: parent.right
+
+InviteRow < UIWidget
+  height: 130
+  CommonCell
+    id: position
+    width: 50
+    anchors.left: parent.left
+  CommonCell
+    id: emblem
+    width: 50
+    anchors.left: prev.right
+  CommonCell
+    id: name
+    width: 239
+    anchors.left: parent.left
+    text-align: left
+    text-offset: 300 0
+  CommonCell
+    id: leader
+    width: 80
+    anchors.left: prev.right
+  CommonCell
+    id: members
+    width: 80
+    anchors.left: prev.right
+  CommonCell
+    id: level
+    width: 80
+    anchors.left: prev.right
+  CommonCell
+    id: experience
+    width: 160
+    anchors.left: prev.right
+
+GuildInfo < UIWidget
+  height: 24
+  font: poppins semiboldoutline 11
+  color: #8fa3bd
+  text-align: left
+  text-offset: 24 0
+  border-width-bottom: 1
+  border-color: #314865
+
+GuildInfoIcon < UIWidget
+  size: 16 16
+  anchors.verticalCenter: parent.verticalCenter
+  anchors.left: parent.left
+  phantom: true
+
+GuildInfoValue < UIWidget
+  height: 18
+  font: poppins semiboldflat 12
+  color: #ffffff
+  text-align: right
+  anchors.verticalCenter: parent.verticalCenter
+  anchors.right: parent.right
+  anchors.left: parent.left
+  margin-left: 88
+  phantom: true
+
+ShadowedWindow
+  id: guild
+  size: 960 600
+  anchors.centerIn: parent
+  draggable: true
+  focusable: true
+  opacity: 1
+  image-source: /images/newui/window_shadow
+  image-border: 32
+  UIWidget
+    id: windowSurface
+    anchors.fill: parent
+    margin-top: 16
+    margin-left: 20
+    margin-right: 20
+    margin-bottom: 20
+    image-source: /images/pka/theme/window/newui/window_fill
+    image-border: 15
+    phantom: true
+    focusable: false
+  AllianceTitleBar
+    id: titleBarBackground
+    height: 36
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    anchors.right: windowSurface.right
+    image-source: /images/pka/title_bar
+  UIWidget
+    id: base_name
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    size: 272 36
+    UIWidget
+      id: base_icon
+      size: 18 18
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: parent.left
+      margin-left: 16
+      image-source: /images/ui/topbuttons/icons/guild
+      phantom: true
+    Label
+      id: base_text
+      anchors.left: base_icon.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 8
+      font: poppins semiboldflatoutline 18
+      color: #ffffff
+      text-auto-resize: true
+      !text: tr("Guild")
+  NewRedCloseButton
+    id: close
+    anchors.verticalCenter: base_name.verticalCenter
+    anchors.right: windowSurface.right
+    size: 20 20
+    margin-right: 16
+    !tooltip: tr("Close")
+  ProfilePanel
+    id: guildInfoWindow
+    visible: false
+    width: 256
+    anchors.top: base_name.bottom
+    anchors.left: windowSurface.left
+    anchors.bottom: windowSurface.bottom
+    margin-top: 12
+    margin-left: 16
+    margin-bottom: 10
+    UIWidget
+      id: infoWindow
+      anchors.fill: parent
+      margin: 6 10
+      UIWidget
+        id: toolbar
+        height: 24
+        anchors.top: parent.top
+        anchors.left: parent.left
+        anchors.right: parent.right
+        GuildIconButton
+          id: leaveButton
+          anchors.top: parent.top
+          anchors.left: parent.left
+          icon-source: @fa solid 16 f2f5
+          !tooltip: tr('Leave Guild')
+        GuildIconButton
+          id: disbandButton
+          anchors.top: parent.top
+          anchors.left: parent.left
+          icon-source: @fa solid 16 f1f8
+          !tooltip: tr('Disband Guild')
+        UIWidget
+          id: guildActions
+          height: 24
+          anchors.top: parent.top
+          anchors.right: parent.right
+          layout:
+            type: horizontalBox
+            spacing: 4
+            fit-children: true
+          GuildIconButton
+            id: browseButton
+            icon-source: @fa solid 16 f002
+            !tooltip: tr('Browse Guilds')
+          GuildIconButton
+            id: recruitmentButton
+            icon-source: @fa solid 16 f46d
+            !tooltip: tr('Recruitment')
+            visible: false
+          GuildIconButton
+            id: inviteButton
+            icon-source: @fa solid 16 f234
+            !tooltip: tr('Invite a Player')
+          GuildIconButton
+            id: inviteList
+            icon-source: @fa solid 16 f0e0
+            !tooltip: tr('Invite List')
+      UIWidget
+        id: guildImage
+        size: 44 44
+        anchors.horizontalCenter: parent.horizontalCenter
+        margin-right: 24
+        anchors.top: parent.top
+        image-source: /images/guild_banners/0.png
+        image-smooth: true
+        cursor: pointer
+        !tooltip: tr("Guild Emblem")
+      UIWidget
+        id: guildName
+        font: poppins semiboldflatoutline 15
+        color: #ffffff
+        text: ""
+        anchors.top: guildImage.bottom
+        anchors.horizontalCenter: guildImage.horizontalCenter
+        margin-top: 2
+        text-align: center
+        text-auto-resize: true
+      UIWidget
+        id: guildLevelRow
+        height: 28
+        anchors.bottom: guildItems.top
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin-bottom: 4
+        UIWidget
+          id: guildLevel
+          font: poppins semiboldflat 12
+          color: #ffffff
+          text: ""
+          text-auto-resize: true
+          anchors.left: parent.left
+          anchors.top: parent.top
+        UIWidget
+          id: guildExperience
+          font: poppins semiboldoutline 11
+          color: #8fa3bd
+          text-auto-resize: true
+          anchors.right: parent.right
+          anchors.verticalCenter: guildLevel.verticalCenter
+          text-align: right
+      ProfileProgressBar
+        id: progressBar
+        height: 6
+        phantom: false
+        anchors.bottom: guildLevelRow.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+      UIWidget
+        id: guildItems
+        height: 72
+        anchors.bottom: parent.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        layout: verticalBox
+        GuildInfo
+          id: guildLeader
+          !text: tr('Leader')
+          GuildInfoIcon
+            id: image
+            icon-source: @fa solid 13 f521
+            icon-color: #f5b342
+          GuildInfoValue
+            id: value
+            margin-left: 72
+        GuildInfo
+          id: guildMembers
+          !text: tr('Members')
+          GuildInfoIcon
+            id: image
+            icon-source: @fa solid 13 f0c0
+            icon-color: #8fb7d6
+          GuildInfoValue
+            id: value
+        GuildInfo
+          id: guildBalance
+          !text: tr('Balance')
+          GuildInfoIcon
+            id: image
+            icon-source: @fa solid 13 f51e
+            icon-color: #abffbb
+          GuildInfoValue
+            id: value
+            margin-right: 30
+          GuildIconButton
+            id: addButton
+            size: 22 22
+            icon-rect: 4 4 14 14
+            anchors.right: parent.right
+            anchors.verticalCenter: parent.verticalCenter
+            icon-source: @fa solid 14 f067
+            !tooltip: tr("Donate to Guild")
+      UIWidget
+        id: motdPanel
+        image-source: /images/pka/theme/indigo/cell
+        image-border: 8
+        image-border-repeated: false
+        anchors.top: guildName.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.bottom: guildLevelRow.top
+        margin-left: -4
+        margin-right: -4
+        margin-top: 6
+        margin-bottom: 6
+        phantom: true
+      UIWidget
+        id: motdHeader
+        height: 30
+        anchors.top: motdPanel.top
+        anchors.left: motdPanel.left
+        anchors.right: motdPanel.right
+        margin: 3 8 0 10
+        UIWidget
+          id: wallPin
+          size: 14 14
+          icon-source: @fa solid 12 f08d
+          icon-color: #48bcf0
+          anchors.left: parent.left
+          anchors.verticalCenter: parent.verticalCenter
+          phantom: true
+        Label
+          !text: tr('Guild Wall')
+          font: poppins semiboldflat 14
+          color: #ffffff
+          text-auto-resize: true
+          anchors.left: wallPin.right
+          margin-left: 6
+          anchors.verticalCenter: parent.verticalCenter
+        GuildIconButton
+          id: motdEdit
+          size: 22 22
+          anchors.right: parent.right
+          anchors.verticalCenter: parent.verticalCenter
+          icon-source: @fa solid 13 f304
+          !tooltip: tr('Edit description')
+        GuildIconButton
+          id: broadcastButton
+          size: 22 22
+          icon-source: @fa solid 13 f0a1
+          anchors.right: motdEdit.left
+          anchors.verticalCenter: parent.verticalCenter
+          margin-right: 8
+          visible: false
+          !tooltip: tr('Guild Broadcast')
+      UIScrollArea
+        id: motdScrollArea
+        anchors.top: motdHeader.bottom
+        anchors.left: motdPanel.left
+        anchors.right: motdScrollBar.left
+        anchors.bottom: motdPanel.bottom
+        margin-left: 10
+        margin-right: 3
+        margin-bottom: 8
+        focusable: false
+        auto-focus: none
+        vertical-scrollbar: motdScrollBar
+        UIWidget
+          id: motdText
+          anchors.top: parent.top
+          anchors.left: parent.left
+          anchors.right: parent.right
+          text-auto-resize: false
+          text-vertical-auto-resize: true
+          text-wrap: true
+          text-align: topLeft
+          font: poppins semiboldflat 12
+          color: #e2ebf5
+          phantom: true
+          focusable: false
+      AllianceVerticalScrollBar
+        id: motdScrollBar
+        anchors.top: motdHeader.bottom
+        anchors.right: motdPanel.right
+        anchors.bottom: motdPanel.bottom
+        margin-right: 3
+        margin-bottom: 8
+        step: 36
+        pixels-scroll: true
+      NewButton
+        id: guildRankingEmblem
+        image-source: /modules/game_guild/images/guild_shop
+        anchors.bottom: parent.bottom
+        anchors.right: parent.right
+        size: 32 32
+        visible: false
+  ProfileDivider
+    id: menusDivider
+    anchors.left: guildInfoWindow.right
+    anchors.right: windowSurface.right
+    anchors.bottom: menus.bottom
+    margin-left: 16
+    margin-right: 16
+  UIWidget
+    id: menus
+    visible: false
+    height: 38
+    anchors.top: base_name.bottom
+    anchors.left: guildInfoWindow.right
+    anchors.right: windowSurface.right
+    margin-top: 16
+    margin-left: 16
+    margin-right: 16
+    UIWidget
+      height: 38
+      anchors.fill: parent
+      layout:
+        type: horizontalBox
+        spacing: 8
+      GuildTabButton
+        id: tabMain
+        height: 38
+        !text: tr('General')
+      GuildTabButton
+        id: tabMembers
+        height: 38
+        !text: tr('Members')
+      GuildTabButton
+        id: tabBoss
+        height: 38
+        !text: tr('Boss')
+      GuildTabButton
+        id: tabBuffs
+        height: 38
+        !text: tr('Buffs')
+      GuildTabButton
+        id: tabShop
+        height: 38
+        !text: tr('Shop')
+      GuildTabButton
+        id: tabAudits
+        height: 38
+        !text: tr('Log')
+  UIWidget
+    id: mainContent
+    visible: false
+    anchors.top: menus.bottom
+    anchors.bottom: windowSurface.bottom
+    anchors.left: guildInfoWindow.right
+    anchors.right: windowSurface.right
+    margin-top: 16
+    margin-left: 16
+    margin-right: 16
+    margin-bottom: 16
+    Label
+      id: dailyTitle
+      !text: tr('Daily Missions')
+      text-auto-resize: true
+      anchors.left: parent.left
+      anchors.verticalCenter: refreshRow.verticalCenter
+      font: poppins semibold 15
+      color: #ffffff
+    ProfileDivider
+      id: separator
+      anchors.top: parent.top
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 36
+    UIWidget
+      id: dailyPanel
+      anchors.top: separator.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.bottom: parent.bottom
+      margin-top: 8
+      focusable: false
+    UIWidget
+      id: refreshRow
+      size: 156 28
+      visible: false
+      anchors.top: parent.top
+      anchors.right: parent.right
+      AllianceNeutralButton
+        id: refreshButton
+        anchors.fill: parent
+        text-offset: 12 0
+        !text: tr('Reset Missions')
+        font: poppins semiboldflat 12
+      UIWidget
+        id: refreshDaily
+        size: 14 14
+        anchors.verticalCenter: refreshButton.verticalCenter
+        anchors.left: refreshButton.left
+        margin-left: 12
+        icon-source: @fa solid 12 f021
+        icon-color: #ffffff
+        phantom: true
+  UIWidget
+    id: membersContent
+    visible: false
+    anchors.top: menus.bottom
+    anchors.bottom: windowSurface.bottom
+    anchors.left: guildInfoWindow.right
+    anchors.right: windowSurface.right
+    margin-top: 16
+    margin-left: 16
+    margin-right: 16
+    margin-bottom: 16
+    UIWidget
+      id: membersToolbar
+      height: 28
+      anchors.top: parent.top
+      anchors.left: parent.left
+      anchors.right: parent.right
+      MembersToolButton
+        id: exportButton
+        icon-source: @fa solid 16 f56e
+        !tooltip: tr('Export members')
+        anchors.verticalCenter: parent.verticalCenter
+        anchors.right: parent.right
+      MembersToolButton
+        id: tableViewButton
+        icon-source: @fa solid 16 f00b
+        !tooltip: tr('Table view')
+        anchors.verticalCenter: parent.verticalCenter
+        anchors.right: exportButton.left
+        margin-right: 8
+      MembersToolButton
+        id: gridViewButton
+        icon-source: @fa solid 16 f009
+        !tooltip: tr('Grid view')
+        anchors.verticalCenter: parent.verticalCenter
+        anchors.right: tableViewButton.left
+        margin-right: 8
+    UIScrollArea
+      id: membersScrollArea
+      focusable: false
+      auto-focus: none
+      anchors.top: membersToolbar.bottom
+      anchors.bottom: parent.bottom
+      anchors.left: parent.left
+      anchors.right: membersContentScrollBar.left
+      margin-top: 16
+      margin-right: 8
+      vertical-scrollbar: membersContentScrollBar
+    AllianceVerticalScrollBar
+      id: membersContentScrollBar
+      anchors.top: membersToolbar.bottom
+      anchors.bottom: parent.bottom
+      anchors.right: parent.right
+      margin-top: 16
+      step: 30
+  UIWidget
+    id: bossContent
+    visible: false
+    anchors.top: menus.bottom
+    anchors.bottom: windowSurface.bottom
+    anchors.left: guildInfoWindow.right
+    anchors.right: windowSurface.right
+    margin-top: 16
+    margin-left: 16
+    margin-right: 16
+    margin-bottom: 16
+    UIScrollArea
+      id: bossScrollArea
+      anchors.top: parent.top
+      anchors.bottom: parent.bottom
+      anchors.left: parent.left
+      anchors.right: bossContentScrollBar.left
+      margin-right: 8
+      vertical-scrollbar: bossContentScrollBar
+      layout:
+        type: verticalBox
+        spacing: 0
+    AllianceVerticalScrollBar
+      id: bossContentScrollBar
+      anchors.top: parent.top
+      anchors.bottom: parent.bottom
+      anchors.right: parent.right
+      step: 30
+  UIWidget
+    id: buffsContent
+    visible: false
+    anchors.top: menus.bottom
+    anchors.bottom: windowSurface.bottom
+    anchors.left: guildInfoWindow.right
+    anchors.right: windowSurface.right
+    margin-top: 16
+    margin-left: 16
+    margin-right: 16
+    margin-bottom: 16
+    UIScrollArea
+      id: buffsScrollArea
+      focusable: false
+      auto-focus: none
+      anchors.top: parent.top
+      anchors.bottom: parent.bottom
+      anchors.left: parent.left
+      anchors.right: buffsContentScrollBar.left
+      margin-right: 8
+      vertical-scrollbar: buffsContentScrollBar
+      layout:
+        type: grid
+        cell-size: 294 104
+        num-columns: 2
+        cell-spacing: 8
+    AllianceVerticalScrollBar
+      id: buffsContentScrollBar
+      anchors.top: parent.top
+      anchors.bottom: parent.bottom
+      anchors.right: parent.right
+      step: 30
+  UIWidget
+    id: auditsContent
+    visible: false
+    anchors.top: menus.bottom
+    anchors.bottom: windowSurface.bottom
+    anchors.left: guildInfoWindow.right
+    anchors.right: windowSurface.right
+    margin-top: 16
+    margin-left: 16
+    margin-right: 16
+    margin-bottom: 16
+    UIScrollArea
+      id: auditsScrollArea
+      anchors.top: parent.top
+      anchors.bottom: auditFooter.top
+      anchors.left: parent.left
+      anchors.right: auditsContentScrollBar.left
+      margin-right: 8
+      vertical-scrollbar: auditsContentScrollBar
+    AllianceVerticalScrollBar
+      id: auditsContentScrollBar
+      anchors.top: parent.top
+      anchors.bottom: auditFooter.top
+      anchors.right: parent.right
+      step: 30
+    ProfilePanel
+      id: auditFooter
+      height: 34
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.bottom: parent.bottom
+      margin-top: 6
+      Label
+        id: auditCount
+        anchors.left: parent.left
+        anchors.verticalCenter: parent.verticalCenter
+        margin-left: 10
+        text-auto-resize: true
+        font: poppins semibold 11
+        color: #b8c9de
+      AllianceNeutralButton
+        id: moreAudits
+        anchors.right: parent.right
+        anchors.verticalCenter: parent.verticalCenter
+        margin-right: 6
+        size: 146 26
+        visible: false
+  UIWidget
+    id: shopContent
+    visible: false
+    anchors.top: menus.bottom
+    anchors.bottom: windowSurface.bottom
+    anchors.left: guildInfoWindow.right
+    anchors.right: windowSurface.right
+    margin-top: 16
+    margin-left: 16
+    margin-right: 16
+    margin-bottom: 16
+    ScrollablePanel
+      id: shopPanel
+      anchors.top: parent.top
+      anchors.left: parent.left
+      anchors.right: shopPanelScrollBar.left
+      anchors.bottom: buyDivider.top
+      margin-bottom: 8
+      margin-right: 8
+      vertical-scrollbar: shopPanelScrollBar
+      auto-focus: none
+      layout:
+        type: grid
+        num-columns: 3
+        cell-size: 192 84
+        cell-spacing: 8
+        flow: true
+    AllianceVerticalScrollBar
+      id: shopPanelScrollBar
+      anchors.top: parent.top
+      anchors.bottom: buyDivider.top
+      anchors.right: parent.right
+      margin-bottom: 8
+      step: 30
+      pixels-scroll: true
+    ProfileDivider
+      id: buyDivider
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.bottom: buyPanel.top
+      margin-bottom: 8
+    UIWidget
+      id: buyPanel
+      height: 64
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.bottom: parent.bottom
+      NewOpaqueWindow
+        anchors.fill: parent
+        focusable: false
+      UIItem
+        id: item
+        size: 40 40
+        anchors.left: parent.left
+        anchors.verticalCenter: parent.verticalCenter
+        margin-left: 12
+      Label
+        id: itemName
+        anchors.top: item.top
+        anchors.left: item.right
+        margin-top: -2
+        margin-left: 12
+        font: poppins semiboldflat 13
+        color: #ffffff
+        text-auto-resize: true
+      UIItem
+        id: itemCost
+        size: 20 20
+        anchors.left: item.right
+        anchors.bottom: item.bottom
+        margin-left: 12
+      Label
+        id: costDescription
+        size: 112 18
+        text-auto-resize: false
+        font: poppins semiboldflat 12
+        color: #abffbb
+        text-align: left
+        anchors.verticalCenter: itemCost.verticalCenter
+        anchors.left: itemCost.right
+        margin-left: 6
+      AllianceHorizontalScrollBar
+        id: quantityScroll
+        anchors.left: costDescription.right
+        anchors.right: confirmButton.left
+        anchors.verticalCenter: itemCost.verticalCenter
+        margin-left: 16
+        margin-right: 158
+        minimum: 1
+        maximum: 100
+        step: 1
+      UIItem
+        id: coinItem
+        size: 24 24
+        anchors.verticalCenter: confirmButton.verticalCenter
+        anchors.right: coinCount.left
+        margin-right: 6
+      Label
+        id: coinCount
+        text-auto-resize: true
+        font: poppins semiboldflatoutline 12
+        color: #ffe584
+        anchors.verticalCenter: confirmButton.verticalCenter
+        anchors.right: confirmButton.left
+        margin-right: 16
+      AllianceOkButton
+        id: confirmButton
+        size: 96 32
+        anchors.right: parent.right
+        anchors.verticalCenter: parent.verticalCenter
+        margin-right: 12
+        font: poppins semiboldflat 13
+        !text: tr('Buy')
+
+TaskWidget < UIWidget
+  height: 64
+  anchors.left: parent.left
+  anchors.top: parent.top
+  anchors.right: parent.right
+  background-color: #00000000
+  border-width-bottom: 1
+  border-color: #314865
+  $!first:
+    anchors.top: prev.bottom
+  UIWidget
+    id: creatureFrame
+    size: 44 44
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 12
+    phantom: true
+  UICreature
+    id: pokemon
+    size: 44 44
+    anchors.centerIn: creatureFrame
+    scale: 0.7
+    new-scaling: true
+    max-scale: 2.0
+  UIWidget
+    id: elementIcon
+    visible: false
+    size: 28 28
+    anchors.centerIn: creatureFrame
+    phantom: true
+    min-scale: 2.0
+  Label
+    id: taskDescription
+    height: 18
+    anchors.left: creatureFrame.right
+    anchors.right: parent.right
+    anchors.top: parent.top
+    margin-left: 12
+    margin-right: 40
+    margin-top: 15
+    text-wrap: false
+    text-auto-resize: false
+    text-align: left
+    font: poppins semiboldflat 12
+    color: #ffffff
+    phantom: true
+  ProfileProgressBar
+    id: taskProgress
+    height: 8
+    anchors.left: creatureFrame.right
+    anchors.right: taskCount.left
+    anchors.bottom: parent.bottom
+    margin-left: 12
+    margin-right: 12
+    margin-bottom: 15
+  Label
+    id: taskCount
+    size: 100 18
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin-right: 40
+    margin-bottom: 10
+    text-align: right
+    font: poppins semiboldflatoutline 12
+    color: #8fa3bd
+    phantom: true
+  UIWidget
+    id: status
+    size: 20 20
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 12
+    visible: false
+    icon-source: @fa solid 18 f058
+    icon-color: #249ddf
+    phantom: true
+
+DailyOptionWidget < AllianceOkButton
+  size: 100 32
+  anchors.horizontalCenter: parent.horizontalCenter
+  anchors.verticalCenter: parent.verticalCenter
+  font: poppins semiboldflat 14
+
+GuildDailyTierTab < GuildTabButton
+  width: 136
+  height: 38
+  icon-rect: 10 3 32 32
+  icon-color: #ffffff
+  text-align: left
+  text-offset: 48 0
+  color: #b8c9de
+  $first:
+    icon-source: /images/ui/zones/normal_32
+  $middle:
+    icon-source: /images/ui/zones/wildscape_32
+  $last:
+    icon-source: /images/ui/zones/primal_32
+  $first on:
+    icon-source: /images/ui/zones/normal_anim_32
+  $middle on:
+    icon-source: /images/ui/zones/wildscape_anim_32
+  $last on:
+    icon-source: /images/ui/zones/primal_anim_32
+
+GuildDailyElementCell < UIWidget
+  size: 112 34
+  focusable: true
+  cursor: pointer
+  background-color: #00000000
+  border-width-right: 1
+  border-width-bottom: 1
+  border-color: #314865
+  $hover !checked:
+    background-color: #ffffff0f
+  $checked:
+    background-color: #249ddf33
+  UIWidget
+    id: icon
+    size: 24 24
+    phantom: true
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 8
+  Label
+    id: name
+    phantom: true
+    text-auto-resize: true
+    font: poppins semibold 12
+    anchors.left: icon.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 8
+
+GuildDailyPicker < UIWidget
+  anchors.fill: parent
+  Label
+    id: tierStep
+    !text: tr('Choose the spawn tier')
+    phantom: true
+    text-auto-resize: true
+    font: poppins semibold 12
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+  ProfileDivider
+    id: tierDivider
+    anchors.left: tierTabs.left
+    anchors.right: tierTabs.right
+    anchors.bottom: tierTabs.bottom
+  UIWidget
+    id: tierTabs
+    size: 416 38
+    anchors.top: tierStep.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 8
+    layout:
+      type: horizontalBox
+      spacing: 4
+  Label
+    id: elementStep
+    !text: tr('Choose the element')
+    phantom: true
+    text-auto-resize: true
+    font: poppins semibold 12
+    anchors.top: tierTabs.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 16
+  ProfilePanel
+    id: elementPlate
+    anchors.fill: elementGrid
+    margin: -12
+  UIWidget
+    id: elementGrid
+    size: 472 202
+    anchors.top: elementStep.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 20
+    layout:
+      type: grid
+      cell-size: 112 34
+      cell-spacing: 8
+      num-columns: 4
+  AllianceOkButton
+    id: confirmButton
+    size: 140 32
+    !text: tr('Confirm')
+    font: poppins semiboldflat 13
+    opacity: 0.5
+    anchors.top: elementPlate.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 16
+
+GuildDailyCurrent < UIWidget
+  anchors.fill: parent
+  UIWidget
+    id: elementIcon
+    size: 28 28
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 8
+  Label
+    id: currentTitle
+    text-auto-resize: true
+    text-align: center
+    font: poppins semiboldflatoutline 16
+    color: #ffffff
+    anchors.top: elementIcon.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 8
+  Label
+    id: currentProgress
+    text-auto-resize: true
+    text-align: center
+    color: #8fb7d6
+    font: poppins semiboldflat 12
+    anchors.top: currentTitle.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 4
+
+BossWidget < UIWidget
+  height: 132
+  background-color: #00000000
+  border-width-bottom: 1
+  border-color: #314865
+  UIWidget
+    id: banner
+    size: 100 100
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 12
+    image-source: /images/modules/guild/boss_base
+  UICreature
+    id: pokemon
+    anchors.centerIn: banner
+    size: 80 80
+    scale: 0.7
+    new-scaling: true
+    max-scale: 2.0
+    min-scale: 2.0
+  UIWidget
+    id: costIcon
+    size: 16 16
+    icon-source: @fa solid 14 f51e
+    icon-color: #abffbb
+    anchors.right: parent.right
+    anchors.verticalCenter: bossName.verticalCenter
+    margin-right: 12
+  Label
+    id: costLabel
+    font: poppins semiboldflat 13
+    color: #abffbb
+    text-auto-resize: true
+    anchors.right: costIcon.left
+    anchors.verticalCenter: costIcon.verticalCenter
+    margin-right: 6
+  Label
+    id: bossName
+    font: poppins semiboldoutline 16
+    color: #ffffff
+    text-auto-resize: true
+    anchors.top: parent.top
+    anchors.left: banner.right
+    margin-top: 16
+    margin-left: 16
+  UIWidget
+    id: levelIcon
+    size: 12 12
+    icon-source: @fa solid 11 f062
+    icon-color: #f5b342
+    anchors.top: bossName.bottom
+    anchors.left: bossName.left
+    margin-top: 10
+  Label
+    id: levelLabel
+    font: poppins semiboldoutline 11
+    color: #8fa3bd
+    text-auto-resize: true
+    anchors.left: levelIcon.right
+    anchors.verticalCenter: levelIcon.verticalCenter
+    margin-left: 6
+  Label
+    id: rewardsTitle
+    font: poppins semiboldoutline 11
+    color: #b8c9de
+    !text: tr('Rewards')
+    text-auto-resize: true
+    anchors.left: bossName.left
+    anchors.bottom: banner.bottom
+    margin-bottom: 8
+  UIWidget
+    id: rewardsPanel
+    height: 32
+    anchors.bottom: banner.bottom
+    anchors.left: rewardsTitle.right
+    anchors.right: unlockBoss.left
+    margin-left: 8
+    margin-right: 16
+    layout:
+      type: horizontalBox
+      spacing: 6
+  AllianceOkButton
+    id: unlockBoss
+    size: 136 40
+    anchors.bottom: parent.bottom
+    anchors.right: parent.right
+    margin-bottom: 16
+    margin-right: 12
+    font: poppins semiboldflat 12

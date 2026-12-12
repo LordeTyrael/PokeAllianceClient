@@ -1,0 +1,349 @@
+ShadowedWindow
+  id: guild_create
+  size: 640 444
+  anchors.centerIn: parent
+  draggable: true
+  focusable: true
+  opacity: 1
+  visible: false
+  image-source: /images/newui/window_shadow
+  image-border: 32
+  UIWidget
+    id: windowSurface
+    anchors.fill: parent
+    margin-top: 16
+    margin-left: 20
+    margin-right: 20
+    margin-bottom: 20
+    image-source: /images/pka/theme/window/newui/window_fill
+    image-border: 15
+    phantom: true
+    focusable: false
+
+  AllianceTitleBar
+    id: titleBarBackground
+    height: 36
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    anchors.right: windowSurface.right
+    image-source: /images/pka/title_bar
+
+  UIWidget
+    id: base_name
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    size: 240 36
+
+    UIWidget
+      id: base_icon
+      size: 16 16
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: parent.left
+      margin-left: 16
+      image-source: /images/ui/topbuttons/icons/guild
+      phantom: true
+
+    Label
+      id: base_text
+      anchors.left: base_icon.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 8
+      font: poppins semiboldflatoutline 16
+      color: #ffffff
+      text-auto-resize: true
+      !text: tr("Create Guild")
+
+  NewRedCloseButton
+    id: close
+    anchors.verticalCenter: base_name.verticalCenter
+    anchors.right: windowSurface.right
+    size: 20 20
+    margin-right: 12
+    !tooltip: tr("Close")
+
+  UIWidget
+    id: nameBox
+    height: 62
+    anchors.top: base_name.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    margin-top: 16
+    margin-left: 16
+    margin-right: 16
+
+    Label
+      id: nameLabel
+      height: 18
+      anchors.top: parent.top
+      anchors.left: parent.left
+      font: poppins semibold 12
+      color: #b8c9de
+      text-auto-resize: true
+      !text: tr("Guild Name:")
+
+    Label
+      id: nameLimitHint
+      anchors.verticalCenter: nameLabel.verticalCenter
+      anchors.right: parent.right
+      font: poppins semiboldoutline 11
+      color: #8fa3bd
+      text-auto-resize: true
+      !text: tr("Max: 20 characters")
+
+    ProfileTextEdit
+      id: name
+      height: 36
+      anchors.top: nameLabel.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 8
+      font: poppins semiboldflat 13
+      text-offset: 36 9
+      placeholder-offset: 36 9
+      !placeholder: tr("Type the guild name...")
+      max-length: 20
+      focusable: true
+
+    UIWidget
+      id: nameIcon
+      size: 16 16
+      anchors.left: name.left
+      anchors.verticalCenter: name.verticalCenter
+      margin-left: 12
+      icon-source: @fa solid 14 f304
+      icon-color: #8fb7d6
+      phantom: true
+
+  ProfileDivider
+    id: nameDivider
+    anchors.top: nameBox.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    margin-top: 16
+    margin-left: 16
+    margin-right: 16
+
+  UIWidget
+    id: financeRow
+    height: 40
+    anchors.top: nameDivider.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    margin-top: 16
+    margin-left: 16
+    margin-right: 16
+
+    ProfileVDivider
+      id: financeDivider
+      anchors.horizontalCenter: parent.horizontalCenter
+      anchors.top: parent.top
+      anchors.bottom: parent.bottom
+
+    UIWidget
+      id: costCard
+      anchors.left: parent.left
+      anchors.right: financeDivider.left
+      anchors.top: parent.top
+      anchors.bottom: parent.bottom
+
+      UIWidget
+        id: costIcon
+        size: 28 28
+        anchors.left: parent.left
+        anchors.verticalCenter: parent.verticalCenter
+        icon-source: @fa solid 24 f51e
+        icon-color: #ffe584
+        phantom: true
+
+      Label
+        id: costTitle
+        height: 16
+        anchors.top: parent.top
+        anchors.left: costIcon.right
+        anchors.right: parent.right
+        margin-left: 12
+        margin-right: 16
+        font: poppins semiboldoutline 11
+        color: #8fa3bd
+        !text: tr("Creation Fee:")
+
+      Label
+        id: costValue
+        height: 20
+        anchors.top: costTitle.bottom
+        anchors.left: costIcon.right
+        anchors.right: parent.right
+        margin-top: 4
+        margin-left: 12
+        margin-right: 16
+        font: poppins semibold 14
+        color: #ffe584
+        !text: tr("5KK ($5,000,000)")
+
+    UIWidget
+      id: balanceCard
+      anchors.left: financeDivider.right
+      anchors.right: parent.right
+      anchors.top: parent.top
+      anchors.bottom: parent.bottom
+
+      UIWidget
+        id: balanceIcon
+        size: 28 28
+        anchors.left: parent.left
+        anchors.verticalCenter: parent.verticalCenter
+        margin-left: 16
+        icon-source: @fa solid 24 f555
+        icon-color: #abffbb
+        phantom: true
+
+      Label
+        id: balanceTitle
+        height: 16
+        anchors.top: parent.top
+        anchors.left: balanceIcon.right
+        anchors.right: parent.right
+        margin-left: 12
+        font: poppins semiboldoutline 11
+        color: #8fa3bd
+        !text: tr("Your Bank Balance:")
+
+      Label
+        id: balanceValue
+        height: 20
+        anchors.top: balanceTitle.bottom
+        anchors.left: balanceIcon.right
+        anchors.right: parent.right
+        margin-top: 4
+        margin-left: 12
+        font: poppins semibold 14
+        color: #abffbb
+        text: $0
+
+  ProfileDivider
+    id: financeDivider2
+    anchors.top: financeRow.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    margin-top: 16
+    margin-left: 16
+    margin-right: 16
+
+  UIWidget
+    id: privilegesCard
+    height: 124
+    anchors.top: financeDivider2.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    margin-top: 16
+    margin-left: 16
+    margin-right: 16
+
+    UIWidget
+      id: privIcon
+      size: 16 16
+      anchors.left: parent.left
+      anchors.top: parent.top
+      margin-top: 1
+      icon-source: @fa solid 14 f521
+      icon-color: #e8c66a
+      phantom: true
+
+    Label
+      id: privTitle
+      height: 18
+      anchors.top: parent.top
+      anchors.left: privIcon.right
+      anchors.right: parent.right
+      margin-left: 8
+      font: poppins semibold 12
+      color: #ffffff
+      !text: tr("Founder Privileges & Guidelines:")
+
+    Label
+      id: privItem1
+      height: 16
+      anchors.top: privTitle.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 8
+      margin-left: 24
+      font: poppins semiboldoutline 11
+      color: #d0d4d8
+      !text: tr("Customize the emblem and guild MOTD at any time")
+
+    Label
+      id: privItem2
+      height: 16
+      anchors.top: privItem1.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 8
+      margin-left: 24
+      font: poppins semiboldoutline 11
+      color: #d0d4d8
+      !text: tr("Invite trainers, promote Vice-Leaders and Officers, or remove members")
+
+    Label
+      id: privItem3
+      height: 16
+      anchors.top: privItem2.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 8
+      margin-left: 24
+      font: poppins semiboldoutline 11
+      color: #d0d4d8
+      !text: tr("Manage guild bank contributions and activate passive buffs")
+
+    UIWidget
+      id: warnBox
+      height: 18
+      anchors.top: privItem3.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 16
+
+      UIWidget
+        id: warnIcon
+        size: 14 14
+        anchors.left: parent.left
+        anchors.verticalCenter: parent.verticalCenter
+        margin-left: 1
+        icon-source: @fa solid 12 f071
+        icon-color: #ffaa44
+        phantom: true
+
+      Label
+        id: warnText
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin-left: 24
+        font: poppins semiboldoutline 11
+        color: #ffaa44
+        !text: tr("CAUTION: The 5KK ($5,000,000) fee is non-refundable upon creation.")
+
+  UIWidget
+    id: buttonHolder
+    size: 248 32
+    anchors.right: windowSurface.right
+    anchors.bottom: windowSurface.bottom
+    margin-right: 16
+    margin-bottom: 16
+
+    NewRedButton
+      id: cancelButton
+      size: 120 32
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+      font: poppins semiboldflat 13
+      !text: tr("Back")
+    AllianceOkButton
+      id: button
+      size: 120 32
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      font: poppins semiboldflat 13
+      !text: tr("Create Guild")

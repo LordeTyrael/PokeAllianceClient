@@ -1,0 +1,13 @@
+GuildListCard < UIWidget
+  focusable: false
+  image-source: /images/pka/theme/indigo/card
+  image-border: 18
+  image-border-repeated: false
+
+GuildBrowserText < PoppinsSemibold12
+  height: 20
+  text-auto-resize: false
+  text-align: left
+  focusable: false
+  phantom: false
+  color: #b8c9de

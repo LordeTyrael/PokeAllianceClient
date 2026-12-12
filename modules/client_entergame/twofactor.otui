@@ -1,0 +1,142 @@
+UIWidget
+  id: twoFactorWindow
+  size: 668 388
+  visible: false
+  focusable: true
+  anchors.centerIn: parent
+  image-source: /modules/client_entergame/images/redesign/card-frame
+  image-border: 18
+
+  UIWidget
+    id: artPanel
+    width: 266
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    phantom: true
+    clip-transparency: true
+    image-source: /modules/client_entergame/images/redesign/card-art-mask
+    image-border: 18
+
+    UIWidget
+      anchors.fill: parent
+      phantom: true
+      image-source: /modules/client_entergame/images/redesign/card-art
+      image-clip: 0 52 266 388
+
+  UIWidget
+    id: logo
+    size: 76 76
+    anchors.top: parent.top
+    anchors.left: parent.left
+    margin-top: 30
+    margin-left: 26
+    image-source: /images/pka/logo
+    image-smooth: true
+    phantom: true
+
+  PkaArtSubtitle
+    id: artSubtitle
+    width: 214
+    anchors.left: parent.left
+    anchors.bottom: parent.bottom
+    margin-left: 26
+    margin-bottom: 30
+    !text: tr('Open your authenticator app and type the code it shows.')
+
+  PkaArtTitle
+    id: artTitle
+    width: 214
+    anchors.left: parent.left
+    anchors.bottom: artSubtitle.top
+    margin-left: 26
+    margin-bottom: 8
+    !text: tr('Protected by a second step')
+
+  PkaCardTitle
+    id: title
+    anchors.top: parent.top
+    anchors.left: parent.left
+    margin-top: 24
+    margin-left: 296
+    !text: tr('Two-Factor Authentication')
+
+  PkaCardSubtitle
+    id: subtitle
+    anchors.top: title.bottom
+    anchors.left: title.left
+    margin-top: 2
+    !text: tr('Enter the code from your authenticator app')
+
+  PkaFieldLabel
+    id: codeLabel
+    anchors.top: subtitle.bottom
+    anchors.left: parent.left
+    margin-top: 16
+    margin-left: 296
+    !text: tr('AUTHENTICATOR CODE')
+
+  PkaInput
+    id: codeTextEdit
+    height: 42
+    text-offset: 13 12
+    placeholder-offset: 13 12
+    max-length: 16
+    anchors.top: prev.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 6
+    margin-left: 296
+    margin-right: 30
+
+  Label
+    id: hintLabel
+    anchors.top: codeTextEdit.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 10
+    margin-left: 296
+    margin-right: 30
+    font: poppins rounded 11
+    color: #b4c4decc
+    text-align: left
+    text-wrap: true
+    text-auto-resize: true
+    phantom: true
+    !text: tr('Lost your phone? Type one of your recovery codes instead.')
+
+  Label
+    id: errorLabel
+    visible: false
+    anchors.top: hintLabel.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 14
+    margin-left: 296
+    margin-right: 30
+    font: poppins semiboldoutline 11
+    color: #f87171
+    text-align: left
+    text-wrap: true
+    text-auto-resize: true
+    phantom: true
+
+  PkaGhostButton
+    id: backButton
+    size: 84 44
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    margin-bottom: 28
+    margin-left: 296
+    !text: tr('Back')
+
+  PkaPrimaryButton
+    id: confirmButton
+    height: 44
+    anchors.bottom: parent.bottom
+    anchors.left: backButton.right
+    anchors.right: parent.right
+    margin-bottom: 28
+    margin-left: 9
+    margin-right: 30
+    !text: tr('Confirm')

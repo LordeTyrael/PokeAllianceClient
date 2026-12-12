@@ -1,0 +1,7 @@
+UIWindow
+  id: imageWindow    
+  width: 350
+  height: 560
+  anchors.centerIn: parent
+  focusable: true
+  visible: false

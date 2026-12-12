@@ -1,0 +1,418 @@
+HazardLabel < UIButton
+  size: 26 26
+  anchors.left: parent.left
+  anchors.top: parent.top
+  cursor: pointer
+  phantom: false
+  focusable: true
+  text-align: center
+  font: poppins bold 11
+  color: #b9bee8
+  image-source: /modules/game_arceusblessings/images/disc_28
+  image-color: #12142e
+  image-smooth: true
+  icon-source: /modules/game_arceusblessings/images/ring_28
+  icon-size: 26 26
+  icon-color: #d9b45a
+  icon-smooth: true
+
+  $hover:
+    color: #ffffff
+
+  $on:
+    image-source: /modules/game_arceusblessings/images/node_gold_28
+    image-color: #ffffff
+    color: #12142e
+
+  $checked:
+    image-source: /modules/game_arceusblessings/images/node_selected
+    image-color: #ffffff
+    color: #12142e
+
+  $focus !disabled:
+    icon-color: #ffffff
+
+HazardInfoLabel < Label
+  size: 170 18
+  text-align: left
+  focusable: false
+  phantom: true
+  font: poppins semibold 12
+  color: #dcdff5
+  text-wrap: true
+  text-vertical-auto-resize: true
+  text-offset: 14 0
+  icon-source: /modules/game_arceusblessings/images/dot
+  icon-size: 5 5
+  icon-align: topLeft
+  icon-offset: 2 7
+  icon-color: #8f97d6
+
+ArceusAcceptButton < UIButton
+  size: 340 44
+  focusable: true
+  image-source: /modules/game_arceusblessings/images/button
+  image-border: 21
+  font: poppins boldplain 14
+  color: #12142e
+  text-offset: 0 1
+  cursor: pointer
+
+  $hover !disabled:
+    image-source: /modules/game_arceusblessings/images/button_hover
+
+  $focus !disabled !pressed:
+    image-source: /modules/game_arceusblessings/images/button_hover
+
+  $pressed !disabled:
+    image-source: /modules/game_arceusblessings/images/button_pressed
+
+  $disabled:
+    image-source: /modules/game_arceusblessings/images/button_disabled
+    color: #6f78b0
+    cursor: arrow
+
+NewOpaqueWindow
+  id: arceusMainWindow
+  size: 760 680
+  draggable: true
+  anchors.centerIn: parent
+  margin-top: 12
+  margin-bottom: 12
+  image-source: /modules/game_arceusblessings/images/window
+  image-border: 14
+  window-frame: false
+
+  UIWidget
+    id: titleBar
+    height: 40
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    image-source: /modules/game_arceusblessings/images/title_bar
+    image-border: 14
+    phantom: true
+
+    UIWidget
+      id: titleIcon
+      size: 28 28
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 10
+      image-source: /images/pokemons_portrait/493
+      image-smooth: true
+      phantom: true
+
+  UIWidget
+    id: topBackground
+    size: 281 36
+    anchors.left: titleBar.left
+    anchors.verticalCenter: titleBar.verticalCenter
+    margin-left: 46
+    text-align: left
+    font: poppins semiboldflatoutline 18
+    color: #ffffff
+    !text: tr('Arceus Blessings')
+    phantom: true
+
+  NewRedCloseButton
+    id: closeButton
+    size: 24 24
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin-top: 8
+    margin-right: 10
+    image-source: ""
+    icon-source: @fa solid 16 f00d
+    icon-color: #12142e
+
+    $hover:
+      icon-color: #2c3166
+
+    $focus !disabled:
+      icon-color: #ffffff
+
+  UIWidget
+    id: arceusImage
+    anchors.top: titleBar.bottom
+    anchors.bottom: arcTrack.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-left: 1
+    margin-right: 1
+    margin-bottom: -24
+    image-source: /modules/game_arceusblessings/images/banner
+    image-smooth: true
+    image-fixed-ratio: true
+    phantom: true
+    focusable: false
+
+    UIWidget
+      id: bannerFade
+      height: 64
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.bottom: parent.bottom
+      image-source: /modules/game_arceusblessings/images/banner_fade
+      image-color: #12142e
+      image-smooth: true
+      phantom: true
+      focusable: false
+
+    UIWidget
+      id: region_name
+      anchors.left: parent.left
+      anchors.top: parent.top
+      margin-left: 24
+      margin-top: 20
+      !text: tr("Hoenn Region")
+      text-align: left
+      font: poppins semibold 13
+      color: #7fc9a6
+      text-auto-resize: true
+      phantom: true
+
+    UIWidget
+      id: region_image
+      size: 1 1
+      anchors.left: parent.left
+      anchors.top: parent.top
+      visible: false
+      phantom: true
+
+  UIWidget
+    id: arcTrack
+    height: 84
+    anchors.bottom: parent.verticalCenter
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-bottom: 26
+    image-source: /modules/game_arceusblessings/images/arc_track
+    image-smooth: true
+    phantom: true
+    focusable: false
+  UIWidget
+    id: hazardPanel
+    anchors.fill: arcTrack
+    padding: 1 19 11 19
+    focusable: true
+    auto-focus: none
+  AllianceVerticalScrollBar
+    id: hazardScroll
+    visible: false
+    anchors.top: hazardPanel.top
+    anchors.bottom: hazardPanel.bottom
+    anchors.right: hazardPanel.right
+    step: 32
+    pixels-scroll: true
+
+  ArceusAcceptButton
+    id: selectButton
+    anchors.horizontalCenter: parent.horizontalCenter
+    anchors.bottom: parent.bottom
+    margin-bottom: 18
+    !text: tr("Select Level")
+
+  UIWidget
+    id: informationPanel
+    anchors.top: hazardPanel.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: selectButton.top
+    margin-top: 8
+    margin-left: 14
+    margin-right: 14
+    margin-bottom: 16
+
+    Label
+      id: hazardLevel
+      font: poppins boldplain 32
+      color: #f4ead2
+      !text: tr("Level 0")
+      anchors.horizontalCenter: parent.horizontalCenter
+      anchors.top: parent.top
+      text-auto-resize: true
+
+    UIWidget
+      id: detailsPanel
+      anchors.top: hazardLevel.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.bottom: parent.bottom
+      margin-top: 12
+      image-source: /modules/game_arceusblessings/images/panel
+      image-border: 11
+      phantom: true
+
+    UIWidget
+      id: ruleLeft
+      width: 1
+      anchors.top: detailsPanel.top
+      anchors.bottom: detailsPanel.bottom
+      anchors.left: detailsPanel.left
+      margin-top: 16
+      margin-bottom: 16
+      margin-left: 210
+      background-color: #d9b45a33
+      phantom: true
+
+    UIWidget
+      id: ruleRight
+      width: 1
+      anchors.top: detailsPanel.top
+      anchors.bottom: detailsPanel.bottom
+      anchors.right: detailsPanel.right
+      margin-top: 16
+      margin-bottom: 16
+      margin-right: 230
+      background-color: #d9b45a33
+      phantom: true
+
+    UIWidget
+      id: buffIcon
+      size: 14 14
+      anchors.left: detailsPanel.left
+      anchors.top: detailsPanel.top
+      margin-left: 18
+      margin-top: 17
+      icon-source: @fa solid 12 f062
+      icon-color: #7fd8a0
+      phantom: true
+
+    Label
+      id: buffTitle
+      anchors.left: buffIcon.right
+      anchors.verticalCenter: buffIcon.verticalCenter
+      margin-left: 6
+      font: poppins semibold 13
+      color: #f4ead2
+      !text: tr('Bonuses')
+      text-auto-resize: true
+      text-align: left
+      phantom: true
+    ScrollablePanel
+      id: buffLabels
+      anchors.left: buffIcon.left
+      anchors.right: ruleLeft.left
+      anchors.top: buffIcon.bottom
+      anchors.bottom: detailsPanel.bottom
+      margin-top: 9
+      margin-bottom: 16
+      margin-right: 16
+      focusable: false
+      vertical-scrollbar: buffScrollBar
+      layout:
+        type: verticalBox
+        spacing: 2
+
+    AllianceVerticalScrollBar
+      id: buffScrollBar
+      width: 8
+      anchors.top: buffLabels.top
+      anchors.bottom: buffLabels.bottom
+      anchors.left: buffLabels.right
+      margin-left: 4
+      step: 24
+      pixels-scroll: true
+
+    UIWidget
+      id: debuffIcon
+      size: 14 14
+      anchors.left: ruleLeft.right
+      anchors.top: detailsPanel.top
+      margin-left: 17
+      margin-top: 17
+      icon-source: @fa solid 12 f063
+      icon-color: #e8907e
+      phantom: true
+
+    Label
+      id: debuffTitle
+      anchors.left: debuffIcon.right
+      anchors.verticalCenter: debuffIcon.verticalCenter
+      margin-left: 6
+      font: poppins semibold 13
+      color: #f4ead2
+      !text: tr('Penalties')
+      text-auto-resize: true
+      text-align: left
+      phantom: true
+    ScrollablePanel
+      id: debuffLabels
+      anchors.left: debuffIcon.left
+      anchors.right: ruleRight.left
+      anchors.top: debuffIcon.bottom
+      anchors.bottom: detailsPanel.bottom
+      margin-top: 9
+      margin-bottom: 16
+      margin-right: 16
+      focusable: false
+      vertical-scrollbar: debuffScrollBar
+      layout:
+        type: verticalBox
+        spacing: 2
+
+    AllianceVerticalScrollBar
+      id: debuffScrollBar
+      width: 8
+      anchors.top: debuffLabels.top
+      anchors.bottom: debuffLabels.bottom
+      anchors.left: debuffLabels.right
+      margin-left: 4
+      step: 24
+      pixels-scroll: true
+
+    UIWidget
+      id: rewardsIcon
+      size: 14 14
+      anchors.left: ruleRight.right
+      anchors.top: detailsPanel.top
+      margin-left: 17
+      margin-top: 17
+      icon-source: @fa solid 12 f06b
+      icon-color: #d9b45a
+      phantom: true
+
+    Label
+      id: rewardTitle
+      anchors.left: rewardsIcon.right
+      anchors.verticalCenter: rewardsIcon.verticalCenter
+      margin-left: 6
+      font: poppins semibold 13
+      color: #f4ead2
+      !text: tr('Rewards')
+      text-auto-resize: true
+      text-align: left
+      phantom: true
+    ScrollablePanel
+      id: rewardLabels
+      anchors.left: rewardsIcon.left
+      anchors.right: detailsPanel.right
+      anchors.top: rewardsIcon.bottom
+      anchors.bottom: detailsPanel.bottom
+      margin-top: 9
+      margin-bottom: 16
+      margin-right: 16
+      focusable: false
+      vertical-scrollbar: rewardScrollBar
+      layout:
+        type: verticalBox
+        spacing: 6
+
+    AllianceVerticalScrollBar
+      id: rewardScrollBar
+      width: 8
+      anchors.top: rewardLabels.top
+      anchors.bottom: rewardLabels.bottom
+      anchors.left: rewardLabels.right
+      margin-left: 4
+      step: 24
+      pixels-scroll: true
+
+  UIWidget
+    id: windowBorder
+    anchors.fill: parent
+    image-source: /modules/game_arceusblessings/images/window_border
+    image-border: 14
+    phantom: true
+    focusable: false

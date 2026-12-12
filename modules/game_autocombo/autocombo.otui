@@ -1,0 +1,253 @@
+AvailableMoveItem < UIWidget
+  size: 40 40
+  margin: 2
+  image-source: /images/pka/theme/indigo/cell
+  image-border: 10
+
+  $hover:
+    image-source: /images/pka/theme/indigo/cell_focus
+
+  UIItem
+    id: icon
+    size: 32 32
+    anchors.centerIn: parent
+    virtual: true
+    item-visible: true
+    cursor: pointer
+
+ComboMoveItem < UIWidget
+  size: 40 40
+  margin: 2
+  image-source: /images/pka/theme/indigo/cell_focus
+  image-border: 10
+
+  UIItem
+    id: icon
+    size: 32 32
+    anchors.centerIn: parent
+    virtual: true
+    item-visible: true
+    cursor: pointer
+
+  Label
+    id: order
+    anchors.top: parent.top
+    anchors.left: parent.left
+    margin-top: 3
+    margin-left: 5
+    font: poppins semiboldoutline 10
+    color: #7cc4ff
+    text-auto-resize: true
+    phantom: true
+
+SmartComboMoveContainer < UIWidget
+  image-source: /modules/game_autocombo/images/well
+  image-border: 10
+  anchors.left: windowSurface.left
+  anchors.right: windowSurface.right
+  margin-left: 12
+  margin-right: 12
+  margin-top: 6
+  height: 56
+
+SmartComboMoveList < UIWidget
+  anchors.top: parent.top
+  anchors.bottom: parent.bottom
+  anchors.left: parent.left
+  margin: 6
+  focusable: false
+  layout:
+    type: horizontal-grid
+    cell-size: 44 44
+    cell-spacing: 4
+    num-lines: 1
+    fit-children: true
+
+ShadowedWindow
+  id: autoComboWindow
+  size: 520 412
+  draggable: true
+  focusable: true
+  opacity: 1
+  anchors.centerIn: parent
+  UIWidget
+    id: windowSurface
+    anchors.fill: parent
+    margin-top: 16
+    margin-left: 20
+    margin-right: 20
+    margin-bottom: 24
+    image-source: /images/pka/theme/window/newui/window_fill
+    image-border: 15
+    phantom: true
+    focusable: false
+
+  AllianceTitleBar
+    id: titleBarBackground
+    height: 36
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    anchors.right: windowSurface.right
+
+  UIWidget
+    id: body
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    anchors.top: titleBarBackground.bottom
+    anchors.bottom: windowSurface.bottom
+    margin-left: 1
+    margin-right: 1
+    margin-bottom: 1
+    image-source: /modules/game_autocombo/images/body
+    image-border: 14
+    phantom: true
+
+    AllianceWindowEmblem
+      id: emblem
+      size: 300 300
+      anchors.horizontalCenter: parent.horizontalCenter
+      anchors.verticalCenter: parent.verticalCenter
+      margin-top: 24
+      image-color: #151c27
+
+  UIWidget
+    id: base_name
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    size: 260 36
+    phantom: true
+
+    UIWidget
+      id: titleIcon
+      size: 16 16
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: parent.left
+      margin-left: 12
+      icon-source: @fa solid 16 f0e7
+      icon-color: #ffffff
+      phantom: true
+
+    Label
+      id: title
+      anchors.left: titleIcon.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 8
+      font: poppins semiboldflatoutline 16
+      color: #ffffff
+      text-auto-resize: true
+      !text: tr("Smart Combo")
+
+  NewRedCloseButton
+    id: closeButton
+    size: 20 20
+    anchors.verticalCenter: base_name.verticalCenter
+    anchors.right: windowSurface.right
+    margin-right: 10
+  UIWidget
+    id: pokemonCard
+    height: 120
+    image-source: /modules/game_autocombo/images/card
+    image-border: 10
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    anchors.top: base_name.bottom
+    margin-top: 12
+    margin-left: 12
+    margin-right: 12
+    phantom: true
+
+    UIWidget
+      id: creatureBackdrop
+      size: 76 76
+      anchors.horizontalCenter: parent.horizontalCenter
+      anchors.top: parent.top
+      margin-top: 10
+      image-source: /images/pka/theme/indigo/cell
+      image-border: 10
+      phantom: true
+
+      UICreature
+        id: pokemonCombo
+        size: 70 70
+        outfit-id: 329
+        anchors.centerIn: parent
+
+    Label
+      id: pokemonNameLabel
+      anchors.horizontalCenter: parent.horizontalCenter
+      anchors.top: creatureBackdrop.bottom
+      margin-top: 4
+      font: poppins semiboldflat 13
+      color: #ffffff
+      text-align: center
+      text-auto-resize: true
+      text: ---
+
+    Label
+      id: messageLabel
+      text-auto-resize: true
+      anchors.horizontalCenter: parent.horizontalCenter
+      anchors.bottom: parent.bottom
+      margin-bottom: 3
+      font: poppins semiboldoutline 11
+      color: #6be07a
+      text-align: center
+      visible: false
+
+  ProfileSectionLabel
+    id: availableLabel
+    anchors.left: windowSurface.left
+    anchors.top: pokemonCard.bottom
+    margin-left: 18
+    margin-top: 14
+    font: poppins semibold 12
+    color: #dfe7ef
+    !text: tr("Available Moves:")
+    text-auto-resize: true
+
+  SmartComboMoveContainer
+    id: availableMovesContainer
+    anchors.top: availableLabel.bottom
+
+    SmartComboMoveList
+      id: availableMovesPanel
+
+  ProfileSectionLabel
+    id: comboLabel
+    anchors.left: windowSurface.left
+    anchors.top: availableMovesContainer.bottom
+    margin-left: 18
+    margin-top: 14
+    font: poppins semibold 12
+    color: #dfe7ef
+    !text: tr("Combo Sequence:")
+    text-auto-resize: true
+
+  Label
+    id: comboCounter
+    anchors.right: windowSurface.right
+    anchors.verticalCenter: comboLabel.verticalCenter
+    margin-right: 18
+    font: poppins semiboldoutline 11
+    color: #8fa3bd
+    !text: tr("%d move(s)", 0)
+    text-align: right
+    text-auto-resize: true
+
+  SmartComboMoveContainer
+    id: comboSequenceContainer
+    anchors.top: comboLabel.bottom
+
+    Label
+      id: emptyComboLabel
+      anchors.fill: parent
+      margin: 6
+      text-wrap: true
+      font: poppins semibold 12
+      color: #8fa3bd
+      !text: tr("Drag moves here to setup Smart Combo sequence")
+      text-align: center
+      phantom: true
+
+    SmartComboMoveList
+      id: comboSequencePanel

@@ -1,0 +1,350 @@
+AnalyzerControlButton < UIWidget
+  size: 52 28
+  image-border: 13
+  image-border-repeated: false
+  image-source: /images/pka/buttons/secondary
+  color: #ffffff
+  $hover !disabled !on !checked:
+    image-source: /images/pka/buttons/secondary_hover
+  icon-color: #ffffff
+  opacity: 1.0
+  cursor: pointer
+
+  $pressed !disabled !on !checked:
+    image-source: /images/pka/buttons/secondary_pressed
+
+  $disabled:
+    image-source: /images/pka/buttons/secondary_disabled
+    color: #aebcd0
+    icon-color: #aebcd0
+
+UIMiniWindow
+  id: analyzerWindow
+  height: 217
+  save: true
+  autoOpen: false
+  image-source: /images/general_ui/bordered_background
+  focusable: false
+  minimizedHeight: 26
+  image-border: 12
+
+  ContainerMiniWindowTopbar
+    id: miniwindowTopBar
+    padding: 3
+
+  Label
+    id: miniwindowName
+    text-auto-resize: true
+    anchors.left: miniwindowTopBar.left
+    margin-left: 8
+    anchors.verticalCenter: miniwindowTopBar.verticalCenter
+    anchors.right: optionsButton.left
+    margin-right: 2
+    font: poppins semiboldoutline 12
+    !text: tr('Hunt Analyzer')
+    text-offset: 0 4
+
+    UIItem
+      id: icon
+      anchors.right: parent.left
+      margin-right: 2
+      anchors.verticalCenter: parent.verticalCenter
+      size: 21 17
+      phantom: true
+      image-source: /modules/game_analyzer/images/icon
+
+  NewButton
+    id: closeButton
+    anchors.top: miniwindowTopBar.top
+    anchors.right: miniwindowTopBar.right
+    margin-top: 8
+    margin-right: 7
+    size: 11 11
+    image-source: /images/newui/miniwindow/close
+
+  DockableOptionsButton
+    id: optionsButton
+    anchors.verticalCenter: closeButton.verticalCenter
+    anchors.right: closeButton.left
+    margin-right: 7
+
+  UIWidget
+    id: session
+    size: 165 24
+    margin-top: 1
+    border-width-bottom: 1
+    border-color-bottom: #ffffff12
+    margin-left: 15
+    margin-right: 15
+    anchors.top: miniwindowTopBar.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+
+    UIWidget
+      anchors.top: parent.top
+      anchors.left: parent.left
+      size: 11 15
+      image-source: /modules/game_analyzer/images/session_icon
+      anchors.verticalCenter: parent.verticalCenter
+
+    Label
+      anchors.left: prev.right
+      anchors.top: parent.top
+      anchors.bottom: parent.bottom
+      margin-left: 14
+      font: poppins semibold 12
+      !text: tr("Session: ")
+      textColor: "#9fb1c6"
+      width: 68
+      text-align: left
+
+    Label
+      id: value
+      anchors.top: parent.top
+      phantom: false
+      anchors.bottom: parent.bottom
+      anchors.left: prev.right
+      anchors.right: parent.right
+      margin-left: 6
+      text: 00:00:00
+      font: poppins semibold 12
+      text-align: right
+
+  UIWidget
+    id: totalExperience
+    size: 165 24
+    margin-top: 1
+    border-width-bottom: 1
+    border-color-bottom: #ffffff12
+    margin-left: 15
+    margin-right: 15
+    anchors.top: prev.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+
+    UIWidget
+      anchors.top: parent.top
+      anchors.left: parent.left
+      size: 15 15
+      image-source: /modules/game_analyzer/images/total_exp_icon
+      anchors.verticalCenter: parent.verticalCenter
+
+    Label
+      anchors.left: prev.right
+      anchors.top: parent.top
+      anchors.bottom: parent.bottom
+      margin-left: 10
+      font: poppins semibold 12
+      !text: tr("Total XP: ")
+      textColor: "#9fb1c6"
+      width: 68
+      text-align: left
+
+    Label
+      id: value
+      anchors.top: parent.top
+      phantom: false
+      anchors.bottom: parent.bottom
+      anchors.left: prev.right
+      anchors.right: parent.right
+      margin-left: 6
+      text: 0
+      font: poppins semibold 12
+      text-align: right
+  
+  UIWidget
+    id: loot
+    size: 165 24
+    margin-top: 1
+    border-width-bottom: 1
+    border-color-bottom: #ffffff12
+    margin-left: 15
+    margin-right: 15
+    anchors.top: prev.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+
+    UIWidget
+      anchors.top: parent.top
+      anchors.left: parent.left
+      size: 15 15
+      image-source: /modules/game_analyzer/images/loot_icon
+      anchors.verticalCenter: parent.verticalCenter
+
+    Label
+      anchors.left: prev.right
+      anchors.top: parent.top
+      anchors.bottom: parent.bottom
+      margin-left: 10
+      font: poppins semibold 12
+      !text: tr("Loot: ")
+      textColor: "#9fb1c6"
+      width: 68
+      text-align: left
+
+    Label
+      id: value
+      anchors.top: parent.top
+      phantom: false
+      anchors.bottom: parent.bottom
+      anchors.left: prev.right
+      anchors.right: parent.right
+      margin-left: 6
+      text: $0
+      textColor: "#3fcc59"
+      font: poppins semibold 12
+      text-align: right
+      
+  UIWidget
+    id: spent
+    size: 165 24
+    margin-top: 1
+    border-width-bottom: 1
+    border-color-bottom: #ffffff12
+    margin-left: 15
+    margin-right: 15
+    anchors.top: prev.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+
+    UIWidget
+      anchors.top: parent.top
+      anchors.left: parent.left
+      size: 15 7
+      image-source: /modules/game_analyzer/images/spent_icon
+      anchors.verticalCenter: parent.verticalCenter
+
+    Label
+      anchors.left: prev.right
+      anchors.top: parent.top
+      anchors.bottom: parent.bottom
+      margin-left: 10
+      font: poppins semibold 12
+      !text: tr("Spent: ")
+      textColor: "#9fb1c6"
+      width: 68
+      text-align: left
+
+    Label
+      id: value
+      anchors.top: parent.top
+      phantom: false
+      anchors.bottom: parent.bottom
+      anchors.left: prev.right
+      anchors.right: parent.right
+      margin-left: 6
+      text: $0
+      textColor: "#c92626"
+      font: poppins semibold 12
+      text-align: right
+
+  UIWidget
+    id: balance
+    size: 165 24
+    margin-top: 1
+    border-width-bottom: 1
+    border-color-bottom: #ffffff12
+    margin-left: 15
+    margin-right: 15
+    anchors.top: prev.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+
+    UIWidget
+      anchors.top: parent.top
+      anchors.left: parent.left
+      size: 15 14
+      image-source: /modules/game_analyzer/images/balance_icon
+      anchors.verticalCenter: parent.verticalCenter
+
+    Label
+      anchors.left: prev.right
+      anchors.top: parent.top
+      anchors.bottom: parent.bottom
+      margin-left: 10
+      font: poppins semibold 12
+      !text: tr("Balance: ")
+      textColor: "#9fb1c6"
+      width: 68
+      text-align: left
+
+    Label
+      id: value
+      anchors.top: parent.top
+      phantom: false
+      anchors.bottom: parent.bottom
+      anchors.left: prev.right
+      anchors.right: parent.right
+      margin-left: 6
+      text: $0
+      font: poppins semibold 12
+      text-align: right
+      
+  UIWidget
+    id: totalDamage
+    size: 165 24
+    margin-top: 1
+    border-width-bottom: 1
+    border-color-bottom: #ffffff12
+    margin-left: 15
+    margin-right: 15
+    anchors.top: prev.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+
+    UIWidget
+      anchors.top: parent.top
+      anchors.left: parent.left
+      size: 11 15
+      image-source: /modules/game_analyzer/images/total_damage_icon
+      anchors.verticalCenter: parent.verticalCenter
+
+    Label
+      anchors.left: prev.right
+      anchors.top: parent.top
+      anchors.bottom: parent.bottom
+      margin-left: 14
+      font: poppins semibold 12
+      !text: tr("Damage: ")
+      textColor: "#9fb1c6"
+      width: 68
+      text-align: left
+
+    Label
+      id: value
+      anchors.top: parent.top
+      phantom: false
+      anchors.bottom: parent.bottom
+      anchors.left: prev.right
+      anchors.right: parent.right
+      margin-left: 6
+      text: 0
+      font: poppins semibold 12
+      text-align: right
+
+  UIWidget
+    id: controls
+    size: 166 28
+    anchors.horizontalCenter: parent.horizontalCenter
+    anchors.top: prev.bottom
+    margin-top: 7
+    layout:
+      type: horizontalBox
+      spacing: 5
+
+    AnalyzerControlButton
+      id: pauseInfo
+      icon-source: @fa solid 14 f04c
+      icon-color: #f5c542
+
+    AnalyzerControlButton
+      id: resetInfo
+      icon-source: @fa solid 14 f0e2
+      icon-color: #c92626
+      !tooltip: tr('Reset Analyzer')
+
+    AnalyzerControlButton
+      id: moreInfos
+      icon-source: @fa solid 14 f05a
+      icon-color: #269bf3
+      !tooltip: tr('More Infos')

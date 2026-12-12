@@ -1,0 +1,423 @@
+TwitchPointsPanel < UIWidget
+  size: 200 56
+  border-width-bottom: 1
+  border-color: #314865
+
+  UIWidget
+    id: information_icon
+    size: 24 24
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.left: parent.left
+    margin-left: 4
+    image-source: /modules/game_twitchshop/images/twitch_icon
+    phantom: true
+
+  Label
+    id: pointsLabel
+    font: poppins semiboldoutline 11
+    color: #b8c9de
+    !text: tr("Twitch Points")
+    text-auto-resize: true
+    anchors.top: parent.top
+    anchors.left: information_icon.right
+    margin-left: 10
+    margin-top: 8
+    phantom: true
+
+  Label
+    id: twitchPoints
+    font: poppins semiboldoutline 17
+    color: #ffffff
+    !text: tr("0")
+    text-auto-resize: true
+    anchors.bottom: parent.bottom
+    anchors.left: information_icon.right
+    margin-left: 10
+    margin-bottom: 8
+
+TwitchCategoryPanel < UIWidget
+  height: 36
+  image-source: /images/pka/theme/indigo/category
+  image-border: 15
+  image-border-repeated: false
+  change-cursor-image: true
+  cursor: pointer
+
+  $hover !focus:
+    image-source: /images/pka/theme/indigo/nav_hover
+    image-border: 8
+
+  $focus:
+    image-source: /images/pka/theme/indigo/category_selected
+    image-border: 15
+
+
+TwitchShopItem < ShopCell
+ShadowedWindow
+  id: twitchShopWindow
+  size: 880 620
+  anchors.centerIn: parent
+  draggable: true
+  focusable: true
+  opacity: 1
+  UIWidget
+    id: windowSurface
+    anchors.fill: parent
+    margin-top: 16
+    margin-left: 20
+    margin-right: 20
+    margin-bottom: 24
+    image-source: /images/pka/theme/window/newui/window_fill
+    image-border: 15
+    phantom: true
+    focusable: false
+
+  AllianceTitleBar
+    id: titleBarBackground
+    height: 36
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    anchors.right: windowSurface.right
+
+  UIWidget
+    id: base_name
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    size: 260 36
+
+    UIWidget
+      id: base_icon
+      size: 16 16
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: parent.left
+      margin-left: 12
+      image-source: /modules/game_twitchshop/images/twitch_icon
+      phantom: true
+
+    Label
+      id: base_text
+      anchors.left: base_icon.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 8
+      font: poppins semiboldflatoutline 18
+      color: #ffffff
+      text-auto-resize: true
+      !text: tr("Twitch Shop")
+
+  Label
+    id: subtitleLabel
+    font: poppins semiboldoutline 11
+    color: #8fb7d6
+    !text: tr("Exchange Twitch points for exclusive rewards")
+    anchors.left: base_name.right
+    anchors.verticalCenter: base_name.verticalCenter
+    margin-left: 14
+    text-auto-resize: true
+    phantom: true
+
+  NewRedCloseButton
+    id: closeButton
+    anchors.verticalCenter: base_name.verticalCenter
+    anchors.right: windowSurface.right
+    size: 20 20
+    margin-right: 10
+    !tooltip: tr("Close")
+  ProfilePanel
+    id: side_background
+    width: 224
+    anchors.left: windowSurface.left
+    anchors.top: base_name.bottom
+    anchors.bottom: windowSurface.bottom
+    margin-top: 10
+    margin-left: 16
+    margin-bottom: 10
+    phantom: true
+
+  TwitchPointsPanel
+    id: twitchPanel
+    anchors.top: side_background.top
+    anchors.left: side_background.left
+    anchors.right: side_background.right
+    margin-top: 8
+    margin-left: 12
+    margin-right: 12
+
+  Label
+    id: categories
+    anchors.left: side_background.left
+    anchors.top: twitchPanel.bottom
+    margin-left: 14
+    margin-top: 14
+    !text: tr("Categories")
+    font: poppins semiboldflat 12
+    color: #b8c9de
+    text-auto-resize: true
+    phantom: true
+
+  UIWidget
+    id: categoriesPanel
+    anchors.left: side_background.left
+    anchors.right: side_background.right
+    anchors.top: categories.bottom
+    anchors.bottom: side_background.bottom
+    margin-left: 6
+    margin-right: 6
+    margin-top: 8
+    margin-bottom: 10
+    layout:
+      type: verticalBox
+      spacing: 3
+
+    TwitchCategoryPanel
+      id: exclusives
+
+      UIWidget
+        id: exclusiveIcon
+        size: 24 24
+        anchors.verticalCenter: parent.verticalCenter
+        anchors.left: parent.left
+        margin-left: 12
+        image-source: /modules/game_twitchshop/images/exclusive_icon
+        phantom: true
+
+      Label
+        id: categoryName
+        anchors.verticalCenter: parent.verticalCenter
+        anchors.left: exclusiveIcon.right
+        margin-left: 10
+        font: poppins semiboldflat 13
+        color: #ffffff
+        text-auto-resize: true
+        !text: tr("Exclusives")
+        phantom: true
+
+    TwitchCategoryPanel
+      id: market
+
+      UIWidget
+        id: marketIcon
+        size: 24 24
+        anchors.verticalCenter: parent.verticalCenter
+        anchors.left: parent.left
+        margin-left: 12
+        image-source: /modules/game_twitchshop/images/market_icon
+        phantom: true
+
+      Label
+        id: categoryName
+        anchors.verticalCenter: parent.verticalCenter
+        anchors.left: marketIcon.right
+        margin-left: 10
+        font: poppins semiboldflat 13
+        color: #ffffff
+        text-auto-resize: true
+        !text: tr("Market")
+        phantom: true
+
+    TwitchCategoryPanel
+      id: clothes
+
+      UIWidget
+        id: clothesIcon
+        size: 24 24
+        anchors.verticalCenter: parent.verticalCenter
+        anchors.left: parent.left
+        margin-left: 12
+        image-source: /modules/game_twitchshop/images/clothes_icon
+        phantom: true
+
+      Label
+        id: categoryName
+        anchors.verticalCenter: parent.verticalCenter
+        anchors.left: clothesIcon.right
+        margin-left: 10
+        font: poppins semiboldflat 13
+        color: #ffffff
+        text-auto-resize: true
+        !text: tr("Clothes")
+        phantom: true
+
+    TwitchCategoryPanel
+      id: addons
+
+      UIWidget
+        id: addonsIcon
+        size: 24 24
+        anchors.verticalCenter: parent.verticalCenter
+        anchors.left: parent.left
+        margin-left: 12
+        image-source: /modules/game_twitchshop/images/addons_icon
+        phantom: true
+
+      Label
+        id: categoryName
+        anchors.verticalCenter: parent.verticalCenter
+        anchors.left: addonsIcon.right
+        margin-left: 10
+        font: poppins semiboldflat 13
+        color: #ffffff
+        text-auto-resize: true
+        !text: tr("Addons")
+        phantom: true
+
+    TwitchCategoryPanel
+      id: decorations
+
+      UIWidget
+        id: decorationsIcon
+        size: 24 24
+        anchors.verticalCenter: parent.verticalCenter
+        anchors.left: parent.left
+        margin-left: 12
+        image-source: /modules/game_twitchshop/images/decorations_icon
+        phantom: true
+
+      Label
+        id: categoryName
+        anchors.verticalCenter: parent.verticalCenter
+        anchors.left: decorationsIcon.right
+        margin-left: 10
+        font: poppins semiboldflat 13
+        color: #ffffff
+        text-auto-resize: true
+        !text: tr("Decorations")
+        phantom: true
+
+  UIWidget
+    id: twitchBanner
+    anchors.left: side_background.right
+    anchors.right: windowSurface.right
+    anchors.top: side_background.top
+    margin-left: 12
+    margin-right: 16
+    height: 125
+    image-source: /modules/game_twitchshop/images/banner_background
+    image-border: 12
+    phantom: false
+
+    Label
+      id: bannerBadge
+      anchors.top: parent.top
+      anchors.left: parent.left
+      margin-top: 16
+      margin-left: 20
+      font: poppins bold 11
+      color: #d8b4fe
+      !text: tr("Official Twitch Shop")
+      text-auto-resize: true
+      phantom: true
+
+    Label
+      id: bannerTitle
+      anchors.top: bannerBadge.bottom
+      anchors.left: parent.left
+      margin-top: 6
+      margin-left: 20
+      font: poppins bold 22
+      color: #ffffff
+      !text: tr("Twitch Store")
+      text-auto-resize: true
+      phantom: true
+
+    Label
+      id: bannerSubtitle
+      anchors.top: bannerTitle.bottom
+      anchors.left: parent.left
+      margin-top: 3
+      margin-left: 20
+      font: poppins semiboldflat 12
+      color: #8fb7d6
+      !text: tr("Exchange channel points for exclusive items")
+      text-auto-resize: true
+      phantom: true
+
+    UIItem
+      id: bannerPointsIcon
+      anchors.top: bannerSubtitle.bottom
+      anchors.left: parent.left
+      margin-top: 8
+      margin-left: 20
+      size: 16 16
+      image-source: /modules/game_twitchshop/images/twitch_icon
+      phantom: true
+
+    Label
+      id: bannerFeaturesLabel
+      anchors.verticalCenter: bannerPointsIcon.verticalCenter
+      anchors.left: bannerPointsIcon.right
+      margin-left: 6
+      font: poppins semiboldoutline 11
+      color: #abffbb
+      !text: tr("Exclusives / Market / Clothes / Addons / Decorations")
+      text-auto-resize: true
+      phantom: true
+
+    UIItem
+      id: bannerGemFloat1
+      anchors.top: parent.top
+      anchors.right: bannerTwitchLogo.left
+      margin-top: 24
+      margin-right: 12
+      size: 20 20
+      image-source: /modules/game_twitchshop/images/twitch_icon
+      phantom: true
+
+    UIWidget
+      id: bannerTwitchLogo
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.right: parent.right
+      margin-right: 32
+      size: 72 72
+      image-source: /modules/game_twitchshop/images/twitch_logo
+      phantom: true
+
+    UIItem
+      id: bannerGemFloat2
+      anchors.bottom: parent.bottom
+      anchors.right: parent.right
+      margin-bottom: 20
+      margin-right: 18
+      size: 16 16
+      image-source: /modules/game_twitchshop/images/twitch_icon
+      phantom: true
+
+  ProfilePanel
+    id: shopBackground
+    anchors.top: twitchBanner.bottom
+    anchors.left: twitchBanner.left
+    anchors.right: twitchBanner.right
+    anchors.bottom: side_background.bottom
+    margin-top: 10
+    phantom: true
+
+  UIScrollArea
+    id: shop_panel
+    anchors.top: shopBackground.top
+    anchors.left: shopBackground.left
+    anchors.right: twitchShopScrollBar.left
+    anchors.bottom: shopBackground.bottom
+    margin-top: 6
+    margin-left: 6
+    margin-right: 6
+    margin-bottom: 6
+    vertical-scrollbar: twitchShopScrollBar
+
+    layout:
+      type: grid
+      cell-size: 181 160
+      cell-spacing: 0
+      num-columns: 3
+      flow: true
+
+  AllianceVerticalScrollBar
+    id: twitchShopScrollBar
+    width: 10
+    anchors.top: shopBackground.top
+    anchors.bottom: shopBackground.bottom
+    anchors.right: shopBackground.right
+    margin-top: 6
+    margin-bottom: 6
+    margin-right: 6
+    step: 40
+    pixels-scroll: true
+    visible: true

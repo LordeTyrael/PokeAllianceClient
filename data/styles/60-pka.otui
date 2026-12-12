@@ -1,0 +1,241 @@
+AllianceTitleBar < UIWidget
+  image-source: /images/pka/title_bar
+  image-border: 8
+  image-border-bottom: 0
+  image-border-repeated: false
+  phantom: true
+  focusable: false
+
+AllianceWindowEmblem < UIWidget
+  image-source: /images/pka/window_emblem
+  image-color: #0d1c31
+  opacity: 0.2
+  image-smooth: true
+  phantom: true
+  focusable: false
+
+NewRedButton < UIWidget
+  image-border: 13
+  image-border-repeated: false
+  image-source: /images/pka/buttons/danger
+  $hover !disabled:
+    image-source: /images/pka/buttons/danger_hover
+  $focus !disabled !pressed !on !checked:
+    image-source: /images/pka/buttons/danger_focus
+  $pressed !disabled:
+    image-source: /images/pka/buttons/danger_pressed
+  $disabled:
+    image-source: /images/pka/buttons/danger_disabled
+    color: #aebcd0
+  size: 100 32
+  color: #ffffff
+  cursor: pointer
+
+NewGreenButton < UIWidget
+  image-border: 13
+  image-border-repeated: false
+  image-source: /images/pka/buttons/green
+  $hover !disabled:
+    image-source: /images/pka/buttons/green_hover
+  $focus !disabled !pressed !on !checked:
+    image-source: /images/pka/buttons/green_focus
+  $pressed !disabled:
+    image-source: /images/pka/buttons/green_pressed
+  $disabled:
+    image-source: /images/pka/buttons/green_disabled
+    color: #aebcd0
+  size: 100 32
+  color: #ffffff
+  cursor: pointer
+
+NewBlueButton < UIWidget
+  image-border: 13
+  image-border-repeated: false
+  image-source: /images/pka/buttons/primary
+  $hover !disabled:
+    image-source: /images/pka/buttons/primary_hover
+  $focus !disabled !pressed !on !checked:
+    image-source: /images/pka/buttons/primary_focus
+  $pressed !disabled:
+    image-source: /images/pka/buttons/primary_pressed
+  $disabled:
+    image-source: /images/pka/buttons/primary_disabled
+    color: #aebcd0
+  size: 100 32
+  color: #ffffff
+  cursor: pointer
+
+NewStraightBlueButton < NewBlueButton
+
+NewStraightGrayButton < UIWidget
+  image-border: 13
+  image-border-repeated: false
+  image-source: /images/pka/buttons/secondary
+  $hover !disabled !on !checked:
+    image-source: /images/pka/buttons/secondary_hover
+  $focus !disabled !pressed !on !checked:
+    image-source: /images/pka/buttons/secondary_focus
+  $pressed !disabled !on !checked:
+    image-source: /images/pka/buttons/secondary_pressed
+  $disabled:
+    image-source: /images/pka/buttons/secondary_disabled
+    color: #aebcd0
+  size: 100 32
+  color: #ffffff
+  cursor: pointer
+
+NewStraightGreenButton < NewGreenButton
+
+NewSolidWindow < FramedWindow
+  window-frame-radius: 8
+  image-border: 32
+  image-source: /images/pka/theme/window/newui/background
+
+NewOpaqueWindow < FramedWindow
+  opacity: 1
+  image-border: 15
+  image-source: /images/pka/theme/window/newui/background_3
+  focusable: true
+
+NewPopupWindow < FramedWindow
+  window-frame-radius: 8
+  opacity: 1
+  image-border: 15
+  image-source: /images/pka/theme/window/newui/background_popup
+
+ShadowedWindow < NewOpaqueWindow
+  window-frame-surface: windowSurface
+  window-frame-radius: 8
+  window-frame-shadow-color: #00000000
+  clipping: false
+  image-source: /images/newui/window_shadow
+  image-border: 32
+
+AllianceCategoryButton < NewButton
+  image-source: /images/pka/theme/category/modules/store_ui/category
+  image-border: 15
+  image-color: #ffffff
+  color: #b8c9de
+  icon-color: #b8c9de
+  $hover !on !checked:
+    color: #ffffff
+    icon-color: #ffffff
+  $pressed !on !checked:
+    image-color: #ccd4de
+  $on:
+    image-source: /images/pka/theme/category/modules/store_ui/category_selected
+    color: #ffffff
+    icon-color: #9bb8d4
+  $checked:
+    image-source: /images/pka/theme/category/modules/store_ui/category_selected
+    color: #ffffff
+    icon-color: #9bb8d4
+
+NewCloseButton < UIWidget
+  size: 11 11
+  image-source: /images/newui/miniwindow/close
+  cursor: pointer
+  image-color: #dfdfdf
+
+  $hover:
+    image-color: #ffffff
+
+  $pressed:
+    image-color: #999999
+
+NewRedCloseButton < UIWidget
+  size: 20 20
+  image-source: /images/newui/close
+  cursor: pointer
+  image-color: #dfdfdf
+
+  $hover:
+    image-color: #ffffff
+
+  $pressed:
+    image-color: #999999
+
+SearchableHint < UIWidget
+  size: 20 20
+  icon-source: @fa solid 14 f002
+  icon-color: #8fb7d6
+
+AllianceMessageBoxWindow < FramedWindow
+  window-frame-surface: windowSurface
+  window-frame-radius: 8
+  window-frame-shadow-color: #00000000
+  width: 320
+  anchors.centerIn: parent
+  focusable: true
+  opacity: 1
+  clipping: false
+  image-source: /images/newui/window_shadow
+  image-border: 32
+
+AllianceMessageBoxSurface < UIWidget
+  id: windowSurface
+  anchors.fill: parent
+  margin: 16 20 24 20
+  image-source: /images/pka/theme/window/newui/window_fill
+  image-border: 20
+  phantom: true
+  focusable: false
+
+  AllianceTitleBar
+    id: titleBarBackground
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.top: parent.top
+    height: 36
+
+AllianceTitle < Label
+  id: title
+  anchors.left: windowSurface.left
+  anchors.right: windowSurface.right
+  anchors.top: windowSurface.top
+  height: 36
+  font: poppins semiboldoutline 18
+  text-align: left
+  text-offset: 14 0
+  text-auto-resize: false
+  color: #ffffff
+
+AllianceLabel < Label
+  id: messageBoxLabel
+  anchors.horizontalCenter: windowSurface.horizontalCenter
+  anchors.top: title.bottom
+  margin-top: 16
+  margin-bottom: 16
+  margin-left: 20
+  margin-right: 20
+  width: 460
+  text-wrap: true
+  text-align: center
+  text-auto-resize: false
+  text-vertical-auto-resize: true
+  font: poppins semibold 14
+  color: #d0d4d8
+
+AllianceStraightBlueButton < NewStraightBlueButton
+
+AllianceSoftBlueButton < NewBlueButton
+  text-align: center
+
+AllianceBoxButtonHolder < UIWidget
+  id: buttonHolder
+  margin-bottom: 12
+  margin-left: 20
+  margin-right: 20
+  anchors.bottom: windowSurface.bottom
+
+AllianceSeparator < UIWidget
+  size: 150 2
+  image-source: /images/modules/separator
+  margin-top: 5
+
+AllianceSoftBlackButton < UIWidget
+  size: 100 32
+  image-border: 15
+  image-source: /images/pka/theme/panel/newui/background_3
+  focusable: false
+  cursor: pointer

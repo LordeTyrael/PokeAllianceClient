@@ -1,0 +1,295 @@
+PokemonInfoWidget < UIWidget
+  size: 110 148
+  background-color: #ffffff05
+  border-width: 1
+  border-color: #314865
+  $hover:
+    background-color: #ffffff0f
+  UIWidget
+    id: disc
+    size: 88 88
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 16
+    image-source: /modules/game_duel/images/badge_circle
+    image-color: #1a2c47
+    phantom: true
+  UIWidget
+    id: pokemonImage
+    size: 68 68
+    image-smooth: true
+    anchors.centerIn: disc
+    phantom: true
+  Label
+    id: dexNumber
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-top: 8
+    margin-left: 8
+    font: poppins semiboldoutline 10
+    color: #6f86a3
+    text-auto-resize: true
+    phantom: true
+  UIWidget
+    id: shinyBadge
+    size: 12 12
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin-top: 8
+    margin-right: 8
+    icon-source: @fa solid 11 f005
+    icon-size: 11 11
+    icon-color: #f5b342
+    visible: false
+    phantom: true
+  Label
+    id: pokemonCount
+    anchors.right: disc.right
+    anchors.bottom: disc.bottom
+    margin-right: -6
+    margin-bottom: -2
+    font: poppins semiboldoutline 10
+    color: #ffffff
+    text-auto-resize: true
+    phantom: true
+  Label
+    id: pokemonName
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.top: disc.bottom
+    margin-top: 10
+    margin-left: 6
+    margin-right: 6
+    height: 30
+    font: poppins semibold 12
+    color: #ffffff
+    text-align: center
+    text-wrap: true
+    text-auto-resize: false
+    phantom: true
+
+PokemonFilterTab < UIButton
+  size: 92 32
+  font: poppins semibold 12
+  color: #8fa3bd
+  text-align: center
+  cursor: pointer
+  change-cursor-image: true
+  border-width-bottom: 2
+  border-color-bottom: #00000000
+  $hover !on:
+    color: #ffffff
+  $on:
+    color: #ffffff
+    border-color-bottom: #249ddf
+
+PokemonStat < UIWidget
+  size: 110 38
+  Label
+    id: value
+    anchors.left: parent.left
+    anchors.top: parent.top
+    font: poppins bold 20
+    color: #ffffff
+    text-auto-resize: true
+    phantom: true
+  UIWidget
+    id: star
+    anchors.left: value.right
+    anchors.verticalCenter: value.verticalCenter
+    margin-left: 6
+    size: 14 14
+    icon-source: @fa solid 13 f005
+    icon-color: #f5b342
+    visible: false
+    phantom: true
+  Label
+    id: caption
+    anchors.left: parent.left
+    anchors.bottom: parent.bottom
+    font: poppins semiboldoutline 11
+    color: #8fa3bd
+    text-auto-resize: true
+    phantom: true
+
+ShadowedWindow
+  id: imageWindow
+  size: 800 640
+  anchors.centerIn: parent
+  draggable: true
+  focusable: true
+  opacity: 1
+  UIWidget
+    id: windowSurface
+    anchors.fill: parent
+    margin-top: 16
+    margin-left: 20
+    margin-right: 20
+    margin-bottom: 24
+    image-source: /images/pka/theme/window/newui/window_fill
+    image-border: 15
+    phantom: true
+    focusable: false
+  AllianceTitleBar
+    id: titleBarBackground
+    height: 36
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    anchors.right: windowSurface.right
+  UIWidget
+    id: base_name
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    size: 268 36
+    PoppinsSemibold18
+      color: #ffffff
+      id: titleLabel
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: parent.left
+      margin-left: 14
+      !text: tr("Pokémon Captured")
+  NewRedCloseButton
+    id: close
+    anchors.verticalCenter: base_name.verticalCenter
+    anchors.right: windowSurface.right
+    size: 20 20
+    margin-right: 10
+  UIWidget
+    id: summary
+    anchors.top: base_name.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    margin-top: 12
+    margin-left: 16
+    margin-right: 16
+    height: 44
+    Label
+      id: totalCount
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 4
+      font: poppins bold 24
+      color: #ffffff
+      text-auto-resize: true
+      phantom: true
+    Label
+      id: totalCaption
+      anchors.left: totalCount.right
+      anchors.bottom: totalCount.bottom
+      margin-left: 8
+      margin-bottom: 4
+      font: poppins semibold 12
+      color: #8fa3bd
+      text-auto-resize: true
+      phantom: true
+      !text: tr("Pokemon in your collection")
+    PokemonStat
+      id: shinyStat
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+    PokemonStat
+      id: duplicateStat
+      anchors.right: shinyStat.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-right: 16
+  ProfileDivider
+    id: summaryDivider
+    anchors.top: summary.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    margin-top: 10
+    margin-left: 16
+    margin-right: 16
+  UIWidget
+    id: toolbar
+    anchors.top: summaryDivider.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    margin-top: 8
+    margin-left: 16
+    margin-right: 16
+    height: 32
+    ProfileSearchEdit
+      id: searchPokemon
+      size: 260 32
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      text-offset: 30 2
+      placeholder-offset: 30 -2
+      text-align: left
+      font: poppins semibold 12
+      focusable: true
+      !placeholder: tr("Search")
+    UIWidget
+      id: lupa
+      size: 16 16
+      anchors.left: searchPokemon.left
+      anchors.verticalCenter: searchPokemon.verticalCenter
+      margin-left: 4
+      icon-source: @fa solid 14 f002
+      icon-size: 14 14
+      icon-color: #8fb7d6
+      phantom: true
+    PokemonFilterTab
+      id: duplicatesTab
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+      width: 120
+      !text: tr("Duplicates")
+    PokemonFilterTab
+      id: shinyTab
+      anchors.right: duplicatesTab.left
+      anchors.verticalCenter: parent.verticalCenter
+      !text: tr("Shiny")
+    PokemonFilterTab
+      id: allTab
+      anchors.right: shinyTab.left
+      anchors.verticalCenter: parent.verticalCenter
+      !text: tr("All")
+  ProfilePanel
+    id: gridBackground
+    anchors.top: toolbar.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    anchors.bottom: windowSurface.bottom
+    margin-top: 8
+    margin-left: 16
+    margin-right: 16
+    margin-bottom: 16
+    phantom: true
+  UIScrollArea
+    id: pokemons
+    anchors.top: gridBackground.top
+    anchors.left: gridBackground.left
+    anchors.right: newVerticalScrollbar.left
+    anchors.bottom: gridBackground.bottom
+    margin-top: 6
+    margin-left: 6
+    margin-right: 6
+    margin-bottom: 6
+    vertical-scrollbar: newVerticalScrollbar
+    layout:
+      type: grid
+      cell-size: 110 148
+      cell-spacing: 6
+      num-columns: 6
+  AllianceVerticalScrollBar
+    id: newVerticalScrollbar
+    width: 10
+    anchors.top: gridBackground.top
+    anchors.bottom: gridBackground.bottom
+    anchors.right: gridBackground.right
+    margin-top: 6
+    margin-bottom: 6
+    margin-right: 6
+    step: 14
+    pixels-scroll: true
+  Label
+    id: emptyState
+    anchors.centerIn: gridBackground
+    font: poppins semibold 14
+    color: #8fa3bd
+    text-auto-resize: true
+    visible: false
+    phantom: true
+    !text: tr("No Pokemon found.")

@@ -1,0 +1,351 @@
+GuildRecruitmentCard < GuildListCard
+  height: 56
+
+GuildRoundAction < UIButton
+  size: 32 32
+  focusable: false
+  cursor: pointer
+  image-source: /modules/game_guild/images/circle
+  icon-align: center
+  icon-size: 14 14
+  opacity: 1.0
+  $disabled:
+    opacity: 0.4
+
+GuildApplicationRow < GuildRecruitmentCard
+
+  GuildBrowserText
+    id: name
+    anchors.left: parent.left
+    anchors.right: approve.left
+    anchors.top: parent.top
+    margin-left: 14
+    margin-top: 9
+    margin-right: 12
+    font: poppins semiboldflat 13
+    color: #ffffff
+
+  GuildBrowserText
+    id: level
+    width: 150
+    anchors.left: name.left
+    anchors.top: name.bottom
+    color: #8fa3bd
+
+  GuildBrowserText
+    id: createdAt
+    anchors.left: level.right
+    anchors.right: approve.left
+    anchors.top: level.top
+    margin-right: 12
+    color: #5f7796
+
+  GuildRoundAction
+    id: reject
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 12
+    image-color: #e5484d33
+    icon-source: @fa solid 14 f00d
+    icon-color: #e5484d
+    !tooltip: tr('Reject')
+    $hover:
+      image-color: #e5484d59
+
+  GuildRoundAction
+    id: approve
+    anchors.right: reject.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 8
+    image-color: #4fb37a33
+    icon-source: @fa solid 14 f00c
+    icon-color: #4fb37a
+    !tooltip: tr('Approve')
+    $hover:
+      image-color: #4fb37a59
+
+GuildRecruitmentInviteRow < GuildRecruitmentCard
+  GuildBrowserText
+    id: name
+    anchors.left: parent.left
+    anchors.right: revoke.left
+    anchors.top: parent.top
+    margin-left: 14
+    margin-top: 9
+    margin-right: 12
+    font: poppins semiboldflat 13
+    color: #ffffff
+
+  GuildBrowserText
+    id: level
+    anchors.left: name.left
+    anchors.right: revoke.left
+    anchors.top: name.bottom
+    color: #8fa3bd
+
+  GuildRoundAction
+    id: revoke
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 12
+    image-color: #e5484d33
+    icon-source: @fa solid 14 f00d
+    icon-color: #e5484d
+    !tooltip: tr('Revoke invitation')
+    $hover:
+      image-color: #e5484d59
+
+GuildRecruitmentTab < ProfileTab
+  size: 170 36
+  opacity: 1.0
+  focusable: false
+  $disabled:
+    opacity: 0.5
+
+ShadowedWindow
+  id: guildRecruitment
+  size: 860 600
+  focusable: true
+  draggable: true
+  opacity: 1
+  image-source: /images/newui/window_shadow
+  image-border: 32
+  UIWidget
+    id: windowSurface
+    anchors.fill: parent
+    margin-top: 16
+    margin-left: 20
+    margin-right: 20
+    margin-bottom: 20
+    image-source: /images/pka/theme/window/newui/window_fill
+    image-border: 15
+    phantom: true
+    focusable: false
+
+  AllianceTitleBar
+    id: titleBarBackground
+    height: 36
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    anchors.right: windowSurface.right
+    image-source: /images/pka/title_bar
+
+  UIWidget
+    id: title
+    size: 360 36
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    focusable: false
+    phantom: true
+
+    Label
+      anchors.left: titleIcon.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 8
+      font: poppins semiboldflatoutline 16
+      color: #ffffff
+      text-auto-resize: true
+      !text: tr('Recruitment')
+
+    UIWidget
+      id: titleIcon
+      size: 16 16
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 16
+      icon-source: @fa solid 14 f234
+      icon-color: #ffffff
+      phantom: true
+
+  NewRedCloseButton
+    id: close
+    size: 20 20
+    anchors.verticalCenter: title.verticalCenter
+    anchors.right: windowSurface.right
+    margin-right: 12
+    !tooltip: tr("Close")
+
+  ProfilePanel
+    id: settingsPanel
+    focusable: false
+    width: 232
+    anchors.top: title.bottom
+    anchors.left: windowSurface.left
+    anchors.bottom: windowSurface.bottom
+    margin-top: 16
+    margin-left: 16
+    margin-bottom: 16
+    phantom: true
+
+  PoppinsSemibold13
+    id: enabledLabel
+    height: 40
+    anchors.top: settingsPanel.top
+    anchors.left: settingsPanel.left
+    anchors.right: enabled.left
+    margin-top: 16
+    margin-left: 16
+    margin-right: 10
+    color: #ffffff
+    text-auto-resize: false
+    text-wrap: true
+    text-align: left
+    !text: tr('Enable automatic joining')
+
+  SwitchBox
+    id: enabled
+    anchors.right: settingsPanel.right
+    anchors.top: settingsPanel.top
+    margin-top: 26
+    margin-right: 16
+    !tooltip: tr('Enable automatic joining')
+    opacity: 1.0
+    $disabled:
+      opacity: 0.5
+
+  ProfileDivider
+    id: settingsDivider
+    anchors.top: enabledLabel.bottom
+    anchors.left: settingsPanel.left
+    anchors.right: settingsPanel.right
+    margin-top: 16
+    margin-left: 16
+    margin-right: 16
+
+  PoppinsSemibold13
+    id: levelLabel
+    height: 20
+    anchors.top: settingsDivider.bottom
+    anchors.left: settingsPanel.left
+    anchors.right: settingsPanel.right
+    margin-top: 16
+    margin-left: 16
+    margin-right: 16
+    color: #ffffff
+    text-auto-resize: false
+    text-align: left
+    !text: tr('Minimum player level')
+
+  AllianceAmountSpinner
+    id: minLevel
+    width: 200
+    anchors.top: levelLabel.bottom
+    anchors.left: settingsPanel.left
+    margin-top: 10
+    margin-left: 16
+
+  AllianceStraightBlueButton
+    id: save
+    height: 34
+    anchors.top: minLevel.bottom
+    anchors.left: settingsPanel.left
+    anchors.right: settingsPanel.right
+    margin-top: 16
+    margin-left: 16
+    margin-right: 16
+    focusable: false
+    font: poppins semiboldflat 13
+    text-align: center
+    !text: tr('Save')
+
+  NewStraightGrayButton
+    id: invitePlayer
+    height: 34
+    anchors.left: settingsPanel.left
+    anchors.right: settingsPanel.right
+    anchors.bottom: settingsPanel.bottom
+    margin-left: 16
+    margin-right: 16
+    margin-bottom: 16
+    visible: false
+    focusable: false
+    font: poppins semiboldflat 13
+    text-align: center
+    !text: tr('Invite a Player')
+
+  GuildRecruitmentTab
+    id: applicationsTab
+    anchors.left: settingsPanel.right
+    anchors.top: title.bottom
+    margin-left: 16
+    margin-top: 12
+    !text: tr('Applications')
+
+  GuildRecruitmentTab
+    id: invitesTab
+    anchors.left: applicationsTab.right
+    anchors.top: applicationsTab.top
+    margin-left: 8
+    !text: tr('Sent invitations')
+
+  UIButton
+    id: refresh
+    size: 28 28
+    anchors.right: windowSurface.right
+    anchors.verticalCenter: applicationsTab.verticalCenter
+    margin-right: 16
+    focusable: false
+    cursor: pointer
+    icon-source: @fa solid 14 f021
+    icon-color: #8fa3bd
+    icon-size: 14 14
+    opacity: 1.0
+    !tooltip: tr('Refresh')
+    $hover !disabled:
+      icon-color: #ffffff
+    $disabled:
+      opacity: 0.4
+
+  ProfileDivider
+    id: tabsDivider
+    anchors.top: applicationsTab.bottom
+    anchors.left: applicationsTab.left
+    anchors.right: windowSurface.right
+    margin-right: 16
+
+  GuildBrowserText
+    id: status
+    anchors.top: tabsDivider.bottom
+    anchors.left: applicationsTab.left
+    anchors.right: windowSurface.right
+    margin-top: 12
+    margin-right: 16
+
+  PoppinsSemibold12
+    id: explanation
+    height: 36
+    anchors.bottom: windowSurface.bottom
+    anchors.left: applicationsTab.left
+    anchors.right: windowSurface.right
+    margin-bottom: 12
+    margin-right: 16
+    color: #5f7796
+    text-auto-resize: false
+    text-wrap: true
+    text-align: left
+    !text: tr('Approving sends an invitation, not membership. Capacity is checked when the player joins.')
+
+  AllianceVerticalScrollBar
+    id: scrollBar
+    anchors.right: windowSurface.right
+    anchors.top: status.bottom
+    anchors.bottom: explanation.top
+    margin-right: 16
+    margin-top: 8
+    margin-bottom: 8
+    step: 64
+
+  UIScrollArea
+    id: list
+    anchors.left: applicationsTab.left
+    anchors.right: scrollBar.left
+    anchors.top: status.bottom
+    anchors.bottom: explanation.top
+    margin-right: 8
+    margin-top: 8
+    margin-bottom: 8
+    vertical-scrollbar: scrollBar
+    focusable: false
+    layout:
+      type: verticalBox
+      spacing: 6

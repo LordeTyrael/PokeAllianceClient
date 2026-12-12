@@ -1,0 +1,11 @@
+GameWalkingAutoWalkNotice < PoppinsSemibold12
+  anchors.top: parent.top
+  anchors.horizontalCenter: parent.horizontalCenter
+  margin-top: 8
+  padding: 6 14
+  text-align: center
+  color: #f5c542
+  background-color: #15212df0
+  border-width: 1
+  border-color: #3a4d60
+  visible: false

@@ -1,0 +1,594 @@
+CreateWindow < NewPopupWindow
+  id: createWindow
+  size: 340 306
+  clipping: false
+  anchors.centerIn: parent
+  phantom: false
+  focusable: true
+  draggable: false
+
+  NewUIItem
+    id: item
+    size: 48 48
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 5
+    virtual: true
+    searchable: false
+    focusable: false
+
+  Label
+    id: name
+    anchors.top: item.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    font: poppins regular 15
+    text-auto-resize: true
+    phantom: true
+  Label
+    id: label
+    anchors.top: name.bottom
+    anchors.left: parent.left
+    margin-top: 5
+    margin-left: 17
+    font: poppins semiboldoutline 10
+    !text: tr('Required Materials')
+    text-auto-resize: true
+    phantom: true
+  UIWidget
+    id: recipe
+    size: 302 74
+    anchors.top: label.bottom
+    anchors.left: label.left
+    margin-top: 5
+    phantom: true
+    layout:
+      type: grid
+      cell-size: 36 36
+      num-columns: 8
+      num-lines: 2
+      cell-spacing: 2
+
+  Label
+    id: labelTotal
+    height: 30
+    anchors.top: recipe.bottom
+    anchors.left: recipe.left
+    margin-top: 2
+    text-align: topLeft
+    font: poppins semiboldoutline 10
+    text-wrap: true
+    !text: tr("Total units: 1\nTotal time: 1")
+    phantom: true
+
+  AllianceAmountSpinner
+    id: qntSpinner
+    anchors.top: labelTotal.bottom
+    anchors.horizontalCenter: recipe.horizontalCenter
+    margin-top: 6
+
+  AllianceOkButton
+    id: create
+    size: 100 32
+    anchors.top: qntSpinner.bottom
+    anchors.right: parent.horizontalCenter
+    margin-right: 6
+    margin-top: 8
+    font: poppins semiboldflat 12
+    !text: tr("Craft")
+
+  AllianceCancelButton
+    id: cancel
+    size: 100 32
+    anchors.top: qntSpinner.bottom
+    anchors.left: parent.horizontalCenter
+    margin-top: 8
+    margin-left: 6
+    font: poppins semiboldflat 12
+    !text: tr("Cancel")
+
+  NewRedCloseButton
+    id: close
+    size: 20 20
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin-top: 10
+    margin-right: 10
+
+// A recipe ingredient. Its amount uses the chat font; a count too wide for the slot (4 characters)
+// falls back to the default item count font.
+CraftIngredient < NewUIItem
+  count-font: poppins semiboldcompact 12
+
+// A free slot of a recipe: its item is the player's pick (click to change it). The badge in the
+// top-right corner (gold ring, dark disc, gold arrows) stays readable over any item sprite.
+CraftPickSlot < CraftIngredient
+  border-width: 1
+  border-color: #d8b45a90
+  cursor: pointer
+
+  $hover:
+    border-color: #f2d27a
+
+  UIWidget
+    id: pickBadge
+    size: 16 16
+    anchors.top: parent.top
+    anchors.right: parent.right
+    icon-source: @fa solid 16 f111
+    icon-color: #f2d27a
+    phantom: true
+
+  UIWidget
+    id: pickBadgeDisc
+    anchors.fill: pickBadge
+    icon-source: @fa solid 13 f111
+    icon-color: #101a2c
+    phantom: true
+
+  UIWidget
+    id: pickIcon
+    anchors.fill: pickBadge
+    icon-source: @fa solid 8 f021
+    icon-color: #f2d27a
+    phantom: true
+
+// One option in the picker: the count is what the player has (bag + stash). `on` = this slot's item,
+// `checked` = the item of another slot.
+CraftPickOption < NewUIItem
+  size: 36 36
+  searchable: false
+  forceShowCount: true
+  cursor: pointer
+  border-width: 0
+  opacity: 1.0
+
+  $hover !on:
+    border-width: 1
+    border-color: #ffffff80
+
+  $on:
+    border-width: 2
+    border-color: #f2d27a
+
+  $checked:
+    opacity: 0.45
+
+CraftPickWindow < NewPopupWindow
+  id: pickWindow
+  size: 348 300
+  anchors.centerIn: parent
+  focusable: true
+  draggable: false
+  phantom: false
+
+  Label
+    id: title
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 10
+    font: poppins regular 15
+    !text: tr('Choose an item')
+    text-auto-resize: true
+    phantom: true
+
+  Label
+    id: hint
+    anchors.top: title.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 2
+    margin-left: 16
+    margin-right: 16
+    text-align: center
+    text-wrap: true
+    text-auto-resize: true
+    font: poppins semiboldoutline 10
+    color: #c0c0c0
+    !text: tr('The number on each item is how many you have. Each item fits only one slot.')
+    phantom: true
+
+  ScrollablePanel
+    id: options
+    anchors.top: hint.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin-top: 8
+    margin-left: 14
+    margin-right: 28
+    margin-bottom: 14
+    vertical-scrollbar: optionsScrollBar
+    layout:
+      type: grid
+      cell-size: 36 36
+      cell-spacing: 2
+      num-columns: 8
+      flow: true
+
+  AllianceVerticalScrollBar
+    id: optionsScrollBar
+    anchors.top: options.top
+    anchors.bottom: options.bottom
+    anchors.left: options.right
+    margin-left: 4
+    step: 38
+    pixels-scroll: true
+
+  NewRedCloseButton
+    id: close
+    size: 20 20
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin-top: 10
+    margin-right: 10
+
+NewCraftItemWidget < UIWidget
+  size: 483 95
+  anchors.top: parent.top
+  anchors.left: parent.left
+  anchors.right: parent.right
+  image-border: 18
+  image-source: /images/pka/theme/indigo/card
+  focusable: true
+
+  $!first:
+    anchors.top: prev.bottom
+    margin-top: 2
+
+  NewUIItem
+    id: item
+    size: 48 48
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-top: 8
+    margin-left: 5
+    virtual: true
+    searchable: false
+    focusable: false
+  UIWidget
+    id: workshopId
+    phantom: true
+  UIWidget
+    id: desc
+    size: 175 65
+    anchors.top: parent.top
+    anchors.left: item.right
+    margin-top: 5
+    margin-left: 20
+    text-align: center
+    text-wrap: true
+    font: poppins semiboldcompact 12
+    phantom: true
+  // One line of 44 px ingredients, centered on the 48 px output item. More than 5 ingredients wrap
+  // to another line, and drawRow grows the row (and this panel) by it.
+  UIWidget
+    id: recipe
+    height: 44
+    anchors.top: parent.top
+    margin-top: 10
+    anchors.left: desc.right
+    anchors.right: parent.right
+    margin-right: 2
+    margin-left: 10
+    phantom: true
+    layout:
+      type: grid
+      cell-size: 44 44
+      num-columns: 5
+      cell-spacing: 2
+  Label
+    id: clockLabel
+    anchors.left: item.left
+    anchors.bottom: parent.bottom
+    margin-bottom: 10
+    icon-source: @fa solid 14 f017
+    icon-align: left
+    text-offset: 18 1
+    text-auto-resize: true
+    font: poppins semiboldoutline 10
+    color: #c0c0c0
+    phantom: true
+    margin-left: 5
+
+  UIWidget
+    id: progressBg
+    height: 16
+    anchors.left: clockLabel.right
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin-left: 16
+    margin-right: 8
+    margin-bottom: 6
+    image-source: /images/pka/theme/indigo/skill_track
+    image-border-left: 10
+    image-border-right: 10
+    visible: false
+    phantom: true
+
+    UIWidget
+      id: progressFill
+      anchors.left: parent.left
+      anchors.top: parent.top
+      anchors.bottom: parent.bottom
+      width: 0
+      image-source: /images/pka/theme/indigo/skill_fill
+      image-border-left: 10
+      image-border-right: 10
+      phantom: true
+
+    UIWidget
+      id: progressText
+      anchors.fill: parent
+      text-align: center
+      text-offset: 0 1
+      font: poppins semiboldoutline 10
+      color: white
+      phantom: true
+
+NewOpaqueWindow
+  id: craftWindow
+  size: 630 550
+  anchors.centerIn: parent
+  focusable: true
+  draggable: true
+  text-align: top
+
+  AllianceTitleBar
+    id: titleBarBackground
+    height: 36
+    anchors.left: parent.left
+    anchors.top: parent.top
+    anchors.right: parent.right
+
+  UIWidget
+    id: titleBackground
+    size: 368 36
+    anchors.top: parent.top
+    anchors.left: parent.left
+    phantom: true
+
+    UIWidget
+      id: iconWidget
+      size: 16 16
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: parent.left
+      margin-left: 12
+      icon-source: @fa solid 16 f0ad
+      icon-color: #ffffff
+      phantom: true
+
+    Label
+      id: title
+      font: poppins semiboldflatoutline 18
+      color: #ffffff
+      !text: tr("Craft")
+      text-auto-resize: true
+      anchors.left: iconWidget.right
+      margin-left: 8
+      anchors.verticalCenter: parent.verticalCenter
+
+  NewRedCloseButton
+    id: close
+    size: 20 20
+    anchors.verticalCenter: titleBackground.verticalCenter
+    anchors.right: parent.right
+    margin-right: 12
+
+  ScrollablePanel
+    id: elementListPanel
+    size: 90 500
+    anchors.left: parent.left
+    anchors.top: titleBackground.bottom
+    anchors.bottom: parent.bottom
+    margin-bottom: 50
+    margin-left: 6
+    margin-top: 10
+
+    UIButton
+      id: bug
+      size: 90 24
+      anchors.left: parent.left
+      anchors.top: parent.top
+      margin-top: 2
+      image-source: /images/ui/types/bug
+      cursor: pointer
+
+    UIButton
+      id: dark
+      size: 90 24
+      anchors.left: prev.left
+      anchors.top: prev.bottom
+      margin-top: 2
+      image-source: /images/ui/types/dark
+      cursor: pointer
+
+    UIButton
+      id: dragon
+      size: 90 24
+      anchors.left: prev.left
+      anchors.top: prev.bottom
+      margin-top: 2
+      image-source: /images/ui/types/dragon
+      cursor: pointer
+
+    UIButton
+      id: electric
+      size: 90 24
+      anchors.left: prev.left
+      anchors.top: prev.bottom
+      margin-top: 2
+      image-source: /images/ui/types/electric
+      cursor: pointer
+
+    UIButton
+      id: fairy
+      size: 90 24
+      anchors.left: prev.left
+      anchors.top: prev.bottom
+      margin-top: 2
+      image-source: /images/ui/types/fairy
+      cursor: pointer
+
+    UIButton
+      id: fighting
+      size: 90 24
+      anchors.left: prev.left
+      anchors.top: prev.bottom
+      margin-top: 2
+      image-source: /images/ui/types/fighting
+      cursor: pointer
+
+    UIButton
+      id: fire
+      size: 90 24
+      anchors.left: prev.left
+      anchors.top: prev.bottom
+      margin-top: 2
+      image-source: /images/ui/types/fire
+      cursor: pointer
+
+    UIButton
+      id: flying
+      size: 90 24
+      anchors.left: prev.left
+      anchors.top: prev.bottom
+      margin-top: 2
+      image-source: /images/ui/types/flying
+      cursor: pointer
+
+    UIButton
+      id: ghost
+      size: 90 24
+      anchors.left: prev.left
+      anchors.top: prev.bottom
+      margin-top: 2
+      image-source: /images/ui/types/ghost
+      cursor: pointer
+
+    UIButton
+      id: grass
+      size: 90 24
+      anchors.left: prev.left
+      anchors.top: prev.bottom
+      margin-top: 2
+      image-source: /images/ui/types/grass
+      cursor: pointer
+
+    UIButton
+      id: ground
+      size: 90 24
+      anchors.left: prev.left
+      anchors.top: prev.bottom
+      margin-top: 2
+      image-source: /images/ui/types/ground
+      cursor: pointer
+
+    UIButton
+      id: ice
+      size: 90 24
+      anchors.left: prev.left
+      anchors.top: prev.bottom
+      margin-top: 2
+      image-source: /images/ui/types/ice
+      cursor: pointer
+
+    UIButton
+      id: normal
+      size: 90 24
+      anchors.left: prev.left
+      anchors.top: prev.bottom
+      margin-top: 2
+      image-source: /images/ui/types/normal
+      cursor: pointer
+
+    UIButton
+      id: poison
+      size: 90 24
+      anchors.left: prev.left
+      anchors.top: prev.bottom
+      margin-top: 2
+      image-source: /images/ui/types/poison
+      cursor: pointer
+
+    UIButton
+      id: psychic
+      size: 90 24
+      anchors.left: prev.left
+      anchors.top: prev.bottom
+      margin-top: 2
+      image-source: /images/ui/types/psychic
+      cursor: pointer
+
+    UIButton
+      id: rock
+      size: 90 24
+      anchors.left: prev.left
+      anchors.top: prev.bottom
+      margin-top: 2
+      image-source: /images/ui/types/rock
+      cursor: pointer
+
+    UIButton
+      id: steel
+      size: 90 24
+      anchors.left: prev.left
+      anchors.top: prev.bottom
+      margin-top: 2
+      image-source: /images/ui/types/steel
+      cursor: pointer
+
+    UIButton
+      id: water
+      size: 90 24
+      anchors.left: prev.left
+      anchors.top: prev.bottom
+      margin-top: 2
+      image-source: /images/ui/types/water
+      cursor: pointer
+
+  ScrollablePanel
+    id: craftListPanel
+    anchors.left: parent.left
+    anchors.top: titleBackground.bottom
+    anchors.bottom: parent.bottom
+    anchors.right: parent.right
+    margin-left: 100
+    margin-top: 10
+    margin-bottom: 50
+    margin-right: 20
+    vertical-scrollbar: craftListScrollBar
+    padding: 10
+    image-border: 15
+    image-source: /images/pka/theme/panel/newui/background_3
+
+  AllianceVerticalScrollBar
+    id: craftListScrollBar
+    anchors.top: craftListPanel.top
+    anchors.bottom: craftListPanel.bottom
+    anchors.left: craftListPanel.right
+    margin-left: 8
+    step: 48
+    pixels-scroll: true
+
+  AllianceOkButton
+    id: craftItemCreate
+    size: 100 32
+    font: poppins semiboldflat 12
+    text-align: center
+    !text: tr('Craft')
+    anchors.bottom: parent.bottom
+    anchors.right: parent.right
+    margin-bottom: 10
+    margin-right: 20
+    enabled: false
+  AllianceNeutralButton
+    id: craftItemCollect
+    size: 100 32
+    font: poppins semiboldflat 12
+    text-align: center
+    !text: tr('Collect')
+    anchors.bottom: parent.bottom
+    anchors.right: prev.left
+    margin-bottom: 10
+    margin-right: 10
+    enabled: false

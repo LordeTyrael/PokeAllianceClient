@@ -1,0 +1,284 @@
+UIWindow
+  id: enterGame
+  image-auto-resize: true
+  anchors.top: parent.top
+  anchors.bottom: parent.bottom
+  anchors.left: parent.left
+  width: 530
+  phantom: true
+
+  ScrollablePanel
+    id: enterGamePanel
+    image-source:
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    width: 530
+
+    UIWidget
+      id: background
+      anchors.fill: parent
+      image-source: /modules/client_entergame/new_images/login_flat
+      opacity: 0.7
+
+    UIWidget
+      id: gameLogo
+      anchors.horizontalCenter: parent.horizontalCenter
+      anchors.top: parent.top
+      size: 330 330
+      margin-top: 30
+      image-source: /images/pka/logo
+
+    Label
+      id: username
+      !text: tr("Login or E-mail")
+      font: poppins semibold 14
+      textColor: "#b8c9de"
+      anchors.top: gameLogo.bottom
+      anchors.left: gameLogo.left
+      text-auto-resize: true
+      margin-top: 20
+
+    EntergameTextEdit
+      id: accountNameTextEdit
+      !text: tr('Login')
+      font: poppins semibold 14
+      padding-left: 10
+      size: 248 36
+      anchors.top: username.bottom
+      anchors.left: gameLogo.left
+      anchors.right: gameLogo.right
+      margin-top: 5
+      text-offset: 0 10
+      text-hidden: true
+      color: white
+      image-source: /images/pka/theme/panel/modules/client_entergame/new_images/input
+
+      $focus:
+        image-source: /images/pka/theme/panel/modules/client_entergame/new_images/input_focused
+
+      NewButton
+        id: viewButton
+        anchors.right: parent.right
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
+        width: 28
+
+        UIWidget
+          size: 23 17
+          margin-right: 5
+          anchors.verticalCenter: parent.verticalCenter
+          anchors.horizontalCenter: parent.horizontalCenter
+          image-source: /modules/client_entergame/new_images/view
+          phantom: true
+
+    Label
+      id: password
+      !text: tr("Password")
+      font: poppins semibold 14
+      textColor: "#b8c9de"
+      anchors.top: accountNameTextEdit.bottom
+      anchors.left: username.left
+      text-auto-resize: true
+      margin-top: 10
+
+    EntergameTextEdit
+      id: accountPasswordTextEdit
+      font: poppins semibold 14
+      padding-left: 10
+      size: 248 36
+      anchors.top: password.bottom
+      anchors.left: gameLogo.left
+      anchors.right: gameLogo.right
+      margin-top: 5
+      text-offset: 0 10
+      text-hidden: true
+      color: white
+      image-source: /images/pka/theme/panel/modules/client_entergame/new_images/input
+
+      $focus:
+        image-source: /images/pka/theme/panel/modules/client_entergame/new_images/input_focused
+
+      NewButton
+        id: viewButton
+        anchors.right: parent.right
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
+        width: 28
+
+        UIWidget
+          size: 23 17
+          margin-right: 5
+          anchors.verticalCenter: parent.verticalCenter
+          anchors.horizontalCenter: parent.horizontalCenter
+          image-source: /modules/client_entergame/new_images/view
+          phantom: true
+
+    UIWidget
+      id: socialPanel
+      anchors.bottom: parent.bottom
+      anchors.horizontalCenter: parent.horizontalCenter
+      margin-bottom: 40
+      size: 150 40
+
+      NewButton
+        id: discord
+        anchors.verticalCenter: parent.verticalCenter
+        anchors.horizontalCenter: parent.horizontalCenter
+        margin-right: 50
+        !tooltip: tr('PokeAlliance Official Discord')
+        image-source: /modules/client_entergame/new_images/social/discord
+        size: 40 40
+
+      NewButton
+        id: instagram
+        anchors.verticalCenter: parent.verticalCenter
+        anchors.horizontalCenter: parent.horizontalCenter
+        !tooltip: tr('PokeAlliance Official Instagram')
+        image-source: /modules/client_entergame/new_images/social/instagram
+        size: 40 40
+
+      NewButton
+        id: site
+        anchors.verticalCenter: parent.verticalCenter
+        anchors.horizontalCenter: parent.horizontalCenter
+        margin-left: 50
+        !tooltip: tr('PokeAlliance Official Website')
+        image-source: /modules/client_entergame/new_images/social/site
+        size: 40 40
+
+    Label
+      id: languageLabel
+      !text: tr("Language")
+      font: poppins semibold 14
+      textColor: "#7f8fa4"
+      anchors.top: rememberPasswordBox.bottom
+      anchors.left: gameLogo.left
+      text-auto-resize: true
+      margin-top: 15
+
+    OptionsComboBox
+      id: localeComboBox
+      height: 36
+      anchors.top: languageLabel.bottom
+      anchors.left: gameLogo.left
+      anchors.right: gameLogo.right
+      margin-top: 5
+
+    NewButton
+      id: login
+      size: 150 49
+      !text: tr("Enter Game")
+      text-align: center
+      font: poppins semibold 14
+      anchors.top: localeComboBox.bottom
+      anchors.left: gameLogo.left
+      anchors.right: gameLogo.right
+      margin-top: 20
+      !tooltip: tr('Connect to the game')
+      image-source: /modules/client_entergame/new_images/buttons/enter_game
+      text-offset: 0 0
+
+      $hover !disabled:
+        image-source: /modules/client_entergame/new_images/buttons/enter_game_hover
+
+      $pressed:
+        image-source: /modules/client_entergame/new_images/buttons/enter_game_pressed
+        text-offset: 0 1
+
+    UIWidget
+      id: separator
+      size: 403 9
+      image-source: /modules/client_entergame/new_images/separator
+      anchors.top: login.bottom
+      anchors.left: gameLogo.left
+      anchors.right: gameLogo.right
+      margin-top: 40
+
+    Panel
+      id: buttonsPanel
+      anchors.top: separator.bottom
+      anchors.left: gameLogo.left
+      anchors.right: gameLogo.right
+      height: 40
+      margin-top: 40
+
+      NewButton
+        id: registerButton
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
+        anchors.horizontalCenter: parent.horizontalCenter
+        image-source: /modules/client_entergame/new_images/buttons/bottom_button
+        margin-right: 102
+        width: 194
+
+        $hover !disabled:
+          image-source: /modules/client_entergame/new_images/buttons/bottom_button_hover
+
+        $pressed:
+          image-source: /modules/client_entergame/new_images/buttons/bottom_button_pressed
+
+        Label
+          id: registerLabel
+          !text: tr('Register')
+          anchors.horizontalCenter: parent.horizontalCenter
+          font: poppins semibold 14
+          text-auto-resize: true
+          margin-left: 12
+          anchors.top: parent.top
+          anchors.bottom: parent.bottom
+          text-align: center
+
+        UIWidget
+          id: registerIcon
+          anchors.right: registerLabel.left
+          anchors.verticalCenter: registerLabel.verticalCenter
+          margin-right: 10
+          image-source: /modules/client_entergame/new_images/buttons/register
+          size: 25 25
+          phantom: true
+
+      NewButton
+        id: recoveryButton
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
+        anchors.horizontalCenter: parent.horizontalCenter
+        image-source: /modules/client_entergame/new_images/buttons/bottom_button
+        margin-left: 102
+        width: 194
+
+        $hover !disabled:
+          image-source: /modules/client_entergame/new_images/buttons/bottom_button_hover
+
+        $pressed:
+          image-source: /modules/client_entergame/new_images/buttons/bottom_button_pressed
+
+        Label
+          id: recoveryLabel
+          !text: tr('Recovery')
+          anchors.horizontalCenter: parent.horizontalCenter
+          font: poppins semibold 14
+          margin-left: 12
+          text-auto-resize: true
+          anchors.top: parent.top
+          anchors.bottom: parent.bottom
+          text-align: center
+
+        UIWidget
+          id: recoveryIcon
+          anchors.right: recoveryLabel.left
+          anchors.verticalCenter: recoveryLabel.verticalCenter
+          margin-right: 10
+          image-source: /modules/client_entergame/new_images/buttons/recovery
+          size: 25 25
+          phantom: true
+
+    EnterGameCheckBox
+      id: rememberPasswordBox
+      !text: tr('Remember Password')
+      !tooltip: tr('Remember account and password when starts client')
+      font: poppins semibold 14
+      text-auto-resize: true
+      anchors.left: gameLogo.left
+      anchors.top: accountPasswordTextEdit.bottom
+      margin-top: 15

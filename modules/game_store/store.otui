@@ -1,0 +1,933 @@
+StoreCategory < NewButton
+  size: 194 36
+  image-border: 15
+  image-source: /images/pka/theme/indigo/category
+  image-color: #ffffff
+
+  $pressed:
+    image-color: #ccd4de
+
+  UIWidget
+    id: category_icon
+    size: 22 22
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 12
+    phantom: true
+
+  Label
+    id: category_name
+    anchors.verticalCenter: category_icon.verticalCenter
+    anchors.left: category_icon.right
+    anchors.right: matchCount.left
+    margin-right: 4
+    margin-left: 10
+    font: poppins semiboldflat 13
+    color: #b8c9de
+    phantom: true
+
+  AllianceCountPill
+    id: matchCount
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.right: parent.right
+    margin-right: 10
+
+StoreAnimBar < AllianceNeutralButton
+  size: 111 32
+
+StoreRotateButton < AllianceNeutralButton
+  size: 28 28
+  visible: false
+  icon-color: #b8c9de
+  anchors.verticalCenter: outfitArea.verticalCenter
+
+StorePreviewItem < UIItem
+  size: 32 32
+  virtual: true
+  show-count: false
+  phantom: true
+  focusable: false
+
+StoreClockIcon < UIWidget
+  size: 12 12
+  icon-source: @fa solid 11 f017
+  icon-color: #ffffff
+  phantom: true
+
+StoreMonthlyBand < UIWidget
+  height: 18
+  font: poppins semiboldoutline 11
+  color: #ffffff
+  background-color: #6f42c1
+  text-align: center
+  phantom: true
+  visible: false
+
+// pre-drawn per locale by tools/make-store-monthly-ribbon.py: text rotated at runtime blurs
+StoreMonthlyRibbon < UIWidget
+  size: 80 80
+  phantom: true
+  visible: false
+
+
+StoreWidget < ShopCell
+  id: mainWidget
+
+  UICreature
+    id: outfit
+    size: 64 64
+    anchors.top: parent.top
+    margin-top: 14
+    anchors.horizontalCenter: parent.horizontalCenter
+    phantom: true
+    visible: false
+    new-scaling: true
+
+  UIWidget
+    id: label
+    size: 51 51
+    anchors.top: parent.top
+    anchors.right: parent.right
+    visible: false
+    phantom: true
+
+  UIWidget
+    id: animLens
+    size: 18 18
+    anchors.bottom: name.top
+    anchors.right: parent.right
+    margin-right: 10
+    margin-bottom: 2
+    icon-source: @fa solid 15 f002
+    icon-color: #ffffff
+    visible: false
+
+  Label
+    id: promoTimeLeft
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin-top: 10
+    margin-right: 10
+    font: poppins semiboldoutline 11
+    color: #ffffff
+    text-auto-resize: true
+    phantom: false
+    visible: false
+
+  StoreClockIcon
+    id: clockIcon
+    anchors.right: promoTimeLeft.left
+    anchors.verticalCenter: promoTimeLeft.verticalCenter
+    margin-right: 3
+
+  StoreMonthlyRibbon
+    id: monthlyRibbon
+    anchors.top: parent.top
+    anchors.right: parent.right
+
+DepositPanel < ShadowedWindow
+  id: deposit_panel
+  size: 420 280
+  visible: false
+  anchors.centerIn: parent
+  opacity: 1
+  UIWidget
+    id: windowSurface
+    anchors.fill: parent
+    margin-top: 16
+    margin-left: 20
+    margin-right: 20
+    margin-bottom: 24
+    image-source: /images/pka/theme/window/newui/window_fill
+    image-border: 15
+    phantom: true
+    focusable: false
+
+  AllianceTitleBar
+    id: titleBarBackground
+    height: 36
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    anchors.right: windowSurface.right
+
+  UIWidget
+    id: base_name
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    size: 368 36
+
+    PoppinsSemibold20
+      color: #ffffff
+      !text: tr("Deposit")
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: parent.left
+      margin-left: 14
+
+  NewRedCloseButton
+    id: close
+    anchors.verticalCenter: base_name.verticalCenter
+    anchors.right: windowSurface.right
+    size: 20 20
+    margin-right: 10
+  Label
+    id: accountDiamonds
+    anchors.top: base_name.bottom
+    anchors.horizontalCenter: windowSurface.horizontalCenter
+    margin-top: 10
+    font: poppins semibold 14
+    color: #d4a017
+    !text: tr("Available Diamonds on Character")
+    text-align: center
+    text-auto-resize: true
+
+  UIWidget
+    id: diamondIcon
+    size: 36 36
+    virtual: true
+    anchors.verticalCenter: points.verticalCenter
+    anchors.right: points.left
+    margin-right: 6
+    image-source: /modules/game_store/newimages/icon_diamond
+
+  UIWidget
+    id: points
+    size: 90 28
+    text-align: center
+    anchors.top: accountDiamonds.bottom
+    font: poppins semibold 14
+    margin-top: 8
+    margin-left: 21
+    anchors.horizontalCenter: windowSurface.horizontalCenter
+    !text: tr("0")
+
+  Label
+    anchors.top: points.bottom
+    anchors.horizontalCenter: windowSurface.horizontalCenter
+    margin-top: 10
+    font: poppins semibold 14
+    color: #ffca70
+    !text: tr("Quantity")
+    text-align: center
+    text-auto-resize: true
+
+  ProfileTextEdit
+    id: count
+    typing-replaces: true
+    size: 200 32
+    anchors.horizontalCenter: windowSurface.horizontalCenter
+    anchors.top: prev.bottom
+    margin-top: 8
+    text-align: center
+
+  AllianceOkButton
+    id: button
+    anchors.bottom: windowSurface.bottom
+    anchors.horizontalCenter: windowSurface.horizontalCenter
+    margin-bottom: 10
+    !text: tr('Confirm')
+WithdrawPanel < ShadowedWindow
+  id: withdraw_panel
+  size: 420 280
+  visible: false
+  anchors.centerIn: parent
+  opacity: 1
+
+  UIWidget
+    id: windowSurface
+    anchors.fill: parent
+    margin-top: 16
+    margin-left: 20
+    margin-right: 20
+    margin-bottom: 24
+    image-source: /images/pka/theme/window/newui/window_fill
+    image-border: 15
+    phantom: true
+    focusable: false
+
+  AllianceTitleBar
+    id: titleBarBackground
+    height: 36
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    anchors.right: windowSurface.right
+
+  UIWidget
+    id: base_name
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    size: 368 36
+
+    PoppinsSemibold20
+      color: #ffffff
+      !text: tr("Withdraw")
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: parent.left
+      margin-left: 14
+
+  NewRedCloseButton
+    id: close
+    anchors.verticalCenter: base_name.verticalCenter
+    anchors.right: windowSurface.right
+    size: 20 20
+    margin-right: 10
+
+  Label
+    id: accountDiamonds
+    anchors.top: base_name.bottom
+    anchors.horizontalCenter: windowSurface.horizontalCenter
+    margin-top: 10
+    font: poppins semibold 14
+    color: #d4a017
+    !text: tr("Available Diamonds on Account")
+    text-align: center
+    text-auto-resize: true
+
+  UIWidget
+    id: diamondIcon
+    size: 36 36
+    virtual: true
+    anchors.verticalCenter: points.verticalCenter
+    anchors.right: points.left
+    margin-right: 6
+    image-source: /modules/game_store/newimages/icon_diamond
+
+  UIWidget
+    id: points
+    size: 90 28
+    text-align: center
+    anchors.top: accountDiamonds.bottom
+    font: poppins semibold 14
+    margin-top: 8
+    margin-left: 21
+    anchors.horizontalCenter: windowSurface.horizontalCenter
+    !text: tr("0")
+
+  Label
+    anchors.top: points.bottom
+    anchors.horizontalCenter: windowSurface.horizontalCenter
+    margin-top: 10
+    font: poppins semibold 14
+    color: #ffca70
+    !text: tr("Quantity")
+    text-align: center
+    text-auto-resize: true
+
+  ProfileTextEdit
+    id: count
+    typing-replaces: true
+    size: 200 32
+    anchors.horizontalCenter: windowSurface.horizontalCenter
+    anchors.top: prev.bottom
+    margin-top: 8
+    text-align: center
+
+  AllianceOkButton
+    id: button
+    anchors.bottom: windowSurface.bottom
+    anchors.horizontalCenter: windowSurface.horizontalCenter
+    margin-bottom: 10
+    !text: tr('Confirm')
+
+ShadowedWindow
+  id: store
+  size: 900 610
+  anchors.centerIn: parent
+  margin-bottom: 100
+  focusable: true
+  opacity: 1
+  UIWidget
+    id: windowSurface
+    anchors.fill: parent
+    margin-top: 16
+    margin-left: 20
+    margin-right: 20
+    margin-bottom: 24
+    image-source: /images/pka/theme/window/newui/window_fill
+    image-border: 15
+    phantom: true
+    focusable: false
+
+  AllianceTitleBar
+    id: titleBarBackground
+    height: 36
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    anchors.right: windowSurface.right
+
+  UIWidget
+    id: base_name
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    size: 368 36
+
+    PoppinsSemibold20
+      color: #ffffff
+      id: base_text
+      text-auto-resize: true
+      anchors.left: parent.left
+      margin-left: 14
+      anchors.verticalCenter: parent.verticalCenter
+      !text: tr("Diamond Shop")
+
+  ProfileDivider
+    id: walletDivider
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    anchors.top: base_name.bottom
+    margin-top: 54
+    margin-left: 12
+    margin-right: 12
+
+  UIWidget
+    id: account_icon
+    size: 18 19
+    anchors.left: windowSurface.left
+    margin-left: 18
+    anchors.top: base_name.bottom
+    margin-top: 17
+    image-source: /images/modules/store_ui/account_icon
+
+  Label
+    id: accountName
+    anchors.verticalCenter: account_icon.verticalCenter
+    anchors.left: account_icon.right
+    margin-left: 5
+    text-auto-resize: true
+    !text: tr("Account")
+    font: poppins semibold 12
+    color: #b8c9de
+
+  Label
+    id: accountDiamonds
+    anchors.verticalCenter: account_icon.verticalCenter
+    anchors.left: accountName.right
+    margin-left: 8
+    font: poppins semibold 14
+    text-auto-resize: true
+    !text: tr("0")
+
+  NewButton
+    id: viewButton
+    size: 21 16
+    anchors.verticalCenter: account_icon.verticalCenter
+    anchors.left: accountDiamonds.right
+    margin-left: 6
+    image-source: /images/modules/store_ui/view_icon
+  ProfileVDivider
+    id: walletVDivider
+    height: 20
+    anchors.left: viewButton.right
+    anchors.verticalCenter: account_icon.verticalCenter
+    margin-left: 12
+
+  UIWidget
+    id: character_icon
+    size: 16 16
+    anchors.left: walletVDivider.right
+    margin-left: 12
+    anchors.verticalCenter: account_icon.verticalCenter
+    image-source: /images/modules/store_ui/diamond_icon
+
+  Label
+    id: characterName
+    anchors.verticalCenter: character_icon.verticalCenter
+    anchors.left: character_icon.right
+    margin-left: 5
+    text-auto-resize: true
+    !text: tr("Character")
+    font: poppins semibold 12
+    color: #b8c9de
+
+  Label
+    id: playerDiamonds
+    anchors.verticalCenter: character_icon.verticalCenter
+    anchors.left: characterName.right
+    margin-left: 8
+    font: poppins semibold 14
+    text-auto-resize: true
+    !text: tr("0")
+
+  NewButton
+    id: characterViewButton
+    size: 21 16
+    anchors.verticalCenter: character_icon.verticalCenter
+    anchors.left: playerDiamonds.right
+    margin-left: 6
+    image-source: /images/modules/store_ui/view_icon
+
+  AllianceOkButton
+    id: donateCardInfo
+    size: 160 30
+    anchors.right: windowSurface.right
+    anchors.verticalCenter: account_icon.verticalCenter
+    margin-right: 16
+    UIWidget
+      id: cardIcon
+      size: 16 16
+      phantom: true
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: parent.left
+      margin-left: 12
+      icon-source: @fa solid 16 f09d
+      icon-size: 16 16
+      icon-color: white
+
+    UIWidget
+      id: points
+      height: 20
+      text-auto-resize: true
+      phantom: true
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: cardIcon.right
+      margin-left: 7
+      font: poppins semibold 12
+      !text: tr('Card')
+
+  AllianceOkButton
+    id: donateInfo
+    size: 80 30
+    anchors.right: donateCardInfo.left
+    anchors.verticalCenter: account_icon.verticalCenter
+    margin-right: 6
+    UIWidget
+      id: diamondIcon
+      size: 21 21
+      phantom: true
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: parent.left
+      margin-left: 12
+      image-source: /images/modules/store_ui/pix_icon
+
+    UIWidget
+      id: points
+      height: 20
+      text-auto-resize: true
+      phantom: true
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: diamondIcon.right
+      margin-left: 6
+      font: poppins semibold 12
+      !text: tr('Pix')
+
+  UIWidget
+    id: walletButtons
+    size: 166 30
+    anchors.right: donateInfo.left
+    anchors.verticalCenter: account_icon.verticalCenter
+    margin-right: 12
+    layout:
+      type: horizontalBox
+      spacing: 6
+
+    AllianceNeutralButton
+      id: withdrawInfo
+      size: 80 30
+      !text: tr('Withdraw')
+
+    AllianceNeutralButton
+      id: depositInfo
+      size: 80 30
+      !text: tr('Deposit')
+
+  ProfilePanel
+    id: sidePanel
+    width: 214
+    anchors.left: windowSurface.left
+    anchors.top: walletDivider.bottom
+    anchors.bottom: windowSurface.bottom
+    margin-left: 12
+    margin-top: 8
+    margin-bottom: 8
+    phantom: true
+
+  UIWidget
+    id: categoryPanel
+    width: 194
+    anchors.left: sidePanel.left
+    anchors.top: sidePanel.top
+    anchors.bottom: sidePanel.bottom
+    margin-left: 10
+    margin-top: 10
+    margin-bottom: 10
+    layout:
+      type: grid
+      num-columns: 1
+      cell-size: 194 36
+      cell-spacing: 3
+      flow: true
+
+  UIWidget
+    id: background_items
+    anchors.top: walletDivider.bottom
+    anchors.left: sidePanel.right
+    anchors.right: windowSurface.right
+    anchors.bottom: windowSurface.bottom
+    margin-top: 8
+    margin-left: 12
+    margin-right: 12
+    margin-bottom: 8
+    phantom: true
+
+  UIWidget
+    id: itemPanel
+    anchors.fill: background_items
+    phantom: false
+
+    UIWidget
+      id: title_background
+      size: 600 84
+      anchors.horizontalCenter: parent.horizontalCenter
+      anchors.top: parent.top
+      image-source: /images/modules/store_ui/shop_title_background
+      image-clip: 0 26 604 84
+
+      UIWidget
+        anchors.fill: parent
+        image-source: /images/pka/theme/header/modules/store_ui/title_background
+        image-clip: 0 26 604 84
+        opacity: 0.22
+
+      UIWidget
+        id: categoryIcon
+        size: 58 54
+        anchors.verticalCenter: categoryTitle.verticalCenter
+        anchors.right: categoryTitle.left
+        margin-right: 10
+
+      Label
+        id: categoryTitle
+        anchors.centerIn: parent
+        font: poppins semiboldoutline 30
+        margin-left: 29
+        margin-bottom: 14
+        color: #f9ed32
+        !text: tr("Category")
+        text-auto-resize: true
+
+      Label
+        id: categoryDescription
+        font: poppins semibold 12
+        anchors.horizontalCenter: parent.horizontalCenter
+        text-auto-resize: true
+        anchors.top: categoryTitle.bottom
+        margin-top: 2
+        !text: tr("Discover exclusive, limited-time items in the store!")
+
+    AllianceNeutralButton
+      id: subcategoriesButton
+      size: 200 30
+      anchors.top: title_background.bottom
+      anchors.left: title_background.left
+      margin-top: 10
+
+      UIWidget
+        id: subcategoriesArrow
+        size: 12 12
+        anchors.right: parent.right
+        anchors.verticalCenter: parent.verticalCenter
+        margin-right: 14
+        icon-source: @fa solid 11 f078
+        icon-color: #b8c9de
+        phantom: true
+
+    ProfileSearchEdit
+      id: searchShopItem
+      size: 210 28
+      anchors.verticalCenter: subcategoriesButton.verticalCenter
+      anchors.right: title_background.right
+      text-offset: 30 2
+      placeholder-offset: 30 -2
+      text-align: left
+    UIWidget
+      id: lupa
+      size: 22 22
+      anchors.verticalCenter: searchShopItem.verticalCenter
+      anchors.left: searchShopItem.left
+      image-source: /images/game/icons/lupa
+      phantom: true
+
+    ProfilePanel
+      id: itemsBackground
+      anchors.top: subcategoriesButton.bottom
+      anchors.left: title_background.left
+      anchors.right: title_background.right
+      anchors.bottom: parent.bottom
+      margin-top: 10
+      phantom: true
+
+    ScrollablePanel
+      id: itemShopPanel
+      focusable: false
+      anchors.top: itemsBackground.top
+      anchors.left: itemsBackground.left
+      anchors.right: itemShopScroll.left
+      anchors.bottom: itemsBackground.bottom
+      margin: 6
+      vertical-scrollbar: itemShopScroll
+      auto-focus: none
+      layout:
+        type: grid
+        num-columns: 3
+        cell-size: 190 160
+        cell-spacing: 0
+        flow: true
+
+    AllianceVerticalScrollBar
+      id: itemShopScroll
+      width: 10
+      anchors.top: itemsBackground.top
+      anchors.bottom: itemsBackground.bottom
+      anchors.right: itemsBackground.right
+      margin: 6
+      step: 40
+      pixels-scroll: true
+
+    UIWidget
+      id: purchaseDetail
+      anchors.fill: parent
+      margin: 10
+      visible: false
+      phantom: false
+      focusable: true
+
+      AllianceNeutralButton
+        id: backButton
+        size: 110 32
+        anchors.left: parent.left
+        anchors.top: parent.top
+        !text: tr('Back')
+      UIWidget
+        id: previewCard
+        anchors.left: parent.left
+        anchors.top: backButton.bottom
+        anchors.bottom: purchaseMeta.top
+        width: 240
+        margin-top: 10
+        margin-bottom: 12
+        image-source: /images/pka/theme/indigo/panel
+        image-border: 10
+
+        UIWidget
+          id: previewImage
+          anchors.fill: parent
+          margin: 18
+          image-fixed-ratio: true
+          visible: false
+          phantom: true
+
+        UIWidget
+          id: previewStack
+          anchors.fill: previewImage
+          visible: false
+          layout:
+            type: grid
+            cell-size: 32 32
+            cell-spacing: 4
+            num-columns: 6
+            flow: true
+
+        UIWidget
+          id: outfitArea
+          anchors.top: parent.top
+          anchors.bottom: animTabs.top
+          anchors.left: parent.left
+          anchors.right: parent.right
+          margin: 8
+          phantom: true
+          focusable: false
+
+        UICreature
+          id: outfit
+          size: 120 120
+          anchors.centerIn: outfitArea
+          phantom: true
+          visible: false
+          new-scaling: true
+
+        StoreRotateButton
+          id: rotateLeft
+          anchors.left: outfitArea.left
+          icon-source: @fa solid 13 f053
+          !tooltip: tr('Rotate left')
+
+        StoreRotateButton
+          id: rotateRight
+          anchors.right: outfitArea.right
+          icon-source: @fa solid 13 f054
+          !tooltip: tr('Rotate right')
+
+        UIItem
+          id: item
+          size: 64 64
+          anchors.centerIn: parent
+          phantom: true
+          visible: false
+
+        PoppinsSemibold12
+          id: discountBadge
+          size: 52 20
+          anchors.top: parent.top
+          anchors.right: parent.right
+          margin-top: 8
+          margin-right: 8
+          text-align: center
+          color: #ffffff
+          background-color: #c0392b
+          visible: false
+
+        UIWidget
+          id: animTabs
+          size: 228 32
+          anchors.bottom: parent.bottom
+          anchors.horizontalCenter: parent.horizontalCenter
+          margin-bottom: 8
+          phantom: false
+          layout:
+            type: grid
+            cell-size: 111 32
+            cell-spacing: 6
+            num-columns: 2
+            flow: true
+
+      UIWidget
+        id: infoColumn
+        anchors.left: previewCard.right
+        anchors.right: parent.right
+        anchors.top: previewCard.top
+        anchors.bottom: previewCard.bottom
+        margin-left: 18
+
+        PoppinsSemibold20
+          id: name
+          anchors.top: parent.top
+          anchors.left: parent.left
+          anchors.right: parent.right
+          text-wrap: true
+          text-auto-resize: false
+          height: 54
+
+        PoppinsSemibold12
+          id: descHeader
+          anchors.top: name.bottom
+          anchors.left: parent.left
+          margin-top: 8
+          color: #b8c9de
+          !text: tr('Description')
+
+        PoppinsSemibold14
+          id: descText
+          anchors.top: descHeader.bottom
+          anchors.left: parent.left
+          anchors.right: parent.right
+          anchors.bottom: parent.bottom
+          margin-top: 6
+          text-wrap: true
+          text-auto-resize: false
+          color: #d0d4d8
+
+      UIWidget
+        id: purchaseMeta
+        height: 140
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+        image-source: /images/pka/theme/indigo/panel
+        image-border: 10
+
+        StoreMonthlyBand
+          id: monthlyBand
+          anchors.left: parent.left
+          anchors.right: parent.right
+          anchors.top: parent.top
+          margin-left: 16
+          margin-right: 16
+          margin-top: 3
+
+        Label
+          id: totalLabel
+          font: poppins semiboldflat 13
+          color: #8a96a3
+          text-auto-resize: true
+          anchors.left: parent.left
+          anchors.verticalCenter: amountSpinner.verticalCenter
+          margin-left: 16
+          !text: tr('Total:')
+
+        Label
+          id: oldPrice
+          font: poppins semibold 14
+          color: #8a96a3
+          text-auto-resize: true
+          anchors.left: totalLabel.right
+          anchors.verticalCenter: amountSpinner.verticalCenter
+          margin-left: 8
+          visible: false
+          phantom: true
+
+          UIWidget
+            id: oldPriceStrike
+            height: 1
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.verticalCenter: parent.verticalCenter
+            background-color: #8a96a3
+            visible: false
+            phantom: true
+
+        UIItem
+          id: lcIcon
+          size: 22 22
+          item-id: 3028
+          fixed-size: true
+          anchors.left: oldPrice.right
+          anchors.verticalCenter: amountSpinner.verticalCenter
+          margin-left: 6
+          phantom: true
+
+        Label
+          id: price
+          font: poppins semiboldoutline 16
+          color: #ffffff
+          text-auto-resize: true
+          anchors.left: lcIcon.right
+          anchors.verticalCenter: amountSpinner.verticalCenter
+          margin-left: 4
+          phantom: true
+
+        Label
+          id: quantityLabel
+          font: poppins semiboldflat 13
+          color: #8a96a3
+          text-auto-resize: true
+          anchors.right: amountSpinner.left
+          anchors.verticalCenter: amountSpinner.verticalCenter
+          margin-right: 8
+          !text: tr('Quantity:')
+
+        AllianceAmountSpinner
+          id: amountSpinner
+          anchors.right: parent.right
+          anchors.top: parent.top
+          margin-right: 16
+          margin-top: 24
+          size: 188 32
+
+        AllianceOkButton
+          id: confirm
+          anchors.left: parent.left
+          anchors.right: parent.right
+          anchors.bottom: parent.bottom
+          margin-left: 16
+          margin-right: 16
+          margin-bottom: 20
+          height: 32
+          !text: tr('Buy')
+  WithdrawPanel
+  DepositPanel
+
+  NewRedCloseButton
+    id: closeStore
+    anchors.verticalCenter: base_name.verticalCenter
+    anchors.right: windowSurface.right
+    size: 20 20
+    margin-right: 10

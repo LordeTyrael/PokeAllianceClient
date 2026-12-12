@@ -1,0 +1,260 @@
+BattleIcon < UICheckBox
+  change-cursor-image: true
+  cursor: pointer
+
+  $hover !disabled:
+    opacity: 0.8
+
+  $!checked:
+    opacity: 1.0
+
+  $hover !checked:
+    opacity: 0.8
+
+  $checked:
+    opacity: 0.5
+
+  $hover checked:
+    opacity: 0.8
+
+  $disabled:
+    opacity: 0.5
+
+BattlePlayers < BattleIcon
+  size: 24 20
+  image-source: /images/game/battle/players
+
+BattleNPCs < BattleIcon
+  size: 20 18
+  image-source: /images/game/battle/npcs
+
+BattleWild < BattleIcon
+  size: 16 20
+  image-source: /images/game/battle/monsters
+
+BattleOwnPokemon < BattleIcon
+  size: 22 20
+  image-source: /images/game/battle/own_pokemon
+
+BattleOtherPokemon < BattleIcon
+  size: 22 20
+  image-source: /images/game/battle/other_pokemon
+
+BattleParty < BattleIcon
+  size: 15 15
+  image-source: /images/game/battle/party
+
+UIMiniWindow
+  id: battleWindow
+  height: 166
+  save: true
+  autoOpen: false
+  image-source: /images/general_ui/bordered_background
+  focusable: false
+  minimizedHeight: 26
+  image-border: 12
+
+  ContainerMiniWindowTopbar
+    id: miniwindowTopBar
+    padding: 3
+
+  UIWidget
+    id: miniwindowIcon
+    icon: /images/ui/topbuttons/icons/battle_window
+    size: 20 25
+    anchors.left: miniwindowTopBar.left
+    margin-left: 5
+    anchors.verticalCenter: miniwindowTopBar.verticalCenter
+
+  Label
+    id: miniwindowName
+    text-auto-resize: true
+    anchors.left: miniwindowIcon.right
+    margin-left: 4
+    anchors.verticalCenter: miniwindowIcon.verticalCenter
+    anchors.right: upButton.left
+    margin-right: 2
+    font: poppins semiboldoutline 12
+    !text: tr('Battle')
+    text-offset: 0 4
+
+  NewButton
+    id: closeButton
+    anchors.top: miniwindowTopBar.top
+    anchors.right: miniwindowTopBar.right
+    margin-top: 8
+    margin-right: 7
+    size: 11 11
+    image-source: /images/newui/miniwindow/close
+    opacity: 1.0
+
+    $hover:
+      opacity: 0.5
+
+    $pressed:
+      opacity: 0.75
+  
+  NewButton
+    id: minimizeButton
+    anchors.right: closeButton.left
+    margin-right: 5
+    anchors.verticalCenter: closeButton.verticalCenter
+    size: 11 7
+    image-source: /images/newui/miniwindow/arrows
+    image-clip: 0 0 11 7
+    opacity: 1.0
+
+    $hover:
+      opacity: 0.5
+
+    $on:
+      image-clip: 0 7 11 7
+  
+  NewButton
+    id: lockButton
+    anchors.right: minimizeButton.left
+    anchors.verticalCenter: closeButton.verticalCenter
+    margin-right: 5
+    size: 13 15
+    image-source: /images/newui/miniwindow/lock
+    image-clip: 0 15 13 15
+    opacity: 1.0
+
+    $hover:
+      opacity: 0.5
+
+    $on:
+      image-clip: 0 0 13 15
+
+  DockableOptionsButton
+    id: optionsButton
+    anchors.right: lockButton.left
+    anchors.verticalCenter: closeButton.verticalCenter
+    margin-right: 5
+
+  NewButton
+    id: toggleFilterButton
+    !tooltip: tr('Filters')
+    anchors.right: optionsButton.left
+    anchors.verticalCenter: closeButton.verticalCenter
+    size: 16 16
+    margin-right: 7
+    icon-source: @fa solid 14 f06e
+    icon-color: #ffffff
+    phantom: false
+  
+  ResizeBorder
+    id: bottomResizeBorder
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    height: 3
+    minimum: 48
+    margin-left: 3
+    margin-right: 3
+    background: #ffffff88
+  
+  AllianceVerticalScrollBar
+    id: miniwindowScrollBar
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    anchors.right: parent.right
+    step: 14
+    margin-top: 28
+    margin-bottom: 5
+    margin-right: 4
+    pixels-scroll: true
+
+    $!on:
+      visible: true
+
+  Panel
+    id: filterPanel
+    margin-top: 30
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: miniwindowScrollBar.left
+    height: 30
+
+    Panel
+      id: buttons
+      anchors.top: parent.top
+      anchors.horizontalCenter: parent.horizontalCenter
+      height: 20
+      width: 169
+      margin-top: 7
+
+      BattlePlayers
+        id: hidePlayers
+        !tooltip: tr('Hide players')
+        anchors.verticalCenter: parent.verticalCenter
+        anchors.left: parent.left
+          
+      BattleNPCs
+        id: hideNPCs
+        !tooltip: tr('Hide Npcs')
+        anchors.verticalCenter: parent.verticalCenter
+        anchors.left: prev.right
+        margin-left: 6
+
+      BattleWild
+        id: hideWild
+        !tooltip: tr('Hide wild Pokemon')
+        anchors.verticalCenter: parent.verticalCenter
+        anchors.left: prev.right
+        margin-left: 6
+
+      BattleOwnPokemon
+        id: hideOwnPokemon
+        !tooltip: tr('Hide your Pokemon')
+        anchors.verticalCenter: parent.verticalCenter
+        anchors.left: prev.right
+        margin-left: 6
+
+      BattleOtherPokemon
+        id: hideOtherPokemon
+        !tooltip: tr("Hide other players' Pokemon")
+        anchors.verticalCenter: parent.verticalCenter
+        anchors.left: prev.right
+        margin-left: 6
+
+      BattleParty
+        id: hideParty
+        !tooltip: tr('Hide party members')
+        anchors.verticalCenter: parent.verticalCenter
+        anchors.left: prev.right
+        margin-left: 6
+
+      NewButton
+        id: showOptions
+        size: 14 18
+        anchors.left: prev.right
+        anchors.verticalCenter: parent.verticalCenter
+        margin-left: 6
+        !tooltip: tr('Options')
+        image-source: /images/game/battle/options
+
+  HorizontalSeparator
+    anchors.top: prev.bottom
+    anchors.left: parent.left
+    anchors.right: miniwindowScrollBar.left
+    margin-right: 5
+    margin-left: 5
+    margin-top: 5
+    height: 2
+    image-source: /images/newui/horizontal_separator
+
+  MiniWindowContents
+    anchors.top: prev.bottom
+    margin-top: 6
+
+    Panel
+      id: battlePanel
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.top: parent.top
+      margin-top: 5
+      padding-right: 5
+      layout:
+        type: verticalBox
+        fit-children: true

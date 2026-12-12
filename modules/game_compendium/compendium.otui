@@ -1,0 +1,632 @@
+// Compendium: one window, no tabs. Top: the edition, the level (or the price) and the XP. Then the ten personal
+// rewards on a track, the global goals as medals on a route over the map (it scrolls when they do not fit) and the
+// missions of the day. gamecompendium.cpp fills the fixed parts and creates cards, nodes, medals and mission rows
+// from the styles below.
+
+CompendiumText < UILabel
+  font: poppins semibold 12
+  color: #d5e2f0
+  text-auto-resize: true
+  phantom: true
+  focusable: false
+
+CompendiumSmall < CompendiumText
+  font: poppins semiboldflatoutline 11
+  color: #a8bfd4
+
+CompendiumHeading < CompendiumText
+  font: poppins semibold 14
+  color: #ffffff
+
+CompendiumIcon < UIWidget
+  size: 14 14
+  icon-align: center
+  icon-color: #a0d8ff
+  phantom: true
+  focusable: false
+
+// State badge on the corner of a card or a medal: claimed, ready, locked, buy...
+CompendiumPip < UIWidget
+  size: 18 18
+  icon-align: center
+  icon-color: #ffffff
+  phantom: true
+  focusable: false
+
+CompendiumCard < UIWidget
+  size: 54 54
+  anchors.left: parent.left
+  anchors.top: parent.top
+  image-source: /images/pka/theme/indigo/card
+  image-border: 18
+  focusable: false
+
+  UIWidget
+    id: glow
+    anchors.fill: parent
+    margin: -5
+    image-source: /modules/game_compendium/images/card_ready
+    image-border: 22
+    phantom: true
+    visible: false
+
+  UIItem
+    id: item
+    size: 44 44
+    anchors.centerIn: parent
+    virtual: true
+    phantom: true
+    focusable: false
+
+  UILabel
+    id: count
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin-right: 5
+    margin-bottom: 2
+    font: poppins semiboldflatoutline 11
+    color: #ffffff
+    text-auto-resize: true
+    phantom: true
+
+  CompendiumPip
+    id: pip
+    anchors.right: parent.right
+    anchors.top: parent.top
+    margin-right: -6
+    margin-top: -6
+
+CompendiumNode < UILabel
+  size: 26 26
+  anchors.left: parent.left
+  anchors.verticalCenter: parent.verticalCenter
+  image-source: /modules/game_compendium/images/node_off
+  font: poppins semiboldflatoutline 10
+  color: #7f97ad
+  text-align: center
+  phantom: true
+  focusable: false
+
+CompendiumMap < UIWidget
+  __class: UICompendiumMap
+  anchors.left: parent.left
+  anchors.top: parent.top
+  size: 688 208
+  image-repeated: true
+  image-smooth: false
+  focusable: false
+
+CompendiumMedal < UIWidget
+  size: 46 46
+  anchors.left: parent.left
+  anchors.top: parent.top
+  image-source: /modules/game_compendium/images/medal_locked
+  focusable: false
+
+  UIItem
+    id: item
+    size: 26 26
+    anchors.centerIn: parent
+    virtual: true
+    phantom: true
+    focusable: false
+
+  UILabel
+    id: count
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin-right: -2
+    font: poppins semiboldflatoutline 10
+    color: #ffffff
+    text-auto-resize: true
+    phantom: true
+
+  CompendiumPip
+    id: pip
+    anchors.right: parent.right
+    anchors.top: parent.top
+    margin-right: 2
+    margin-top: 2
+
+CompendiumMapLabel < UILabel
+  anchors.left: parent.left
+  anchors.top: parent.top
+  font: poppins semiboldflatoutline 11
+  color: #ffffff
+  text-auto-resize: true
+  phantom: true
+  focusable: false
+
+CompendiumStart < UIWidget
+  size: 24 24
+  anchors.left: parent.left
+  anchors.top: parent.top
+  image-source: /modules/game_compendium/images/start
+  icon-source: @fa solid 10 f024
+  icon-color: #5fd0ff
+  icon-align: center
+  phantom: true
+  focusable: false
+
+CompendiumMarker < UIWidget
+  size: 46 46
+  anchors.left: parent.left
+  anchors.top: parent.top
+  image-source: /modules/game_compendium/images/marker
+  icon-color: #1c84c7
+  icon-align: center
+  focusable: false
+
+  UIWidget
+    id: portrait
+    size: 36 36
+    anchors.centerIn: parent
+    image-smooth: true
+    phantom: true
+
+CompendiumMission < UIWidget
+  size: 334 56
+  image-source: /images/pka/theme/indigo/cell
+  image-border: 10
+  focusable: false
+
+  UIWidget
+    id: well
+    size: 40 40
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 8
+    image-source: /images/pka/theme/indigo/panel
+    image-border: 10
+    phantom: true
+
+  UIWidget
+    id: icon
+    size: 28 28
+    anchors.centerIn: well
+    image-smooth: true
+    icon-align: center
+    icon-color: #a0d8ff
+    phantom: true
+
+  UILabel
+    id: reward
+    size: 72 26
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 9
+    image-source: /images/pka/buttons/secondary
+    image-border: 12
+    font: poppins semibold 12
+    color: #a0d8ff
+    text-align: center
+    icon-align: left
+    icon-offset: 8 0
+    phantom: true
+
+  UILabel
+    id: title
+    height: 20
+    anchors.left: well.right
+    anchors.right: reward.left
+    anchors.top: parent.top
+    margin-left: 10
+    margin-right: 6
+    margin-top: 6
+    font: poppins semibold 12
+    color: #e6eef7
+    text-auto-resize: false
+    phantom: true
+
+  AllianceProgressBar
+    id: bar
+    width: 150
+    height: 12
+    anchors.left: title.left
+    anchors.top: title.bottom
+    margin-top: 5
+
+  CompendiumSmall
+    id: count
+    anchors.left: bar.right
+    anchors.verticalCenter: bar.verticalCenter
+    margin-left: 8
+
+NewOpaqueWindow
+  id: compendiumWindow
+  size: 720 628
+  anchors.centerIn: parent
+  focusable: true
+
+  AllianceTitleBar
+    id: titleBar
+    height: 36
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.top: parent.top
+
+  PoppinsSemibold14
+    anchors.left: parent.left
+    anchors.verticalCenter: titleBar.verticalCenter
+    margin-left: 16
+    font: poppins semibold 16
+    !text: tr('Compendium')
+
+  NewRedCloseButton
+    id: closeButton
+    anchors.right: parent.right
+    anchors.verticalCenter: titleBar.verticalCenter
+    margin-right: 16
+    !tooltip: tr('Close')
+
+  UIWidget
+    id: help
+    size: 20 20
+    anchors.right: closeButton.left
+    anchors.verticalCenter: titleBar.verticalCenter
+    margin-right: 10
+    icon-source: @fa solid 16 f059
+    icon-color: #8fb7d6
+    icon-align: center
+    !tooltip: tr('Buy the Compendium to climb ten levels with the missions of the day. At level 10, every mission you complete moves the global goal.')
+
+  // ---- edition, level or price, XP
+  UIWidget
+    id: hero
+    size: 688 92
+    anchors.left: parent.left
+    anchors.top: titleBar.bottom
+    margin-left: 16
+    margin-top: 10
+    image-smooth: true
+    clipping: true
+    phantom: true
+    focusable: false
+
+    UIWidget
+      id: badge
+      size: 70 70
+      anchors.left: parent.left
+      anchors.top: parent.top
+      margin-left: 11
+      margin-top: 11
+      image-source: /images/pka/theme/indigo/card_focused
+      image-border: 18
+      phantom: true
+
+      UIWidget
+        id: badgeRing
+        anchors.fill: parent
+        margin: -5
+        image-source: /modules/game_compendium/images/badge_max
+        image-border: 22
+        phantom: true
+        visible: false
+
+      UIWidget
+        id: badgeDiamond
+        size: 24 24
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.top: parent.top
+        margin-top: 6
+        image-source: /images/modules/store_ui/diamond_icon
+        image-smooth: true
+        phantom: true
+        visible: false
+
+      UILabel
+        id: badgeCaption
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.top: parent.top
+        margin-top: 6
+        font: poppins semiboldflatoutline 10
+        color: #a0d8ff
+        text-auto-resize: true
+        phantom: true
+
+      UILabel
+        id: badgeValue
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.verticalCenter: parent.verticalCenter
+        font: poppins bold 28
+        color: #ffffff
+        text-auto-resize: true
+        phantom: true
+
+      UILabel
+        id: badgeSub
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.bottom: parent.bottom
+        margin-bottom: 5
+        font: poppins semiboldflatoutline 10
+        color: #a8bfd4
+        text-auto-resize: true
+        phantom: true
+
+    UILabel
+      id: editionTitle
+      anchors.left: badge.right
+      anchors.top: parent.top
+      margin-left: 12
+      margin-top: 7
+      font: poppins semiboldflatoutline 18
+      color: #ffffff
+      text-auto-resize: true
+      phantom: true
+
+    CompendiumIcon
+      id: timeIcon
+      anchors.left: editionTitle.left
+      anchors.top: editionTitle.bottom
+      margin-top: 4
+      icon-source: @fa solid 11 f017
+
+    CompendiumText
+      id: timeLeft
+      anchors.left: timeIcon.right
+      anchors.verticalCenter: timeIcon.verticalCenter
+      margin-left: 5
+      color: #cfe3f5
+
+    CompendiumIcon
+      id: ownedIcon
+      anchors.left: timeLeft.right
+      anchors.verticalCenter: timeIcon.verticalCenter
+      margin-left: 14
+      icon-source: @fa solid 11 f00c
+      icon-color: #4fd18b
+
+    CompendiumText
+      id: owned
+      anchors.left: ownedIcon.right
+      anchors.verticalCenter: timeIcon.verticalCenter
+      margin-left: 5
+      color: #4fd18b
+      !text: tr('Purchased')
+
+    AllianceProgressBar
+      id: xpBar
+      width: 260
+      anchors.left: editionTitle.left
+      anchors.bottom: parent.bottom
+      margin-bottom: 14
+
+    UILabel
+      id: xpText
+      anchors.fill: xpBar
+      font: poppins semiboldflatoutline 11
+      color: #ffffff
+      text-align: center
+      phantom: true
+
+    CompendiumSmall
+      id: xpHint
+      anchors.left: xpBar.right
+      anchors.verticalCenter: xpBar.verticalCenter
+      margin-left: 10
+
+    UILabel
+      id: maxStrip
+      height: 24
+      anchors.left: editionTitle.left
+      anchors.bottom: parent.bottom
+      margin-bottom: 9
+      image-source: /modules/game_compendium/images/strip
+      image-border: 12
+      image-border-repeated: false
+      font: poppins semiboldflatoutline 11
+      color: #e6f4ff
+      text-align: left
+      text-auto-resize: false
+      text-horizontal-auto-resize: true
+      text-offset: 29 0
+      padding-right: 12
+      icon-source: @fa solid 12 f0ac
+      icon-align: left
+      icon-offset: 9 0
+      icon-color: #5fd0ff
+      !text: tr('Max level: missions now move the global goal')
+      phantom: true
+
+    NewGreenButton
+      id: buy
+      size: 156 28
+      anchors.left: editionTitle.left
+      anchors.bottom: parent.bottom
+      margin-bottom: 8
+      font: poppins semibold 12
+      text-align: center
+      text-offset: -10 0
+
+      UIWidget
+        size: 18 18
+        anchors.right: parent.right
+        anchors.verticalCenter: parent.verticalCenter
+        margin-right: 14
+        image-source: /images/modules/store_ui/diamond_icon
+        image-smooth: true
+        phantom: true
+
+    CompendiumSmall
+      id: buyHint
+      anchors.left: buy.right
+      anchors.verticalCenter: buy.verticalCenter
+      margin-left: 12
+      text-wrap: true
+      text-auto-resize: false
+      width: 228
+      height: 44
+
+  // ---- personal rewards
+  CompendiumHeading
+    id: personalTitle
+    anchors.left: hero.left
+    anchors.top: hero.bottom
+    margin-top: 10
+    !text: tr('Personal rewards')
+
+  CompendiumText
+    id: personalHint
+    anchors.left: personalTitle.right
+    anchors.verticalCenter: personalTitle.verticalCenter
+    margin-left: 12
+    color: #4fd18b
+
+  NewGreenButton
+    id: claimPersonal
+    size: 150 26
+    anchors.right: hero.right
+    anchors.verticalCenter: personalTitle.verticalCenter
+    font: poppins semibold 12
+
+  UIWidget
+    id: cards
+    size: 688 54
+    anchors.left: hero.left
+    anchors.top: personalTitle.bottom
+    margin-top: 8
+    phantom: true
+    focusable: false
+
+  UIWidget
+    id: track
+    size: 688 26
+    anchors.left: hero.left
+    anchors.top: cards.bottom
+    margin-top: 4
+    phantom: true
+    focusable: false
+
+    ProfileProgressBar
+      id: trackBar
+      width: 630
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 27
+
+  // ---- global goal: medals on a route over the map
+  CompendiumIcon
+    id: globalIcon
+    size: 16 16
+    anchors.left: hero.left
+    anchors.top: track.bottom
+    margin-top: 10
+    icon-source: @fa solid 13 f0ac
+    icon-color: #5fd0ff
+
+  CompendiumHeading
+    id: globalTitle
+    anchors.left: globalIcon.right
+    anchors.verticalCenter: globalIcon.verticalCenter
+    margin-left: 6
+    !text: tr('Global goal')
+
+  CompendiumSmall
+    id: globalSub
+    anchors.left: globalTitle.right
+    anchors.verticalCenter: globalIcon.verticalCenter
+    margin-left: 8
+
+  CompendiumText
+    id: globalTotal
+    anchors.right: hero.right
+    anchors.verticalCenter: globalIcon.verticalCenter
+    color: #ffffff
+
+  ScrollablePanel
+    id: mapArea
+    size: 688 208
+    anchors.left: hero.left
+    anchors.top: globalIcon.bottom
+    margin-top: 8
+    horizontal-scrollbar: mapScroll
+    clipping: true
+    image-source: /images/pka/theme/indigo/panel
+    image-border: 10
+
+    CompendiumMap
+      id: mapContent
+
+  UILabel
+    id: mapStatus
+    height: 22
+    anchors.right: mapArea.right
+    anchors.bottom: mapArea.bottom
+    margin-right: 8
+    margin-bottom: 8
+    image-source: /modules/game_compendium/images/chip
+    image-border: 10
+    padding-right: 10
+    text-offset: 26 0
+    font: poppins semiboldflatoutline 11
+    color: #e6f4ff
+    text-horizontal-auto-resize: true
+    icon-align: left
+    icon-offset: 9 0
+    icon-color: #5fd0ff
+
+  NewGreenButton
+    id: claimGlobal
+    size: 160 26
+    anchors.left: mapArea.left
+    anchors.top: mapArea.top
+    margin-left: 8
+    margin-top: 8
+    font: poppins semibold 12
+
+  AllianceHorizontalScrollBar
+    id: mapScroll
+    height: 12
+    anchors.left: mapArea.left
+    anchors.right: mapArea.right
+    anchors.top: mapArea.bottom
+    margin-top: 4
+    step: 76
+
+  // ---- missions of the day
+  CompendiumHeading
+    id: missionsTitle
+    anchors.left: hero.left
+    anchors.top: mapScroll.bottom
+    margin-top: 8
+    !text: tr('Missions of the day')
+
+  CompendiumSmall
+    id: missionsCount
+    anchors.left: missionsTitle.right
+    anchors.verticalCenter: missionsTitle.verticalCenter
+    margin-left: 8
+
+  CompendiumSmall
+    id: missionsReset
+    anchors.right: hero.right
+    anchors.verticalCenter: missionsTitle.verticalCenter
+    !text: tr('New missions after the next server save')
+
+  CompendiumIcon
+    anchors.right: missionsReset.left
+    anchors.verticalCenter: missionsTitle.verticalCenter
+    margin-right: 5
+    icon-source: @fa solid 10 f017
+
+  ScrollablePanel
+    id: missions
+    size: 676 56
+    anchors.left: hero.left
+    anchors.top: missionsTitle.bottom
+    margin-top: 6
+    vertical-scrollbar: missionsScroll
+    layout:
+      type: grid
+      cell-size: 334 56
+      cell-spacing: 8
+      num-columns: 2
+
+  AllianceVerticalScrollBar
+    id: missionsScroll
+    width: 10
+    anchors.top: missions.top
+    anchors.bottom: missions.bottom
+    anchors.right: hero.right
+    step: 64
+    visible: false

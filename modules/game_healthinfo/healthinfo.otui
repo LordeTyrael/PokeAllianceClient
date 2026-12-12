@@ -1,0 +1,4 @@
+HealthInfoWindow
+  id: healthInfoWindow
+  save: true
+  autoOpen: 2

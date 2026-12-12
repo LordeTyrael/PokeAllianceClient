@@ -1,0 +1,134 @@
+MewtwoShopRow < UIWidget
+  id: shop_row
+  size: 160 230
+
+  UIWidget
+    id: background
+    size: 160 185
+    anchors.horizontalCenter: parent.horizontalCenter
+    anchors.bottom: parent.bottom
+    image-source: /modules/game_generalModules/mewtwoClones/shopItem_background
+
+  UIWidget
+    id: backgroundItem
+    size: 80 80
+    anchors.horizontalCenter: background.horizontalCenter
+    anchors.bottom: background.top
+    margin-bottom: -40
+    image-source: /modules/game_generalModules/mewtwoClones/shopImage_background
+
+  UIWidget
+    id: buffImage
+    anchors.fill: backgroundItem
+
+  Label
+    id: description
+    size: 130 65
+    text-wrap: true
+    anchors.horizontalCenter: parent.horizontalCenter
+    anchors.bottom: purchase.top
+    margin-bottom: 10
+    text-align: center
+    font: poppins semiboldoutline 11
+    color: #c0d0e0
+
+  NewStraightBlueButton
+    id: purchase
+    size: 124 30
+    anchors.horizontalCenter: parent.horizontalCenter
+    anchors.bottom: background.bottom
+    margin-bottom: 10
+    font: poppins semiboldoutline 11
+    color: #ffffff
+
+ShadowedWindow
+  id: mewtwoShopWindow
+  size: 740 400
+  anchors.centerIn: parent
+  draggable: true
+  focusable: true
+  opacity: 1
+  UIWidget
+    id: windowSurface
+    anchors.fill: parent
+    margin-top: 16
+    margin-left: 20
+    margin-right: 20
+    margin-bottom: 24
+    image-source: /images/pka/theme/window/newui/window_fill
+    image-border: 15
+    phantom: true
+    focusable: false
+
+  AllianceTitleBar
+    id: titleBarBackground
+    height: 36
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    anchors.right: windowSurface.right
+
+  UIWidget
+    id: base_name
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    size: 240 36
+    phantom: true
+
+    UIWidget
+      id: titleIcon
+      size: 16 16
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: parent.left
+      margin-left: 12
+      icon-source: @fa solid 16 f07a
+      icon-color: #ffffff
+      phantom: true
+
+    Label
+      id: title
+      anchors.left: titleIcon.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 8
+      font: poppins semiboldflatoutline 16
+      color: #ffffff
+      text-auto-resize: true
+      !text: tr("Buffs Shop")
+
+  NewRedCloseButton
+    id: close
+    anchors.verticalCenter: base_name.verticalCenter
+    anchors.right: windowSurface.right
+    size: 20 20
+    margin-right: 10
+  ScrollablePanel
+    id: shopArea
+    size: 676 250
+    anchors.horizontalCenter: windowSurface.horizontalCenter
+    anchors.top: base_name.bottom
+    margin-top: 12
+    vertical-scrollbar: shopScroll
+
+    layout:
+      type: grid
+      cell-size: 160 230
+      cell-spacing: 12
+      num-columns: 4
+
+  AllianceVerticalScrollBar
+    id: shopScroll
+    anchors.top: shopArea.top
+    anchors.bottom: shopArea.bottom
+    anchors.left: shopArea.right
+    margin-left: 6
+    step: 30
+    pixels-scroll: true
+
+  AllianceOkButton
+    id: confirmButton
+    size: 160 34
+    anchors.horizontalCenter: windowSurface.horizontalCenter
+    anchors.bottom: windowSurface.bottom
+    margin-bottom: 12
+    font: poppins semiboldflat 13
+    color: #ffffff
+    !text: tr("Confirm")

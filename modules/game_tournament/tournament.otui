@@ -1,0 +1,210 @@
+TournamentPokemonWidget < UIWidget
+  size: 78 98
+  cursor: pointer
+  focusable: false
+  image-source: /images/pka/theme/indigo/card
+  image-border: 18
+
+  $hover !on:
+    image-source: /images/pka/theme/indigo/card_hover
+
+  $on:
+    image-source: /images/pka/theme/indigo/card_focused
+
+  UICreature
+    id: pokemon
+    size: 60 60
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 8
+    phantom: true
+
+  Label
+    id: pokemonName
+    height: 20
+    text-auto-resize: false
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin-bottom: 9
+    margin-left: 4
+    margin-right: 4
+    text-align: center
+    font: poppins semiboldoutline 11
+    color: #b8c9de
+    phantom: true
+
+  UIWidget
+    id: checkIcon
+    size: 16 16
+    anchors.top: parent.top
+    anchors.left: parent.left
+    margin-top: 6
+    margin-left: 6
+    icon-source: @fa solid 14 f058
+    icon-color: #249ddf
+    phantom: true
+    visible: false
+
+  Label
+    id: pokemonBoost
+    height: 16
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin-top: 6
+    margin-right: 6
+    padding: 0 5 0 5
+    background-color: #12355a
+    font: poppins semiboldoutline 10
+    color: #7cc4ff
+    text-align: center
+    text-auto-resize: true
+    phantom: false
+
+ShadowedWindow
+  id: tournamentRegisterWindow
+  size: 520 560
+  draggable: true
+  focusable: true
+  anchors.centerIn: parent
+  UIWidget
+    id: windowSurface
+    anchors.fill: parent
+    margin-top: 16
+    margin-left: 20
+    margin-right: 20
+    margin-bottom: 24
+    image-source: /images/pka/theme/window/newui/window_fill
+    image-border: 15
+    phantom: true
+    focusable: false
+
+  AllianceTitleBar
+    id: titleBarBackground
+    height: 36
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    anchors.right: windowSurface.right
+
+  UIWidget
+    id: titleIcon
+    size: 16 16
+    anchors.left: windowSurface.left
+    anchors.verticalCenter: titleBarBackground.verticalCenter
+    margin-left: 12
+    icon-source: @fa solid 16 f091
+    icon-color: #ffffff
+    phantom: true
+
+  Label
+    id: title
+    anchors.left: titleIcon.right
+    anchors.verticalCenter: titleBarBackground.verticalCenter
+    margin-left: 8
+    font: poppins semiboldflatoutline 18
+    color: #ffffff
+    text-auto-resize: true
+    !text: tr("Tournament")
+    phantom: true
+
+  NewRedCloseButton
+    id: closeButton
+    size: 20 20
+    anchors.verticalCenter: titleBarBackground.verticalCenter
+    anchors.right: windowSurface.right
+    margin-right: 10
+    !tooltip: tr("Close")
+  Label
+    id: teamLabel
+    anchors.top: titleBarBackground.bottom
+    anchors.left: windowSurface.left
+    margin-top: 14
+    margin-left: 18
+    font: poppins semibold 14
+    color: #ffffff
+    text-auto-resize: true
+    !text: tr("Choose your team")
+
+  Label
+    id: teamHint
+    anchors.top: teamLabel.bottom
+    anchors.left: teamLabel.left
+    margin-top: 2
+    font: poppins semiboldoutline 11
+    color: #8fa3bd
+    text-auto-resize: true
+    !text: tr("Click a Pokemon to add or remove it.")
+
+  Label
+    id: selectedCount
+    height: 26
+    anchors.verticalCenter: teamLabel.bottom
+    anchors.right: windowSurface.right
+    margin-right: 18
+    padding: 0 12 0 12
+    image-source: /images/pka/theme/indigo/cell
+    image-border: 10
+    font: poppins semibold 13
+    color: #ffffff
+    text-align: center
+    text-auto-resize: true
+
+  ProfilePanel
+    id: gridBackground
+    anchors.top: teamHint.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    anchors.bottom: registerButton.top
+    margin-top: 12
+    margin-left: 16
+    margin-right: 16
+    margin-bottom: 14
+    phantom: true
+
+  ScrollablePanel
+    id: pokemonPanel
+    phantom: false
+    focusable: false
+    anchors.top: gridBackground.top
+    anchors.left: gridBackground.left
+    anchors.right: pokemonPanelScroll.left
+    anchors.bottom: gridBackground.bottom
+    margin: 10 4 10 10
+    vertical-scrollbar: pokemonPanelScroll
+
+    layout:
+      type: grid
+      cell-size: 78 98
+      num-columns: 5
+      cell-spacing: 6
+      flow: true
+
+  AllianceVerticalScrollBar
+    id: pokemonPanelScroll
+    width: 10
+    anchors.top: gridBackground.top
+    anchors.bottom: gridBackground.bottom
+    anchors.right: gridBackground.right
+    margin-top: 10
+    margin-bottom: 10
+    margin-right: 6
+    step: 30
+    pixels-scroll: true
+
+  Label
+    id: emptyState
+    anchors.centerIn: gridBackground
+    font: poppins semibold 13
+    color: #8fa3bd
+    text-auto-resize: true
+    !text: tr("You have no Pokemon eligible for this tournament.")
+    visible: false
+
+  AllianceOkButton
+    id: registerButton
+    size: 160 36
+    anchors.right: windowSurface.right
+    anchors.bottom: windowSurface.bottom
+    margin-right: 16
+    margin-bottom: 16
+    !text: tr("Register team")

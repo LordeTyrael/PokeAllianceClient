@@ -1,0 +1,118 @@
+PlayerInviteCell < Label
+  height: 34
+  font: poppins semiboldoutline 11
+  color: #d0d4d8
+  anchors.top: parent.top
+  anchors.left: parent.left
+  border-width-bottom: 1
+  border-color: #314865
+  text-offset: 8 0
+  phantom: true
+
+PlayerInviteRow < UIWidget
+  height: 34
+  anchors.left: parent.left
+  anchors.right: parent.right
+
+  PlayerInviteCell
+    id: name
+    width: 180
+    anchors.left: parent.left
+    text-align: left
+    color: #ffffff
+    !text: tr('Guild Name')
+
+  PlayerInviteCell
+    id: action
+    phantom: false
+    focusable: false
+    anchors.left: prev.right
+    anchors.right: parent.right
+    text-align: center
+    color: #8fb7d6
+    !text: tr('Action')
+
+ShadowedWindow
+  id: guild_playerinvitelist
+  size: 360 300
+  anchors.centerIn: parent
+  draggable: true
+  focusable: true
+  opacity: 1
+  visible: false
+  image-source: /images/newui/window_shadow
+  image-border: 32
+  UIWidget
+    id: windowSurface
+    anchors.fill: parent
+    margin-top: 16
+    margin-left: 20
+    margin-right: 20
+    margin-bottom: 20
+    image-source: /images/pka/theme/window/newui/window_fill
+    image-border: 15
+    phantom: true
+    focusable: false
+
+  AllianceTitleBar
+    id: titleBarBackground
+    height: 36
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    anchors.right: windowSurface.right
+    image-source: /images/pka/title_bar
+
+  UIWidget
+    id: base_name
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    size: 240 36
+
+    UIWidget
+      id: base_icon
+      size: 16 16
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: parent.left
+      margin-left: 16
+      image-source: /images/modules/guild/invites_icon
+      phantom: true
+
+    Label
+      id: base_text
+      anchors.left: base_icon.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 8
+      font: poppins semiboldflatoutline 16
+      color: #ffffff
+      text-auto-resize: true
+      !text: tr("Guild Invites")
+
+  NewRedCloseButton
+    id: close
+    anchors.verticalCenter: base_name.verticalCenter
+    anchors.right: windowSurface.right
+    size: 20 20
+    margin-right: 12
+    !tooltip: tr("Close")
+
+  UIScrollArea
+    id: invitesContent
+    anchors.top: base_name.bottom
+    anchors.left: windowSurface.left
+    anchors.right: invitesContentScrollBar.left
+    anchors.bottom: windowSurface.bottom
+    margin-top: 16
+    margin-left: 16
+    margin-right: 8
+    margin-bottom: 16
+    vertical-scrollbar: invitesContentScrollBar
+
+  AllianceVerticalScrollBar
+    id: invitesContentScrollBar
+    anchors.top: base_name.bottom
+    anchors.right: windowSurface.right
+    anchors.bottom: windowSurface.bottom
+    margin-top: 16
+    margin-right: 16
+    margin-bottom: 16
+    step: 34

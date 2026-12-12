@@ -1,0 +1,52 @@
+Font
+  type: ttf
+  family: poppins
+  default: true
+  styles:
+    regular:
+      file: poppins-regular
+      hinting: crisp
+    italic:
+      file: poppins-italic
+      hinting: crisp
+    light:
+      file: poppins-light
+      hinting: crisp
+    bold:
+      file: poppins-bold
+      hinting: crisp
+      outline-width: 1
+    rounded:
+      file: poppins-regular
+      hinting: crisp
+      outline-width: 1
+    semibold:
+      file: poppins-semibold
+      hinting: crisp
+    semiboldoutline:
+      file: poppins-semibold
+      hinting: crisp
+      outline-width: 1.4
+      spacing: 4 -5
+    semiboldcompact:
+      file: poppins-semibold
+      hinting: crisp
+      outline-width: 1.4
+      spacing: 4 -6
+    semiboldflat:
+      file: poppins-semibold
+      hinting: crisp
+    semiboldplain:
+      file: poppins-semibold
+      hinting: crisp
+    semiboldflatoutline:
+      file: poppins-semibold
+      hinting: crisp
+      outline-width: 1
+    boldplain:
+      file: poppins-bold
+      hinting: crisp
+    boldbordered:
+      file: poppins-bold
+      hinting: crisp
+      outline-width: 2

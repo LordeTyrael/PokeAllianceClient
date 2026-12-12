@@ -1,0 +1,128 @@
+QuestLabel < Label
+  height: 34
+  font: poppins semibold 13
+  text-offset: 16 0
+  text-align: left
+  focusable: true
+  color: #b8c9de
+  background-color: #00000000
+  border-width-left: 0
+  border-color-left: #00000000
+
+  $on:
+    color: #249ddf
+
+  $hover !focus:
+    background-color: #ffffff0a
+
+  $focus:
+    background-color: #249ddf14
+    border-width-left: 2
+    border-color-left: #249ddf
+
+  $on focus:
+    color: #249ddf
+
+  $!on focus:
+    color: #ffffff
+
+QuestLogWindow < ShadowedWindow
+  id: questLogWindow
+  size: 540 460
+  anchors.centerIn: parent
+  focusable: true
+  UIWidget
+    id: windowSurface
+    anchors.fill: parent
+    margin-top: 16
+    margin-left: 20
+    margin-right: 20
+    margin-bottom: 24
+    image-source: /images/pka/theme/window/newui/window_fill
+    image-border: 15
+    phantom: true
+    focusable: false
+
+  AllianceTitleBar
+    id: titleBarBackground
+    height: 36
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    anchors.right: windowSurface.right
+
+  UIWidget
+    id: titleIcon
+    size: 16 16
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    margin-left: 12
+    margin-top: 10
+    icon-source: @fa solid 16 f02d
+    icon-color: #ffffff
+    phantom: true
+
+  Label
+    id: titleLabel
+    anchors.left: titleIcon.right
+    anchors.verticalCenter: titleIcon.verticalCenter
+    margin-left: 8
+    font: poppins semiboldflatoutline 18
+    color: #ffffff
+    text-auto-resize: true
+    !text: tr('Quest Log')
+
+  NewRedCloseButton
+    id: topCloseButton
+    anchors.verticalCenter: titleIcon.verticalCenter
+    anchors.right: windowSurface.right
+    size: 20 20
+    margin-right: 10
+    !tooltip: tr("Close")
+  ProfilePanel
+    id: questListBackground
+    anchors.top: titleBarBackground.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    anchors.bottom: closeButton.top
+    margin-top: 12
+    margin-left: 16
+    margin-right: 16
+    margin-bottom: 12
+    phantom: true
+
+  TextList
+    id: questList
+    anchors.top: questListBackground.top
+    anchors.bottom: questListBackground.bottom
+    anchors.left: questListBackground.left
+    anchors.right: questListScrollBar.left
+    margin-top: 6
+    margin-bottom: 6
+    margin-left: 6
+    margin-right: 4
+    focusable: false
+    background-color: #00000000
+    border-width: 0
+    padding: 0
+    vertical-scrollbar: questListScrollBar
+
+  AllianceVerticalScrollBar
+    id: questListScrollBar
+    width: 10
+    anchors.top: questListBackground.top
+    anchors.bottom: questListBackground.bottom
+    anchors.right: questListBackground.right
+    margin-top: 6
+    margin-bottom: 6
+    margin-right: 6
+    step: 28
+    pixels-scroll: true
+
+  AllianceNeutralButton
+    id: closeButton
+    anchors.bottom: windowSurface.bottom
+    anchors.right: windowSurface.right
+    margin-bottom: 14
+    margin-right: 16
+    size: 110 34
+    !text: tr('Close')

@@ -1,0 +1,77 @@
+UIWidget
+  id: background
+  anchors.fill: parent
+  focusable: false
+  image-source: /images/background
+  image-smooth: true
+  image-fixed-ratio: true
+  margin-top: 1
+
+  UIWidget
+    id: backgroundDegrade
+    width: 950
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.bottom: parent.bottom
+    image-source: /modules/client_entergame/new_images/degrade
+    phantom: true
+
+  UILabel
+    id: clientVersionLabel
+    anchors.left: parent.left
+    anchors.bottom: parent.bottom
+    text-align: left
+    text-auto-resize: true
+    margin-left: 540
+    margin-bottom: 5
+    height: 30
+    padding: 2
+    textColor: "#b8c9de"
+    font: poppins semibold 12
+
+  NewButton
+    id: configurationButton
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin-top: 5
+    margin-right: 5
+    size: 42 42
+    image-source: /modules/client_entergame/new_images/buttons/button
+    !tooltip: tr('Options')
+
+    $hover !disabled:
+      image-source: /modules/client_entergame/new_images/buttons/button_hover
+
+    $pressed:
+      image-source: /modules/client_entergame/new_images/buttons/button_pressed
+
+    UIWidget
+      id: aditionalIcon
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.horizontalCenter: parent.horizontalCenter
+      phantom: true
+      size: 21 22
+      image-source: /modules/client_entergame/new_images/buttons/settings
+
+  NewButton
+    id: exitButton
+    anchors.top: prev.bottom
+    anchors.right: prev.right
+    margin-top: 8
+    size: 42 42
+    image-source: /modules/client_entergame/new_images/buttons/button
+    !tooltip: tr('Exit')
+
+    $hover !disabled:
+      image-source: /modules/client_entergame/new_images/buttons/button_hover
+
+    $pressed:
+      image-source: /modules/client_entergame/new_images/buttons/button_pressed
+
+    UIWidget
+      id: aditionalIcon
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.horizontalCenter: parent.horizontalCenter
+      phantom: true
+      size: 22 19
+      image-source: /modules/client_entergame/new_images/buttons/logout

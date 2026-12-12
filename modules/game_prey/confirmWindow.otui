@@ -1,0 +1,173 @@
+PreyBonusButton < UIButton
+  size: 44 44
+  image-source: /modules/game_prey/images/tile
+  image-border: 14
+  icon-align: center
+  opacity: 0.85
+  focusable: true
+  cursor: pointer
+  change-cursor-image: true
+  $hover !focus:
+    image-source: /modules/game_prey/images/tile_hover
+    opacity: 1
+  $focus:
+    image-source: /modules/game_prey/images/tile_on
+    opacity: 1
+
+ShadowedWindow
+  id: preyConfirmWindow
+  size: 480 500
+  anchors.centerIn: parent
+  draggable: true
+  focusable: true
+  opacity: 1
+  UIWidget
+    id: windowSurface
+    anchors.fill: parent
+    margin-top: 16
+    margin-left: 20
+    margin-right: 20
+    margin-bottom: 24
+    image-source: /images/pka/theme/window/newui/window_fill
+    image-border: 15
+    phantom: true
+    focusable: false
+  AllianceWindowEmblem
+    id: preyEmblem
+    size: 260 260
+    anchors.right: windowSurface.right
+    anchors.bottom: windowSurface.bottom
+    margin-right: 10
+    margin-bottom: 10
+  AllianceTitleBar
+    id: titleBarBackground
+    height: 36
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    anchors.right: windowSurface.right
+  UIWidget
+    id: base_name
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    size: 260 36
+    Label
+      id: titleName
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: parent.left
+      margin-left: 14
+      font: poppins semiboldflatoutline 18
+      color: #ffffff
+      text-auto-resize: true
+      !text: tr("Confirm Prey")
+  NewRedCloseButton
+    id: closeButton
+    anchors.verticalCenter: base_name.verticalCenter
+    anchors.right: windowSurface.right
+    size: 20 20
+    margin-right: 10
+  UIWidget
+    id: portraitWell
+    size: 156 156
+    anchors.horizontalCenter: windowSurface.horizontalCenter
+    anchors.top: base_name.bottom
+    margin-top: 16
+    image-source: /images/pka/theme/indigo/panel
+    image-border: 10
+    phantom: true
+  UIWidget
+    id: pokemonImage
+    size: 140 140
+    anchors.centerIn: portraitWell
+    image-smooth: true
+    phantom: true
+  Label
+    id: confirmDescription
+    size: 340 56
+    font: poppins semiboldflat 12
+    color: #ffffff
+    anchors.horizontalCenter: windowSurface.horizontalCenter
+    anchors.top: portraitWell.bottom
+    margin-top: 12
+    text-wrap: true
+    text-align: center
+    phantom: true
+  Label
+    id: bonusHint
+    anchors.horizontalCenter: windowSurface.horizontalCenter
+    anchors.top: confirmDescription.bottom
+    margin-top: 4
+    font: poppins semiboldoutline 10
+    color: #b8c9de
+    text-auto-resize: true
+    !text: tr("Choose a hunt bonus")
+  ProfilePanel
+    id: bonusPanel
+    size: 276 68
+    anchors.horizontalCenter: windowSurface.horizontalCenter
+    anchors.top: bonusHint.bottom
+    margin-top: 8
+    PreyBonusButton
+      id: experience
+      icon-source: /modules/game_prey/images/prey_xp
+      icon-align: center
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 12
+      !tooltip: tr("+30%% Experience")
+    PreyBonusButton
+      id: attack
+      icon-source: /modules/game_prey/images/prey_damage
+      icon-align: center
+      anchors.left: experience.right
+      margin-left: 8
+      anchors.verticalCenter: parent.verticalCenter
+      !tooltip: tr("+30%% Attack")
+    PreyBonusButton
+      id: dodge
+      icon-source: /modules/game_prey/images/prey_dodge
+      icon-align: center
+      anchors.left: attack.right
+      margin-left: 8
+      anchors.verticalCenter: parent.verticalCenter
+      !tooltip: tr("+5%% Dodge Change")
+    PreyBonusButton
+      id: loot
+      icon-source: /modules/game_prey/images/prey_loot
+      icon-align: center
+      anchors.left: dodge.right
+      margin-left: 8
+      anchors.verticalCenter: parent.verticalCenter
+      !tooltip: tr("+25%% Loot")
+    PreyBonusButton
+      id: catch
+      icon-source: /modules/game_prey/images/prey_catch
+      icon-align: center
+      anchors.left: loot.right
+      margin-left: 8
+      anchors.verticalCenter: parent.verticalCenter
+      !tooltip: tr("+30%% Catch Chance (Don't work on Shinies)")
+  Label
+    id: bonusName
+    anchors.horizontalCenter: windowSurface.horizontalCenter
+    anchors.top: bonusPanel.bottom
+    margin-top: 10
+    font: poppins semibold 12
+    color: #b8c9de
+    text-auto-resize: true
+    phantom: true
+  AllianceCancelButton
+    id: cancelButton
+    size: 112 32
+    anchors.bottom: windowSurface.bottom
+    margin-bottom: 12
+    !text: tr("Cancel")
+    anchors.left: windowSurface.horizontalCenter
+    margin-left: 6
+  AllianceOkButton
+    id: confirmButton
+    size: 112 32
+    anchors.bottom: windowSurface.bottom
+    margin-bottom: 12
+    !text: tr("Confirm")
+    anchors.right: windowSurface.horizontalCenter
+    margin-right: 6

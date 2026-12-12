@@ -1,0 +1,134 @@
+DropdownPopupMenuButton < UIButton
+  height: 28
+  font: poppins semiboldoutline 11
+  text-align: left
+  text-offset: 12 0
+  color: #cdd8e6
+  background-color: alpha
+  image-source: /images/pka/popup/combo_hover
+  image-border: 8
+  image-color: #00000000
+  cursor: pointer
+
+  $hover !disabled:
+    color: #ffffff
+    text-offset: 16 0
+    image-color: #ffffffff
+
+  $disabled:
+    color: #5d7088
+
+  $pressed:
+    color: #ffffff
+    text-offset: 16 0
+    image-source: /images/pka/popup/combo_pressed
+    image-color: #ffffffff
+
+DropdownPopupMenu < UIPopupMenu
+  image-source: /images/pka/popup/combo_panel
+  image-border: 9
+  padding: 5
+
+DropdownPopupScrollMenu < UIPopupScrollMenu
+  image-source: /images/pka/popup/combo_panel
+  image-border: 9
+  padding: 5
+
+ComboBoxPopupScrollMenuButton < DropdownPopupMenuButton
+
+ComboBoxPopupScrollMenu < DropdownPopupScrollMenu
+
+ComboBoxPopupMenuButton < DropdownPopupMenuButton
+
+ComboBoxPopupMenu < DropdownPopupMenu
+
+ComboBoxRoundedPopupMenuButton < DropdownPopupMenuButton
+
+ComboBoxRoundedPopupMenu < DropdownPopupMenu
+
+NewComboBoxPopupMenu < DropdownPopupMenu
+
+NewComboBoxPopupMenuButton < DropdownPopupMenuButton
+
+OptionsComboBoxPopupMenu < DropdownPopupMenu
+
+OptionsComboBoxPopupMenuButton < DropdownPopupMenuButton
+
+ComboBox < UIComboBox
+  font: poppins semiboldoutline 11
+  color: #dfdfdf
+  size: 91 23
+  text-offset: 5 0
+  text-align: left
+  image-source: /images/ui/combobox_square
+  image-border: 3
+  image-border-right: 19
+  image-clip: 0 0 91 23
+
+  $hover !disabled:
+    image-clip: 0 23 91 23
+
+  $on:
+    image-clip: 0 46 91 23
+
+  $disabled:
+    color: #dfdfdf88
+    opacity: 0.8
+
+ComboBoxRoundedPopupScrollMenuButton < UIButton
+  height: 26
+  font: poppins semiboldoutline 11
+  text-align: left
+  text-offset: 10 0
+  color: #c5d0dc
+  background-color: alpha
+  cursor: pointer
+
+  $hover !disabled:
+    color: #ffffff
+    background-color: #24547a
+
+  $disabled:
+    color: #dfdfdf88
+
+  $pressed:
+    color: #ffffff
+    background-color: #1b78b8
+
+ComboBoxRoundedPopupScrollMenu < UIPopupScrollMenu
+  image-source: /images/pka/theme/window/general_ui/bordered_background
+  image-border: 12
+  padding: 5
+
+ComboBoxRounded < ComboBox
+  image-source: /images/ui/combobox_rounded
+  image-border: 3
+
+NewComboBox < UIComboBox
+  font: poppins semiboldoutline 11
+  color: #dfdfdf
+  size: 91 23
+  text-offset: 5 0
+  text-align: left
+
+  $disabled:
+    color: #dfdfdf88
+    opacity: 0.8
+
+OptionsComboBox < UIComboBox
+  font: poppins semibold 14
+  text-align: left
+  text-offset: 8 0
+  cursor: pointer
+  image-source: /images/pka/theme/panel/general_ui/combobox_background
+
+  UIWidget
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.right: parent.right
+    image-source: /images/general_ui/combobox_option
+    phantom: true
+
+    UIWidget
+      anchors.centerIn: parent
+      image-source: /images/general_ui/combobox_assign
+      phantom: true

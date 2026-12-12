@@ -1,0 +1,461 @@
+NpcPanel < UIWidget
+  size: 720 92
+  background-color: #00000000
+  border-width-bottom: 1
+  border-color: #314865
+  focusable: false
+
+  UICreature
+    id: outfit
+    size: 40 40
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 8
+    phantom: true
+    visible: true
+    scale: 1
+    old-scaling: true
+
+  Label
+    id: npcName
+    anchors.left: outfit.right
+    anchors.right: npcDivider.left
+    anchors.top: parent.top
+    margin-left: 8
+    margin-right: 12
+    margin-top: 22
+    font: poppins semibold 13
+    color: #ffffff
+    text-align: left
+    text-wrap: true
+    text-vertical-auto-resize: true
+    phantom: true
+
+  Label
+    id: rowAction
+    height: 16
+    anchors.left: npcName.left
+    anchors.right: npcName.right
+    anchors.top: npcName.bottom
+    margin-top: 2
+    font: poppins semiboldoutline 11
+    color: #8fa3bd
+    text-align: left
+    text-auto-resize: false
+    phantom: true
+    !text: tr("Defeat")
+
+  UIWidget
+    id: npcDivider
+    width: 1
+    height: 56
+    background-color: #314865
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 206
+    phantom: true
+
+  UIWidget
+    id: targetIcon
+    focusable: false
+    size: 28 28
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 16
+    icon-source: @fa solid 16 f3c5
+    icon-color: #8fa3bd
+    cursor: pointer
+    change-cursor-image: true
+    !tooltip: tr("Show this NPC on the map")
+
+    $hover:
+      icon-color: #ffffff
+
+CreaturePanel < UIWidget
+  size: 56 76
+  focusable: false
+  image-source: /images/pka/theme/indigo/cell
+  image-border: 10
+  anchors.verticalCenter: parent.verticalCenter
+  margin-left: 8
+
+  UICreature
+    id: creatureOutfit
+    size: 36 36
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 8
+    phantom: true
+    visible: true
+    old-scaling: true
+
+  Label
+    id: creatureCount
+    height: 16
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin-bottom: 6
+    font: poppins semiboldoutline 12
+    color: #ffffff
+    text-align: center
+    text-offset: 0 0
+    phantom: true
+
+  UIWidget
+    id: doneIcon
+    size: 16 16
+    anchors.horizontalCenter: parent.horizontalCenter
+    anchors.bottom: parent.bottom
+    margin-bottom: 6
+    icon-source: @fa solid 14 f00c
+    icon-color: #249ddf
+    visible: false
+    phantom: true
+
+ShadowedWindow
+  id: mainTaskWindow
+  size: 820 530
+  draggable: true
+  anchors.centerIn: parent
+  opacity: 1
+  UIWidget
+    id: windowSurface
+    anchors.fill: parent
+    margin-top: 16
+    margin-left: 20
+    margin-right: 20
+    margin-bottom: 24
+    image-source: /images/pka/theme/window/newui/window_fill
+    image-border: 15
+    phantom: true
+    focusable: false
+
+  AllianceTitleBar
+    id: titleBarBackground
+    height: 36
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    anchors.right: windowSurface.right
+
+  UIWidget
+    id: base_name
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    size: 248 36
+
+    UIWidget
+      id: titleIcon
+      size: 16 16
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: parent.left
+      margin-left: 12
+      icon-source: @fa solid 16 f46d
+      icon-color: #ffffff
+      phantom: true
+
+    Label
+      id: title
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: titleIcon.right
+      margin-left: 8
+      font: poppins semiboldflatoutline 18
+      color: #ffffff
+      text-auto-resize: true
+      !text: tr("Task Panel")
+
+  NewRedCloseButton
+    id: close
+    anchors.verticalCenter: base_name.verticalCenter
+    anchors.right: windowSurface.right
+    size: 20 20
+    margin-right: 10
+    !tooltip: tr("Close")
+  UIWidget
+    id: searchBar
+    auto-focus: none
+    height: 32
+    anchors.top: base_name.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    margin-top: 12
+    margin-left: 16
+    margin-right: 16
+
+    ProfileSearchEdit
+      id: searchTask
+      size: 260 32
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      padding-left: 30
+      text-align: left
+      font: poppins semibold 12
+      focusable: true
+      !placeholder: tr("Search")
+      $focus:
+        border-width-bottom: 1
+        border-color-bottom: #3d5578
+    UIWidget
+      id: lupa
+      size: 16 16
+      anchors.left: searchTask.left
+      anchors.verticalCenter: searchTask.verticalCenter
+      margin-left: 4
+      icon-source: @fa solid 14 f002
+      icon-size: 14 14
+      icon-color: #8fb7d6
+      phantom: true
+
+    UIWidget
+      id: infoButton
+      size: 28 28
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: searchTask.right
+      margin-left: 10
+      icon-source: @fa solid 16 f059
+      icon-color: #8fa3bd
+      cursor: pointer
+      change-cursor-image: true
+      !tooltip: tr("How it works")
+      $hover:
+        icon-color: #ffffff
+
+    Label
+      id: summaryDone
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+      font: poppins semibold 12
+      color: #249ddf
+      text-auto-resize: true
+      phantom: true
+
+    Label
+      id: summaryPending
+      anchors.right: summaryDone.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-right: 20
+      font: poppins semibold 12
+      color: #b8c9de
+      text-auto-resize: true
+      phantom: true
+
+  ProfileDivider
+    id: toolbarDivider
+    anchors.top: searchBar.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    margin-top: 10
+    margin-left: 16
+    margin-right: 16
+
+  ProfilePanel
+    id: listBackground
+    anchors.top: toolbarDivider.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    anchors.bottom: windowSurface.bottom
+    margin-top: 10
+    margin-left: 16
+    margin-right: 16
+    margin-bottom: 16
+    phantom: true
+
+  AllianceWindowEmblem
+    id: listEmblem
+    size: 320 320
+    anchors.right: listBackground.right
+    anchors.bottom: listBackground.bottom
+    margin-right: 26
+    margin-bottom: 10
+
+  UIScrollArea
+    id: panelTasks
+    anchors.top: listBackground.top
+    anchors.left: listBackground.left
+    anchors.right: tasksBar.left
+    anchors.bottom: listBackground.bottom
+    margin-top: 6
+    margin-left: 6
+    margin-right: 6
+    margin-bottom: 6
+    vertical-scrollbar: tasksBar
+    layout:
+      type: grid
+      cell-size: 720 92
+      num-columns: 1
+      cell-spacing: 0
+
+  AllianceVerticalScrollBar
+    id: tasksBar
+    width: 10
+    anchors.top: listBackground.top
+    anchors.bottom: listBackground.bottom
+    anchors.right: listBackground.right
+    margin-top: 6
+    margin-bottom: 6
+    margin-right: 6
+    step: 30
+    pixels-scroll: true
+
+  UIWidget
+    id: emptyState
+    size: 280 96
+    anchors.centerIn: listBackground
+    visible: false
+    phantom: true
+
+    UIWidget
+      id: emptyIcon
+      size: 32 32
+      anchors.top: parent.top
+      anchors.horizontalCenter: parent.horizontalCenter
+      icon-source: @fa solid 28 f46d
+      icon-color: #5a6f8c
+      phantom: true
+
+    Label
+      id: emptyTitle
+      anchors.top: emptyIcon.bottom
+      anchors.horizontalCenter: parent.horizontalCenter
+      margin-top: 10
+      font: poppins semibold 14
+      color: #b8c9de
+      text-auto-resize: true
+      phantom: true
+
+    Label
+      id: emptyHint
+      anchors.top: emptyTitle.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 4
+      font: poppins regular 12
+      color: #8fa3bd
+      text-align: center
+      text-wrap: true
+      text-auto-resize: true
+      phantom: true
+
+TaskHelpItem < UIWidget
+  height: 76
+  border-width-bottom: 1
+  border-color: #314865
+
+  UIWidget
+    id: itemIcon
+    size: 16 16
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 8
+    margin-top: 14
+    phantom: true
+
+  Label
+    id: itemTitle
+    anchors.left: itemIcon.right
+    anchors.verticalCenter: itemIcon.verticalCenter
+    margin-left: 10
+    font: poppins semibold 13
+    color: #ffffff
+    text-auto-resize: true
+
+  Label
+    id: itemBody
+    anchors.left: itemTitle.left
+    anchors.right: parent.right
+    anchors.top: itemTitle.bottom
+    margin-top: 3
+    margin-right: 14
+    font: poppins regular 12
+    color: #b8c9de
+    text-wrap: true
+    text-vertical-auto-resize: true
+    text-align: left
+
+TaskHelpWindow < ShadowedWindow
+  size: 500 540
+  anchors.centerIn: parent
+  opacity: 1
+  UIWidget
+    id: windowSurface
+    anchors.fill: parent
+    margin-top: 16
+    margin-left: 20
+    margin-right: 20
+    margin-bottom: 24
+    image-source: /images/pka/theme/window/newui/window_fill
+    image-border: 15
+    phantom: true
+    focusable: false
+
+  AllianceTitleBar
+    id: titleBarBackground
+    height: 36
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    anchors.right: windowSurface.right
+
+  UIWidget
+    id: base_name
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    size: 220 36
+
+    UIWidget
+      id: titleIcon
+      size: 16 16
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: parent.left
+      margin-left: 12
+      icon-source: @fa solid 16 f059
+      icon-color: #ffffff
+      phantom: true
+
+    Label
+      id: title
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: titleIcon.right
+      margin-left: 8
+      font: poppins semiboldflatoutline 18
+      color: #ffffff
+      text-auto-resize: true
+      !text: tr("How it works")
+
+  NewRedCloseButton
+    id: close
+    anchors.verticalCenter: base_name.verticalCenter
+    anchors.right: windowSurface.right
+    size: 20 20
+    margin-right: 10
+    !tooltip: tr("Close")
+  AllianceOkButton
+    id: helpOk
+    size: 100 32
+    anchors.bottom: windowSurface.bottom
+    anchors.horizontalCenter: windowSurface.horizontalCenter
+    margin-bottom: 14
+    !text: tr("Ok")
+  ProfilePanel
+    id: helpBackground
+    anchors.top: base_name.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    anchors.bottom: helpOk.top
+    margin-top: 12
+    margin-left: 16
+    margin-right: 16
+    margin-bottom: 12
+    phantom: true
+
+  Panel
+    id: helpList
+    anchors.top: helpBackground.top
+    anchors.left: helpBackground.left
+    anchors.right: helpBackground.right
+    margin-top: 6
+    margin-left: 6
+    margin-right: 6
+    height: 380
+    layout:
+      type: verticalBox
+      spacing: 0

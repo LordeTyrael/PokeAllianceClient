@@ -1,0 +1,219 @@
+MailAttachmentSlot < UIItem
+  size: 40 40
+  virtual: true
+  image-source: /modules/game_poketask/images/itemslot
+
+ShadowedWindow
+  id: mailCompose
+  size: 460 540
+  anchors.centerIn: parent
+  draggable: true
+  focusable: true
+  opacity: 1
+  visible: false
+
+  UIWidget
+    id: windowSurface
+    anchors.fill: parent
+    margin-top: 16
+    margin-left: 20
+    margin-right: 20
+    margin-bottom: 24
+    image-source: /images/pka/theme/window/newui/window_fill
+    image-border: 15
+    phantom: true
+    focusable: false
+
+  AllianceTitleBar
+    id: titleBarBackground
+    height: 36
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    anchors.right: windowSurface.right
+
+  UIWidget
+    id: base_name
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    size: 260 36
+
+    UIWidget
+      id: titleIcon
+      size: 16 16
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: parent.left
+      margin-left: 12
+      icon-source: @fa solid 16 f303
+      icon-color: #ffffff
+      phantom: true
+
+    Label
+      id: titleName
+      anchors.left: titleIcon.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 8
+      font: poppins semiboldflatoutline 16
+      color: #ffffff
+      text-auto-resize: true
+      !text: tr('Write letter')
+
+  NewRedCloseButton
+    id: closeBtn
+    anchors.verticalCenter: base_name.verticalCenter
+    anchors.right: windowSurface.right
+    size: 20 20
+    margin-right: 10
+    !tooltip: tr("Close")
+
+  PoppinsSemibold12
+    id: recipientLabel
+    height: 18
+    anchors.top: base_name.bottom
+    anchors.left: windowSurface.left
+    margin-top: 14
+    margin-left: 16
+    color: #b8c9de
+    !text: tr("To:")
+
+  ProfileTextEdit
+    id: recipient
+    height: 30
+    anchors.top: recipientLabel.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    margin-top: 6
+    margin-left: 16
+    margin-right: 16
+    font: poppins semibold 12
+    text-offset: 12 0
+    max-length: 30
+    focusable: true
+
+  PoppinsSemibold12
+    id: subjectLabel
+    height: 18
+    anchors.top: recipient.bottom
+    anchors.left: windowSurface.left
+    margin-top: 10
+    margin-left: 16
+    color: #b8c9de
+    !text: tr("Subject:")
+
+  ProfileTextEdit
+    id: subject
+    height: 30
+    anchors.top: subjectLabel.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    margin-top: 6
+    margin-left: 16
+    margin-right: 16
+    font: poppins semibold 12
+    text-offset: 12 0
+    max-length: 40
+    focusable: true
+
+  PoppinsSemibold12
+    id: messageLabel
+    height: 18
+    anchors.top: subject.bottom
+    anchors.left: windowSurface.left
+    margin-top: 10
+    margin-left: 16
+    color: #b8c9de
+    !text: tr("Message:")
+
+  PoppinsSemibold12
+    id: counter
+    anchors.verticalCenter: messageLabel.verticalCenter
+    anchors.right: windowSurface.right
+    margin-right: 16
+    color: #8fa3bd
+
+  ProfileTextEdit
+    id: body
+    height: 150
+    anchors.top: messageLabel.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    margin-top: 6
+    margin-left: 16
+    margin-right: 16
+    font: poppins semibold 12
+    text-offset: 12 10
+    multiline: true
+    text-wrap: true
+    max-length: 500
+    focusable: true
+
+  PoppinsSemibold12
+    id: itemsLabel
+    height: 18
+    anchors.top: body.bottom
+    anchors.left: windowSurface.left
+    margin-top: 10
+    margin-left: 16
+    color: #b8c9de
+    !text: tr("Items:")
+
+  UIWidget
+    id: attachments
+    height: 40
+    anchors.top: itemsLabel.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    margin-top: 6
+    margin-left: 16
+    margin-right: 16
+    layout:
+      type: horizontalBox
+      spacing: 8
+
+  PoppinsSemibold12
+    id: hint
+    height: 34
+    anchors.top: attachments.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    margin-top: 8
+    margin-left: 16
+    margin-right: 16
+    color: #8fa3bd
+    text-auto-resize: false
+    text-wrap: true
+    text-align: topLeft
+
+  AllianceStraightBlueButton
+    id: send
+    size: 110 32
+    anchors.bottom: windowSurface.bottom
+    anchors.right: windowSurface.right
+    margin-bottom: 16
+    margin-right: 16
+    font: poppins semiboldflat 13
+    text-align: center
+    focusable: false
+    !text: tr("Send")
+
+  NewRedButton
+    id: cancel
+    size: 96 32
+    anchors.verticalCenter: send.verticalCenter
+    anchors.right: send.left
+    margin-right: 8
+    font: poppins semiboldoutline 11
+    focusable: false
+    !text: tr('Cancel')
+
+  PoppinsSemibold12
+    id: status
+    height: 34
+    anchors.verticalCenter: send.verticalCenter
+    anchors.left: windowSurface.left
+    anchors.right: cancel.left
+    margin-left: 16
+    margin-right: 12
+    color: #8fa3bd
+    text-auto-resize: false
+    text-wrap: true
+    text-align: left

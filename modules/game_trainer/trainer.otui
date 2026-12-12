@@ -1,0 +1,1099 @@
+ProfilePrimaryButton < AllianceOkButton
+  size: 100 32
+  text-offset: 0 0
+  font: poppins semiboldflat 12
+  text-align: center
+  color: #ffffff
+
+ProfileSecondaryButton < AllianceNeutralButton
+
+CosmeticTabButton < UIButton
+  height: 32
+  font: poppins semibold 13
+  color: #b8c9de
+  text-align: center
+  cursor: pointer
+  change-cursor-image: true
+  border-width-bottom: 2
+  border-color-bottom: #00000000
+  $hover !on:
+    color: #ffffff
+  $on:
+    color: #ffffff
+    border-color-bottom: #249ddf
+
+CosmeticItemWidget < UIWidget
+  size: 110 130
+  cursor: pointer
+  focusable: true
+  image-source: /images/pka/theme/indigo/card
+  image-border: 18
+  $hover !on:
+    image-source: /images/pka/theme/indigo/card_hover
+  $on:
+    image-source: /images/pka/theme/indigo/card_focused
+  UIWidget
+    id: cosmeticImage
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.top: parent.top
+    anchors.bottom: cosmeticCaption.top
+    margin-left: 4
+    margin-right: 4
+    margin-top: 4
+    margin-bottom: 2
+    image-smooth: true
+    phantom: true
+  UILabel
+    id: cosmeticCaption
+    height: 22
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    font: poppins semiboldoutline 10
+    color: #b8c9de
+    text-align: center
+    phantom: true
+  UIWidget
+    id: equippedBadge
+    size: 24 24
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin-top: 6
+    margin-right: 6
+    background-color: #75d5a0
+    border-width: 1
+    border-color: #75d5a0
+    icon-source: @fa solid 11 f00c
+    icon-color: #06101d
+    visible: false
+    phantom: true
+  UIWidget
+    id: lockOverlay
+    anchors.left: cosmeticImage.left
+    anchors.right: cosmeticImage.right
+    anchors.top: cosmeticImage.top
+    anchors.bottom: cosmeticImage.bottom
+    background-color: #000000b0
+    visible: false
+    phantom: true
+    UIWidget
+      id: lockIcon
+      size: 22 22
+      anchors.centerIn: parent
+      icon-source: @fa solid 16 f023
+      icon-color: #b8c9de
+      phantom: true
+  image-border-repeated: false
+
+ProfilyCategoryButton < NewButton
+  height: 36
+  image-source: /images/pka/theme/indigo/category
+  image-border: 15
+  image-color: #ffffff
+  cursor: pointer
+  $pressed !on:
+    image-color: #ccd4de
+  $on:
+    image-source: /images/pka/theme/indigo/category_selected
+  UIWidget
+    id: category_icon
+    size: 18 18
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 14
+    image-smooth: true
+    image-color: #b8c9de
+    phantom: true
+  Label
+    id: category_name
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.left: category_icon.right
+    margin-left: 11
+    text-auto-resize: true
+    font: poppins semiboldflat 14
+    color: #b8c9de
+    phantom: true
+
+InfoBlueBadge < UIWidget
+  size: 130 22
+  image-source: /images/newui/badge_info
+  image-border: 8
+  PoppinsSemibold12
+    id: badgeLabel
+    font: poppins semiboldflat 12
+    anchors.centerIn: parent
+    text-align: center
+    phantom: true
+    text-offset: 0 2
+
+InfoStatRow < UIWidget
+  height: 30
+  InfoBlueBadge
+    id: statBadge
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    image-border-repeated: false
+  PoppinsSemibold12
+    id: statValue
+    anchors.left: statBadge.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 8
+    text-align: left
+    text-offset: 0 4
+
+ProfileContentPanel < ProfilePanel
+  clipping: true
+  AllianceWindowEmblem
+    id: profileEmblem
+    size: 320 320
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin-right: 10
+    margin-bottom: 10
+
+ProfileMetaCell < UIWidget
+  height: 48
+  width: 250
+  UIWidget
+    id: icon
+    size: 32 32
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    image-smooth: true
+    image-size: 32 32
+    phantom: true
+  PoppinsSemibold11
+    id: statLabel
+    anchors.left: icon.right
+    anchors.top: parent.top
+    margin-left: 10
+    margin-top: 4
+    color: #b8c9de
+    phantom: true
+  PoppinsSemibold14
+    id: statValue
+    anchors.left: icon.right
+    anchors.top: statLabel.bottom
+    margin-left: 10
+    margin-top: 2
+    text-offset: 0 2
+    phantom: true
+
+SkillRow < UIWidget
+  height: 48
+  width: 188
+  UIWidget
+    id: skillIcon
+    size: 26 26
+    anchors.left: parent.left
+    anchors.top: parent.top
+    image-smooth: true
+    image-size: 26 26
+    phantom: true
+  PoppinsSemibold12
+    id: skillName
+    anchors.left: skillIcon.right
+    anchors.verticalCenter: skillIcon.verticalCenter
+    margin-left: 8
+    text-align: left
+    phantom: true
+  PoppinsSemibold12
+    id: skillLevel
+    anchors.right: parent.right
+    anchors.verticalCenter: skillIcon.verticalCenter
+    text-align: right
+    color: #b8c9de
+    phantom: true
+  ProfileProgressBar
+    id: skillBar
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+
+ProfileStatCell < UIWidget
+  height: 52
+  width: 188
+  UIWidget
+    id: icon
+    size: 32 32
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    image-smooth: true
+    image-size: 32 32
+    phantom: true
+  PoppinsSemibold14
+    id: statValue
+    anchors.left: icon.right
+    anchors.top: parent.top
+    margin-left: 10
+    margin-top: 7
+    text-offset: 0 2
+    phantom: true
+  PoppinsSemibold11
+    id: statLabel
+    anchors.left: icon.right
+    anchors.top: statValue.bottom
+    margin-left: 10
+    margin-top: 1
+    color: #b8c9de
+    phantom: true
+
+WalletHeroCard < UIWidget
+  height: 100
+  UIWidget
+    id: icon
+    size: 56 56
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    image-smooth: true
+    image-size: 56 56
+    phantom: true
+  PoppinsSemibold12
+    id: statLabel
+    anchors.left: icon.right
+    anchors.top: parent.top
+    margin-left: 18
+    margin-top: 24
+    color: #b8c9de
+    phantom: true
+  Label
+    id: statValue
+    anchors.left: icon.right
+    anchors.top: statLabel.bottom
+    margin-left: 18
+    margin-top: 2
+    font: poppins semiboldoutline 28
+    color: #ffffff
+    text-auto-resize: true
+    phantom: true
+
+WalletTile < UIWidget
+  UIWidget
+    id: icon
+    size: 40 40
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    image-smooth: true
+    image-size: 40 40
+    phantom: true
+  UIWidget
+    id: details
+    anchors.left: icon.right
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 14
+    phantom: true
+    layout:
+      type: verticalBox
+      spacing: 2
+      fit-children: true
+    PoppinsSemibold11
+      id: statLabel
+      text-align: left
+      color: #b8c9de
+      phantom: true
+    Label
+      id: statValue
+      font: poppins semiboldoutline 18
+      text-align: left
+      color: #ffffff
+      text-auto-resize: true
+      phantom: true
+
+ProfileWindow
+  id: trainerWindow
+  size: 895 628
+  anchors.centerIn: parent
+  padding: 10
+  focusable: true
+  UIWidget
+    id: titleWash
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.top: parent.top
+    anchors.bottom: background.top
+    margin-left: -10
+    margin-right: -10
+    margin-top: -10
+    image-source: /images/pka/title_wash
+    image-border: 26
+    image-border-bottom: 0
+    image-border-repeated: false
+    phantom: true
+  UIWidget
+    id: titleBackground
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 4
+    margin-top: -4
+    size: 300 34
+    phantom: true
+    Label
+      color: #ffffff
+      id: title
+      anchors.left: parent.left
+      margin-left: 8
+      anchors.verticalCenter: parent.verticalCenter
+      font: poppins semiboldoutline 22
+      text-auto-resize: true
+      !text: tr("Profile")
+  ProfileSearchEdit
+    id: searchPlayer
+    text-offset: 30 2
+    placeholder-offset: 30 -2
+    size: 190 28
+    anchors.verticalCenter: settingsButton.verticalCenter
+    text-align: left
+    anchors.right: topDivider.left
+    margin-right: 14
+    color: white
+    !placeholder: tr('Search Player')
+    UIWidget
+      id: lupa
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: parent.left
+      size: 22 22
+      image-source: /images/game/icons/lupa
+  ProfileVDivider
+    id: topDivider
+    height: 18
+    anchors.right: settingsButton.left
+    anchors.verticalCenter: settingsButton.verticalCenter
+    margin-right: 14
+  ProfileGhostButton
+    id: settingsButton
+    size: 118 28
+    anchors.right: close.left
+    anchors.verticalCenter: titleBackground.verticalCenter
+    margin-right: 12
+    text-offset: 26 0
+    !text: tr("Customize")
+    !tooltip: tr("Customize profile and banner")
+    UIWidget
+      id: settingsIcon
+      size: 16 16
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      icon-source: @fa solid 14 f1de
+      icon-color: #249ddf
+      phantom: true
+  NewRedCloseButton
+    id: close
+    anchors.verticalCenter: titleBackground.verticalCenter
+    anchors.right: background.right
+  UIWidget
+    id: background
+    size: 856 214
+    anchors.horizontalCenter: parent.horizontalCenter
+    anchors.top: titleBackground.bottom
+    margin-top: 14
+    image-source: /images/profile_backgrounds/1
+    image-smooth: true
+  UIVideo
+    id: backgroundVideo
+    size: 856 214
+    anchors.horizontalCenter: parent.horizontalCenter
+    anchors.top: titleBackground.bottom
+    margin-top: 14
+    loop: true
+    volume: 0
+    visible: false
+    focusable: false
+    phantom: true
+  UIWidget
+    id: nameStrip
+    height: 42
+    anchors.left: background.left
+    anchors.right: background.right
+    anchors.bottom: background.bottom
+    background-color: #00000088
+    PoppinsSemibold18
+      id: characterName
+      anchors.left: parent.left
+      margin-left: 190
+      anchors.verticalCenter: parent.verticalCenter
+    UIWidget
+      id: vipIcon
+      size: 30 28
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: characterName.right
+      margin-left: 6
+      image-source: /images/game/icons/vip
+    UIItem
+      id: blessItem
+      size: 32 32
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: vipIcon.right
+      margin-left: 6
+    PoppinsSemibold18
+      id: levelLabel
+      anchors.right: rankLabel.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-right: 10
+    PoppinsSemibold12
+      id: rankLabel
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-right: 14
+      color: #b8c9de
+    UIWidget
+      id: changeSexButton
+      size: 24 24
+      anchors.left: blessItem.right
+      cursor: pointer
+      focusable: false
+      opacity: 0.8
+      !tooltip: tr('Change Sex') .. '\n' .. tr('Free in a protection zone. Cooldown: 5 seconds.')
+      $hover:
+        opacity: 1
+      $pressed:
+        opacity: 0.6
+      UIItem
+        id: sexSymbol
+        anchors.fill: parent
+        item-id: 42486
+        virtual: true
+        draggable: false
+        phantom: true
+        focusable: false
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 6
+  ProfilePanel
+    id: categoryPanel
+    anchors.left: background.left
+    anchors.top: background.bottom
+    size: 208 336
+    margin-top: 14
+    padding: 8
+    layout:
+      type: verticalBox
+      spacing: 3
+  UIWidget
+    id: perfil
+    size: 160 160
+    anchors.left: background.left
+    anchors.bottom: background.bottom
+    margin-left: 14
+    margin-bottom: 8
+    border-width: 2
+    border-color: #314865
+    image-source: /images/profile_avatars/1
+    image-smooth: true
+    cursor: pointer
+    !tooltip: tr("Change profile picture")
+    $hover:
+      border-color: #249ddf
+    UIWidget
+      id: editBadge
+      size: 26 26
+      anchors.bottom: parent.bottom
+      anchors.right: parent.right
+      margin-bottom: 4
+      margin-right: 4
+      image-source: /images/modules/circle_clip
+      image-smooth: true
+      clip-transparency: true
+      phantom: true
+      UIWidget
+        anchors.fill: parent
+        background-color: #526b89
+        icon-source: @fa solid 11 f030
+        icon-color: #ffffff
+        phantom: true
+  ProfileContentPanel
+    id: informationPanel
+    anchors.left: categoryPanel.right
+    margin-left: 10
+    anchors.top: categoryPanel.top
+    anchors.right: background.right
+    anchors.bottom: categoryPanel.bottom
+    padding: 12
+    UIWidget
+      id: overviewCard
+      height: 52
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.top: parent.top
+      ProfileStatCell
+        id: worldCard
+        width: 294
+        anchors.left: parent.left
+        anchors.top: parent.top
+      ProfileVDivider
+        id: overviewVDivider
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
+        margin-top: 6
+        margin-bottom: 6
+      ProfileStatCell
+        id: guildCard
+        width: 294
+        anchors.left: parent.horizontalCenter
+        anchors.top: parent.top
+        margin-left: 14
+    ProfileDivider
+      id: overviewDivider
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.top: overviewCard.bottom
+      margin-top: 10
+    UIWidget
+      id: skillsCard
+      height: 82
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.top: overviewDivider.bottom
+      margin-top: 12
+      ProfileSectionLabel
+        id: sectionTitle
+        anchors.left: parent.left
+        anchors.top: parent.top
+        !text: tr("Skills")
+      SkillRow
+        id: skillRockSmash
+        anchors.left: parent.left
+        anchors.top: sectionTitle.bottom
+        margin-top: 8
+      ProfileVDivider
+        id: skillsVDivider1
+        anchors.left: skillRockSmash.right
+        anchors.top: skillRockSmash.top
+        anchors.bottom: skillRockSmash.bottom
+        margin-left: 12
+      SkillRow
+        id: skillHeadbutt
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.top: skillRockSmash.top
+      ProfileVDivider
+        id: skillsVDivider2
+        anchors.left: skillHeadbutt.right
+        anchors.top: skillRockSmash.top
+        anchors.bottom: skillRockSmash.bottom
+        margin-left: 12
+      SkillRow
+        id: skillFishing
+        anchors.right: parent.right
+        anchors.top: skillRockSmash.top
+    ProfileDivider
+      id: skillsDivider
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.top: skillsCard.bottom
+      margin-top: 10
+    UIWidget
+      id: statsCard
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.top: skillsDivider.bottom
+      anchors.bottom: parent.bottom
+      margin-top: 12
+      ProfileSectionLabel
+        id: sectionTitle
+        anchors.left: parent.left
+        anchors.top: parent.top
+        !text: tr("Statistics")
+      ProfileStatCell
+        id: statRow1Left
+        anchors.left: parent.left
+        anchors.top: sectionTitle.bottom
+        margin-top: 6
+      ProfileStatCell
+        id: statRow1Right
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.top: statRow1Left.top
+      ProfileStatCell
+        id: statRow2Right
+        anchors.right: parent.right
+        anchors.top: statRow1Left.top
+      ProfileDivider
+        id: statsRowDivider
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.top: statRow1Left.bottom
+      ProfileStatCell
+        id: statRow3Right
+        anchors.left: parent.left
+        anchors.top: statsRowDivider.bottom
+      ProfileStatCell
+        id: statRow3Left
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.top: statRow3Right.top
+      ProfileStatCell
+        id: statRow2Left
+        anchors.right: parent.right
+        anchors.top: statRow3Right.top
+      ProfileVDivider
+        id: statsVDivider1
+        anchors.left: statRow1Left.right
+        anchors.top: statRow1Left.top
+        anchors.bottom: statRow3Right.bottom
+        margin-left: 12
+      ProfileVDivider
+        id: statsVDivider2
+        anchors.left: statRow1Right.right
+        anchors.top: statRow1Left.top
+        anchors.bottom: statRow3Right.bottom
+        margin-left: 12
+  ProfileContentPanel
+    id: walletPanel
+    anchors.left: categoryPanel.right
+    margin-left: 10
+    anchors.top: categoryPanel.top
+    anchors.right: background.right
+    anchors.bottom: categoryPanel.bottom
+    padding: 12
+    visible: false
+    PoppinsSemibold18
+      id: walletTitle
+      anchors.left: parent.left
+      anchors.top: parent.top
+      !text: tr("Wallet")
+    ProfileDivider
+      id: walletSeparator
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.top: walletTitle.bottom
+      margin-top: 10
+    WalletHeroCard
+      id: walletBalance
+      anchors.left: parent.left
+      anchors.right: parent.horizontalCenter
+      anchors.top: walletSeparator.bottom
+      margin-top: 8
+      margin-right: 12
+      margin-left: 0
+      height: 86
+    ProfileDivider
+      id: walletBalanceDivider
+      anchors.left: parent.left
+      anchors.right: parent.horizontalCenter
+      anchors.top: walletBalance.bottom
+      margin-top: 8
+      margin-right: 12
+      margin-left: 0
+    UIWidget
+      id: walletCurrencies
+      anchors.left: parent.left
+      anchors.right: parent.horizontalCenter
+      anchors.top: walletBalanceDivider.bottom
+      anchors.bottom: walletActionsDivider.top
+      margin-top: 8
+      margin-bottom: 8
+      margin-right: 12
+      WalletTile
+        id: walletCasino
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.top: parent.top
+        anchors.bottom: parent.verticalCenter
+      WalletTile
+        id: walletOnlinePoints
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.top: parent.verticalCenter
+        anchors.bottom: parent.bottom
+    ProfileVDivider
+      id: walletVDivider
+      anchors.horizontalCenter: parent.horizontalCenter
+      anchors.top: walletSeparator.bottom
+      anchors.bottom: walletActionsDivider.top
+      margin-top: 8
+      margin-bottom: 8
+    ProfileDivider
+      id: walletActionsDivider
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.bottom: walletActions.top
+      margin-bottom: 12
+    UIWidget
+      id: walletActions
+      height: 40
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.bottom: parent.bottom
+      ProfilePrimaryButton
+        id: pixButton
+        anchors.left: parent.left
+        anchors.right: parent.horizontalCenter
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
+        margin-right: 5
+        text-offset: 10 0
+        !text: tr("Pix")
+        $pressed !disabled:
+          text-offset: 11 1
+        UIWidget
+          id: pixIcon
+          size: 20 20
+          anchors.left: parent.left
+          anchors.verticalCenter: parent.verticalCenter
+          margin-left: 22
+          image-source: /images/game/icons/wallet/pix
+          image-size: 20 20
+          image-smooth: true
+          phantom: true
+      ProfileSecondaryButton
+        id: withdrawButton
+        anchors.left: parent.horizontalCenter
+        anchors.right: parent.right
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
+        margin-left: 5
+        text-offset: 10 0
+        !text: tr("Withdraw")
+        $pressed !disabled:
+          text-offset: 11 1
+        UIWidget
+          id: withdrawIcon
+          size: 20 20
+          anchors.left: parent.left
+          anchors.verticalCenter: parent.verticalCenter
+          margin-left: 22
+          image-source: /images/game/icons/wallet/withdraw
+          image-size: 20 20
+          image-smooth: true
+          phantom: true
+    PoppinsSemibold14
+      id: walletHistoryTitle
+      anchors.left: parent.horizontalCenter
+      anchors.top: walletSeparator.bottom
+      margin-top: 20
+      margin-left: 14
+      !text: tr("Last Transfers")
+    NewButton
+      id: walletHistoryEye
+      size: 21 16
+      anchors.right: parent.right
+      anchors.verticalCenter: walletHistoryTitle.verticalCenter
+      margin-right: 5
+      image-source: /images/modules/store_ui/view_icon
+      !tooltip: tr("Show/hide transfer amounts")
+    ScrollablePanel
+      id: walletHistoryList
+      anchors.left: walletHistoryTitle.left
+      anchors.right: walletHistoryScrollBar.left
+      anchors.top: walletHistoryTitle.bottom
+      anchors.bottom: walletActionsDivider.top
+      margin-top: 6
+      margin-right: 5
+      margin-bottom: 15
+      vertical-scrollbar: walletHistoryScrollBar
+      layout:
+        type: verticalBox
+        spacing: 2
+    AllianceVerticalScrollBar
+      id: walletHistoryScrollBar
+      anchors.top: walletHistoryTitle.bottom
+      anchors.bottom: walletActionsDivider.top
+      anchors.right: parent.right
+      margin-top: 6
+      margin-bottom: 15
+      margin-right: 5
+      step: 24
+      pixels-scroll: true
+    PoppinsSemibold11
+      id: walletHistoryEmpty
+      anchors.left: walletHistoryList.left
+      anchors.right: walletHistoryList.right
+      anchors.top: walletHistoryList.top
+      margin-top: 6
+      height: 20
+      text-auto-resize: false
+      text-align: center
+      color: #8ea4c2
+      visible: false
+      !text: tr("No transfers yet")
+  ProfileContentPanel
+    id: cosmeticPanel
+    anchors.left: categoryPanel.right
+    margin-left: 10
+    anchors.top: categoryPanel.top
+    anchors.right: background.right
+    anchors.bottom: categoryPanel.bottom
+    padding: 12
+    visible: false
+    UIWidget
+      id: cosmeticHeader
+      height: 42
+      width: 330
+      anchors.left: parent.left
+      anchors.top: parent.top
+      Label
+        anchors.left: parent.left
+        anchors.top: parent.top
+        font: poppins semiboldoutline 16
+        text-auto-resize: true
+        !text: tr("Customize profile")
+        color: #ffffff
+      PoppinsSemibold11
+        id: cosmeticCatalogHint
+        anchors.left: parent.left
+        anchors.bottom: parent.bottom
+        color: #b8c9de
+    NewRedButton
+      id: cosmeticCancelBtn
+      size: 100 32
+      anchors.right: parent.right
+      anchors.top: parent.top
+      !text: tr("Cancel")
+    ProfilePrimaryButton
+      id: cosmeticConfirmBtn
+      size: 120 32
+      anchors.right: cosmeticCancelBtn.left
+      anchors.top: parent.top
+      !text: tr("Confirm")
+      margin-right: 8
+    UIWidget
+      id: cosmeticTabBar
+      size: 170 32
+      anchors.left: parent.left
+      anchors.top: cosmeticHeader.bottom
+      margin-top: 4
+      CosmeticTabButton
+        id: cosmeticProfileBtn
+        width: 74
+        anchors.left: parent.left
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
+        !text: tr("Profile")
+      CosmeticTabButton
+        id: cosmeticBannerBtn
+        width: 74
+        anchors.left: cosmeticProfileBtn.right
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
+        margin-left: 22
+        !text: tr("Banner")
+    ProfileDivider
+      id: cosmeticDivider
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.top: cosmeticTabBar.bottom
+    ScrollablePanel
+      id: cosmeticGrid
+      anchors.left: parent.left
+      anchors.top: cosmeticDivider.bottom
+      anchors.right: cosmeticScrollBar.left
+      anchors.bottom: parent.bottom
+      margin-top: 10
+      margin-right: 6
+      vertical-scrollbar: cosmeticScrollBar
+      layout:
+        type: grid
+        num-columns: 5
+        cell-size: 110 130
+        cell-spacing: 10
+        flow: true
+      flow: false
+    AllianceVerticalScrollBar
+      id: cosmeticScrollBar
+      anchors.top: cosmeticDivider.bottom
+      anchors.bottom: parent.bottom
+      anchors.right: parent.right
+      margin-top: 10
+      margin-right: 2
+      step: 60
+      pixels-scroll: true
+  ProfileWindow
+    id: pixOverlay
+    anchors.centerIn: parent
+    size: 400 200
+    margin-top: 10
+    visible: false
+    focusable: true
+    PoppinsSemibold18
+      id: pixTitle
+      anchors.horizontalCenter: parent.horizontalCenter
+      anchors.top: parent.top
+      margin-top: 15
+      !text: tr("Pix - Search Player")
+    AllianceSeparator
+      id: pixSeparator
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.top: pixTitle.bottom
+      margin-top: 10
+      margin-left: 10
+      margin-right: 10
+    PoppinsSemibold14
+      id: pixNameLabel
+      anchors.horizontalCenter: parent.horizontalCenter
+      anchors.top: pixSeparator.bottom
+      margin-top: 15
+      !text: tr("Player Name")
+      text-offset: 0 4
+    ProfileTextEdit
+      id: pixNameEdit
+      size: 250 30
+      anchors.horizontalCenter: parent.horizontalCenter
+      anchors.top: pixNameLabel.bottom
+      margin-top: 8
+      text-offset: 14 5
+      placeholder-offset: 14 5
+      !placeholder: tr('Enter player name')
+      color: white
+    ProfilePrimaryButton
+      id: pixSearchConfirm
+      size: 180 36
+      anchors.horizontalCenter: parent.horizontalCenter
+      anchors.top: pixNameEdit.bottom
+      margin-top: 20
+      !text: tr("Search")
+      text-offset: 0 4
+    NewRedCloseButton
+      id: pixBackButton
+      anchors.top: parent.top
+      anchors.right: parent.right
+      margin-top: 10
+      margin-right: 10
+  ProfileWindow
+    id: pixConfirmOverlay
+    size: 400 310
+    anchors.centerIn: parent
+    visible: false
+    focusable: true
+    PoppinsSemibold18
+      id: pixConfirmTitle
+      anchors.horizontalCenter: parent.horizontalCenter
+      anchors.top: parent.top
+      margin-top: 15
+      !text: tr("Pix - Send")
+    AllianceSeparator
+      id: pixConfirmSeparator
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.top: pixConfirmTitle.bottom
+      margin-top: 10
+      margin-left: 10
+      margin-right: 10
+    UIWidget
+      id: pixPlayerIcon
+      size: 73 72
+      anchors.horizontalCenter: parent.horizontalCenter
+      anchors.top: pixConfirmSeparator.bottom
+      margin-top: 10
+    PoppinsSemibold14
+      id: pixPlayerName
+      anchors.horizontalCenter: parent.horizontalCenter
+      anchors.top: pixPlayerIcon.bottom
+      margin-top: 5
+      text-offset: 0 4
+    PoppinsSemibold12
+      id: pixPlayerLevel
+      anchors.horizontalCenter: parent.horizontalCenter
+      anchors.top: pixPlayerName.bottom
+      margin-top: 2
+      color: #b8c9de
+      text-offset: 0 4
+    PoppinsSemibold14
+      id: pixValueLabel
+      anchors.horizontalCenter: parent.horizontalCenter
+      anchors.top: pixPlayerLevel.bottom
+      margin-top: 8
+      !text: tr("Value")
+      text-offset: 0 4
+    ProfileTextEdit
+      id: pixValueEdit
+      size: 250 30
+      anchors.horizontalCenter: parent.horizontalCenter
+      anchors.top: pixValueLabel.bottom
+      margin-top: 5
+      text-offset: 14 5
+      placeholder-offset: 14 5
+      !placeholder: tr('Enter value')
+      color: white
+    ProfilePrimaryButton
+      id: pixConfirmButton
+      size: 180 36
+      anchors.horizontalCenter: parent.horizontalCenter
+      anchors.top: pixValueEdit.bottom
+      margin-top: 10
+      !text: tr("Confirm")
+      text-offset: 0 4
+    NewRedCloseButton
+      id: pixConfirmBackButton
+      anchors.top: parent.top
+      anchors.right: parent.right
+      margin-top: 10
+      margin-right: 10
+  ProfileWindow
+    id: withdrawOverlay
+    size: 400 250
+    anchors.centerIn: parent
+    visible: false
+    focusable: true
+    PoppinsSemibold18
+      id: withdrawTitle
+      anchors.horizontalCenter: parent.horizontalCenter
+      anchors.top: parent.top
+      margin-top: 15
+      !text: tr("Withdraw")
+    AllianceSeparator
+      id: withdrawSeparator
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.top: withdrawTitle.bottom
+      margin-top: 10
+      margin-left: 10
+      margin-right: 10
+    PoppinsSemibold14
+      id: withdrawDesc
+      anchors.horizontalCenter: parent.horizontalCenter
+      anchors.top: withdrawSeparator.bottom
+      margin-top: 20
+      !text: tr("Create a prepaid card.")
+      text-offset: 0 4
+      color: #b8c9de
+    PoppinsSemibold14
+      id: withdrawValueLabel
+      anchors.horizontalCenter: parent.horizontalCenter
+      anchors.top: withdrawDesc.bottom
+      margin-top: 15
+      !text: tr("Value")
+      text-offset: 0 4
+    ProfileTextEdit
+      id: withdrawValueEdit
+      size: 250 30
+      anchors.horizontalCenter: parent.horizontalCenter
+      anchors.top: withdrawValueLabel.bottom
+      margin-top: 8
+      text-offset: 14 5
+      placeholder-offset: 14 5
+      !placeholder: tr('Enter value')
+      color: white
+    ProfilePrimaryButton
+      id: withdrawConfirmButton
+      size: 180 36
+      anchors.horizontalCenter: parent.horizontalCenter
+      anchors.top: withdrawValueEdit.bottom
+      margin-top: 20
+      !text: tr("Confirm")
+      text-offset: 0 4
+    NewRedCloseButton
+      id: withdrawBackButton
+      anchors.top: parent.top
+      anchors.right: parent.right
+      margin-top: 10
+      margin-right: 10
+
+PixHistoryRow < UIWidget
+  height: 22
+  focusable: false
+  PoppinsSemibold11
+    id: historyValue
+    color: #8ea4c2
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    text-align: right
+  PoppinsSemibold11
+    id: historyName
+    color: #dce6f3
+    anchors.left: parent.left
+    anchors.right: historyValue.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 6
+    height: 20
+    text-auto-resize: false
+    text-align: left

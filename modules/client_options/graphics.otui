@@ -1,0 +1,218 @@
+OptionPanel
+  Label
+    id: gpuLabel
+    text-wrap: false
+    text-auto-resize: true
+
+  Label
+    id: gpuVersionLabel
+    text-wrap: false
+    text-auto-resize: true
+
+  HorizontalSeparator
+    id: separator
+    margin: 5 5 5 5
+
+  OptionCheckBox
+    id: vsync
+    !text: tr('Enable vertical synchronization')
+    !tooltip: tr('Limits FPS (usually to 60)')
+
+  OptionCheckBox
+    id: limitUnfocusedFrameRate
+    !text: tr('Limit frame rate in background')
+  OptionCheckBox
+    id: showFps
+    !text: tr('Show frame rate')
+
+  OptionCheckBox
+    id: enableLights
+    !text: tr('Enable lights')
+
+  OptionCheckBox
+    id: fullscreen
+    !text: tr('Fullscreen')
+    tooltip: Ctrl+Shift+F
+
+  OptionCheckBox
+    id: multithreadRendering
+    !text: tr('Multithread rendering')
+  Panel
+    height: 23
+    margin-top: 8
+
+    UILabel
+      id: optimizationLevelLabel
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      !text: tr("Optimization level")
+      text-offset: 5 0
+      font: poppins semiboldflat 14
+      text-auto-resize: true
+      phantom: false
+      !tooltip: tr("High/Maximum optimization level may cause visual defects.")
+
+    OptionsComboBox
+      id: optimizationLevel
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+  Panel
+    height: 23
+    margin-top: 8
+
+    UILabel
+      id: mapFilterLabel
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      !text: tr("Map filtering")
+      text-offset: 5 0
+      font: poppins semibold 14
+      text-auto-resize: true
+      phantom: false
+      !tooltip: tr("Smooth retro enlarges the map by a whole factor before fitting it, so the pixels stay square.")
+
+    OptionsComboBox
+      id: mapFilter
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+
+  Panel
+    id: frameRatePanel
+    height: 23
+    margin-top: 8
+
+    UILabel
+      id: backgroundFrameRateLabel
+      !text: tr('Game framerate limit: %s', 'max')
+      font: poppins semiboldflat 14
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      text-auto-resize: true
+      text-offset: 5 0
+
+    AllianceHorizontalScrollBar
+      id: backgroundFrameRate
+      size: 200 26
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+      minimum: 10
+      maximum: 201
+
+  OptionCheckBox
+    id: capMaxFrameRate
+    !text: tr('Limit the max setting to 500 FPS')
+    opacity: 1
+
+    $disabled:
+      opacity: 0.4
+
+  Label
+    id: capMaxFrameRateHint
+    margin-top: 2
+    margin-left: 4
+    text-wrap: true
+    text-auto-resize: true
+    font: poppins semiboldoutline 11
+    color: #a0b2d2
+    !text: tr('Saves CPU. Without it, the max setting keeps a processor core fully busy.')
+
+  Panel
+    id: ambientLightPanel
+    height: 23
+    margin-top: 8
+
+    UILabel
+      id: ambientLightLabel
+      font: poppins semiboldflat 14
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      text-auto-resize: true
+      text-offset: 5 0
+    AllianceHorizontalScrollBar
+      id: ambientLight
+      size: 200 26
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+      minimum: 0
+      maximum: 100
+
+  Panel
+    id: combatEffectOpacityOwnPanel
+    height: 23
+    margin-top: 8
+
+    UILabel
+      id: combatEffectOpacityOwnLabel
+      font: poppins semiboldflat 14
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      text-auto-resize: true
+      text-offset: 5 0
+
+    AllianceHorizontalScrollBar
+      id: combatEffectOpacityOwn
+      size: 200 26
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+      minimum: 0
+      maximum: 100
+      !tooltip: tr('Effects and missiles caused by you or by your pokemon. Only combat is dimmed.')
+
+  Panel
+    id: combatEffectOpacityOthersPanel
+    height: 23
+    margin-top: 8
+
+    UILabel
+      id: combatEffectOpacityOthersLabel
+      font: poppins semibold 14
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      text-auto-resize: true
+      text-offset: 5 0
+
+    AllianceHorizontalScrollBar
+      id: combatEffectOpacityOthers
+      size: 200 26
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+      minimum: 0
+      maximum: 100
+      !tooltip: tr('Effects and missiles caused by anyone else. Only combat is dimmed.')
+
+  Panel
+    height: 26
+    margin-top: 8
+
+    UILabel
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      text-auto-resize: true
+      text-offset: 5 0
+      font: poppins semiboldflat 14
+      !text: tr("In combat, show")
+
+    OptionsComboBox
+      id: combatTextMode
+      width: 200
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+
+  Panel
+    height: 23
+    margin-top: 8
+
+    UILabel
+      id: hudScaleLabel
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      !text: tr("HudScale Percent")
+      text-offset: 5 0
+      font: poppins semiboldflat 14
+      text-auto-resize: true
+      phantom: false
+
+    OptionsComboBox
+      id: hudScale
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter

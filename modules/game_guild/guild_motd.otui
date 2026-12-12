@@ -1,0 +1,101 @@
+ShadowedWindow
+  id: guildmotd
+  size: 440 320
+  anchors.centerIn: parent
+  draggable: true
+  focusable: true
+  opacity: 1
+  visible: false
+  image-source: /images/newui/window_shadow
+  image-border: 32
+  UIWidget
+    id: windowSurface
+    anchors.fill: parent
+    margin-top: 16
+    margin-left: 20
+    margin-right: 20
+    margin-bottom: 20
+    image-source: /images/pka/theme/window/newui/window_fill
+    image-border: 15
+    phantom: true
+    focusable: false
+
+  AllianceTitleBar
+    id: titleBarBackground
+    height: 36
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    anchors.right: windowSurface.right
+    image-source: /images/pka/title_bar
+
+  UIWidget
+    id: base_name
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    size: 240 36
+
+    UIWidget
+      id: base_icon
+      size: 16 16
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: parent.left
+      margin-left: 16
+      image-source: /images/modules/guild/edit_motd
+      phantom: true
+
+    Label
+      id: base_text
+      anchors.left: base_icon.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 8
+      font: poppins semiboldflatoutline 16
+      color: #ffffff
+      text-auto-resize: true
+      !text: tr("Edit Guild Wall")
+
+  NewRedCloseButton
+    id: closeBtn
+    anchors.verticalCenter: base_name.verticalCenter
+    anchors.right: windowSurface.right
+    size: 20 20
+    margin-right: 12
+    !tooltip: tr("Close")
+
+  Label
+    id: nameLabel
+    height: 18
+    anchors.top: base_name.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    margin-top: 16
+    margin-left: 16
+    margin-right: 16
+    font: poppins semibold 12
+    color: #b8c9de
+    !text: tr("Message:")
+
+  ProfileTextEdit
+    id: name
+    anchors.top: nameLabel.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    anchors.bottom: button.top
+    margin-top: 8
+    margin-left: 16
+    margin-right: 16
+    margin-bottom: 16
+    text-wrap: true
+    multiline: true
+    text-offset: 12 10
+    max-length: 400
+    focusable: true
+
+  AllianceOkButton
+    id: button
+    size: 120 32
+    anchors.right: windowSurface.right
+    anchors.bottom: windowSurface.bottom
+    margin-right: 16
+    margin-bottom: 16
+    font: poppins semiboldflat 13
+    !text: tr("Save")

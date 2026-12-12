@@ -1,0 +1,184 @@
+ShadowedWindow
+  window-frame-surface: background
+  id: imageWindow
+  size: 440 244
+  anchors.centerIn: parent
+  draggable: true
+  focusable: true
+  opacity: 1
+  image-source: /images/newui/window_shadow
+  image-border: 32
+  UIWidget
+    id: background
+    anchors.fill: parent
+    margin-top: 16
+    margin-left: 20
+    margin-right: 20
+    margin-bottom: 20
+    image-source: /images/pka/theme/window/newui/window_fill
+    image-border: 15
+    phantom: false
+    focusable: false
+
+    AllianceTitleBar
+      id: titleBackground
+      anchors.left: parent.left
+      anchors.top: parent.top
+      anchors.right: parent.right
+      height: 36
+
+      UIWidget
+        id: titleIcon
+        size: 16 16
+        anchors.verticalCenter: parent.verticalCenter
+        anchors.left: parent.left
+        margin-left: 16
+        icon-source: @fa solid 14 f51e
+        icon-color: #ffffff
+        phantom: true
+
+      Label
+        id: titleName
+        anchors.left: titleIcon.right
+        anchors.verticalCenter: parent.verticalCenter
+        margin-left: 8
+        font: poppins semiboldflatoutline 16
+        color: #ffffff
+        text-auto-resize: true
+        !text: tr("Guild Contribution")
+
+    NewRedCloseButton
+      id: closeButton
+      anchors.verticalCenter: titleBackground.verticalCenter
+      anchors.right: parent.right
+      size: 20 20
+      margin-right: 12
+      !tooltip: tr("Close")
+
+    UIWidget
+      id: contribuitionPanel
+      height: 140
+      anchors.top: titleBackground.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 16
+      margin-left: 16
+      margin-right: 16
+
+      ProfileVDivider
+        id: contribuitionDivider
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
+
+      UIWidget
+        id: cashPanel
+        anchors.left: parent.left
+        anchors.right: contribuitionDivider.left
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
+
+        UIWidget
+          id: cashIconSlot
+          size: 44 44
+          anchors.horizontalCenter: parent.horizontalCenter
+          anchors.top: parent.top
+          image-source: /images/pka/theme/indigo/cell
+          image-border: 10
+          phantom: true
+
+        UIItem
+          id: cashItem
+          size: 36 36
+          anchors.centerIn: cashIconSlot
+          virtual: true
+          phantom: true
+
+        Label
+          id: cashContribuition
+          height: 48
+          anchors.top: cashIconSlot.bottom
+          anchors.left: parent.left
+          anchors.right: parent.right
+          margin-top: 8
+          margin-left: 12
+          margin-right: 12
+          font: poppins semiboldoutline 11
+          color: #b8c9de
+          text-wrap: true
+          text-align: top
+          !text: tr("0/0")
+
+        AllianceOkButton
+          id: cashConfirm
+          size: 160 32
+          anchors.bottom: parent.bottom
+          anchors.horizontalCenter: parent.horizontalCenter
+          font: poppins semiboldflat 13
+          !text: tr("Contribute")
+
+      UIWidget
+        id: diamondPanel
+        anchors.left: contribuitionDivider.right
+        anchors.right: parent.right
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
+
+        UIWidget
+          id: diamondIconSlot
+          size: 44 44
+          anchors.horizontalCenter: parent.horizontalCenter
+          anchors.top: parent.top
+          image-source: /images/pka/theme/indigo/cell
+          image-border: 10
+          phantom: true
+
+        UIItem
+          id: diamondItem
+          size: 36 36
+          anchors.centerIn: diamondIconSlot
+          item-id: 3028
+          virtual: true
+          phantom: true
+
+        Label
+          id: diamondContribuition
+          height: 48
+          anchors.top: diamondIconSlot.bottom
+          anchors.left: parent.left
+          anchors.right: parent.right
+          margin-top: 8
+          margin-left: 12
+          margin-right: 12
+          font: poppins semiboldoutline 11
+          color: #b8c9de
+          text-wrap: true
+          text-align: top
+          !text: tr("No limit, but price doubles each time")
+
+        AllianceOkButton
+          id: diamondConfirm
+          size: 160 32
+          anchors.bottom: parent.bottom
+          anchors.horizontalCenter: parent.horizontalCenter
+
+          UIItem
+            id: diamondIcon
+            size: 24 24
+            item-id: 3028
+            anchors.verticalCenter: parent.verticalCenter
+            anchors.right: diamondCost.left
+            margin-right: 6
+            virtual: true
+            phantom: true
+
+          Label
+            id: diamondCost
+            anchors.verticalCenter: parent.verticalCenter
+            anchors.horizontalCenter: parent.horizontalCenter
+            margin-left: 15
+            text-auto-resize: true
+            font: poppins semiboldflat 13
+            color: #ffffff
+            !text: tr("1")
+            phantom: true

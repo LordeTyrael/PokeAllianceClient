@@ -1,0 +1,243 @@
+RuinedItemSlot < UIItem
+  size: 34 34
+  virtual: true
+  image-source: /images/pka/theme/panel/general_ui/flatpanel
+  change-cursor-image: true
+  cursor: pointer
+
+RewardsTooltip < UITooltip
+  width: 160
+  follow-mouse-offset: -180 -40
+  border: 1 #313D4F
+  background-color: #101f34
+  padding: 4
+  padding-left: 9
+  padding-right: 9
+
+  layout: verticalBox
+    fit-children: true
+
+  Label
+    height: 25
+    font: poppins bold 15
+    text-align: center
+    !text: tr("Possible Rewards")
+
+  Panel
+    id: rewards
+    height: 34
+    layout:
+      type: grid
+      cell-size: 34 34
+      cell-spacing: 2
+      num-columns: 4
+      flow: true
+
+ShadowedWindow
+  id: ascendantWindow
+  size: 580 470
+  anchors.centerIn: parent
+  draggable: true
+  focusable: true
+  opacity: 1
+  UIWidget
+    id: windowSurface
+    anchors.fill: parent
+    margin-top: 16
+    margin-left: 20
+    margin-right: 20
+    margin-bottom: 24
+    image-source: /images/pka/theme/window/newui/window_fill
+    image-border: 15
+    phantom: true
+    focusable: false
+
+  AllianceTitleBar
+    id: titleBarBackground
+    height: 36
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    anchors.right: windowSurface.right
+
+  UIWidget
+    id: base_name
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    size: 280 36
+    phantom: true
+
+    UIWidget
+      id: titleIcon
+      size: 16 16
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: parent.left
+      margin-left: 12
+      icon-source: @fa solid 16 f3a5
+      icon-color: #a371f7
+      phantom: true
+
+    Label
+      id: title
+      anchors.left: titleIcon.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 8
+      font: poppins semiboldflatoutline 16
+      color: #ffffff
+      text-auto-resize: true
+      !text: tr("Ruined Ascendant")
+
+  NewRedCloseButton
+    id: close
+    size: 20 20
+    anchors.verticalCenter: base_name.verticalCenter
+    anchors.right: windowSurface.right
+    margin-right: 10
+  UIWidget
+    id: dungeonFrame
+    size: 250 354
+    anchors.left: windowSurface.left
+    anchors.top: base_name.bottom
+    margin-left: 14
+    margin-top: 12
+    image-source: /images/pka/theme/panel/newui/background_3
+    image-border: 10
+    phantom: true
+
+    UIWidget
+      id: dungeonImage
+      size: 236 340
+      anchors.centerIn: parent
+      image-source: /modules/game_ruinedascendant/images/banners/default
+
+  UIWidget
+    id: megaStonePanel
+    size: 248 238
+    anchors.right: windowSurface.right
+    anchors.top: base_name.bottom
+    margin-right: 14
+    margin-top: 12
+    image-source: /images/pka/theme/panel/newui/background_3
+    image-border: 10
+
+    NewStraightGrayButton
+      id: availableBackground
+      size: 220 28
+      anchors.horizontalCenter: parent.horizontalCenter
+      anchors.top: parent.top
+      margin-top: 10
+      cursor: pointer
+
+      Label
+        id: availableButton
+        anchors.centerIn: parent
+        icon-source: @fa solid 13 f06e
+        icon-color: #ffffff
+        text-align: center
+        icon-offset: -10 0
+        text-offset: 12 0
+        icon-align: left
+        font: poppins semiboldoutline 11
+        color: #ffffff
+        !text: tr('Show only available')
+        text-auto-resize: true
+        phantom: true
+
+    UIWidget
+      id: searchPanel
+      size: 220 28
+      anchors.horizontalCenter: parent.horizontalCenter
+      anchors.top: availableBackground.bottom
+      margin-top: 6
+      image-source: /images/pka/theme/panel/general_ui/flatpanel
+      image-border: 6
+
+      UIWidget
+        id: searchIcon
+        size: 14 14
+        anchors.left: parent.left
+        anchors.verticalCenter: parent.verticalCenter
+        margin-left: 8
+        icon-source: @fa solid 13 f002
+        icon-color: #76869a
+        phantom: true
+
+      UITextEdit
+        id: searchText
+        anchors.left: searchIcon.right
+        anchors.right: parent.right
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
+        margin-left: 6
+        text-align: left
+        font: poppins semiboldoutline 11
+        color: #ffffff
+        !placeholder: tr("Search Mega Stone...")
+        placeholder-align: left
+        placeholder-color: #76869a
+
+    ScrollablePanel
+      id: megaStones
+      anchors.top: searchPanel.bottom
+      anchors.bottom: parent.bottom
+      anchors.horizontalCenter: parent.horizontalCenter
+      margin-top: 8
+      margin-bottom: 8
+      size: 200 150
+      vertical-scrollbar: scrollBar
+      layout:
+        type: grid
+        cell-size: 34 34
+        num-columns: 5
+        cell-spacing: 4
+        flow: true
+
+    AllianceVerticalScrollBar
+      id: scrollBar
+      anchors.top: megaStones.top
+      anchors.bottom: megaStones.bottom
+      anchors.left: megaStones.right
+      margin-left: 4
+      pixels-scroll: true
+      step: 34
+
+  NewStraightBlueButton
+    id: meritButton
+    size: 248 32
+    anchors.right: windowSurface.right
+    margin-right: 14
+    anchors.top: megaStonePanel.bottom
+    margin-top: 8
+    image-border: 4
+    image-border-top: 14
+    image-border-bottom: 14
+    font: poppins semiboldflat 12
+    color: #ffffff
+    !text: tr("Merit Shop")
+
+  NewStraightBlueButton
+    id: convertButton
+    size: 248 32
+    anchors.right: windowSurface.right
+    margin-right: 14
+    anchors.top: meritButton.bottom
+    margin-top: 6
+    image-border: 4
+    image-border-top: 14
+    image-border-bottom: 14
+    font: poppins semiboldflat 12
+    color: #ffffff
+    !text: tr("Convert Stones")
+
+  AllianceOkButton
+    id: startButton
+    size: 248 36
+    anchors.right: windowSurface.right
+    margin-right: 14
+    anchors.top: convertButton.bottom
+    margin-top: 6
+    image-border: 4
+    image-border-top: 14
+    image-border-bottom: 14
+    font: poppins semiboldflat 13
+    color: #ffffff
+    !text: tr("Start Dungeon")

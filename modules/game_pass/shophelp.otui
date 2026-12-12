@@ -1,0 +1,83 @@
+PassHelpCard < ProfilePanel
+  margin: 5 10 0 10
+  padding: 7 12 8 46
+  layout:
+    type: verticalBox
+    fit-children: true
+    spacing: 2
+  focusable: false
+  phantom: true
+  icon-align: left
+  icon-offset: 12 0
+  icon-color: #f0ca78
+
+PassHelpBody < Label
+  font: poppins semibold 11
+  color: #b8c9de
+  text-align: topLeft
+  text-wrap: true
+  text-vertical-auto-resize: true
+  phantom: true
+
+PassHelpHeading < PassHelpBody
+  font: poppins semibold 13
+  color: #ffffff
+
+NewOpaqueWindow
+  id: shopHelp
+  width: 452
+  anchors.centerIn: parent
+  padding: 0
+  focusable: true
+  layout:
+    type: verticalBox
+    fit-children: true
+  AllianceTitleBar
+    id: titleBar
+    height: 34
+    icon-source: @fa solid 15 f05a
+    icon-color: #8fb7d6
+    icon-align: left
+    icon-offset: 12 0
+    text-align: left
+    text-offset: 38 0
+    font: poppins semibold 16
+    !text: tr("How the Shop works")
+    NewRedCloseButton
+      id: closeButton
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.right: parent.right
+      margin-right: 10
+      !tooltip: tr("Close")
+  PassHelpCard
+    id: pointsCard
+    icon-source: @fa solid 19 f005
+    PassHelpHeading
+      !text: tr("Pass Points")
+    PassHelpBody
+      !text: tr("Your balance is next to your Pass status. Earn points by gaining Game Pass levels after level 50.")
+  PassHelpCard
+    id: tradeCard
+    icon-source: @fa solid 19 f07a
+    PassHelpHeading
+      !text: tr("Trade for items")
+    PassHelpBody
+      !text: tr("Click an item in the Shop and confirm. Its price is deducted from your Pass Points.")
+  PassHelpCard
+    id: deadlineCard
+    icon-source: @fa solid 19 f017
+    PassHelpHeading
+      !text: tr("Season deadline")
+    PassHelpBody
+      !text: tr("Check the countdown at the top. Spend points in this season's Shop before it ends.")
+  UIWidget
+    height: 30
+    margin: 10
+    focusable: false
+    phantom: true
+    AllianceStraightBlueButton
+      id: gotIt
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.right: parent.right
+      size: 106 30
+      !text: tr("Got it")

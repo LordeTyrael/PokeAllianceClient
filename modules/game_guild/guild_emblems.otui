@@ -1,0 +1,126 @@
+EmblemWidget < UIWidget
+  size: 64 64
+  background-color: #00000000
+  border-color: #249ddf
+  cursor: pointer
+  image-rect: 2 2 60 60
+  focusable: false
+  image-smooth: true
+
+  $hover:
+    background-color: #ffffff12
+
+ShadowedWindow
+  id: guild_emblems
+  size: 540 384
+  anchors.centerIn: parent
+  draggable: true
+  focusable: true
+  opacity: 1
+  visible: false
+  image-source: /images/newui/window_shadow
+  image-border: 32
+  UIWidget
+    id: windowSurface
+    anchors.fill: parent
+    margin-top: 16
+    margin-left: 20
+    margin-right: 20
+    margin-bottom: 20
+    image-source: /images/pka/theme/window/newui/window_fill
+    image-border: 15
+    phantom: true
+    focusable: false
+
+  AllianceTitleBar
+    id: titleBarBackground
+    height: 36
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    anchors.right: windowSurface.right
+    image-source: /images/pka/title_bar
+
+  UIWidget
+    id: base_name
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    size: 240 36
+
+    UIWidget
+      id: base_icon
+      size: 16 16
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: parent.left
+      margin-left: 16
+      image-source: /images/ui/topbuttons/icons/guild
+      phantom: true
+
+    Label
+      id: base_text
+      anchors.left: base_icon.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 8
+      font: poppins semiboldflatoutline 16
+      color: #ffffff
+      text-auto-resize: true
+      !text: tr("Guild Emblems")
+
+  NewRedCloseButton
+    id: close
+    anchors.verticalCenter: base_name.verticalCenter
+    anchors.right: windowSurface.right
+    size: 20 20
+    margin-right: 12
+    !tooltip: tr("Close")
+
+  ProfilePanel
+    id: emblemsPanel
+    anchors.top: base_name.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    anchors.bottom: submit.top
+    margin-top: 16
+    margin-left: 16
+    margin-right: 16
+    margin-bottom: 16
+    phantom: true
+    focusable: false
+
+  UIScrollArea
+    id: emblemsContent
+    focusable: false
+    auto-focus: none
+    anchors.top: emblemsPanel.top
+    anchors.left: emblemsPanel.left
+    anchors.bottom: emblemsPanel.bottom
+    anchors.right: emblemContentScrollBar.left
+    margin-top: 12
+    margin-left: 12
+    margin-right: 8
+    margin-bottom: 12
+    vertical-scrollbar: emblemContentScrollBar
+    layout:
+      type: grid
+      num-columns: 6
+      cell-size: 64 64
+      cell-spacing: 8
+
+  AllianceVerticalScrollBar
+    id: emblemContentScrollBar
+    anchors.top: emblemsPanel.top
+    anchors.right: emblemsPanel.right
+    anchors.bottom: emblemsPanel.bottom
+    margin-top: 12
+    margin-right: 12
+    margin-bottom: 12
+    step: 32
+
+  AllianceOkButton
+    id: submit
+    size: 120 32
+    anchors.right: windowSurface.right
+    anchors.bottom: windowSurface.bottom
+    margin-right: 16
+    margin-bottom: 16
+    font: poppins semiboldflat 13
+    !text: tr('Confirm')

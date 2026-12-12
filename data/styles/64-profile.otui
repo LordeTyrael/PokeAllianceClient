@@ -1,0 +1,101 @@
+ProfileWindow < NewOpaqueWindow
+  window-frame-radius: 26
+  image-source: /images/pka/theme/indigo/window
+  image-border: 26
+
+ProfilePanel < UIWidget
+  image-source: /images/pka/theme/indigo/panel
+  image-border: 10
+
+ProfileDivider < UIWidget
+  height: 1
+  background-color: #314865
+
+ProfileVDivider < UIWidget
+  width: 1
+  background-color: #314865
+
+ProfileSectionLabel < PoppinsSemibold11
+  color: #b8c9de
+
+ProfileTextEdit < EntergameTextEdit
+  image-source: /images/pka/theme/indigo/cell
+  image-border: 10
+  border-width: 0
+  border-color: #249ddf
+  color: #ffffff
+  placeholder-color: #b8c9de
+  selection-color: #06101d
+  selection-background-color: #249ddf
+
+  $focus:
+    image-source: /images/pka/theme/indigo/cell_focus
+
+ProfileSearchEdit < ProfileTextEdit
+  image-color: #ffffff00
+  border-width-bottom: 1
+  border-color-bottom: #3d5578
+
+  $focus:
+    border-width: 0
+    border-width-bottom: 2
+    border-color-bottom: #249ddf
+
+ProfileTab < UIButton
+  height: 36
+  font: poppins semibold 13
+  color: #b8c9de
+  text-align: center
+  cursor: pointer
+  change-cursor-image: true
+  border-width-bottom: 2
+  border-color-bottom: #00000000
+
+  $hover !on:
+    color: #ffffff
+
+  $on:
+    color: #ffffff
+    border-color-bottom: #249ddf
+
+ProfileProgressBar < UIWidget
+  __class: UIAllianceProgressBar
+  pill: true
+  height: 8
+  phantom: true
+
+  UIWidget
+    id: bg
+    anchors.fill: parent
+    image-source: /images/pka/theme/indigo/pill_track
+    image-border: 4
+    phantom: true
+
+  UIWidget
+    id: clipper
+    anchors.left: parent.left
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    width: 0
+    image-source: /images/pka/theme/indigo/pill_fill
+    image-border: 4
+    phantom: true
+
+    UIWidget
+      id: fill
+      visible: false
+      phantom: true
+
+ProfileGhostButton < UIButton
+  height: 28
+  font: poppins semibold 12
+  color: #d6e4f0
+  text-align: left
+  cursor: pointer
+  change-cursor-image: true
+
+  $hover:
+    color: #ffffff
+
+  $pressed:
+    color: #249ddf

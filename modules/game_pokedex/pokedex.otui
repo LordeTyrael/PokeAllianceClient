@@ -1,0 +1,1084 @@
+PokedexCard < UIWidget
+  image-source: /images/pka/theme/indigo/cell
+  image-border: 10
+
+PokedexCardTitle < Label
+  anchors.top: parent.top
+  anchors.left: parent.left
+  margin-top: 8
+  margin-left: 12
+  font: poppins semibold 12
+  color: #b8c9de
+  text-auto-resize: true
+  phantom: true
+
+PokedexInfoText < Label
+  font: poppins semibold 12
+  color: #b8c9de
+  text-align: left
+  text-wrap: true
+  text-auto-resize: true
+  phantom: true
+
+PokedexSearch < UITextEdit
+  height: 26
+  font: poppins semibold 12
+  color: #ffffff
+  image-source: /images/pka/theme/panel/modules/game_pokedex/images/ui/input
+  image-border: 10
+  padding: 4
+  padding-left: 10
+  placeholder-color: #b8c9de
+  selection-color: #ffffff
+  selection-background-color: #249ddf
+
+PokedexListRow < UIWidget
+  height: 30
+  focusable: true
+  cursor: pointer
+  background-color: #00000000
+  border-width-left: 0
+  border-color-left: #00000000
+  $hover !focus:
+    background-color: #ffffff0a
+  $focus:
+    background-color: #249ddf14
+    border-width-left: 2
+    border-color-left: #249ddf
+  UIWidget
+    id: ball
+    size: 11 11
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 7
+    image-source: /modules/game_pokedex/pokeball
+    image-smooth: true
+    visible: false
+    phantom: true
+  Label
+    id: number
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 24
+    width: 42
+    height: 22
+    font: poppins semibold 12
+    color: #b8c9de
+    text-align: left
+    phantom: true
+  UIWidget
+    id: dot
+    size: 8 8
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 10
+    icon-source: @fa solid 8 f111
+    icon-color: #314865
+    phantom: true
+  Label
+    id: name
+    anchors.left: number.right
+    anchors.right: dot.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 4
+    margin-right: 6
+    height: 22
+    font: poppins semibold 12
+    color: #ffffff
+    text-align: left
+    phantom: true
+
+PokedexSegButton < UIWidget
+  height: 32
+  font: poppins semibold 13
+  text-align: center
+  color: #b8c9de
+  background-color: #00000000
+  border-width-bottom: 2
+  border-color-bottom: #00000000
+  cursor: pointer
+  $hover !on:
+    color: #ffffff
+  $on:
+    color: #ffffff
+    border-color-bottom: #249ddf
+
+PokedexSoftChip < UIWidget
+  height: 22
+  font: poppins semibold 12
+  text-align: center
+  text-offset: 0 2
+  color: #b8c9de
+  padding-left: 12
+  padding-right: 12
+  text-horizontal-auto-resize: true
+  image-source: /modules/game_pokedex/images/ui/capsule
+  image-border: 10
+  image-border-left: 12
+  image-border-right: 12
+  image-color: #314865
+  phantom: true
+
+PokedexElementIcon < UIWidget
+  size: 24 24
+  image-source: /modules/game_pokedex/elements
+  image-clip: 0 0 24 24
+
+PokedexEffectIcon < UIWidget
+  size: 24 24
+  image-source: /modules/game_pokedex/effects
+  image-clip: 0 0 24 24
+
+PokedexEvoStage < UIWidget
+  size: 96 110
+  image-source: /modules/game_pokedex/images/ui/row
+  image-border: 9
+  image-color: alpha
+  cursor: pointer
+  UIWidget
+    id: sprite
+    size: 48 48
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 4
+    image-smooth: true
+    phantom: true
+  Label
+    id: stageName
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.top: sprite.bottom
+    margin-top: 2
+    margin-left: 4
+    margin-right: 4
+    height: 32
+    font: poppins semiboldoutline 11
+    color: #b8c9de
+    text-align: center
+    text-wrap: true
+    text-vertical-auto-resize: true
+    phantom: true
+  Label
+    id: stageLv
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin-bottom: 6
+    height: 22
+    font: poppins semibold 12
+    color: #b8c9de
+    text-align: center
+    phantom: true
+
+PokedexEvoArrow < UIWidget
+  size: 30 110
+  phantom: true
+  UIWidget
+    id: arrow
+    size: 14 14
+    anchors.horizontalCenter: parent.horizontalCenter
+    anchors.top: parent.top
+    margin-top: 26
+    icon-source: @fa solid 12 f061
+    phantom: true
+
+PokedexStoneIcon < UIItem
+  size: 26 26
+  virtual: true
+
+PokedexCatchRow < UIWidget
+  height: 74
+  image-source: /images/pka/theme/indigo/cell
+  image-border: 10
+  Label
+    id: playerName
+    anchors.top: parent.top
+    anchors.left: parent.left
+    margin-top: 10
+    margin-left: 14
+    height: 20
+    font: poppins semibold 13
+    color: #ffffff
+    text-align: left
+    text-auto-resize: true
+    phantom: true
+  PokedexSoftChip
+    id: worldChip
+    anchors.left: playerName.right
+    anchors.verticalCenter: playerName.verticalCenter
+    margin-left: 8
+  Label
+    id: date
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin-top: 12
+    margin-right: 14
+    height: 18
+    font: poppins semibold 12
+    color: #b8c9de
+    text-align: right
+    text-auto-resize: true
+    phantom: true
+  Label
+    id: catchInfo
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin-left: 14
+    margin-right: 14
+    margin-bottom: 8
+    height: 36
+    font: poppins semibold 12
+    color: #8fa3bd
+    text-align: left
+    text-wrap: true
+    phantom: true
+
+PokedexStoneGroupRow < UIWidget
+  height: 30
+  phantom: true
+  Panel
+    id: stoneIcons
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    height: 26
+    layout:
+      type: horizontalBox
+      spacing: 2
+      fit-children: true
+  Label
+    id: evoName
+    anchors.left: parent.left
+    anchors.right: stoneIcons.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 6
+    height: 22
+    font: poppins semibold 12
+    color: #b8c9de
+    text-align: left
+    phantom: true
+
+PokedexEffRow < UIWidget
+  height: 44
+  phantom: true
+  Label
+    id: effName
+    anchors.left: parent.left
+    anchors.top: parent.top
+    width: 132
+    height: 22
+    font: poppins semibold 12
+    text-align: left
+    phantom: true
+  Label
+    id: effMult
+    anchors.left: parent.left
+    anchors.top: effName.bottom
+    width: 132
+    height: 22
+    font: poppins semibold 12
+    text-align: left
+    phantom: true
+  Panel
+    id: effIcons
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 132
+    height: 24
+    layout:
+      type: horizontalBox
+      spacing: 4
+
+PokedexMoveRow < UIWidget
+  height: 46
+  image-source: /images/pka/theme/indigo/cell
+  image-border: 10
+  UIItem
+    id: moveIcon
+    size: 34 34
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 8
+    text-align: bottomLeft
+    font: poppins boldbordered 12
+    color: #ffffff
+    text-offset: 3 -2
+    virtual: true
+  PokedexElementIcon
+    id: moveElement
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 10
+  Panel
+    id: moveEffects
+    anchors.right: moveElement.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 10
+    height: 24
+    layout:
+      type: horizontalBox
+      spacing: 3
+      fit-children: true
+  Label
+    id: moveName
+    anchors.left: moveIcon.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 10
+    font: poppins semibold 12
+    color: #ffffff
+    text-auto-resize: true
+    phantom: true
+  AllianceChip
+    id: moveBadge
+    anchors.left: moveName.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 8
+    height: 20
+    font: poppins semibold 12
+    image-source: /modules/game_pokedex/images/ui/capsule
+    text-align: top
+
+PokedexLootCard < UIWidget
+  image-source: /images/pka/theme/indigo/cell
+  image-border: 10
+  UIItem
+    id: item
+    size: 32 32
+    virtual: true
+    searchable: true
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 10
+  Label
+    id: name
+    anchors.left: item.right
+    anchors.top: parent.top
+    anchors.right: chance.left
+    margin-left: 8
+    margin-top: 9
+    margin-right: 8
+    height: 22
+    font: poppins semibold 12
+    color: #ffffff
+    text-align: left
+    phantom: true
+  Label
+    id: qty
+    anchors.left: item.right
+    anchors.top: name.bottom
+    margin-left: 8
+    margin-top: 1
+    font: poppins semibold 12
+    color: #b8c9de
+    text-auto-resize: true
+    phantom: true
+  Label
+    id: chance
+    anchors.right: parent.right
+    anchors.top: parent.top
+    margin-right: 10
+    margin-top: 9
+    font: poppins semibold 12
+    color: #ffffff
+    text-auto-resize: true
+    phantom: true
+  UIWidget
+    id: barTrack
+    size: 70 4
+    anchors.right: parent.right
+    anchors.top: chance.bottom
+    margin-right: 10
+    margin-top: 5
+    background-color: #314865
+    phantom: true
+    UIWidget
+      id: barFill
+      anchors.left: parent.left
+      anchors.top: parent.top
+      anchors.bottom: parent.bottom
+      width: 0
+      background-color: #249ddf
+      phantom: true
+
+ShadowedWindow
+  id: pokedexWindow
+  size: 940 660
+  opacity: 1
+  visible: false
+  focusable: true
+  UIWidget
+    id: windowSurface
+    anchors.fill: parent
+    margin-top: 16
+    margin-left: 20
+    margin-right: 20
+    margin-bottom: 24
+    image-source: /images/pka/theme/window/newui/window_fill
+    image-border: 15
+    phantom: true
+    focusable: false
+  AllianceTitleBar
+    id: titleBarBackground
+    height: 36
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    anchors.right: windowSurface.right
+  UIWidget
+    id: titleIcon
+    size: 20 20
+    anchors.top: windowSurface.top
+    anchors.left: windowSurface.left
+    margin-top: 8
+    margin-left: 14
+    image-source: /modules/game_pokedex/pokeball
+    image-smooth: true
+    phantom: true
+  Label
+    id: titleLabel
+    anchors.left: titleIcon.right
+    anchors.verticalCenter: titleIcon.verticalCenter
+    margin-left: 8
+    font: poppins semiboldflatoutline 18
+    color: #ffffff
+    text-auto-resize: true
+    !text: tr('PokeDex')
+    phantom: true
+  ProfileProgressBar
+    id: capturedBar
+    width: 110
+    anchors.left: capturedLabel.right
+    anchors.verticalCenter: titleIcon.verticalCenter
+    margin-left: 12
+  Label
+    id: capturedLabel
+    anchors.left: titleLabel.right
+    anchors.verticalCenter: titleIcon.verticalCenter
+    margin-left: 12
+    font: poppins semibold 12
+    color: #b8c9de
+    text-auto-resize: true
+    phantom: true
+  NewRedCloseButton
+    id: closeButton
+    anchors.top: windowSurface.top
+    anchors.right: windowSurface.right
+    margin-top: 8
+    margin-right: 10
+    !tooltip: tr("Close")
+  Panel
+    id: leftPanel
+    width: 232
+    anchors.top: windowSurface.top
+    anchors.left: windowSurface.left
+    anchors.bottom: windowSurface.bottom
+    margin-top: 50
+    margin-left: 14
+    margin-bottom: 14
+    PokedexSearch
+      id: search
+      anchors.top: parent.top
+      anchors.left: parent.left
+      anchors.right: parent.right
+      !placeholder: tr('Search')
+    AllianceVerticalScrollBar
+      id: pokemonListScrollBar
+      anchors.top: parent.top
+      anchors.bottom: parent.bottom
+      anchors.right: parent.right
+      margin-top: 34
+      step: 30
+      pixels-scroll: true
+    TextList
+      id: pokemonList
+      anchors.top: parent.top
+      anchors.left: parent.left
+      anchors.right: pokemonListScrollBar.left
+      anchors.bottom: parent.bottom
+      margin-top: 34
+      margin-right: 4
+      vertical-scrollbar: pokemonListScrollBar
+      background-color: alpha
+      border-width: 0
+      padding: 0
+      focusable: false
+  Panel
+    id: heroPanel
+    height: 178
+    anchors.top: windowSurface.top
+    anchors.left: leftPanel.right
+    anchors.right: windowSurface.right
+    margin-top: 50
+    margin-left: 14
+    margin-right: 14
+    image-source: /images/pka/theme/indigo/panel
+    image-border: 10
+    UIWidget
+      id: heroGradient
+      anchors.fill: parent
+      image-source: /modules/game_pokedex/images/ui/hero
+      image-color: alpha
+      opacity: 0
+      phantom: true
+    UIWidget
+      id: pBackground
+      anchors.fill: parent
+      image-smooth: true
+      phantom: true
+      UIWidget
+        id: pImage
+        size: 140 140
+        anchors.left: parent.left
+        anchors.verticalCenter: parent.verticalCenter
+        margin-left: 24
+        image-smooth: true
+        phantom: true
+    Label
+      id: pokeId
+      anchors.right: parent.right
+      anchors.bottom: parent.bottom
+      margin-right: 18
+      margin-bottom: -8
+      font: poppins semiboldflat 80
+      color: #ffffff12
+      text-auto-resize: true
+      phantom: true
+    Label
+      id: pokeName
+      anchors.left: parent.left
+      anchors.right: searchLocalizationButton.left
+      anchors.top: parent.top
+      margin-left: 188
+      margin-right: 8
+      margin-top: 26
+      font: poppins semiboldoutline 26
+      color: #ffffff
+      text-align: left
+      text-wrap: true
+      text-vertical-auto-resize: true
+      phantom: true
+    UIButton
+      id: redButton
+      size: 42 42
+      anchors.top: parent.top
+      anchors.right: parent.right
+      margin-top: 14
+      margin-right: 14
+      image-source: /modules/game_pokedex/images/shiny_icon
+      image-smooth: true
+      visible: false
+      !tooltip: tr('Change Form')
+    UIButton
+      id: searchLocalizationButton
+      size: 26 26
+      anchors.verticalCenter: redButton.verticalCenter
+      anchors.right: redButton.left
+      margin-right: 8
+      image-source: /images/game/icons/lupa
+      image-smooth: true
+      visible: false
+      !tooltip: tr('Search Localization')
+    Panel
+      id: chipsPanel
+      height: 22
+      anchors.left: pokeName.left
+      anchors.top: pokeName.bottom
+      anchors.right: parent.right
+      margin-top: 10
+      margin-right: 8
+      layout:
+        type: horizontalBox
+        spacing: 6
+    Label
+      id: worldCountLabel
+      anchors.left: pokeName.left
+      anchors.top: chipsPanel.bottom
+      margin-top: 14
+      height: 20
+      font: poppins semibold 13
+      color: #dce6f3
+      text-align: left
+      text-offset: 24 0
+      text-auto-resize: true
+      phantom: false
+      visible: false
+      !tooltip: tr('Currently existing in this world')
+      UIWidget
+        id: worldCountIcon
+        size: 18 18
+        anchors.left: parent.left
+        anchors.verticalCenter: parent.verticalCenter
+        image-source: /images/game/icons/profile/white_filled/stat_world
+        image-color: #8fa3bd
+        image-smooth: true
+        phantom: true
+    Panel
+      id: flagsPanel
+      height: 24
+      width: 110
+      anchors.left: worldCountLabel.right
+      anchors.verticalCenter: worldCountLabel.verticalCenter
+      margin-left: 40
+      layout:
+        type: horizontalBox
+        spacing: 8
+      UIWidget
+        id: roleIcon
+        size: 24 24
+        image-smooth: true
+        visible: false
+      UIWidget
+        id: heavyIcon
+        size: 24 24
+        image-source: /modules/game_pokedex/images/heavy
+        image-smooth: true
+        visible: false
+        !tooltip: tr('Heavy')
+      UIWidget
+        id: fastIcon
+        size: 24 24
+        image-source: /modules/game_pokedex/images/fast
+        image-smooth: true
+        visible: false
+        !tooltip: tr('Fast')
+  UIWidget
+    id: tabsPanel
+    height: 32
+    anchors.top: heroPanel.bottom
+    anchors.left: leftPanel.right
+    anchors.right: windowSurface.right
+    margin-top: 10
+    margin-left: 14
+    margin-right: 14
+    border-width-bottom: 1
+    border-color-bottom: #314865
+    PokedexSegButton
+      id: infoTabButton
+      width: 110
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 3
+      !text: tr('Info')
+    PokedexSegButton
+      id: movesTabButton
+      width: 110
+      anchors.left: prev.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 3
+      !text: tr('Moves')
+    PokedexSegButton
+      id: lootTabButton
+      width: 110
+      anchors.left: prev.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 3
+      !text: tr('Loot')
+    PokedexSegButton
+      id: catchesTabButton
+      width: 150
+      anchors.left: prev.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 3
+      !text: tr('Last Catches')
+  Panel
+    id: contentPanel
+    anchors.top: tabsPanel.bottom
+    anchors.left: leftPanel.right
+    anchors.right: windowSurface.right
+    anchors.bottom: windowSurface.bottom
+    margin-top: 10
+    margin-left: 14
+    margin-right: 14
+    margin-bottom: 14
+    image-source: /images/pka/theme/indigo/panel
+    image-border: 10
+    Panel
+      id: infoTab
+      anchors.fill: parent
+      AllianceVerticalScrollBar
+        id: infoScrollBar
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
+        anchors.right: parent.right
+        margin-top: 8
+        margin-bottom: 8
+        margin-right: 4
+        step: 30
+        pixels-scroll: true
+      ScrollablePanel
+        id: infoScroll
+        anchors.top: parent.top
+        anchors.left: parent.left
+        anchors.right: infoScrollBar.left
+        anchors.bottom: parent.bottom
+        margin: 12
+        margin-right: 6
+        phantom: false
+        vertical-scrollbar: infoScrollBar
+        Panel
+          id: infoList
+          focusable: false
+          anchors.top: parent.top
+          anchors.left: parent.left
+          anchors.right: parent.right
+          layout:
+            type: verticalBox
+            spacing: 8
+            fit-children: true
+          PokedexInfoText
+            id: description
+            margin-bottom: 2
+          UIWidget
+            id: evoRow
+            height: 128
+            phantom: false
+            PokedexCard
+              id: evoCard
+              width: 400
+              anchors.top: parent.top
+              anchors.left: parent.left
+              anchors.bottom: parent.bottom
+              phantom: false
+              PokedexCardTitle
+                !text: tr('EVOLUTIONS')
+              Panel
+                id: evoChain
+                anchors.top: parent.top
+                anchors.left: parent.left
+                anchors.right: parent.right
+                margin-top: 26
+                margin-left: 16
+                margin-right: 16
+                height: 110
+                phantom: false
+              Label
+                id: evoNote
+                anchors.left: parent.left
+                anchors.right: parent.right
+                anchors.top: evoChain.bottom
+                margin-left: 12
+                margin-right: 12
+                margin-top: 6
+                font: poppins semibold 12
+                color: #b8c9de
+                text-align: left
+                text-wrap: true
+                visible: false
+                phantom: true
+                text-vertical-auto-resize: true
+            PokedexCard
+              id: stoneCard
+              anchors.top: parent.top
+              anchors.left: evoCard.right
+              anchors.right: parent.right
+              anchors.bottom: parent.bottom
+              margin-left: 8
+              Panel
+                id: stoneList
+                anchors.top: parent.top
+                anchors.left: parent.left
+                anchors.right: parent.right
+                margin-top: 28
+                margin-left: 12
+                margin-right: 10
+                layout:
+                  type: verticalBox
+                  spacing: 2
+                  fit-children: true
+              PokedexCardTitle
+                !text: tr('EVOLVE STONE')
+          PokedexCard
+            id: abilitiesCard
+            height: 66
+            PokedexCardTitle
+              !text: tr('FIELD ABILITIES')
+            Panel
+              id: abilityChips
+              anchors.top: parent.top
+              anchors.left: parent.left
+              anchors.right: parent.right
+              anchors.bottom: parent.bottom
+              margin-top: 28
+              margin-left: 12
+              margin-right: 12
+              margin-bottom: 8
+              layout:
+                type: grid
+                cell-size: 106 24
+                cell-spacing: 4
+                flow: true
+          PokedexCard
+            id: effCard
+            focusable: false
+            padding: 8 12 10 12
+            layout:
+              type: verticalBox
+              fit-children: true
+            PoppinsSemibold12
+              text-auto-resize: false
+              text-vertical-auto-resize: true
+              text-wrap: true
+              text-align: left
+              color: #b8c9de
+              margin-bottom: 2
+              !text: tr('EFFECTIVENESS - DAMAGE TAKEN')
+            Panel
+              id: effRows
+              focusable: false
+              layout:
+                type: verticalBox
+                spacing: 2
+                fit-children: true
+    Panel
+      id: movesTab
+      anchors.fill: parent
+      visible: false
+      Label
+        id: movesetLabel
+        anchors.top: parent.top
+        anchors.left: parent.left
+        margin-top: 12
+        margin-left: 12
+        font: poppins semibold 12
+        color: #b8c9de
+        text-auto-resize: true
+        !text: tr('MOVESET')
+        phantom: true
+      UIWidget
+        id: moveToggle
+        size: 130 26
+        anchors.top: parent.top
+        anchors.right: parent.right
+        margin-top: 8
+        margin-right: 12
+        image-source: /modules/game_pokedex/images/ui/toggle
+        image-border: 10
+        PokedexSegButton
+          id: pveButton
+          width: 60
+          height: 20
+          anchors.left: parent.left
+          anchors.verticalCenter: parent.verticalCenter
+          margin-left: 3
+          text: PVE
+        PokedexSegButton
+          id: pvpButton
+          width: 60
+          height: 20
+          anchors.left: prev.right
+          anchors.verticalCenter: parent.verticalCenter
+          margin-left: 3
+          text: PVP
+      Label
+        id: moveHint
+        anchors.top: movesetLabel.bottom
+        anchors.left: parent.left
+        margin-top: 2
+        margin-left: 12
+        font: poppins semibold 12
+        color: #b8c9de
+        text-auto-resize: true
+        phantom: true
+      AllianceVerticalScrollBar
+        id: movesScrollBar
+        anchors.top: moveHint.bottom
+        anchors.bottom: parent.bottom
+        anchors.right: parent.right
+        margin-top: 6
+        margin-bottom: 8
+        margin-right: 4
+        step: 30
+        pixels-scroll: true
+      ScrollablePanel
+        id: movesScroll
+        anchors.top: moveHint.bottom
+        anchors.left: parent.left
+        anchors.right: movesScrollBar.left
+        anchors.bottom: parent.bottom
+        margin-top: 6
+        margin-left: 12
+        margin-right: 6
+        margin-bottom: 12
+        phantom: false
+        vertical-scrollbar: movesScrollBar
+        Panel
+          id: movesList
+          anchors.top: parent.top
+          anchors.left: parent.left
+          anchors.right: parent.right
+          layout:
+            type: verticalBox
+            spacing: 6
+            fit-children: true
+    Panel
+      id: lootTab
+      anchors.fill: parent
+      visible: false
+      Label
+        id: lootLabel
+        anchors.top: parent.top
+        anchors.left: parent.left
+        margin-top: 12
+        margin-left: 12
+        font: poppins semibold 12
+        color: #b8c9de
+        text-auto-resize: true
+        !text: tr('LOOT BY ZONE')
+        phantom: true
+      UIWidget
+        id: regionToggle
+        size: 195 26
+        anchors.top: parent.top
+        anchors.right: parent.right
+        margin-top: 8
+        margin-right: 12
+        image-source: /modules/game_pokedex/images/ui/toggle
+        image-border: 10
+        PokedexSegButton
+          id: baseButton
+          width: 46
+          height: 20
+          anchors.left: parent.left
+          anchors.verticalCenter: parent.verticalCenter
+          margin-left: 3
+          text: Base
+        PokedexSegButton
+          id: wildscapeButton
+          width: 79
+          height: 20
+          anchors.left: prev.right
+          anchors.verticalCenter: parent.verticalCenter
+          margin-left: 3
+          text: Wildscape
+        PokedexSegButton
+          id: primalButton
+          width: 58
+          height: 20
+          anchors.left: prev.right
+          anchors.verticalCenter: parent.verticalCenter
+          margin-left: 3
+          text: Primal
+      AllianceVerticalScrollBar
+        id: lootScrollBar
+        anchors.top: regionToggle.bottom
+        anchors.bottom: parent.bottom
+        anchors.right: parent.right
+        margin-top: 6
+        margin-bottom: 8
+        margin-right: 4
+        step: 30
+        pixels-scroll: true
+      ScrollablePanel
+        id: lootScroll
+        anchors.top: regionToggle.bottom
+        anchors.left: parent.left
+        anchors.right: lootScrollBar.left
+        anchors.bottom: parent.bottom
+        margin-top: 6
+        margin-left: 12
+        margin-right: 6
+        margin-bottom: 12
+        phantom: false
+        vertical-scrollbar: lootScrollBar
+        Panel
+          id: lootList
+          anchors.top: parent.top
+          anchors.left: parent.left
+          anchors.right: parent.right
+          layout:
+            type: grid
+            cell-size: 288 56
+            cell-spacing: 8
+            num-columns: 2
+            fit-children: true
+    Panel
+      id: catchesTab
+      anchors.fill: parent
+      visible: false
+      AllianceVerticalScrollBar
+        id: catchesScrollBar
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
+        anchors.right: parent.right
+        margin-top: 8
+        margin-bottom: 8
+        margin-right: 4
+        step: 30
+        pixels-scroll: true
+      ScrollablePanel
+        id: catchesScroll
+        anchors.top: parent.top
+        anchors.left: parent.left
+        anchors.right: catchesScrollBar.left
+        anchors.bottom: parent.bottom
+        margin: 12
+        margin-right: 6
+        phantom: false
+        vertical-scrollbar: catchesScrollBar
+        Panel
+          id: catchesList
+          anchors.top: parent.top
+          anchors.left: parent.left
+          anchors.right: parent.right
+          layout:
+            type: verticalBox
+            spacing: 8
+            fit-children: true
+
+PokedexLegendRow < UIWidget
+  height: 26
+  anchors.left: parent.left
+  anchors.right: parent.right
+  UIWidget
+    id: pin
+    size: 16 16
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    phantom: true
+  Label
+    id: name
+    font: poppins semibold 12
+    color: #ffffff
+    text-auto-resize: true
+    anchors.left: pin.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 8
+    phantom: true
+  SwitchBox
+    id: check
+    checked: true
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+
+PokedexMapLegend < NewOpaqueWindow
+  id: pokedexMapLegend
+  draggable: false
+  focusable: false
+  size: 178 118
+  Label
+    id: title
+    !text: tr('Legend')
+    font: poppins semiboldoutline 11
+    color: #8fa3bd
+    text-auto-resize: true
+    anchors.top: parent.top
+    anchors.left: parent.left
+    margin-top: 10
+    margin-left: 12
+    phantom: true
+  PokedexLegendRow
+    id: rowCommon
+    anchors.top: title.bottom
+    margin-top: 6
+    margin-left: 12
+    margin-right: 10
+  PokedexLegendRow
+    id: rowWildscape
+    anchors.top: rowCommon.bottom
+    margin-left: 12
+    margin-right: 10
+  PokedexLegendRow
+    id: rowPrimal
+    anchors.top: rowWildscape.bottom
+    margin-left: 12
+    margin-right: 10

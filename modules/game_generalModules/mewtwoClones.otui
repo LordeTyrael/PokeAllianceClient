@@ -1,0 +1,278 @@
+MewtwoRewardBase < UIWidget
+  size: 34 34
+  image-source: /modules/game_generalModules/mewtwoClones/item_background
+  phantom: true
+
+  UIItem
+    id: completedOption
+    size: 32 32
+    anchors.centerIn: parent
+    virtual: true
+    phantom: true
+
+MewtwoInfoBadge < UIWidget
+  size: 148 26
+  image-source: /images/newui/badge_info
+  image-border: 8
+  font: poppins semiboldoutline 11
+  color: #ffffff
+  text-align: center
+  text-offset: 10 0
+  focusable: false
+  phantom: true
+
+ShadowedWindow
+  id: mewtwoMainWindow
+  size: 560 560
+  anchors.centerIn: parent
+  draggable: true
+  focusable: true
+  opacity: 1
+  UIWidget
+    id: windowSurface
+    anchors.fill: parent
+    margin-top: 16
+    margin-left: 20
+    margin-right: 20
+    margin-bottom: 24
+    image-source: /images/pka/theme/window/newui/window_fill
+    image-border: 15
+    phantom: true
+    focusable: false
+
+  AllianceTitleBar
+    id: titleBarBackground
+    height: 36
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    anchors.right: windowSurface.right
+
+  UIWidget
+    id: base_name
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    size: 340 36
+    phantom: true
+
+    UIWidget
+      id: titleIcon
+      size: 16 16
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: parent.left
+      margin-left: 12
+      icon-source: @fa solid 16 f554
+      icon-color: #ffffff
+      phantom: true
+
+    Label
+      id: titleName
+      anchors.left: titleIcon.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 8
+      font: poppins semiboldflatoutline 16
+      color: #ffffff
+      text-auto-resize: true
+      !text: tr("Mewtwo Clones Dungeon")
+
+  NewRedCloseButton
+    id: close
+    anchors.verticalCenter: base_name.verticalCenter
+    anchors.right: windowSurface.right
+    size: 20 20
+    margin-right: 10
+  UIWidget
+    id: dungeon_image
+    size: 479 187
+    anchors.horizontalCenter: windowSurface.horizontalCenter
+    anchors.top: base_name.bottom
+    margin-top: 12
+    image-source: /modules/game_generalModules/mewtwoClones/background
+    draggable: false
+
+    MewtwoInfoBadge
+      id: time_info
+      anchors.top: parent.top
+      anchors.right: parent.right
+      margin-top: 12
+      margin-right: 12
+
+      UIWidget
+        size: 12 12
+        anchors.left: parent.left
+        anchors.verticalCenter: parent.verticalCenter
+        margin-left: 12
+        icon-source: @fa solid 12 f017
+        icon-color: #8fb7d6
+        phantom: true
+
+    MewtwoInfoBadge
+      id: players_info
+      anchors.top: prev.bottom
+      anchors.right: parent.right
+      margin-top: 6
+      margin-right: 12
+
+      UIWidget
+        size: 12 12
+        anchors.left: parent.left
+        anchors.verticalCenter: parent.verticalCenter
+        margin-left: 12
+        icon-source: @fa solid 12 f0c0
+        icon-color: #8fb7d6
+        phantom: true
+
+    MewtwoInfoBadge
+      id: level_info
+      anchors.top: prev.bottom
+      anchors.right: parent.right
+      margin-top: 6
+      margin-right: 12
+
+      UIWidget
+        size: 12 12
+        anchors.left: parent.left
+        anchors.verticalCenter: parent.verticalCenter
+        margin-left: 12
+        icon-source: @fa solid 12 f3ed
+        icon-color: #b8c9de
+        phantom: true
+
+  Label
+    id: dungeon_description
+    anchors.left: dungeon_image.left
+    anchors.right: dungeon_image.right
+    anchors.top: dungeon_image.bottom
+    margin-top: 10
+    height: 38
+    font: poppins semiboldoutline 11
+    color: #a6c0d8
+    text-wrap: true
+
+  UIWidget
+    id: reward_panel
+    anchors.left: dungeon_image.left
+    anchors.right: dungeon_image.right
+    height: 98
+    anchors.top: dungeon_description.bottom
+    margin-top: 8
+    image-source: /images/pka/theme/panel/newui/background_3
+    image-border: 12
+
+    UIWidget
+      id: pokeballWatermark
+      size: 104 94
+      anchors.top: parent.top
+      anchors.bottom: parent.bottom
+      anchors.right: parent.right
+      margin-top: 2
+      margin-bottom: 2
+      margin-right: 4
+      image-source: /modules/game_generalModules/mewtwoClones/pokeball_image
+      opacity: 0.18
+      phantom: true
+
+    UIWidget
+      id: reward_icon
+      size: 24 24
+      anchors.left: parent.left
+      margin-left: 14
+      anchors.verticalCenter: parent.verticalCenter
+      image-source: /modules/game_generalModules/mewtwoClones/reward_icon
+      phantom: true
+
+    Label
+      id: reward_text
+      text-vertical-auto-resize: true
+      anchors.left: reward_icon.right
+      anchors.right: rewards.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 10
+      margin-right: 12
+      font: poppins semiboldoutline 11
+      color: #b8c9de
+      text-wrap: true
+      !text: tr("Available Rewards")
+
+    UIWidget
+      id: rewards
+      size: 256 71
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.right: parent.right
+      margin-right: 14
+
+      layout:
+        type: grid
+        cell-size: 34 34
+        cell-spacing: 3
+        num-columns: 7
+        flow: true
+
+  Label
+    id: difficultyTitle
+    anchors.horizontalCenter: difficultyLabel.horizontalCenter
+    anchors.bottom: difficultyLabel.top
+    margin-bottom: 5
+    text-auto-resize: true
+    !text: tr("Select Difficulty")
+    font: poppins semiboldflat 12
+    color: #ffffff
+
+  NewStraightBlueButton
+    id: difficultyLabel
+    size: 210 34
+    anchors.left: dungeon_image.left
+    anchors.top: reward_panel.bottom
+    margin-top: 30
+    font: poppins semiboldflat 14
+    color: #ffffff
+
+  NewStraightGrayButton
+    id: shopButton
+    size: 210 34
+    anchors.left: dungeon_image.left
+    anchors.top: difficultyLabel.bottom
+    margin-top: 5
+
+    UIWidget
+      size: 19 17
+      anchors.verticalCenter: shopText.verticalCenter
+      anchors.right: shopText.left
+      margin-right: 8
+      image-source: /modules/game_generalModules/mewtwoClones/shop_icon
+      phantom: true
+
+    Label
+      id: shopText
+      !text: tr("Buy Buffs")
+      font: poppins semiboldflat 14
+      color: #ffffff
+      anchors.horizontalCenter: parent.horizontalCenter
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 14
+      text-auto-resize: true
+      phantom: true
+
+  AllianceOkButton
+    id: startButton
+    size: 210 34
+    anchors.right: dungeon_image.right
+    anchors.bottom: shopButton.bottom
+
+    UIWidget
+      size: 18 18
+      anchors.verticalCenter: startText.verticalCenter
+      anchors.right: startText.left
+      margin-right: 8
+      image-source: /modules/game_generalModules/mewtwoClones/start_icon
+      phantom: true
+
+    Label
+      id: startText
+      !text: tr("Start")
+      font: poppins semiboldflat 14
+      color: #ffffff
+      anchors.horizontalCenter: parent.horizontalCenter
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 12
+      text-auto-resize: true
+      phantom: true

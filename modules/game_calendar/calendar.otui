@@ -1,0 +1,461 @@
+ShadowedWindow
+  id: imageWindow
+  size: 520 500
+  anchors.centerIn: parent
+  visible: false
+  opacity: 1
+  UIWidget
+    id: windowSurface
+    anchors.fill: parent
+    margin-top: 16
+    margin-left: 20
+    margin-right: 20
+    margin-bottom: 24
+    image-source: /images/pka/theme/window/newui/window_fill
+    image-border: 15
+    phantom: true
+    focusable: false
+
+  AllianceTitleBar
+    id: titleBarBackground
+    height: 36
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    anchors.right: windowSurface.right
+
+  UIWidget
+    id: base_name
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    size: 250 36
+
+    PoppinsSemibold18
+      color: #ffffff
+      id: title
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: parent.left
+      margin-left: 14
+      !text: tr("Monthly Calendar")
+
+  NewRedCloseButton
+    id: closeButton
+    anchors.verticalCenter: base_name.verticalCenter
+    anchors.right: windowSurface.right
+    size: 20 20
+    margin-right: 10
+  ProfileDivider
+    id: tabsDivider
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    anchors.bottom: calendarTopbar.bottom
+    margin-left: 14
+    margin-right: 14
+
+  UIWidget
+    id: calendarTopbar
+    height: 40
+    anchors.top: base_name.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    margin-top: 4
+    margin-left: 14
+    margin-right: 14
+
+    ProfileTab
+      id: free
+      size: 104 40
+      anchors.left: parent.left
+      anchors.top: parent.top
+      text-align: left
+      text-offset: 38 0
+      !text: tr("Free")
+      UIWidget
+        id: tabIcon
+        size: 16 16
+        anchors.left: parent.left
+        anchors.verticalCenter: parent.verticalCenter
+        margin-left: 14
+        icon-source: @fa solid 14 f06b
+        icon-color: #8fb7d6
+        phantom: true
+
+    ProfileTab
+      id: premium
+      size: 126 40
+      anchors.left: free.right
+      anchors.top: parent.top
+      margin-left: 8
+      text-align: left
+      text-offset: 38 0
+      !text: tr("Premium")
+      UIWidget
+        id: tabIcon
+        size: 16 16
+        anchors.left: parent.left
+        anchors.verticalCenter: parent.verticalCenter
+        margin-left: 14
+        icon-source: @fa solid 14 f521
+        icon-color: #f5b342
+        phantom: true
+
+  UIWidget
+    id: premiumInfo
+    size: 20 20
+    anchors.verticalCenter: calendarTopbar.verticalCenter
+    anchors.right: calendarTopbar.right
+    icon-source: @fa solid 15 f05a
+    icon-color: #8fb7d6
+    cursor: pointer
+    change-cursor-image: true
+    visible: false
+    !tooltip: tr("The Premium Calendar resets on the 1st of next month. You'll need to repurchase it every month to keep collecting Premium rewards.")
+    $hover:
+      icon-color: #ffffff
+    $!hover:
+      icon-color: #8fb7d6
+
+  UIWidget
+    id: monthRow
+    height: 22
+    anchors.top: calendarTopbar.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    margin-top: 8
+    margin-left: 18
+    margin-right: 18
+    phantom: true
+
+    Label
+      id: monthLabel
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      font: poppins semiboldoutline 11
+      color: #b8c9de
+      text-auto-resize: true
+
+    ProfileProgressBar
+      id: monthBar
+      anchors.left: monthLabel.right
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 12
+
+  ProfilePanel
+    id: rewardsPlate
+    anchors.top: monthRow.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    margin-top: 6
+    margin-left: 14
+    margin-right: 14
+    height: 198
+    phantom: true
+
+  UIWidget
+    id: calendarRewards
+    size: 444 188
+    anchors.centerIn: rewardsPlate
+    layout:
+      type: grid
+      cell-size: 60 60
+      num-columns: 7
+      num-lines: 3
+      cell-spacing: 4
+
+  UIWidget
+    id: cadeadoBlockCalendarRewards
+    height: 132
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    anchors.bottom: windowSurface.bottom
+    image-source: /modules/game_calendar/images/footer
+    image-border: 15
+    focusable: false
+    visible: false
+
+    UIWidget
+      id: lockIcon
+      size: 16 16
+      anchors.left: parent.left
+      anchors.top: parent.top
+      margin-left: 16
+      margin-top: 28
+      icon-source: @fa solid 14 f023
+      icon-color: #e8c66a
+      phantom: true
+      focusable: false
+
+    PoppinsSemibold11
+      id: lockPrice
+      anchors.left: lockIcon.right
+      anchors.right: retroBuy.left
+      anchors.verticalCenter: lockIcon.verticalCenter
+      height: 40
+      margin-left: 8
+      margin-right: 10
+      color: #e8c66a
+      text-align: left
+      text-wrap: true
+      text-auto-resize: false
+      phantom: true
+      focusable: false
+
+    UIWidget
+      id: retroStack
+      height: 40
+      anchors.left: parent.left
+      anchors.top: parent.top
+      margin-left: 16
+      margin-top: 16
+      phantom: true
+      focusable: false
+      layout:
+        type: horizontalBox
+        spacing: -10
+        fit-children: true
+
+    PoppinsSemibold14
+      id: retroMore
+      anchors.left: retroStack.right
+      anchors.verticalCenter: retroStack.verticalCenter
+      margin-left: 10
+      color: #e8c66a
+      text-auto-resize: true
+      phantom: true
+      focusable: false
+
+    UIWidget
+      id: retroBuy
+      size: 150 40
+      anchors.right: parent.right
+      anchors.top: parent.top
+      margin-top: 16
+      margin-right: 16
+      image-source: /modules/game_calendar/images/buy_gold
+      image-border: 8
+      cursor: pointer
+      change-cursor-image: true
+      focusable: false
+
+      $hover:
+        image-source: /modules/game_calendar/images/buy_gold_hover
+      $pressed:
+        image-source: /modules/game_calendar/images/buy_gold_pressed
+
+      UIWidget
+        id: retroBuyIcon
+        size: 16 16
+        anchors.right: retroBuyLabel.left
+        anchors.verticalCenter: parent.verticalCenter
+        margin-right: 10
+        icon-source: @fa solid 14 f521
+        icon-color: #12142e
+        phantom: true
+        focusable: false
+
+      PoppinsSemibold13
+        id: retroBuyLabel
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.verticalCenter: parent.verticalCenter
+        margin-left: 26
+        color: #12142e
+        text-auto-resize: true
+        phantom: true
+        focusable: false
+        !text: tr("Buy")
+
+    AllianceOkButton
+      id: retroClaim
+      size: 150 40
+      anchors.right: parent.right
+      anchors.top: parent.top
+      margin-top: 16
+      margin-right: 16
+      visible: false
+      !text: tr("Claim")
+
+    PoppinsSemibold13
+      id: retroTitle
+      height: 20
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.top: parent.top
+      margin-left: 16
+      margin-top: 64
+      margin-right: 16
+      color: #ffffff
+      text-align: left
+      text-auto-resize: false
+      phantom: true
+      focusable: false
+      !text: tr("Premium Calendar")
+
+    PoppinsSemibold11
+      id: retroNote
+      height: 36
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.top: retroTitle.bottom
+      margin-left: 16
+      margin-top: 2
+      margin-right: 16
+      color: #8ea4c2
+      text-align: topLeft
+      text-wrap: true
+      text-auto-resize: false
+      phantom: true
+      focusable: false
+
+  PoppinsSemibold11
+    id: opCostWarning
+    anchors.top: rewardsPlate.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    margin-top: 8
+    margin-left: 16
+    margin-right: 16
+    height: 18
+    text-align: left
+    text-wrap: false
+    text-auto-resize: false
+    color: #f5b342
+    visible: false
+
+  UIWidget
+    id: additionalRow
+    height: 60
+    anchors.left: windowSurface.left
+    anchors.right: claim.left
+    anchors.bottom: windowSurface.bottom
+    margin-left: 14
+    margin-right: 14
+    margin-bottom: 14
+
+    UIItem
+      id: calendarAdittionalRewardItem
+      size: 36 36
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      phantom: true
+
+    PoppinsSemibold11
+      id: calendarAdittionalRewards
+      anchors.left: calendarAdittionalRewardItem.right
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 10
+      text-wrap: true
+      text-auto-resize: true
+      text-align: left
+      color: #b8c9de
+
+  AllianceOkButton
+    id: claim
+    size: 140 32
+    anchors.right: windowSurface.right
+    anchors.bottom: windowSurface.bottom
+    margin-right: 14
+    margin-bottom: 20
+    !text: tr("Claim")
+RetroStackItem < UIWidget
+  size: 40 40
+  image-source: /modules/game_calendar/images/stack_ring
+  phantom: true
+  focusable: false
+
+  UIItem
+    id: item
+    size: 32 32
+    anchors.centerIn: parent
+    virtual: true
+    font: poppins semiboldoutline 10
+    color: #ffffff
+    phantom: true
+    focusable: false
+
+  UICreature
+    id: outfit
+    size: 32 32
+    anchors.centerIn: parent
+    scale: 1
+    old-scaling: true
+    visible: false
+    phantom: true
+    focusable: false
+
+ItemCel < UIWidget
+  id: itemCel
+  size: 60 60
+  image-source: /modules/game_calendar/images/tile
+  image-border: 14
+
+  $hover:
+    image-source: /modules/game_calendar/images/tile_hover
+
+  $on:
+    image-source: /modules/game_calendar/images/tile_on
+
+  UIWidget
+    id: ball
+    size: 40 40
+    anchors.horizontalCenter: parent.horizontalCenter
+    anchors.verticalCenter: parent.verticalCenter
+    margin-top: 3
+    image-source: /modules/game_calendar/images/cell_ball
+    image-smooth: true
+    opacity: 0.2
+    phantom: true
+
+  UIItem
+    id: celItem
+    size: 40 40
+    anchors.horizontalCenter: parent.horizontalCenter
+    anchors.verticalCenter: parent.verticalCenter
+    margin-top: 3
+    font: poppins semiboldoutline 11
+    color: #ffffff
+
+  UICreature
+    id: celOutfit
+    size: 44 44
+    scale: 1
+    old-scaling: true
+    anchors.horizontalCenter: parent.horizontalCenter
+    anchors.verticalCenter: parent.verticalCenter
+    margin-top: 3
+
+  PoppinsSemibold11
+    id: celText
+    anchors.top: parent.top
+    anchors.left: parent.left
+    margin-top: 5
+    margin-left: 8
+    text-auto-resize: true
+    text-align: left
+    !text: tr("1")
+    color: #7f93ad
+    phantom: true
+
+  UIWidget
+    id: celLock
+    size: 12 12
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin-top: 5
+    margin-right: 7
+    icon-source: @fa solid 11 f023
+    icon-color: #d9a441
+    visible: false
+    phantom: true
+
+  UIWidget
+    id: celCheck
+    size: 14 14
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin-top: 5
+    margin-right: 7
+    icon-source: @fa solid 12 f00c
+    icon-color: #249ddf
+    visible: false
+    phantom: true

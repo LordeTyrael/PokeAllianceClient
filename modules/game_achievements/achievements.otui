@@ -1,0 +1,455 @@
+AchievementPokemonEntry < UIWidget
+  size: 86 96
+  phantom: true
+  UICreature
+    id: creature
+    size: 56 56
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    fixed-creature-size: true
+    new-scaling: true
+    max-scale: 1.3
+    min-scale: 1.3
+    phantom: true
+  Label
+    id: pokemonName
+    height: 32
+    anchors.top: prev.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 2
+    text-align: center
+    text-wrap: true
+    font: poppins semiboldoutline 11
+    phantom: true
+
+AchievementPokemonTooltip < UITooltip
+  size: 320 376
+  border: 1 #313D4F
+  background-color: #101f34
+  padding: 8
+  phantom: true
+  follow-mouse-offset: -20 -20
+  Label
+    id: title
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    height: 22
+    font: poppins bold 13
+    text-align: center
+    text-auto-resize: true
+    phantom: true
+  Label
+    id: progressText
+    anchors.top: prev.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    height: 18
+    margin-top: 2
+    font: poppins semibold 12
+    text-align: center
+    text-auto-resize: true
+    color: #aaaaaa
+    phantom: true
+  ScrollablePanel
+    id: pokemonList
+    anchors.top: prev.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    height: 296
+    margin-top: 6
+    margin-right: 16
+    vertical-scrollbar: pokemonScroll
+    layout:
+      type: grid
+      cell-size: 86 96
+      cell-spacing: 4
+      num-columns: 3
+      flow: true
+  AllianceVerticalScrollBar
+    id: pokemonScroll
+    anchors.top: pokemonList.top
+    anchors.bottom: pokemonList.bottom
+    anchors.right: parent.right
+    width: 12
+    step: 96
+    pixels-scroll: true
+  Label
+    id: footerLabel
+    anchors.top: pokemonList.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    height: 16
+    margin-top: 4
+    font: poppins semibold 12
+    color: #aaaaaa
+    !text: tr("Hold Shift to Inspect")
+    text-auto-resize: true
+    phantom: true
+
+AchievementRewardTooltip < UITooltip
+  width: 310
+  padding: 12
+  image-source: /images/pka/popup/panel
+  image-border: 10
+  phantom: true
+  layout: verticalBox
+
+AchievementRewardHeading < Label
+  height: 22
+  font: poppins semibold 13
+  color: #ffffff
+  text-align: left
+  phantom: true
+
+AchievementRewardGroup < AchievementRewardHeading
+  height: 19
+  color: #9bb8d4
+  font: poppins semibold 11
+
+AchievementRewardFooter < AchievementRewardGroup
+  height: 24
+  text-align: bottom
+
+AchievementRewardRow < UIWidget
+  height: 24
+  phantom: true
+  focusable: false
+  Label
+    id: quantity
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    text-auto-resize: true
+    font: poppins semibold 11
+    color: #f0ca78
+  Label
+    id: rewardName
+    anchors.left: parent.left
+    anchors.right: quantity.left
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    margin-left: 28
+    margin-right: 4
+    text-align: left
+    font: poppins semibold 11
+    color: #ffffff
+  UIWidget
+    id: star
+    size: 22 22
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    icon-source: @fa solid 18 f005
+    icon-color: #f0ca78
+    phantom: true
+    visible: false
+  UIItem
+    id: item
+    size: 22 22
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    virtual: true
+    phantom: true
+    visible: false
+  UICreature
+    id: creature
+    size: 22 22
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    phantom: true
+    visible: false
+
+CategoryButton < NewButton
+  height: 36
+  image-source: /images/pka/theme/indigo/category
+  image-border: 15
+  image-color: #ffffff
+  cursor: pointer
+  focusable: true
+  $pressed !on:
+    image-color: #ccd4de
+  $on:
+    image-source: /images/pka/theme/indigo/category_selected
+  UIWidget
+    id: icon
+    size: 18 18
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 14
+    image-smooth: true
+    phantom: true
+  Label
+    id: name
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.left: icon.right
+    margin-left: 11
+    text-auto-resize: true
+    font: poppins semiboldflat 14
+    color: #b8c9de
+    phantom: true
+
+AchievementWidget < UIWidget
+  size: 513 100
+  focusable: false
+  UIWidget
+    id: baseWidget
+    anchors.fill: parent
+    focusable: false
+    padding-left: 80
+    padding-right: 12
+    padding-top: 10
+    padding-bottom: 12
+    background-color: #ffffff00
+    $hover:
+      background-color: #ffffff0f
+    NewButton
+      id: favoriteButton
+      anchors.right: parent.right
+      anchors.top: parent.top
+      margin-top: 4
+      size: 15 13
+      opacity: 1.0
+      focusable: false
+    Label
+      id: achievementName
+      font: poppins semibold 15
+      height: 22
+      text-align: left
+      anchors.left: parent.left
+      anchors.right: favoriteButton.left
+      anchors.top: parent.top
+      margin-right: 12
+    Label
+      id: achievementDescription
+      font: poppins semiboldoutline 11
+      color: #b8c9de
+      height: 20
+      text-align: left
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.top: achievementName.bottom
+      margin-top: 1
+    UIWidget
+      id: progressBackground
+      height: 32
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.bottom: parent.bottom
+      focusable: false
+      phantom: true
+      UIWidget
+        id: progressBarBackground
+        height: 8
+        anchors.left: parent.left
+        anchors.right: progressPercentText.left
+        margin-right: 8
+        anchors.verticalCenter: parent.verticalCenter
+        image-source: /modules/game_achievements/new_images/progress_base
+        phantom: true
+        focusable: false
+        UIProgressBar
+          id: percentProgress
+          height: 8
+          anchors.left: parent.left
+          image-border: 7
+          anchors.verticalCenter: parent.verticalCenter
+          font: poppins semiboldoutline 11
+          image-source: /modules/game_achievements/new_images/fill
+          phantom: true
+          focusable: false
+      Label
+        id: progressPercentText
+        anchors.verticalCenter: parent.verticalCenter
+        anchors.right: rewardHint.left
+        text-offset: 0 2
+        margin-right: 8
+        text-auto-resize: true
+        font: poppins semibold 12
+      Label
+        id: rewardHint
+        anchors.right: parent.right
+        anchors.verticalCenter: parent.verticalCenter
+        text-auto-resize: true
+        font: poppins semibold 11
+        color: #f0ca78
+        phantom: false
+        focusable: false
+      AllianceStraightBlueButton
+        id: collectButton
+        size: 120 32
+        anchors.right: parent.right
+        anchors.verticalCenter: parent.verticalCenter
+        !text: tr('Collect')
+        visible: false
+        focusable: false
+        text-align: center
+        font: poppins semibold 12
+      UIWidget
+        id: collectWidget
+        visible: false
+        anchors.left: parent.left
+        anchors.right: collectButton.left
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
+        margin-right: 12
+        phantom: false
+        focusable: false
+        UIWidget
+          id: icon
+          size: 16 16
+          anchors.verticalCenter: parent.verticalCenter
+          anchors.left: parent.left
+          icon-source: @fa solid 16 f06b
+          icon-color: #f0ca78
+          phantom: true
+          focusable: false
+        Label
+          id: collectText
+          anchors.left: icon.right
+          anchors.right: parent.right
+          anchors.top: parent.top
+          anchors.bottom: parent.bottom
+          margin-left: 8
+          text-align: left
+          color: #f0ca78
+          !text: tr("Ready to collect")
+          font: poppins semibold 12
+  ProfileDivider
+    id: rowDivider
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    phantom: true
+  UIWidget
+    id: achievementIcon
+    size: 57 65
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 12
+    UICreature
+      id: creatureIcon
+      size: 64 64
+      anchors.centerIn: parent
+    UIItem
+      id: itemIcon
+      size: 32 32
+      anchors.centerIn: parent
+    UIWidget
+      id: itemImage
+      size: 48 48
+      anchors.centerIn: parent
+
+ProfileWindow
+  id: achievements
+  size: 783 500
+  padding: 10
+  anchors.centerIn: parent
+  visible: false
+  draggable: true
+  focusable: true
+  UIWidget
+    id: titleWash
+    width: 783
+    anchors.left: parent.left
+    anchors.top: parent.top
+    anchors.bottom: categoryArea.top
+    margin-left: -10
+    margin-top: -10
+    image-source: /images/pka/title_wash_783
+    phantom: true
+  UIWidget
+    id: base_name
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 4
+    margin-top: -4
+    size: 300 34
+    phantom: true
+    Label
+      color: #ffffff
+      id: base_text
+      anchors.left: parent.left
+      margin-left: 8
+      anchors.verticalCenter: parent.verticalCenter
+      font: poppins semiboldoutline 22
+      text-auto-resize: true
+      !text: tr("Achievements")
+  NewRedCloseButton
+    id: closeButton
+    anchors.verticalCenter: base_name.verticalCenter
+    anchors.right: parent.right
+  ProfilePanel
+    id: categoryArea
+    width: 196
+    anchors.left: parent.left
+    anchors.top: base_name.bottom
+    anchors.bottom: parent.bottom
+    margin-top: 6
+    padding: 8
+    auto-focus: first
+    layout:
+      type: verticalBox
+      spacing: 3
+  ProfilePanel
+    id: contentPanel
+    anchors.left: categoryArea.right
+    anchors.top: categoryArea.top
+    anchors.right: parent.right
+    anchors.bottom: categoryArea.bottom
+    margin-left: 10
+  Label
+    id: selectedCategoryName
+    !text: tr("General")
+    anchors.top: contentPanel.top
+    anchors.left: contentPanel.left
+    margin-top: 12
+    margin-left: 16
+    font: poppins semiboldoutline 18
+    text-auto-resize: true
+    color: #ffffff
+  ProfileDivider
+    id: headerDivider
+    anchors.left: contentPanel.left
+    anchors.right: contentPanel.right
+    anchors.top: selectedCategoryName.bottom
+    margin-top: 10
+    margin-left: 16
+    margin-right: 16
+  ScrollablePanel
+    id: achievementPanel
+    focusable: false
+    anchors.left: contentPanel.left
+    anchors.top: headerDivider.bottom
+    margin-top: 4
+    anchors.right: achievementsScroll.left
+    anchors.bottom: contentPanel.bottom
+    margin-left: 16
+    margin-right: 6
+    margin-bottom: 8
+    vertical-scrollbar: achievementsScroll
+    auto-focus: none
+    layout:
+      type: grid
+      num-columns: 1
+      cell-size: 513 100
+      cell-spacing: 0
+      flow: true
+  AllianceVerticalScrollBar
+    id: achievementsScroll
+    width: 12
+    anchors.top: headerDivider.bottom
+    anchors.bottom: contentPanel.bottom
+    anchors.right: contentPanel.right
+    margin-top: 4
+    margin-bottom: 8
+    margin-right: 10
+    step: 50
+    pixels-scroll: true
+  UIWidget
+    id: loadingScreen
+    anchors.fill: contentPanel
+    focusable: false
+    image-source: /images/pka/theme/indigo/panel
+    image-border: 10
+    UIWidget
+      size: 64 64
+      anchors.centerIn: parent
+      image-source: /modules/game_achievements/new_images/loading
+      phantom: true

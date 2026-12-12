@@ -1,0 +1,38 @@
+MainTooltip < UIWidget
+  image-source: /images/pka/theme/window/ui/tooltip_frame
+  image-border: 10
+  padding-left: 10
+  padding-right: 10
+  padding-top: 8
+  padding-bottom: 8
+  phantom: true
+  focusable: false
+  layout:
+    type: verticalBox
+    fit-children: true
+    spacing: 5
+
+  Label
+    id: titleLabel
+    font: poppins semiboldflatoutline 12
+    color: #ffd866
+    text-auto-resize: true
+    phantom: true
+    visible: false
+
+  UIWidget
+    id: divider
+    height: 1
+    background-color: #30343a
+    phantom: true
+    visible: false
+
+  Label
+    id: descLabel
+    font: poppins semiboldoutline 11
+    color: #d2e0ee
+    text-wrap: true
+    text-auto-resize: true
+    text-align: topLeft
+    phantom: true
+    visible: false

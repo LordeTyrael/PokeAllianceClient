@@ -1,0 +1,122 @@
+RenameGuildWindow < ShadowedWindow
+  id: renameGuildWindow
+  size: 380 240
+  anchors.centerIn: parent
+  draggable: true
+  focusable: true
+  opacity: 1
+  image-source: /images/newui/window_shadow
+  image-border: 32
+  UIWidget
+    id: windowSurface
+    anchors.fill: parent
+    margin-top: 16
+    margin-left: 20
+    margin-right: 20
+    margin-bottom: 20
+    image-source: /images/pka/theme/window/newui/window_fill
+    image-border: 15
+    phantom: true
+    focusable: false
+
+  AllianceTitleBar
+    id: titleBarBackground
+    height: 36
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    anchors.right: windowSurface.right
+    image-source: /images/pka/title_bar
+
+  UIWidget
+    id: base_name
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    size: 240 36
+
+    UIWidget
+      id: base_icon
+      size: 16 16
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: parent.left
+      margin-left: 16
+      image-source: /images/modules/guild/edit_motd
+      phantom: true
+
+    Label
+      id: base_text
+      anchors.left: base_icon.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 8
+      font: poppins semiboldflatoutline 16
+      color: #ffffff
+      text-auto-resize: true
+      !text: tr("Rename Guild")
+
+  NewRedCloseButton
+    id: cancelButton
+    anchors.verticalCenter: base_name.verticalCenter
+    anchors.right: windowSurface.right
+    size: 20 20
+    margin-right: 12
+    !tooltip: tr("Close")
+
+  Label
+    id: nameLabel
+    height: 18
+    anchors.top: base_name.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    margin-top: 16
+    margin-left: 16
+    margin-right: 16
+    font: poppins semibold 12
+    color: #b8c9de
+    !text: tr("New Name:")
+
+  ProfileTextEdit
+    id: nameEdit
+    height: 36
+    anchors.top: nameLabel.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    margin-top: 8
+    margin-left: 16
+    margin-right: 16
+    text-offset: 12 8
+    placeholder-offset: 12 8
+    max-length: 20
+    focusable: true
+
+  UIWidget
+    id: costIcon
+    size: 16 16
+    anchors.left: windowSurface.left
+    anchors.top: nameEdit.bottom
+    margin-top: 9
+    margin-left: 16
+    icon-source: @fa solid 13 f3a5
+    icon-color: #e8c66a
+    phantom: true
+
+  Label
+    id: costLabel
+    height: 18
+    anchors.top: nameEdit.bottom
+    anchors.left: costIcon.right
+    anchors.right: windowSurface.right
+    margin-top: 8
+    margin-left: 8
+    margin-right: 16
+    font: poppins semiboldoutline 11
+    color: #e8c66a
+    !text: tr("This will cost 50 Diamonds.")
+
+  AllianceOkButton
+    id: confirmButton
+    size: 120 32
+    anchors.right: windowSurface.right
+    anchors.bottom: windowSurface.bottom
+    margin-right: 16
+    margin-bottom: 16
+    font: poppins semiboldflat 13
+    !text: tr("Confirm")

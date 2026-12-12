@@ -1,0 +1,22 @@
+OptionPanel
+  Label
+    text-auto-resize: true
+    !text: tr('Extras')
+    font: poppins semibold 14
+    color: #aaffaa
+
+  Label
+    margin-top: 2
+    margin-left: 4
+    text-wrap: true
+    text-auto-resize: true
+    font: poppins semiboldoutline 11
+    color: #ffff00
+    !text: tr('Development switches. They are not saved per character and some of them draw debug overlays over the map.')
+
+  Panel
+    id: extrasList
+    margin-top: 8
+    layout:
+      type: verticalBox
+      fit-children: true

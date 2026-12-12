@@ -1,0 +1,146 @@
+ChoiceListLabel < Label
+  font: poppins semibold 12
+  color: #d6e4f0
+  text-offset: 12 0
+  text-align: left
+  focusable: true
+  height: 36
+  icon-size: 24 24
+  icon-align: left
+  icon-offset: 8 6
+  background-color: #1c3253
+  border-width: 1
+  border-color: #27426a
+
+  $hover !focus:
+    background-color: #23406a
+    color: #ffffff
+
+  $focus:
+    background-color: #2a3f5c
+    color: #ffffff
+    border-color: #e8b84a
+
+ChoiceList < TextList
+  id: choiceList
+  image-source: /images/pka/theme/indigo/panel
+  image-border: 10
+  vertical-scrollbar: choiceScrollBar
+  anchors.left: parent.left
+  anchors.right: parent.right
+  anchors.top: messageLabel.bottom
+  anchors.bottom: buttonsPanel.top
+  margin-top: 14
+  margin-bottom: 16
+  margin-left: 18
+  margin-right: 30
+  padding: 8
+  layout:
+    type: grid
+    cell-size: 138 36
+    cell-spacing: 6
+    num-columns: 2
+    flow: false
+  focusable: false
+  visible: false
+
+ChoiceScrollBar < AllianceVerticalScrollBar
+  id: choiceScrollBar
+  anchors.top: choiceList.top
+  anchors.bottom: choiceList.bottom
+  anchors.left: choiceList.right
+  step: 42
+  margin-left: 4
+  pixels-scroll: true
+  visible: false
+
+ModalButton < AllianceNeutralButton
+  size: 124 36
+  font: poppins semibold 13
+  margin-top: 0
+  margin-bottom: 0
+
+  $first:
+    image-source: /images/pka/theme/indigo/primary
+
+  $first hover !disabled !pressed:
+    image-source: /images/pka/theme/indigo/primary_hover
+
+  $first pressed !disabled:
+    image-source: /images/pka/theme/indigo/primary_pressed
+
+  $!first:
+    margin-left: 12
+
+ModalDialog < MainWindow
+  id: modalDialog
+  size: 360 260
+  image-source: /images/pka/theme/window/newui/window_fill
+  image-border: 15
+  padding: 0
+  text: ""
+
+  UIWidget
+    id: titleBand
+    height: 42
+    anchors.left: parent.left
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin: 1 1 0 1
+    background-color: #183a5f
+    phantom: true
+
+  AllianceTitleBar
+    id: titleBarBackground
+    height: 42
+    anchors.left: parent.left
+    anchors.top: parent.top
+    anchors.right: parent.right
+    image-source: /images/pka/title_bar
+    phantom: true
+
+  UIWidget
+    id: titleDivider
+    height: 1
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.top: titleBarBackground.bottom
+    background-color: #2d5a87
+    phantom: true
+
+  Label
+    id: title
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.top: parent.top
+    margin: 10 16 0 16
+    font: poppins semiboldflatoutline 16
+    color: #ffffff
+    text-align: center
+    text-wrap: true
+    text-vertical-auto-resize: true
+
+  Label
+    id: messageLabel
+    anchors.top: titleBarBackground.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin: 18 24 0 24
+    font: poppins semibold 13
+    color: #b8c9de
+    text-align: center
+    text-vertical-auto-resize: true
+    text-wrap: true
+
+  ChoiceList
+
+  Panel
+    id: buttonsPanel
+    width: 260
+    height: 36
+    anchors.horizontalCenter: parent.horizontalCenter
+    anchors.bottom: parent.bottom
+    margin-bottom: 18
+    layout: horizontalBox
+
+  ChoiceScrollBar

@@ -1,0 +1,255 @@
+RankingCell < UIWidget
+  height: 44
+  font: poppins semibold 13
+  color: #ffffff
+  text-align: center
+  phantom: true
+
+RankingRow < UIWidget
+  height: 44
+  background-color: #00000000
+  border-width-bottom: 1
+  border-color: #314865
+
+  $hover:
+    background-color: #ffffff0a
+
+  RankingCell
+    id: rankid
+    !text: tr('#')
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    width: 56
+    color: #8fa3bd
+
+  RankingCell
+    id: icon
+    anchors.left: prev.right
+    anchors.verticalCenter: parent.verticalCenter
+    size: 32 32
+    margin-left: 8
+    image-smooth: true
+
+  RankingCell
+    id: name
+    !text: tr('Name')
+    anchors.left: prev.right
+    anchors.verticalCenter: parent.verticalCenter
+    width: 222
+    margin-left: 8
+    text-align: left
+    text-offset: 4 0
+
+  RankingCell
+    id: level
+    !text: tr('Level')
+    anchors.left: prev.right
+    anchors.verticalCenter: parent.verticalCenter
+    width: 80
+    color: #b8c9de
+
+  RankingCell
+    id: value
+    !text: tr('Value')
+    anchors.left: prev.right
+    anchors.verticalCenter: parent.verticalCenter
+    width: 134
+    color: #249ddf
+
+RankingHeaderRow < UIWidget
+  height: 40
+  border-width-bottom: 1
+  border-color: #314865
+
+  RankingCell
+    id: rankid
+    height: 40
+    !text: tr('#')
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    width: 56
+    color: #8fa3bd
+    font: poppins semibold 12
+
+  RankingCell
+    id: icon
+    height: 40
+    anchors.left: prev.right
+    anchors.verticalCenter: parent.verticalCenter
+    width: 48
+
+  RankingCell
+    id: name
+    height: 40
+    !text: tr('Name')
+    anchors.left: prev.right
+    anchors.verticalCenter: parent.verticalCenter
+    width: 222
+    text-align: left
+    text-offset: 4 0
+    color: #8fa3bd
+    font: poppins semibold 12
+
+  RankingCell
+    id: level
+    height: 40
+    !text: tr('Level')
+    anchors.left: prev.right
+    anchors.verticalCenter: parent.verticalCenter
+    width: 80
+    color: #8fa3bd
+    font: poppins semibold 12
+
+  RankingCell
+    id: value
+    height: 40
+    !text: tr('Value')
+    anchors.left: prev.right
+    anchors.verticalCenter: parent.verticalCenter
+    width: 134
+    color: #8fa3bd
+    font: poppins semibold 12
+
+ShadowedWindow
+  id: window
+  size: 640 580
+  anchors.centerIn: parent
+  focusable: true
+
+  UIWidget
+    id: windowSurface
+    anchors.fill: parent
+    margin-top: 16
+    margin-left: 20
+    margin-right: 20
+    margin-bottom: 24
+    image-source: /images/pka/theme/window/newui/window_fill
+    image-border: 15
+    phantom: true
+    focusable: false
+
+  AllianceTitleBar
+    id: titleBarBackground
+    height: 36
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    anchors.right: windowSurface.right
+
+  UIWidget
+    id: titleBackground
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    size: 368 36
+    phantom: true
+
+    UIWidget
+      id: iconWidget
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: parent.left
+      margin-left: 12
+      size: 16 16
+      icon-source: @fa solid 16 f091
+      icon-color: #ffffff
+      phantom: true
+
+    Label
+      color: #ffffff
+      id: title
+      anchors.left: iconWidget.right
+      margin-left: 8
+      anchors.verticalCenter: parent.verticalCenter
+      !text: tr("Ranking")
+      font: poppins semiboldflatoutline 18
+      text-auto-resize: true
+
+  NewRedCloseButton
+    id: close
+    anchors.verticalCenter: titleBackground.verticalCenter
+    anchors.right: windowSurface.right
+    size: 20 20
+    margin-right: 10
+    !tooltip: tr("Close")
+  UIWidget
+    id: tools
+    height: 34
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    anchors.top: titleBackground.bottom
+    margin-top: 12
+    margin-left: 16
+    margin-right: 16
+
+    Label
+      id: filter
+      !text: tr('Filter:')
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      font: poppins semibold 13
+      color: #b8c9de
+      text-auto-resize: true
+
+    OptionsComboBox
+      id: filterBox
+      size: 220 34
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: filter.right
+      margin-left: 12
+      font: poppins semibold 13
+      color: #ffffff
+      image-source: /images/pka/theme/indigo/cell
+      image-border: 10
+
+  ProfilePanel
+    id: listBackground
+    anchors.top: tools.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    anchors.bottom: windowSurface.bottom
+    margin-top: 10
+    margin-left: 16
+    margin-right: 16
+    margin-bottom: 16
+    phantom: true
+
+  AllianceWindowEmblem
+    id: listEmblem
+    size: 280 280
+    anchors.right: listBackground.right
+    anchors.bottom: listBackground.bottom
+    margin-right: 24
+    margin-bottom: 10
+
+  RankingHeaderRow
+    id: columns
+    anchors.top: listBackground.top
+    anchors.left: listBackground.left
+    anchors.right: listBackground.right
+    margin-top: 4
+    margin-left: 6
+    margin-right: 6
+    phantom: true
+
+  ScrollablePanel
+    id: content
+    anchors.top: columns.bottom
+    anchors.left: listBackground.left
+    anchors.right: contentScrollbar.left
+    anchors.bottom: listBackground.bottom
+    margin-left: 6
+    margin-right: 4
+    margin-bottom: 6
+    vertical-scrollbar: contentScrollbar
+    layout:
+      type: verticalBox
+      spacing: 0
+
+  AllianceVerticalScrollBar
+    id: contentScrollbar
+    width: 10
+    anchors.top: columns.bottom
+    anchors.bottom: listBackground.bottom
+    anchors.right: listBackground.right
+    margin-bottom: 6
+    margin-right: 6
+    step: 30
+    pixels-scroll: true

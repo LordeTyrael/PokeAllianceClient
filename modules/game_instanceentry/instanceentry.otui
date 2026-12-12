@@ -1,0 +1,411 @@
+InstanceRow < UIWidget
+  height: 42
+  background-color: #00000000
+  border-width-bottom: 1
+  border-color: #263a55
+  cursor: pointer
+  focusable: false
+
+  $hover:
+    background-color: #ffffff0a
+
+  $checked:
+    background-color: #249ddf26
+
+  UIWidget
+    id: marker
+    width: 3
+    anchors.left: parent.left
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    background-color: #00000000
+    phantom: true
+
+    $checked:
+      background-color: #249ddf
+
+  UIWidget
+    id: header
+    height: 42
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.top: parent.top
+    phantom: true
+    focusable: false
+
+  Label
+    id: instanceName
+    anchors.left: parent.left
+    anchors.verticalCenter: header.verticalCenter
+    margin-left: 13
+    font: poppins semibold 13
+    color: #b8c9de
+    text-auto-resize: true
+    phantom: true
+
+    $checked:
+      color: #ffffff
+
+
+  UIWidget
+    id: expandButton
+    size: 22 22
+    anchors.right: parent.right
+    anchors.verticalCenter: header.verticalCenter
+    margin-right: 6
+    cursor: pointer
+    focusable: false
+    icon-source: @fa solid 10 f054
+    icon-color: #a9bad2
+
+    $hover:
+      icon-color: #ffd672
+
+  Label
+    id: playerCount
+    anchors.right: expandButton.left
+    anchors.verticalCenter: header.verticalCenter
+    margin-right: 3
+    font: poppins semibold 12
+    color: #8fa3bd
+    text-auto-resize: true
+    phantom: true
+
+  UIWidget
+    id: playerIcon
+    size: 16 16
+    anchors.right: playerCount.left
+    anchors.verticalCenter: header.verticalCenter
+    margin-right: 9
+    icon-source: @fa solid 11 f007
+    icon-color: #8fa3bd
+    phantom: true
+
+  Panel
+    id: trainerPanel
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.top: header.bottom
+    margin-left: 13
+    margin-right: 11
+    focusable: false
+
+InstanceTrainerRow < UIWidget
+  height: 20
+  anchors.left: parent.left
+  anchors.right: parent.right
+  anchors.top: parent.top
+  cursor: pointer
+  focusable: false
+  opacity: 0.8
+
+  $hover:
+    opacity: 1.0
+
+  UIWidget
+    id: chatIcon
+    size: 14 14
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    icon-source: @fa solid 11 f075
+    icon-offset: 0 1
+    icon-color: #7fa8d9
+    phantom: true
+
+  Label
+    id: idleTime
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    font: poppins semiboldoutline 10
+    text-auto-resize: true
+    phantom: true
+
+  UIWidget
+    id: statusDot
+    size: 8 8
+    anchors.right: idleTime.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 6
+    icon-source: @fa solid 8 f111
+    icon-offset: 0 -2
+    icon-color: #a9bad2
+    phantom: true
+
+  Label
+    id: trainerName
+    anchors.left: chatIcon.right
+    anchors.right: statusDot.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 7
+    margin-right: 6
+    font: poppins semiboldoutline 11
+    textColor: #d3dced
+    phantom: true
+
+InstanceDoorMarker < UICreature
+  size: 48 48
+  phantom: true
+  focusable: false
+
+  UIWidget
+    id: skull
+    size: 16 16
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    icon-source: @fa blackrounded 14 f54c
+    icon-color: #f14c4c
+    phantom: true
+    focusable: false
+
+NewOpaqueWindow
+  id: instanceEntryWindow
+  size: 660 456
+  anchors.centerIn: parent
+  focusable: true
+  AllianceTitleBar
+    id: titleBarBackground
+    height: 36
+    anchors.left: parent.left
+    anchors.top: parent.top
+    anchors.right: parent.right
+
+  UIWidget
+    id: titleBase
+    size: 368 36
+    anchors.left: parent.left
+    anchors.top: parent.top
+
+    UIWidget
+      id: titleIcon
+      size: 18 18
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 14
+      icon-source: @fa solid 16 f52b
+      icon-color: #ffffff
+      phantom: true
+
+    Label
+      id: titleText
+      anchors.left: titleIcon.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 9
+      font: poppins semiboldflatoutline 18
+      color: #ffffff
+      text-auto-resize: true
+      !text: tr("Instance Entry")
+      phantom: true
+
+  NewRedCloseButton
+    id: closeButton
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin-top: 10
+    margin-right: 10
+  ProfilePanel
+    id: creaturePanel
+    height: 128
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.top: titleBase.bottom
+    margin-left: 16
+    margin-right: 16
+    margin-top: 12
+    clipping: true
+
+    AllianceWindowEmblem
+      id: emblem
+      size: 230 230
+      anchors.right: parent.right
+      anchors.bottom: parent.bottom
+      margin-right: -24
+      margin-bottom: -70
+
+    UIWidget
+      id: creatureFrame
+      size: 120 120
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 10
+      phantom: true
+
+      UIWidget
+        id: pokeImage
+        anchors.fill: parent
+        image-smooth: true
+        phantom: true
+
+    Label
+      id: sectionLabel
+      anchors.left: creatureFrame.right
+      anchors.top: parent.top
+      margin-left: 22
+      margin-top: 18
+      font: poppins semibold 12
+      color: #8fa3bd
+      text-auto-resize: true
+      !text: tr("Creature in this area")
+      phantom: true
+
+    Label
+      id: creatureName
+      anchors.left: sectionLabel.left
+      anchors.top: sectionLabel.bottom
+      anchors.right: parent.right
+      margin-top: 2
+      margin-right: 14
+      font: poppins semiboldflatoutline 24
+      color: #ffffff
+      text-auto-resize: true
+      phantom: true
+
+    UIWidget
+      id: levelIcon
+      size: 14 14
+      anchors.left: sectionLabel.left
+      anchors.top: creatureName.bottom
+      margin-top: 10
+      icon-source: @fa solid 12 f3a5
+      icon-color: #249ddf
+      phantom: true
+
+    Label
+      id: levelLabel
+      anchors.left: levelIcon.right
+      anchors.verticalCenter: levelIcon.verticalCenter
+      margin-left: 7
+      font: poppins semibold 12
+      color: #b8c9de
+      text-auto-resize: true
+      !text: tr("Recommended level")
+      phantom: true
+
+    Label
+      id: levelValue
+      anchors.left: levelLabel.right
+      anchors.verticalCenter: levelIcon.verticalCenter
+      margin-left: 6
+      font: poppins semibold 12
+      color: #ffffff
+      text-auto-resize: true
+      phantom: true
+
+    UIWidget
+      id: areaTotal
+      height: 16
+      anchors.left: sectionLabel.left
+      anchors.right: parent.right
+      anchors.top: levelIcon.bottom
+      margin-top: 8
+      phantom: true
+
+      UIWidget
+        id: totalIcon
+        size: 14 14
+        anchors.left: parent.left
+        anchors.verticalCenter: parent.verticalCenter
+        icon-source: @fa solid 11 f0c0
+        icon-color: #249ddf
+        phantom: true
+
+      Label
+        id: totalText
+        anchors.left: totalIcon.right
+        anchors.verticalCenter: parent.verticalCenter
+        margin-left: 7
+        font: poppins semibold 12
+        color: #b8c9de
+        text-auto-resize: true
+        phantom: true
+
+  UIWidget
+    id: instancePanel
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.top: creaturePanel.bottom
+    anchors.bottom: parent.bottom
+    margin-left: 16
+    margin-right: 16
+    margin-top: 16
+    margin-bottom: 14
+
+    Label
+      id: listTitle
+      anchors.top: parent.top
+      anchors.left: parent.left
+      font: poppins semibold 14
+      color: #ffffff
+      text-auto-resize: true
+      !text: tr("Available Instances")
+      phantom: true
+
+    Label
+      id: listCount
+      anchors.verticalCenter: listTitle.verticalCenter
+      anchors.right: parent.right
+      font: poppins semibold 12
+      color: #8fa3bd
+      text-auto-resize: true
+      phantom: true
+
+    ProfilePanel
+      id: listFrame
+      anchors.top: listTitle.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.bottom: enterButton.top
+      margin-top: 8
+      margin-bottom: 12
+
+    ScrollablePanel
+      id: instanceList
+      anchors.top: listFrame.top
+      anchors.left: listFrame.left
+      anchors.right: listFrame.right
+      anchors.bottom: listFrame.bottom
+      margin: 1
+      margin-right: 14
+      vertical-scrollbar: instanceScroll
+      auto-focus: none
+
+      Panel
+        id: instanceContent
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.top: parent.top
+        focusable: false
+        layout:
+          type: verticalBox
+          spacing: 0
+          fit-children: true
+
+    AllianceVerticalScrollBar
+      id: instanceScroll
+      anchors.top: listFrame.top
+      anchors.bottom: listFrame.bottom
+      anchors.right: listFrame.right
+      margin-top: 4
+      margin-bottom: 4
+      margin-right: 3
+      step: 36
+      pixels-scroll: true
+
+    AllianceOkButton
+      id: enterButton
+      size: 140 34
+      anchors.right: parent.right
+      anchors.bottom: parent.bottom
+      !text: tr("Enter")
+      !tooltip: tr("Enter selected instance")
+    Label
+      id: hintLabel
+      anchors.left: parent.left
+      anchors.right: enterButton.left
+      anchors.verticalCenter: enterButton.verticalCenter
+      margin-right: 10
+      font: poppins semibold 12
+      color: #8fa3bd
+      text-wrap: true
+      text-auto-resize: true
+      !text: tr("Select an instance and confirm to enter.")
+      phantom: true

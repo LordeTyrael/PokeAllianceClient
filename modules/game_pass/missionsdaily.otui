@@ -1,0 +1,125 @@
+DailyMissionPanel < UIWidget
+  height: 56
+  border-width-bottom: 1
+  border-color: #314865
+
+  UIWidget
+    id: iconBg
+    size: 40 40
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 8
+    image-source: /images/pka/theme/panel/modules/game_pass/images/weeklymissionbase
+    phantom: true
+
+  UIWidget
+    id: icon
+    size: 28 28
+    anchors.centerIn: prev
+    image-source: /modules/game_pass/images/scroll
+    phantom: true
+
+  Panel
+    id: panel
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.left: iconBg.right
+    anchors.right: next.left
+    margin-left: 12
+    margin-right: 12
+
+    layout:
+      type: verticalBox
+      spacing: 2
+      fit-children: true
+
+    Label
+      id: description
+      text-align: left
+      text-auto-resize: true
+      text-wrap: true
+      font: poppins semiboldflat 12
+      color: #ffffff
+
+    GamePassExpLabel
+      id: exp
+      font: poppins semiboldoutline 11
+      text-auto-resize: true
+      color: #ffe584
+
+  UIWidget
+    id: progress
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.right: parent.right
+    margin-right: 45
+    size: 100 20
+    font: poppins semiboldflat 12
+    color: #8fb7d6
+    text-align: right
+
+  UIWidget
+    id: accumulate
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.right: parent.right
+    margin-right: 12
+    size: 23 23
+    font: poppins bold 12
+    icon-source: @fa solid 23 f1ce
+    icon-color: #616b77
+    text-align: center
+    text-offset: 2 3
+    text: 1
+    visible: false
+
+Panel
+  id: daily
+
+  GamePassAccumulateCheckBox
+    id: accumulate
+    anchors.top: parent.top
+    anchors.left: parent.left
+    margin-left: 8
+
+  UIWidget
+    id: missionsBackground
+    anchors.top: accumulate.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin-top: 6
+    image-source: /images/pka/theme/indigo/panel
+    image-border: 10
+    phantom: true
+
+  ScrollablePanel
+    id: missions
+    anchors.fill: missionsBackground
+    margin-top: 6
+    margin-left: 6
+    margin-right: 20
+    margin-bottom: 6
+    vertical-scrollbar: scrollBar
+    padding: 0 6
+
+    layout:
+      type: verticalBox
+      spacing: 0
+
+  AllianceVerticalScrollBar
+    id: scrollBar
+    anchors.top: missions.top
+    anchors.bottom: missions.bottom
+    anchors.right: missionsBackground.right
+    margin-right: 4
+    step: 25
+    pixels-scroll: true
+
+  GamePassInfoLabel
+    id: info
+    anchors.centerIn: parent
+
+  UIWidget
+    id: loading
+    anchors.centerIn: parent
+    size: 120 120
+    image-source: /modules/game_pass/images/loading
+    visible: false

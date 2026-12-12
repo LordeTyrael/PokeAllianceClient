@@ -1,0 +1,192 @@
+NPCItemBox < ShopCell
+  $!on:
+    opacity: 0.45
+
+ShadowedWindow
+  id: npcWindow
+  anchors.centerIn: parent
+  size: 800 640
+  focusable: true
+  UIWidget
+    id: windowSurface
+    anchors.fill: parent
+    margin-top: 16
+    margin-left: 20
+    margin-right: 20
+    margin-bottom: 24
+    image-source: /images/pka/theme/window/newui/window_fill
+    image-border: 15
+    phantom: true
+    focusable: false
+  AllianceTitleBar
+    id: titleBarBackground
+    height: 36
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    anchors.right: windowSurface.right
+  UIWidget
+    id: titleBackground
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    size: 300 36
+    phantom: true
+    UIWidget
+      id: iconWidget
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: parent.left
+      margin-left: 12
+      size: 16 16
+      icon-source: @fa solid 16 f54e
+      icon-color: #ffffff
+      phantom: true
+    Label
+      color: #ffffff
+      id: title
+      anchors.left: iconWidget.right
+      margin-left: 8
+      anchors.verticalCenter: parent.verticalCenter
+      !text: tr("NPC Trade")
+      font: poppins semiboldflatoutline 18
+      text-auto-resize: true
+  NewRedCloseButton
+    id: closeButton
+    anchors.verticalCenter: titleBackground.verticalCenter
+    anchors.right: windowSurface.right
+    size: 20 20
+    margin-right: 10
+    !tooltip: tr("Close")
+  ProfileTab
+    id: buyTab
+    !tooltip: tr("List of items that you're able to buy")
+    !text: tr('Buy')
+    checked: true
+    on: true
+    width: 110
+    anchors.left: windowSurface.left
+    anchors.top: titleBackground.bottom
+    margin-left: 16
+    margin-top: 10
+  ProfileTab
+    id: sellTab
+    !tooltip: tr("List of items that you're able to sell")
+    !text: tr('Sell')
+    width: 110
+    anchors.left: buyTab.right
+    anchors.top: buyTab.top
+  ProfileSearchEdit
+    id: searchText
+    size: 260 32
+    anchors.right: windowSurface.right
+    anchors.verticalCenter: buyTab.verticalCenter
+    margin-right: 16
+    text-offset: 30 2
+    placeholder-offset: 30 -2
+    text-align: left
+    font: poppins semibold 12
+    !placeholder: tr("Search")
+  UIWidget
+    id: lupa
+    size: 16 16
+    anchors.left: searchText.left
+    anchors.verticalCenter: searchText.verticalCenter
+    margin-left: 4
+    icon-source: @fa solid 14 f002
+    icon-size: 14 14
+    icon-color: #8fb7d6
+    phantom: true
+  UILabel
+    id: showAllItemsLabel
+    !text: tr('Show all items')
+    anchors.verticalCenter: searchText.verticalCenter
+    anchors.right: showAllItems.left
+    margin-right: 8
+    font: poppins semibold 12
+    color: #b8c9de
+    text-auto-resize: true
+    visible: false
+  SwitchBox
+    id: showAllItems
+    anchors.verticalCenter: searchText.verticalCenter
+    anchors.right: searchText.left
+    margin-right: 18
+    visible: false
+  ProfileDivider
+    id: tabsDivider
+    anchors.top: buyTab.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    margin-top: 8
+    margin-left: 16
+    margin-right: 16
+  ProfilePanel
+    id: itemPanel
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    anchors.top: tabsDivider.bottom
+    anchors.bottom: moneyIcon.top
+    margin-left: 16
+    margin-right: 16
+    margin-top: 10
+    margin-bottom: 12
+    phantom: true
+  AllianceWindowEmblem
+    id: panelEmblem
+    size: 280 280
+    anchors.right: itemPanel.right
+    anchors.bottom: itemPanel.bottom
+    margin-right: 28
+    margin-bottom: 10
+  ScrollablePanel
+    id: itemsPanel
+    anchors.left: itemPanel.left
+    anchors.right: itemsPanelListScrollBar.left
+    anchors.top: itemPanel.top
+    anchors.bottom: itemPanel.bottom
+    vertical-scrollbar: itemsPanelListScrollBar
+    margin-left: 6
+    margin-right: 4
+    margin-top: 6
+    margin-bottom: 6
+    auto-focus: none
+    layout:
+      type: grid
+      cell-size: 175 160
+      cell-spacing: 0
+      num-columns: 4
+  AllianceVerticalScrollBar
+    id: itemsPanelListScrollBar
+    width: 10
+    anchors.top: itemPanel.top
+    anchors.bottom: itemPanel.bottom
+    anchors.right: itemPanel.right
+    margin-top: 6
+    margin-bottom: 6
+    margin-right: 6
+    step: 30
+    pixels-scroll: true
+  UIWidget
+    id: moneyIcon
+    size: 20 20
+    anchors.left: windowSurface.left
+    anchors.bottom: windowSurface.bottom
+    margin-left: 20
+    margin-bottom: 20
+    icon-source: @fa solid 16 f155
+    icon-color: #b8c9de
+    phantom: true
+  Label
+    id: money
+    anchors.verticalCenter: moneyIcon.verticalCenter
+    anchors.left: moneyIcon.right
+    margin-left: 6
+    font: poppins semibold 14
+    color: #ffffff
+    text-auto-resize: true
+  AllianceOkButton
+    id: sellAllButton
+    !text: tr('Sell all')
+    size: 120 34
+    anchors.right: windowSurface.right
+    anchors.verticalCenter: moneyIcon.verticalCenter
+    margin-right: 16
+    visible: false

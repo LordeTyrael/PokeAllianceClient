@@ -1,0 +1,588 @@
+QuestTab < UIWidget
+  height: 34
+  font: poppins semiboldflat 12
+  color: #8fa3bd
+  text-align: center
+  cursor: pointer
+  change-cursor-image: true
+  focusable: false
+  border-width-bottom: 2
+  border-color-bottom: #00000000
+
+  $hover !checked:
+    color: #b8c9de
+
+  $checked:
+    color: #ffffff
+    border-color-bottom: #249ddf
+
+QuestCategory < UIWidget
+  height: 28
+  phantom: true
+
+  Label
+    id: name
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin-left: 14
+    margin-right: 14
+    margin-bottom: 3
+    font: poppins semiboldoutline 11
+    color: #249ddf
+    text-align: left
+    text-auto-resize: false
+    text-vertical-auto-resize: true
+    text-ellipsis: true
+    phantom: true
+
+QuestRow < UIWidget
+  height: 52
+  background-color: #00000000
+  border-width-bottom: 1
+  border-width-left: 0
+  border-color: #314865
+  cursor: pointer
+  change-cursor-image: true
+
+  $hover !checked:
+    background-color: #ffffff0a
+
+  $checked:
+    background-color: #249ddf14
+    border-width-left: 2
+    border-color-left: #249ddf
+
+  UIWidget
+    id: state
+    size: 20 20
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.left: parent.left
+    margin-left: 14
+    phantom: true
+
+    $on:
+      icon-source: @fa solid 16 f00c
+      icon-color: #8fa3bd
+
+    $!on:
+      icon-source: @fa solid 16 f0ae
+      icon-color: #249ddf
+
+  UIWidget
+    id: trackedMark
+    size: 16 16
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.right: parent.right
+    margin-right: 14
+    icon-source: @fa solid 13 f06e
+    icon-color: #249ddf
+    visible: false
+    phantom: true
+
+  Label
+    id: title
+    height: 18
+    anchors.top: parent.top
+    anchors.left: state.right
+    anchors.right: trackedMark.left
+    margin-top: 9
+    margin-left: 12
+    margin-right: 8
+    text-align: left
+    text-auto-resize: false
+    text-ellipsis: true
+    font: poppins semibold 13
+    color: #ffffff
+    phantom: true
+
+  Label
+    id: info
+    anchors.top: title.bottom
+    anchors.left: title.left
+    anchors.right: title.right
+    margin-top: 2
+    text-align: left
+    text-auto-resize: false
+    text-vertical-auto-resize: true
+    text-ellipsis: true
+    font: poppins semiboldoutline 11
+    color: #8fa3bd
+    phantom: true
+
+QuestText < Label
+  font: poppins regular 13
+  color: #b8c9de
+  text-wrap: true
+  text-vertical-auto-resize: true
+  text-align: left
+  phantom: true
+
+QuestNote < Label
+  margin-top: 10
+  font: poppins semibold 12
+  color: #e6b450
+  text-wrap: true
+  text-vertical-auto-resize: true
+  text-align: left
+  text-offset: 22 0
+  icon-source: @fa solid 13 f017
+  icon-color: #e6b450
+  icon-align: topLeft
+  icon-offset: 0 1
+  phantom: true
+
+QuestSection < Label
+  height: 18
+  margin-top: 16
+  font: poppins semiboldflat 12
+  color: #ffffff
+  text-align: left
+  text-auto-resize: false
+  phantom: true
+
+QuestStage < Label
+  margin-top: 8
+  font: poppins regular 13
+  text-wrap: true
+  text-vertical-auto-resize: true
+  text-align: left
+  text-offset: 22 0
+  icon-align: topLeft
+  icon-offset: 0 2
+  phantom: true
+
+  $on:
+    color: #ffffff
+    icon-source: @fa solid 12 f061
+    icon-color: #249ddf
+
+  $!on:
+    color: #8fa3bd
+    icon-source: @fa solid 12 f00c
+    icon-color: #5a6f8c
+
+QuestObjective < UIWidget
+  height: 34
+  margin-top: 8
+  phantom: true
+
+  Label
+    id: count
+    height: 18
+    anchors.top: parent.top
+    anchors.right: parent.right
+    font: poppins semibold 12
+    text-align: right
+    text-horizontal-auto-resize: true
+    phantom: true
+
+    $on:
+      color: #249ddf
+
+    $!on:
+      color: #ffffff
+
+  Label
+    id: text
+    height: 18
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: count.left
+    margin-right: 10
+    font: poppins regular 13
+    color: #b8c9de
+    text-align: left
+    text-auto-resize: false
+    text-ellipsis: true
+    phantom: true
+
+  ProfileProgressBar
+    id: bar
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+
+QuestRewardValue < Label
+  height: 30
+  padding-right: 12
+  image-source: /images/pka/theme/indigo/cell
+  image-border: 10
+  font: poppins semibold 12
+  color: #ffffff
+  text-align: left
+  text-offset: 30 0
+  text-horizontal-auto-resize: true
+  icon-align: left
+  icon-offset: 10 0
+  icon-color: #249ddf
+  phantom: false
+  focusable: false
+
+QuestRewardExperience < QuestRewardValue
+  icon-source: @fa solid 13 f005
+  !tooltip: tr('Experience')
+
+QuestRewardMoney < QuestRewardValue
+  icon-source: @fa solid 13 f51e
+  !tooltip: tr('Money')
+
+QuestRewardValues < UIWidget
+  height: 30
+  margin-top: 8
+  phantom: false
+  focusable: false
+  layout:
+    type: horizontalBox
+    spacing: 6
+
+QuestRewardItems < UIWidget
+  margin-top: 8
+  phantom: false
+  focusable: false
+  layout:
+    type: grid
+    cell-size: 40 40
+    cell-spacing: 6
+    flow: true
+    fit-children: true
+
+QuestReward < UIWidget
+  size: 40 40
+  image-source: /images/pka/theme/indigo/cell
+  image-border: 10
+  focusable: false
+
+  UIItem
+    id: item
+    anchors.fill: parent
+    margin: 4
+    font: poppins semiboldflat 12
+    virtual: true
+    phantom: true
+
+ShadowedWindow
+  id: questLogWindow
+  size: 840 560
+  anchors.centerIn: parent
+  draggable: true
+  focusable: true
+  opacity: 1
+  UIWidget
+    id: windowSurface
+    anchors.fill: parent
+    margin-top: 16
+    margin-left: 20
+    margin-right: 20
+    margin-bottom: 24
+    image-source: /images/pka/theme/window/newui/window_fill
+    image-border: 15
+    phantom: true
+    focusable: false
+
+  AllianceTitleBar
+    id: titleBarBackground
+    height: 36
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    anchors.right: windowSurface.right
+
+  UIWidget
+    id: base_name
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    size: 320 36
+
+    UIWidget
+      id: titleIcon
+      size: 16 16
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: parent.left
+      margin-left: 12
+      icon-source: @fa solid 16 f0ae
+      icon-color: #ffffff
+      phantom: true
+
+    Label
+      id: titleName
+      anchors.left: titleIcon.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 8
+      font: poppins semiboldflatoutline 18
+      color: #ffffff
+      text-auto-resize: true
+      !text: tr('Quest Log')
+
+  NewRedCloseButton
+    id: close
+    anchors.verticalCenter: base_name.verticalCenter
+    anchors.right: windowSurface.right
+    size: 20 20
+    margin-right: 10
+    !tooltip: tr("Close")
+
+  UIWidget
+    id: trackerButton
+    size: 20 20
+    anchors.verticalCenter: base_name.verticalCenter
+    anchors.right: close.left
+    margin-right: 12
+    icon-source: @fa solid 15 f06e
+    icon-color: #cfd6df
+    cursor: pointer
+    focusable: false
+    !tooltip: tr('Quest Tracker')
+
+    $hover !disabled:
+      icon-color: #55bbff
+
+    $disabled:
+      icon-color: #5a6f8c
+
+  ProfilePanel
+    id: questsPanel
+    anchors.top: base_name.bottom
+    anchors.left: windowSurface.left
+    anchors.bottom: windowSurface.bottom
+    width: 300
+    margin-top: 12
+    margin-left: 16
+    margin-bottom: 16
+
+    QuestTab
+      id: activeTab
+      anchors.top: parent.top
+      anchors.left: parent.left
+      anchors.right: parent.horizontalCenter
+      margin-top: 4
+      margin-left: 8
+
+    QuestTab
+      id: completedTab
+      anchors.top: parent.top
+      anchors.left: parent.horizontalCenter
+      anchors.right: parent.right
+      margin-top: 4
+      margin-right: 8
+
+    ProfileDivider
+      id: tabsDivider
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.top: activeTab.bottom
+
+    UIScrollArea
+      id: quests
+      anchors.top: tabsDivider.bottom
+      anchors.bottom: parent.bottom
+      anchors.left: parent.left
+      anchors.right: questScrollBar.left
+      margin-top: 1
+      margin-bottom: 6
+      margin-right: 4
+      vertical-scrollbar: questScrollBar
+      layout:
+        type: verticalBox
+        spacing: 0
+
+    AllianceVerticalScrollBar
+      id: questScrollBar
+      width: 10
+      anchors.top: tabsDivider.bottom
+      anchors.bottom: parent.bottom
+      anchors.right: parent.right
+      margin-top: 7
+      margin-bottom: 12
+      margin-right: 6
+      step: 26
+      pixels-scroll: true
+
+    UIWidget
+      id: questsEmpty
+      size: 240 90
+      anchors.centerIn: parent
+      margin-top: 24
+      visible: false
+      phantom: true
+
+      UIWidget
+        id: emptyIcon
+        size: 32 32
+        anchors.top: parent.top
+        anchors.horizontalCenter: parent.horizontalCenter
+        icon-source: @fa solid 28 f0ae
+        icon-color: #5a6f8c
+        phantom: true
+
+      Label
+        id: emptyLabel
+        anchors.top: emptyIcon.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin-top: 10
+        font: poppins semibold 12
+        color: #8fa3bd
+        text-align: center
+        text-wrap: true
+        text-auto-resize: true
+        phantom: true
+
+  ProfilePanel
+    id: detailPanel
+    anchors.top: base_name.bottom
+    anchors.left: questsPanel.right
+    anchors.right: windowSurface.right
+    anchors.bottom: windowSurface.bottom
+    margin-top: 12
+    margin-left: 12
+    margin-right: 16
+    margin-bottom: 16
+    phantom: true
+
+  AllianceWindowEmblem
+    id: detailEmblem
+    size: 280 280
+    anchors.right: detailPanel.right
+    anchors.bottom: detailPanel.bottom
+    margin-right: 12
+    margin-bottom: 10
+
+  UIWidget
+    id: detailEmpty
+    size: 280 90
+    anchors.centerIn: detailPanel
+    phantom: true
+
+    UIWidget
+      id: emptyIcon
+      size: 32 32
+      anchors.top: parent.top
+      anchors.horizontalCenter: parent.horizontalCenter
+      icon-source: @fa solid 28 f02d
+      icon-color: #5a6f8c
+      phantom: true
+
+    Label
+      id: emptyLabel
+      anchors.top: emptyIcon.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 10
+      font: poppins semibold 12
+      color: #8fa3bd
+      text-align: center
+      text-wrap: true
+      text-auto-resize: true
+      phantom: true
+      !text: tr("Select a quest to see its details.")
+
+  Panel
+    id: detail
+    phantom: false
+    anchors.top: detailPanel.top
+    anchors.left: detailPanel.left
+    anchors.right: detailPanel.right
+    anchors.bottom: detailPanel.bottom
+    margin: 16
+    visible: false
+
+    Panel
+      id: header
+      anchors.top: parent.top
+      anchors.left: parent.left
+      anchors.right: parent.right
+      height: 46
+
+      UIWidget
+        id: actions
+        height: 24
+        anchors.top: parent.top
+        anchors.right: parent.right
+        focusable: false
+        layout:
+          type: horizontalBox
+          fit-children: true
+          spacing: 8
+
+        AllianceStraightBlueButton
+          id: track
+          size: 140 24
+          font: poppins semiboldoutline 11
+          text-align: center
+          focusable: false
+          visible: false
+
+        NewRedButton
+          id: abandon
+          size: 96 24
+          font: poppins semiboldoutline 11
+          text-align: center
+          focusable: false
+          visible: false
+          !text: tr('Abandon')
+
+      Label
+        id: detailTitle
+        anchors.top: parent.top
+        anchors.left: parent.left
+        anchors.right: actions.left
+        margin-right: 10
+        font: poppins bold 18
+        color: #ffffff
+        text-align: left
+        text-auto-resize: false
+        text-vertical-auto-resize: true
+        text-ellipsis: true
+
+      Label
+        id: detailWhen
+        anchors.top: detailTitle.bottom
+        anchors.right: parent.right
+        margin-top: 2
+        font: poppins semiboldoutline 11
+        color: #8fa3bd
+        text-align: right
+        text-auto-resize: true
+
+      Label
+        id: detailMeta
+        anchors.top: detailTitle.bottom
+        anchors.left: parent.left
+        anchors.right: detailWhen.left
+        margin-top: 2
+        margin-right: 10
+        font: poppins semiboldoutline 11
+        color: #8fa3bd
+        text-align: left
+        text-auto-resize: false
+        text-vertical-auto-resize: true
+        text-ellipsis: true
+
+    ProfileDivider
+      id: headerDivider
+      anchors.top: header.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 12
+
+    UIScrollArea
+      id: detailArea
+      anchors.top: headerDivider.bottom
+      anchors.left: parent.left
+      anchors.right: detailScrollBar.left
+      anchors.bottom: parent.bottom
+      margin-top: 12
+      margin-right: 8
+      vertical-scrollbar: detailScrollBar
+      layout:
+        type: verticalBox
+
+    AllianceVerticalScrollBar
+      id: detailScrollBar
+      width: 10
+      anchors.top: headerDivider.bottom
+      anchors.bottom: parent.bottom
+      anchors.right: parent.right
+      margin-top: 12
+      step: 28
+      pixels-scroll: true

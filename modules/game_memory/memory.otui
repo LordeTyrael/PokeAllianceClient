@@ -1,0 +1,378 @@
+MemoryDialog < NewOpaqueWindow
+  size: 340 210
+  anchors.centerIn: parent
+  image-source: /images/pka/theme/indigo/panel
+  image-border: 10
+  border-width: 1
+  border-color: #314865
+  focusable: true
+  phantom: false
+
+MemoryDialogTitle < AllianceTitleBar
+  anchors.top: parent.top
+  anchors.left: parent.left
+  anchors.right: parent.right
+  height: 28
+  font: poppins semibold 13
+  phantom: true
+
+ConfirmationWidget < MemoryDialog
+  id: confirmationWidget
+
+  MemoryDialogTitle
+    id: dialogTitle
+    !text: tr("Unlock slot")
+
+  UIItem
+    id: diamondIcon
+    size: 32 32
+    item-id: 3028
+    anchors.horizontalCenter: parent.horizontalCenter
+    anchors.top: dialogTitle.bottom
+    margin-top: 4
+    virtual: true
+
+  Label
+    id: textMessage
+    anchors.top: diamondIcon.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 8
+    margin-left: 18
+    margin-right: 18
+    height: 90
+    font: poppins semibold 13
+    color: #ffffff
+    text-wrap: true
+    text-align: center
+
+  AllianceOkButton
+    id: confirmationButton
+    size: 120 32
+    anchors.right: parent.horizontalCenter
+    anchors.bottom: parent.bottom
+    margin-right: 5
+    margin-bottom: 16
+    !text: tr('Unlock')
+
+  AllianceNeutralButton
+    id: cancelButton
+    size: 120 32
+    anchors.left: parent.horizontalCenter
+    anchors.bottom: parent.bottom
+    margin-left: 5
+    margin-bottom: 16
+    !text: tr('Cancel')
+
+ExcludeMemoryWidget < MemoryDialog
+  id: excludeMemoryWidget
+  size: 340 180
+
+  MemoryDialogTitle
+    id: dialogTitle
+    !text: tr("Remove Pokemon")
+
+  Label
+    id: textMessage
+    anchors.top: dialogTitle.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 18
+    margin-left: 18
+    margin-right: 18
+    height: 90
+    font: poppins semibold 13
+    color: #ffffff
+    text-wrap: true
+    text-align: center
+
+  AllianceCancelButton
+    id: confirmationButton
+    size: 120 32
+    anchors.right: parent.horizontalCenter
+    anchors.bottom: parent.bottom
+    margin-right: 5
+    margin-bottom: 16
+    !text: tr('Remove')
+
+  AllianceNeutralButton
+    id: cancelButton
+    size: 120 32
+    anchors.left: parent.horizontalCenter
+    anchors.bottom: parent.bottom
+    margin-left: 5
+    margin-bottom: 16
+    !text: tr('Keep')
+
+PokemonSlot < UIWidget
+  height: 32
+  focusable: false
+
+  NewButton
+    id: slotButton
+    anchors.fill: parent
+    background-color: #1a3049
+    border-width-left: 0
+    focusable: false
+
+    $hover:
+      background-color: #28435f
+
+    $on:
+      background-color: #2a4059
+      border-width-left: 2
+      border-color-left: #e8b84d
+
+    UIWidget
+      id: emptyIcon
+      size: 32 32
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 3
+      icon-source: @fa solid 13 f067
+      icon-color: #5b7394
+      phantom: true
+      focusable: false
+
+    UICreature
+      id: pokemon
+      anchors.fill: emptyIcon
+      visible: false
+      phantom: true
+      focusable: false
+
+    NewButton
+      id: closeButton
+      size: 20 24
+      icon-source: @fa solid 10 f00d
+      icon-color: #b8c9de
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.right: parent.right
+      margin-right: 2
+      focusable: false
+      !tooltip: tr('Remove')
+
+      $hover:
+        icon-color: #ff8383
+
+    NewButton
+      id: fundoPago
+      anchors.fill: parent
+      background-color: #172b41
+      focusable: false
+      !tooltip: tr('Unlock')
+
+      $hover:
+        background-color: #213951
+
+      UIWidget
+        id: lockWidget
+        size: 32 32
+        anchors.left: parent.left
+        anchors.verticalCenter: parent.verticalCenter
+        margin-left: 3
+        phantom: true
+        focusable: false
+        icon-source: @fa solid 13 f023
+        icon-color: #8fa3bd
+
+  Label
+    id: caption
+    anchors.fill: parent
+    margin-left: 39
+    margin-right: 24
+    font: poppins semibold 11
+    text-align: left
+    text-ellipsis: true
+    phantom: true
+    focusable: false
+
+UIMiniWindow
+  id: memory
+  size: 192 320
+  save: true
+  autoOpen: false
+  visible: false
+  image-source: /images/pka/theme/indigo/panel
+  image-border: 10
+  focusable: false
+  minimizedHeight: 26
+
+  ContainerMiniWindowTopbar
+    id: miniwindowTopBar
+    focusable: false
+
+  PoppinsSemibold11
+    id: miniwindowName
+    text-auto-resize: false
+    text-align: left
+    text-ellipsis: true
+    font: poppins semibold 11
+    anchors.left: miniwindowTopBar.left
+    anchors.right: optionsButton.left
+    anchors.top: miniwindowTopBar.top
+    anchors.bottom: miniwindowTopBar.bottom
+    margin-left: 8
+    margin-right: 4
+    !text: tr('Ditto Memory')
+    phantom: true
+    focusable: false
+
+  NewButton
+    id: closeButton
+    anchors.top: miniwindowTopBar.top
+    anchors.right: miniwindowTopBar.right
+    margin-top: 8
+    margin-right: 7
+    size: 11 11
+    image-source: /images/newui/miniwindow/close
+    opacity: 1.0
+    focusable: false
+    !tooltip: tr('Close')
+
+    $hover:
+      opacity: 0.5
+
+  NewButton
+    id: minimizeButton
+    anchors.right: closeButton.left
+    anchors.verticalCenter: closeButton.verticalCenter
+    margin-right: 3
+    size: 11 7
+    image-source: /images/newui/miniwindow/arrows
+    image-clip: 0 0 11 7
+    opacity: 1.0
+    focusable: false
+    !tooltip: tr('Minimize/restore window')
+
+    $hover:
+      opacity: 0.5
+
+    $on:
+      image-clip: 0 7 11 7
+
+  NewButton
+    id: lockButton
+    anchors.right: minimizeButton.left
+    anchors.verticalCenter: closeButton.verticalCenter
+    margin-right: 3
+    size: 13 15
+    image-source: /images/newui/miniwindow/lock
+    image-clip: 0 15 13 15
+    opacity: 1.0
+    focusable: false
+    !tooltip: tr('Lock/unlock window')
+
+    $hover:
+      opacity: 0.5
+
+    $on:
+      image-clip: 0 0 13 15
+
+  DockableOptionsButton
+    id: optionsButton
+    anchors.right: lockButton.left
+    anchors.verticalCenter: closeButton.verticalCenter
+    margin-right: 3
+    focusable: false
+    !tooltip: tr('Options')
+
+  ResizeBorder
+    id: bottomResizeBorder
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    height: 3
+    minimum: 138
+    maximum: 320
+    margin-left: 3
+    margin-right: 3
+    background: #ffffff88
+
+  AllianceVerticalScrollBar
+    id: miniwindowScrollBar
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    anchors.right: parent.right
+    margin-top: 30
+    margin-bottom: 6
+    margin-right: 4
+    step: 34
+    pixels-scroll: true
+    focusable: false
+
+  MiniWindowContents
+    margin-top: 30
+    margin-bottom: 6
+    margin-left: 6
+    margin-right: 6
+    focusable: false
+
+    UICreature
+      id: dittoCopy
+      size: 38 38
+      anchors.left: parent.left
+      anchors.top: parent.top
+      image-source: /images/pka/theme/indigo/card
+      image-border: 14
+      phantom: true
+      focusable: false
+
+    Label
+      id: copyHeader
+      anchors.left: dittoCopy.right
+      anchors.right: parent.right
+      margin-left: 7
+      anchors.top: dittoCopy.top
+      height: 18
+      text-ellipsis: true
+      font: poppins semibold 12
+      text-align: left
+      !text: tr("Copied Pokemon")
+
+    Label
+      id: copyHint
+      anchors.left: copyHeader.left
+      anchors.right: parent.right
+      anchors.top: copyHeader.bottom
+      text-wrap: true
+      text-vertical-auto-resize: true
+      text-align: left
+      color: #8fa3bd
+      font: poppins regular 10
+      phantom: true
+      !text: tr("Click a slot to switch")
+
+    Label
+      id: memoryTitle
+      anchors.top: copyHint.bottom
+      margin-top: 8
+      anchors.left: parent.left
+      anchors.right: parent.right
+      height: 22
+      text-align: left
+      font: poppins semibold 12
+      !text: tr("Memory")
+      border-width-bottom: 1
+      border-color-bottom: #33475e
+
+    Label
+      id: memoryCount
+      anchors.right: memoryTitle.right
+      anchors.verticalCenter: memoryTitle.verticalCenter
+      text-auto-resize: true
+      font: poppins semibold 12
+      color: #e8b84d
+
+    UIWidget
+      id: creaturePanel
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.top: memoryTitle.bottom
+      margin-top: 4
+      focusable: false
+
+      layout:
+        type: verticalBox
+        spacing: 2
+        fit-children: true

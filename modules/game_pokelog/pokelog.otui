@@ -1,0 +1,1128 @@
+PokelogRewardSlot < UIWidget
+  size: 40 40
+
+  UIWidget
+    id: iconBg
+    anchors.fill: parent
+    image-source: /modules/game_poketask/images/itemslot
+    phantom: true
+
+  UIWidget
+    id: iconImage
+    size: 34 34
+    anchors.centerIn: parent
+    phantom: true
+    visible: false
+
+  UIItem
+    id: itemDisplay
+    anchors.fill: parent
+    virtual: true
+    phantom: true
+
+  PoppinsSemibold12
+    id: countLabel
+    anchors.bottom: parent.bottom
+    anchors.right: parent.right
+    phantom: true
+
+PokelogPokemonEntry < UIButton
+  size: 142 120
+  border-width-right: 1
+  border-width-bottom: 1
+  border-color: #314865
+  cursor: pointer
+
+  UIWidget
+    id: readyBadge
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin-top: 3
+    margin-right: 3
+    size: 16 16
+    icon-source: @fa solid 14 f06a
+    icon-color: #ffd700
+    phantom: true
+    visible: false
+
+  UICreature
+    id: outfitIcon
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 8
+    size: 64 64
+    phantom: true
+    new-scaling: true
+    max-scale: 1.5
+    min-scale: 1.5
+
+  UIWidget
+    id: elementRow
+    anchors.top: outfitIcon.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 1
+    height: 16
+    phantom: true
+    layout:
+      type: horizontalBox
+      spacing: 1
+
+    UIWidget
+      id: elementIcon
+      image-source: /modules/game_pokedex/elements
+      size: 16 16
+      image-clip: 0 0 24 24
+      phantom: true
+      visible: false
+
+    UIWidget
+      id: elementIcon2
+      image-source: /modules/game_pokedex/elements
+      size: 16 16
+      image-clip: 0 0 24 24
+      phantom: true
+      visible: false
+
+  Label
+    id: name
+    anchors.top: elementRow.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 1
+    font: poppins semiboldoutline 11
+    color: white
+    text-auto-resize: true
+    phantom: true
+
+  UIWidget
+    id: progressBarBg
+    size: 98 8
+    anchors.bottom: parent.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-bottom: 8
+    background-color: #0e1c30
+
+    UIWidget
+      id: seg1
+      anchors.left: parent.left
+      anchors.top: parent.top
+      anchors.bottom: parent.bottom
+      width: 32
+      margin: 1 0 1 1
+
+      UIWidget
+        id: fill
+        anchors.left: parent.left
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
+        width: 0
+        background-color: #249ddf
+
+    UIWidget
+      id: div1
+      anchors.left: seg1.right
+      anchors.top: parent.top
+      anchors.bottom: parent.bottom
+      width: 2
+      background-color: #101f34
+
+    UIWidget
+      id: seg2
+      anchors.left: div1.right
+      anchors.top: parent.top
+      anchors.bottom: parent.bottom
+      width: 32
+      margin: 1 0 1 0
+
+      UIWidget
+        id: fill
+        anchors.left: parent.left
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
+        width: 0
+        background-color: #249ddf
+
+    UIWidget
+      id: div2
+      anchors.left: seg2.right
+      anchors.top: parent.top
+      anchors.bottom: parent.bottom
+      width: 2
+      background-color: #101f34
+
+    UIWidget
+      id: seg3
+      anchors.left: div2.right
+      anchors.top: parent.top
+      anchors.bottom: parent.bottom
+      width: 32
+      margin: 1 0 1 0
+
+      UIWidget
+        id: fill
+        anchors.left: parent.left
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
+        width: 0
+        background-color: #249ddf
+
+PokelogElementButton < UIButton
+  border-width-right: 1
+  border-width-bottom: 1
+  border-color: #314865
+  cursor: pointer
+
+  UIWidget
+    id: icon
+    anchors.horizontalCenter: parent.horizontalCenter
+    anchors.top: parent.top
+    margin-top: 6
+    size: 24 24
+    image-source: /modules/game_pokedex/elements
+    image-clip: 0 0 24 24
+    phantom: true
+
+  Label
+    id: typeName
+    anchors.bottom: parent.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-bottom: 4
+    font: poppins semiboldoutline 11
+    color: #d6e4f0
+    text-auto-resize: true
+    phantom: true
+  UIWidget
+    id: claimBadge
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin-top: 3
+    margin-right: 3
+    size: 16 16
+    icon-source: @fa solid 14 f06a
+    icon-color: #ffd700
+    phantom: true
+    visible: false
+  Label
+    id: claimCount
+    anchors.top: prev.bottom
+    anchors.right: parent.right
+    margin-top: -2
+    margin-right: 4
+    font: poppins semiboldoutline 11
+    color: #ffd700
+    text-auto-resize: true
+    phantom: true
+    visible: false
+
+PokelogBackButton < AllianceNeutralButton
+  size: 100 32
+  text-offset: 8 0
+  !text: tr('Back')
+
+  UIWidget
+    id: backIcon
+    size: 12 12
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 14
+    icon-source: @fa solid 11 f053
+    icon-color: #ffffff
+    phantom: true
+
+PokelogRuneCard < UIButton
+  border-width-right: 1
+  border-color: #314865
+  cursor: pointer
+
+AttachPickerWindow < ShadowedWindow
+  anchors.centerIn: parent
+  size: 380 400
+  opacity: 1
+  draggable: true
+  focusable: true
+
+  UIWidget
+    id: windowSurface
+    anchors.fill: parent
+    margin-top: 16
+    margin-left: 20
+    margin-right: 20
+    margin-bottom: 24
+    image-source: /images/pka/theme/window/newui/window_fill
+    image-border: 15
+    phantom: true
+    focusable: false
+
+  AllianceTitleBar
+    id: titleBarBackground
+    height: 36
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    anchors.right: windowSurface.right
+
+  Label
+    id: pickerTitle
+    anchors.top: windowSurface.top
+    anchors.left: windowSurface.left
+    height: 36
+    margin-left: 14
+    font: poppins semiboldoutline 18
+    color: #ffffff
+    text-align: left
+    text-auto-resize: true
+    phantom: true
+
+  NewRedCloseButton
+    id: pickerClose
+    anchors.verticalCenter: pickerTitle.verticalCenter
+    anchors.right: windowSurface.right
+    size: 20 20
+    margin-right: 10
+    cursor: pointer
+
+  ProfileSearchEdit
+    id: pickerSearch
+    anchors.top: pickerTitle.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    margin: 12 14 0 14
+    height: 28
+    text-offset: 30 2
+    placeholder-offset: 30 -2
+    text-align: left
+    focusable: true
+    placeholder: Search...
+
+    UIWidget
+      id: lupa
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: parent.left
+      size: 22 22
+      image-source: /images/game/icons/lupa
+      phantom: true
+
+  ProfilePanel
+    id: pickerListArea
+    anchors.top: pickerSearch.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    anchors.bottom: windowSurface.bottom
+    margin: 12 8 8 8
+    phantom: true
+
+    ScrollablePanel
+      id: pickerList
+      anchors.top: parent.top
+      anchors.left: parent.left
+      anchors.right: pickerScrollbar.left
+      anchors.bottom: parent.bottom
+      margin: 8 2 8 10
+      vertical-scrollbar: pickerScrollbar
+      layout:
+        type: grid
+        cell-size: 70 70
+        cell-spacing: 0
+        num-columns: 4
+        flow: true
+
+    AllianceVerticalScrollBar
+      id: pickerScrollbar
+      anchors.top: parent.top
+      anchors.bottom: parent.bottom
+      anchors.right: parent.right
+      margin: 8 6 8 0
+      width: 8
+      step: 70
+
+  PoppinsSemibold12
+    id: pickerEmptyLabel
+    anchors.centerIn: pickerListArea
+    color: #b8c9de
+    !text: tr('No creatures found.')
+    phantom: true
+    visible: false
+
+AttachPickerEntry < UIButton
+  size: 70 70
+  background-color: #00000000
+  border-width-right: 1
+  border-width-bottom: 1
+  border-color: #314865
+  cursor: pointer
+
+  $hover:
+    background-color: #ffffff0f
+
+  UICreature
+    id: creatureIcon
+    anchors.centerIn: parent
+    size: 64 64
+    phantom: true
+    new-scaling: true
+    max-scale: 2.0
+    min-scale: 2.0
+
+ShadowedWindow
+  id: pokelogWindow
+  size: 660 520
+  anchors.centerIn: parent
+  focusable: true
+  opacity: 1
+  UIWidget
+    id: windowSurface
+    anchors.fill: parent
+    margin-top: 16
+    margin-left: 20
+    margin-right: 20
+    margin-bottom: 24
+    image-source: /images/pka/theme/window/newui/window_fill
+    image-border: 15
+    phantom: true
+    focusable: false
+
+  AllianceTitleBar
+    id: titleBarBackground
+    height: 36
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    anchors.right: windowSurface.right
+
+  UIWidget
+    id: base_name
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    size: 368 36
+
+    PoppinsSemibold20
+      color: #ffffff
+      id: base_text
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: parent.left
+      margin-left: 14
+      text: Pokélog
+
+  NewRedCloseButton
+    id: close
+    anchors.verticalCenter: base_name.verticalCenter
+    anchors.right: windowSurface.right
+    size: 20 20
+    margin-right: 10
+    !tooltip: tr("Close")
+  ProfilePanel
+    id: contentPanel
+    anchors.top: base_name.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    anchors.bottom: footerPanel.top
+    margin: 8 8 8 8
+
+    Panel
+      id: elementGridPanel
+      anchors.fill: parent
+
+      AllianceOkButton
+        id: collectAllButton
+        anchors.top: parent.top
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin: 6 6 0 6
+        height: 32
+        !text: tr('Collect All')
+
+      ScrollablePanel
+        id: elementGrid
+        anchors.top: collectAllButton.bottom
+        anchors.left: parent.left
+        anchors.right: elementGridScrollBar.left
+        anchors.bottom: parent.bottom
+        margin-top: 6
+        margin-left: 6
+        margin-right: 2
+        margin-bottom: 6
+        vertical-scrollbar: elementGridScrollBar
+        layout:
+          type: grid
+          cell-size: 192 46
+          cell-spacing: 0
+          num-columns: 3
+
+      AllianceVerticalScrollBar
+        id: elementGridScrollBar
+        anchors.top: collectAllButton.bottom
+        anchors.bottom: parent.bottom
+        anchors.right: parent.right
+        margin-top: 6
+        margin-right: 6
+        margin-bottom: 6
+        width: 8
+        step: 46
+        pixels-scroll: true
+
+    Panel
+      id: pokemonListPanel
+      anchors.fill: parent
+      visible: false
+
+      PokelogBackButton
+        id: backButton
+        anchors.top: parent.top
+        anchors.left: parent.left
+        margin: 8 0 0 8
+      ProfileSearchEdit
+        id: searchField
+        anchors.verticalCenter: backButton.verticalCenter
+        anchors.right: parent.right
+        margin-right: 14
+        size: 220 28
+        text-offset: 30 2
+        placeholder-offset: 30 -2
+        text-align: left
+        focusable: true
+        placeholder: Search...
+        UIWidget
+          id: lupa
+          anchors.verticalCenter: parent.verticalCenter
+          anchors.left: parent.left
+          margin-left: 2
+          size: 22 22
+          image-source: /images/game/icons/lupa
+
+      ScrollablePanel
+        id: pokemonList
+        anchors.top: backButton.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+        margin: 8 5 5 5
+        vertical-scrollbar: pokemonListScrollBar
+        layout:
+          type: grid
+          cell-size: 142 120
+          cell-spacing: 0
+          num-columns: 4
+
+      AllianceVerticalScrollBar
+        id: pokemonListScrollBar
+        anchors.top: backButton.bottom
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+        margin: 8 1 5 0
+        margin-right: 10
+        step: 120
+        pixels-scroll: true
+
+    Panel
+      id: detailPanel
+      anchors.fill: parent
+      visible: false
+
+      PokelogBackButton
+        id: detailBackButton
+        anchors.top: parent.top
+        anchors.left: parent.left
+        margin: 8 0 0 8
+      UIWidget
+        id: detailGlow
+        size: 150 150
+        anchors.horizontalCenter: detailCreature.horizontalCenter
+        anchors.verticalCenter: detailCreature.verticalCenter
+        image-source: /images/pka/hero_glow
+        image-smooth: true
+        phantom: true
+
+      UICreature
+        id: detailCreature
+        anchors.top: detailBackButton.bottom
+        anchors.left: parent.left
+        margin-top: 10
+        margin-left: 24
+        size: 96 96
+        phantom: true
+        old-scaling: true
+
+      UIWidget
+        id: detailElementRow
+        anchors.top: detailCreature.top
+        anchors.left: detailCreature.right
+        margin-left: 20
+        margin-top: 6
+        height: 24
+        phantom: true
+        layout:
+          type: horizontalBox
+          spacing: 4
+
+        UIWidget
+          id: detailElementIcon
+          image-source: /modules/game_pokedex/elements
+          size: 24 24
+          image-clip: 0 0 24 24
+          phantom: true
+          visible: false
+
+        UIWidget
+          id: detailElementIcon2
+          image-source: /modules/game_pokedex/elements
+          size: 24 24
+          image-clip: 0 0 24 24
+          phantom: true
+          visible: false
+
+      Label
+        id: detailName
+        anchors.top: detailElementRow.bottom
+        anchors.left: detailCreature.right
+        margin-top: 4
+        margin-left: 20
+        font: poppins semiboldoutline 24
+        color: white
+        text-auto-resize: true
+
+      PoppinsSemibold12
+        id: detailDefeats
+        anchors.top: detailName.bottom
+        anchors.left: detailName.left
+        margin-top: 2
+        color: #b8c9de
+        text-auto-resize: true
+        text-offset: 0 4
+
+      UIButton
+        id: trackerButton
+        anchors.right: parent.right
+        anchors.top: detailCreature.top
+        margin-right: 22
+        margin-top: 6
+        size: 20 20
+        icon-source: @fa solid 16 f05b
+        icon-color: #666666
+        cursor: pointer
+        !tooltip: tr('Add to Tracker')
+
+      UIWidget
+        id: detailDexButton
+        anchors.right: trackerButton.left
+        anchors.verticalCenter: trackerButton.verticalCenter
+        margin-right: 12
+        size: 20 20
+        icon-source: @fa solid 16 f02d
+        icon-color: #b8c9de
+        phantom: false
+        focusable: false
+        cursor: pointer
+        !tooltip: tr('Open in PokeDex')
+
+        $hover:
+          icon-color: #249ddf
+
+      ProfileDivider
+        id: detailDivider
+        anchors.top: detailCreature.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin-top: 12
+        margin-left: 14
+        margin-right: 14
+
+      ProfileSectionLabel
+        id: detailRewardsLabel
+        anchors.top: detailDivider.bottom
+        anchors.left: parent.left
+        margin-top: 10
+        margin-left: 16
+        !text: tr('Rewards')
+
+      Panel
+        id: rewardDisplayRow
+        anchors.top: detailRewardsLabel.bottom
+        anchors.horizontalCenter: parent.horizontalCenter
+        margin-top: 8
+        size: 538 60
+
+      ProfileVDivider
+        anchors.left: rewardDisplayRow.left
+        anchors.top: rewardDisplayRow.top
+        anchors.bottom: rewardDisplayRow.bottom
+        margin-left: 179
+        margin-top: 2
+        margin-bottom: 2
+
+      ProfileVDivider
+        anchors.left: rewardDisplayRow.left
+        anchors.top: rewardDisplayRow.top
+        anchors.bottom: rewardDisplayRow.bottom
+        margin-left: 359
+        margin-top: 2
+        margin-bottom: 2
+
+      UIWidget
+        id: detailProgressBg
+        anchors.top: rewardDisplayRow.bottom
+        anchors.horizontalCenter: parent.horizontalCenter
+        margin-top: 10
+        size: 538 22
+        background-color: #0e1c30
+
+        UIWidget
+          id: seg1
+          anchors.left: parent.left
+          anchors.top: parent.top
+          anchors.bottom: parent.bottom
+          width: 178
+          margin: 1 0 1 1
+
+          UIWidget
+            id: fill
+            anchors.left: parent.left
+            anchors.top: parent.top
+            anchors.bottom: parent.bottom
+            width: 0
+            background-color: #249ddf
+
+          PoppinsSemibold12
+            id: milestoneLabel
+            anchors.centerIn: parent
+            color: white
+            text-offset: 0 4
+            phantom: true
+
+        UIWidget
+          id: div1
+          anchors.left: seg1.right
+          anchors.top: parent.top
+          anchors.bottom: parent.bottom
+          width: 2
+          background-color: #101f34
+
+        UIWidget
+          id: seg2
+          anchors.left: div1.right
+          anchors.top: parent.top
+          anchors.bottom: parent.bottom
+          width: 178
+          margin: 1 0 1 0
+
+          UIWidget
+            id: fill
+            anchors.left: parent.left
+            anchors.top: parent.top
+            anchors.bottom: parent.bottom
+            width: 0
+            background-color: #249ddf
+
+          PoppinsSemibold12
+            id: milestoneLabel
+            anchors.centerIn: parent
+            color: white
+            text-offset: 0 4
+            phantom: true
+
+        UIWidget
+          id: div2
+          anchors.left: seg2.right
+          anchors.top: parent.top
+          anchors.bottom: parent.bottom
+          width: 2
+          background-color: #101f34
+
+        UIWidget
+          id: seg3
+          anchors.left: div2.right
+          anchors.top: parent.top
+          anchors.bottom: parent.bottom
+          width: 178
+          margin: 1 0 1 0
+
+          UIWidget
+            id: fill
+            anchors.left: parent.left
+            anchors.top: parent.top
+            anchors.bottom: parent.bottom
+            width: 0
+            background-color: #249ddf
+
+          PoppinsSemibold12
+            id: milestoneLabel
+            anchors.centerIn: parent
+            color: white
+            text-offset: 0 4
+            phantom: true
+
+  ProfilePanel
+    id: footerPanel
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    anchors.bottom: windowSurface.bottom
+    height: 126
+    margin-left: 8
+    margin-right: 8
+    margin-bottom: 8
+
+    ProfileGhostButton
+      id: openTrackerButton
+      anchors.right: pointsIcon.left
+      anchors.verticalCenter: pointsIcon.verticalCenter
+      margin-right: 14
+      width: 96
+      text-align: right
+      !text: tr("Open Tracker")
+    UIWidget
+      id: pointsIcon
+      anchors.right: pointsLabel.left
+      anchors.verticalCenter: pointsLabel.verticalCenter
+      margin-right: 4
+      size: 20 20
+      image-source: /images/modules/pokelog_points
+      image-size: 20 20
+      phantom: true
+
+    PoppinsSemibold14
+      id: pointsLabel
+      anchors.right: parent.right
+      anchors.bottom: parent.bottom
+      margin-right: 5
+      color: #d4a017
+      text-auto-resize: true
+      text: 0
+
+    UIItem
+      id: bankIcon
+      anchors.left: parent.left
+      anchors.verticalCenter: pointsLabel.verticalCenter
+      size: 20 20
+      margin-left: 5
+      virtual: true
+      item-id: 37382
+      phantom: true
+
+    PoppinsSemibold14
+      id: bankLabel
+      anchors.left: bankIcon.right
+      anchors.verticalCenter: pointsLabel.verticalCenter
+      margin-left: 4
+      color: #a0c8a0
+      text-auto-resize: true
+      text: 0
+    UIWidget
+      id: runeBar
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.top: parent.top
+      height: 100
+      margin-left: 6
+      margin-right: 6
+
+      PokelogRuneCard
+        id: runeSlot0
+        anchors.left: parent.left
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
+        width: 194
+
+        Label
+          id: runeCatLabel
+          anchors.top: parent.top
+          anchors.left: parent.left
+          margin: 3 0 0 6
+          font: poppins semiboldoutline 11
+          color: #b8c9de
+          !text: tr('OFFENSIVE')
+          text-auto-resize: true
+          phantom: true
+
+        UIButton
+          id: runePlusBtn
+          anchors.centerIn: parent
+          size: 26 26
+          icon-source: @fa solid 20 2b
+          icon-color: #b8c9de
+          phantom: true
+          visible: true
+
+        UIWidget
+          id: runeImage
+          anchors.left: parent.left
+          anchors.verticalCenter: parent.verticalCenter
+          margin-left: 5
+          size: 50 60
+          image-smooth: true
+          phantom: true
+          visible: false
+
+        Label
+          id: runeLevelLabel
+          anchors.bottom: runeImage.bottom
+          anchors.right: runeImage.right
+          font: poppins bold 16
+          color: #d4a017
+          text-auto-resize: true
+          phantom: true
+          visible: false
+
+        UICreature
+          id: runeTargetOutfit
+          anchors.verticalCenter: runeImage.verticalCenter
+          anchors.right: parent.right
+          margin-right: 5
+          size: 74 74
+          phantom: true
+          visible: false
+          new-scaling: true
+          max-scale: 1.5
+          min-scale: 1.5
+
+        NewRedCloseButton
+          id: runeRemoveBtn
+          anchors.top: parent.top
+          anchors.right: parent.right
+          size: 14 14
+          margin: 6 6 0 0
+          cursor: pointer
+          visible: false
+
+      PokelogRuneCard
+        id: runeSlot1
+        anchors.left: runeSlot0.right
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
+        width: 194
+        margin-left: 3
+
+        Label
+          id: runeCatLabel
+          anchors.top: parent.top
+          anchors.left: parent.left
+          margin: 3 0 0 6
+          font: poppins semiboldoutline 11
+          color: #b8c9de
+          !text: tr('DEFENSIVE')
+          text-auto-resize: true
+          phantom: true
+
+        UIButton
+          id: runePlusBtn
+          anchors.centerIn: parent
+          size: 26 26
+          icon-source: @fa solid 20 2b
+          icon-color: #b8c9de
+          phantom: true
+          visible: true
+
+        UIWidget
+          id: runeImage
+          anchors.left: parent.left
+          anchors.verticalCenter: parent.verticalCenter
+          margin-left: 5
+          size: 50 60
+          image-smooth: true
+          phantom: true
+          visible: false
+
+        Label
+          id: runeLevelLabel
+          anchors.bottom: runeImage.bottom
+          anchors.right: runeImage.right
+          font: poppins bold 16
+          color: #d4a017
+          text-auto-resize: true
+          phantom: true
+          visible: false
+
+        UICreature
+          id: runeTargetOutfit
+          anchors.verticalCenter: runeImage.verticalCenter
+          anchors.right: parent.right
+          margin-right: 5
+          size: 74 74
+          phantom: true
+          visible: false
+          new-scaling: true
+          max-scale: 1.5
+          min-scale: 1.5
+
+        NewRedCloseButton
+          id: runeRemoveBtn
+          anchors.top: parent.top
+          anchors.right: parent.right
+          size: 14 14
+          margin: 6 6 0 0
+          cursor: pointer
+          visible: false
+
+      PokelogRuneCard
+        id: runeSlot2
+        anchors.left: runeSlot1.right
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
+        anchors.right: parent.right
+        margin-left: 3
+
+        Label
+          id: runeCatLabel
+          anchors.top: parent.top
+          anchors.left: parent.left
+          margin: 3 0 0 6
+          font: poppins semiboldoutline 11
+          color: #b8c9de
+          !text: tr('UTILITY')
+          text-auto-resize: true
+          phantom: true
+
+        UIButton
+          id: runePlusBtn
+          anchors.centerIn: parent
+          size: 26 26
+          icon-source: @fa solid 20 2b
+          icon-color: #b8c9de
+          phantom: true
+          visible: true
+
+        UIWidget
+          id: runeImage
+          anchors.left: parent.left
+          anchors.verticalCenter: parent.verticalCenter
+          margin-left: 5
+          size: 50 60
+          image-smooth: true
+          phantom: true
+          visible: false
+
+        Label
+          id: runeLevelLabel
+          anchors.bottom: runeImage.bottom
+          anchors.right: runeImage.right
+          font: poppins bold 16
+          color: #d4a017
+          text-auto-resize: true
+          phantom: true
+          visible: false
+
+        UICreature
+          id: runeTargetOutfit
+          anchors.verticalCenter: runeImage.verticalCenter
+          anchors.right: parent.right
+          margin-right: 5
+          size: 74 74
+          phantom: true
+          visible: false
+          new-scaling: true
+          max-scale: 1.5
+          min-scale: 1.5
+
+        NewRedCloseButton
+          id: runeRemoveBtn
+          anchors.top: parent.top
+          anchors.right: parent.right
+          size: 14 14
+          margin: 6 6 0 0
+          cursor: pointer
+          visible: false
+
+  ProfilePanel
+    id: runePanel
+    anchors.top: base_name.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    anchors.bottom: windowSurface.bottom
+    margin: 8
+    visible: false
+
+    PokelogBackButton
+      id: runeBackButton
+      anchors.top: parent.top
+      anchors.left: parent.left
+      margin: 8 0 0 8
+    UIWidget
+      id: runePointsRow
+      anchors.verticalCenter: runeBackButton.verticalCenter
+      anchors.right: parent.right
+      margin-right: 14
+      height: 32
+      phantom: true
+      layout:
+        type: horizontalBox
+        spacing: 4
+
+      Label
+        id: runePointsLabel
+        height: 32
+        font: poppins semibold 12
+        color: #d4a017
+        !text: tr('PokeLog Points: %d', 0)
+        text-auto-resize: true
+        text-align: center
+        phantom: true
+
+      UIWidget
+        size: 18 18
+        margin-top: 7
+        icon-source: @fa solid 14 f005
+        icon-color: #d4a017
+        phantom: true
+
+    ScrollablePanel
+      id: runeList
+      anchors.top: runeBackButton.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.bottom: runeFooterRow.top
+      margin: 8 8 0 8
+      layout:
+        type: verticalBox
+        spacing: 0
+
+    PoppinsSemibold12
+      id: emptyLabel
+      anchors.centerIn: runeList
+      color: #b8c9de
+      !text: tr('Loading runes...')
+      phantom: true
+
+    UIWidget
+      id: runeFooterRow
+      anchors.bottom: parent.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      height: 46
+      border-width-top: 1
+      border-color: #314865
+      phantom: false
+
+      AllianceCancelButton
+        id: resetAllBtn
+        anchors.left: parent.left
+        anchors.verticalCenter: parent.verticalCenter
+        margin-left: 8
+        size: 170 32
+        !text: tr('Reset All Runes')
+
+      UIItem
+        id: resetCostItem
+        anchors.left: resetAllBtn.right
+        anchors.verticalCenter: parent.verticalCenter
+        size: 20 20
+        margin-left: 8
+        virtual: true
+        phantom: true
+        item-id: 3028
+        item-count: 50
+
+      UIWidget
+        id: hintIcon
+        anchors.right: hintLabel.left
+        anchors.verticalCenter: parent.verticalCenter
+        margin-right: 4
+        size: 14 14
+        icon-source: @fa solid 11 f05a
+        icon-color: #b8c9de
+        phantom: true
+
+      Label
+        id: hintLabel
+        anchors.right: parent.right
+        margin-right: 12
+        anchors.verticalCenter: parent.verticalCenter
+        font: poppins semiboldoutline 10
+        color: #b8c9de
+        !text: tr('Tap a rune to see more details.')
+        text-auto-resize: true
+        phantom: true

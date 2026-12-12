@@ -1,0 +1,181 @@
+ShopTabBarVertical < UITabBar
+  width: 96
+  ScrollableFlatPanel
+    id: buttonsPanel
+    image-color: alpha
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: scrollBar.left
+    anchors.bottom: parent.bottom
+    vertical-scrollbar: scrollBar
+    border-color: red
+    border-width: 3
+  VerticalScrollBar
+    id: scrollBar
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    anchors.right: parent.right
+    step: 16
+    pixels-scroll: true
+    $!on:
+      width: 0
+ShopTabBarVerticalPanel < Panel
+ShopTabBarVerticalButton < UIButton
+  size: 115 65
+  color: alpha
+  anchors.left: parent.left
+  anchors.right: parent.right
+  icon-align: top
+  icon-color: #888888
+  $first:
+    anchors.top: parent.top
+  $!first:
+    anchors.top: prev.bottom
+    margin-top: 5
+  $hover !checked:
+    icon-color: #cccccc
+  $disabled:
+    icon-color: #333333
+  $checked:
+    icon-color: #ffffff
+
+MoveableTabBar < UIMoveableTabBar
+  size: 150 30
+
+MoveableTabBarPanel < Panel
+MoveableTabBarButton < UIButton
+  image-source: /images/pka/theme/category/modules/store_ui/category
+  anchors.top: parent.top
+  anchors.left: parent.left
+  margin-top: 3
+  padding: 5
+  image-border: 15
+  font: poppins semiboldoutline 10
+
+  $hover !checked:
+    margin-top: 2
+    image-source: /images/pka/theme/category/modules/store_ui/category
+    image-border: 15
+
+  $checked:
+    image-source: /images/pka/theme/category/modules/store_ui/category_selected
+    image-border: 15
+
+  $disabled:
+    image-color: #ffffff66
+    icon-color: #888888
+
+  $on !checked:
+    color: #F55E5E
+
+TabBar < UITabBar
+  size: 80 21
+  Panel
+    id: buttonsPanel
+    anchors.fill: parent
+TabBarPanel < Panel
+TabBarButton < UIButton
+  size: 20 21
+  image-source: /images/pka/theme/category/modules/store_ui/category
+  image-color: white
+  image-border: 15
+  --icon-color: white
+  --color: #aaaaaa
+  anchors.top: parent.top
+  padding: 5
+  cursor: pointer
+
+  $first:
+    anchors.left: parent.left
+
+  $!first:
+    anchors.left: prev.right
+    margin-left: 5
+
+  $hover !checked:
+    image-source: /images/pka/theme/category/modules/store_ui/category
+    color: white
+
+  $disabled:
+    image-color: #ffffff66
+    icon-color: #888888
+
+  $checked:
+    image-source: /images/pka/theme/category/modules/store_ui/category_selected
+    color: #80c7f8
+
+  $on !checked:
+    color: #F55E5E
+
+TabBarRounded < TabBar
+TabBarRoundedPanel < TabBarPanel
+TabBarRoundedButton < TabBarButton
+  image-source: /images/pka/theme/category/modules/store_ui/category
+
+PokedexTabBar < TabBarRounded
+PokedexTabBarPanel < TabBarRoundedPanel
+PokedexTabBarButton < TabBarRoundedButton
+  size: 140 32
+  anchor-left: prev.right
+  margin-left: 15
+  anchor-right: none
+  image-source: none
+  text-align: center
+
+TabBarVertical < UITabBar
+  width: 96
+  ScrollableFlatPanel
+    id: buttonsPanel
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: scrollBar.left
+    anchors.bottom: parent.bottom
+    vertical-scrollbar: scrollBar
+  VerticalScrollBar
+    id: scrollBar
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    anchors.right: parent.right
+    step: 16
+    pixels-scroll: true
+    $!on:
+      width: 0
+TabBarVerticalPanel < Panel
+TabBarVerticalButton < UIButton
+  height: 38
+  color: #b8c9de
+  anchors.left: parent.left
+  anchors.right: parent.right
+  margin-left: 10
+  margin-right: 10
+  text-align: left
+  text-offset: 42 0
+  icon-align: left
+  icon-offset: 15 0
+  icon-color: #b8c9de
+  cursor: pointer
+  change-cursor-image: true
+  font: poppins semiboldflat 14
+  image-source: /images/pka/theme/category/modules/store_ui/category
+  image-border: 15
+  $first:
+    anchors.top: parent.top
+  $!first:
+    anchors.top: prev.bottom
+    margin-top: 3
+  $hover !checked:
+    image-source: /images/pka/theme/category/modules/store_ui/category
+    icon-color: #ffffff
+    color: #ffffff
+  $pressed !checked:
+    image-source: /images/pka/theme/category/modules/store_ui/category
+  $disabled:
+    icon-color: #5a6680
+    color: #5a6680
+    change-cursor-image: false
+  $checked:
+    image-source: /images/pka/theme/category/modules/store_ui/category_selected
+    icon-color: #9bb8d4
+    color: #ffffff
+  $on !checked:
+    color: #F55E5E

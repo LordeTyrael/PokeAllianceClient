@@ -1,0 +1,854 @@
+MinimapWaypointFlag < UIWidget
+  size: 11 11
+  focusable: false
+
+MinimapFlag < UIWidget
+  size: 11 11
+  focusable: false
+
+// A flag that glows: a place the server wants looked at. The halo breathes between the two glow
+// sizes, a ring spreads out of it and sparks drift away. Sizes are diameters in pixels, times are
+// milliseconds, and the colour is the icon's.
+MinimapSpot < UIMapSpot
+  size: 11 11
+  focusable: false
+  spot-glow-size: 36 54
+  spot-glow-opacity: 0.7 1.0
+  spot-glow-period: 1700
+  spot-shade: 0.5
+  spot-heart: 0.9
+  spot-ring-size: 10 56
+  spot-ring-opacity: 0.85
+  spot-ring-period: 2300
+  spot-ring-life: 1300
+  spot-sparks: 5
+  spot-spark-reach: 6 18
+  spot-spark-arm: 1 3
+  spot-spark-period: 1250
+
+// The place that was right: quicker, wider, and it flares when it goes up.
+MinimapSpotFound < MinimapSpot
+  spot-glow-size: 40 60
+  spot-glow-period: 1100
+  spot-ring-size: 12 68
+  spot-ring-period: 1100
+  spot-ring-life: 1000
+  spot-sparks: 9
+  spot-spark-reach: 6 24
+  spot-spark-arm: 1 4
+  spot-spark-period: 1000
+  spot-burst: 900
+
+MinimapHouseFlag < UIWidget
+  size: 12 12
+  focusable: false
+  icon-source: @fa solid-outline 12 f015
+  icon-color: #00ff00
+
+// Cidade clicavel no minimapa: icone + nome. O container recebe o mouse e os dois filhos sao
+// phantom -- e assim que clicar no NOME funciona igual a clicar no icone. Nao pode ser um Label na
+// raiz: UILabel.create() chama setPhantom(true) e o widget nunca receberia o clique.
+// A largura e ajustada no Lua depois de setText, porque o nome tem tamanho variavel.
+CityMarker < UIWidget
+  size: 12 12
+  cursor: pointer
+  change-cursor-image: true
+
+  UIWidget
+    id: icon
+    size: 12 12
+    icon-source: @fa blackrounded 12 f3c5
+    phantom: true
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+
+  Label
+    id: label
+    font: poppins semiboldoutline 16
+    text-auto-resize: true
+    phantom: true
+    anchors.left: prev.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 3
+
+MinimapCross < UIWidget
+  focusable: false
+  phantom: true
+  image: /images/game/minimap/cross
+  size: 16 16
+
+MinimapFloorUpButton < Button
+  size: 20 20
+  margin-right: 28
+  margin-bottom: 28
+  anchors.right: parent.right
+  anchors.bottom: parent.bottom
+  icon-source: /images/game/minimap/floor_up
+  icon-clip: 0 32 16 16
+  $pressed:
+    icon-clip: 0 0 16 16
+  $hover !pressed:
+    icon-clip: 0 16 16 16
+
+MinimapFloorDownButton < Button
+  size: 20 20
+  margin-right: 28
+  margin-bottom: 4
+  anchors.right: parent.right
+  anchors.bottom: parent.bottom
+  icon-source: /images/game/minimap/floor_down
+  icon-clip: 0 32 16 16
+  $pressed:
+    icon-clip: 0 0 16 16
+  $hover !pressed:
+    icon-clip: 0 16 16 16
+
+MinimapZoomInButton < Button
+  text: +
+  size: 20 20
+  margin-right: 4
+  margin-bottom: 28
+  anchors.right: parent.right
+  anchors.bottom: parent.bottom
+
+MinimapZoomOutButton < Button
+  text: -
+  size: 20 20
+  margin-right: 4
+  margin-bottom: 4
+  anchors.right: parent.right
+  anchors.bottom: parent.bottom
+
+MinimapResetButton < Button
+  !text: tr('Center')
+  size: 44 20
+  anchors.left: parent.left
+  anchors.top: parent.top
+  margin: 4
+
+MinimapBarButton < UIWidget
+  size: 24 24
+  icon-color: white
+  change-cursor-image: true
+  cursor: pointer
+  // Estes botoes sao filhos do proprio widget do minimapa, e sem consumir o release o
+  // evento sobe para UIMinimap::onMouseRelease, que chama autoWalk -- apertar "subir
+  // andar" fazia o personagem sair andando ate o tile debaixo do botao.
+  swallow-mouse-release: true
+  $hover:
+    icon-color: #aaaaaa
+  $pressed:
+    icon-color: #888888
+
+Minimap < UIMinimap
+  draggable: true
+  focusable: false
+  clipping: true
+  cross: true
+  color: black
+
+
+// Minimap Flag Create Window
+
+
+MinimapFlagCheckBox < UICheckBox
+  size: 30 30
+  cursor: pointer
+  change-cursor-image: true
+
+  // Sem icon-source/icon-size: o icone vem do Lua (uiminimap.lua chama setIcon com a string
+  // "@fa blackrounded <tam> <codepoint>" da tabela MapFlags). Sem icon-size, o glifo e desenhado
+  // no tamanho nativo e centralizado -- que e o certo, porque MapFlags mistura varios tamanhos e
+  // um icon-size fixo esticaria todos para o mesmo retangulo.
+  //
+  // image-source/border/color ficam TAMBEM no base, nao so dentro dos $state: UIWidget::updateStyle
+  // so restaura uma propriedade ao SAIR de um estado se a mesma tag existir no estilo base --
+  // declarada apenas dentro de um $state, ela gruda para sempre.
+  image-source: /images/pka/theme/panel/newui/background_2
+  image-border: 10
+  image-color: #ffffff00
+
+  $hover !checked:
+    image-color: #ffffff70
+
+  $checked:
+    image-source: /images/pka/theme/indigo/primary
+    color: #ffffff
+    image-border: 8
+    image-color: #ffffffff
+
+MinimapFlagWindow < FramedWindow
+  // Herda de UIWindow, nao de NewOpaqueWindow: styles.lua carrega os .otui em ordem de nome, entao
+  // 60-pka.otui vem DEPOIS de 40-minimap.otui e usar um estilo de la como BASE quebra o boot.
+  // Como filho nao ha problema (NewBlueButton etc. sao resolvidos no createWidget). Por isso o
+  // fundo do NewOpaqueWindow esta escrito inline aqui.
+  image-source: /images/pka/theme/window/newui/background_3
+  image-border: 15
+  size: 384 356
+  anchors.centerIn: parent
+  focusable: true
+  // Sem !text de proposito: o titulo agora e o chip base_name. UIWindow.create ja alinha o texto
+  // proprio da janela no topo-centro, e ele sobreporia o chip.
+
+  UIWidget
+    id: base_name
+    size: 250 36
+    phantom: true
+    focusable: false
+    image-source: /images/pka/theme/header/general_ui/name_base
+    anchors.top: parent.top
+    anchors.left: parent.left
+
+    Label
+      color: #ffffff
+      id: base_text
+      font: poppins semiboldoutline 16
+      text-auto-resize: true
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 15
+      margin-top: 2
+      !text: tr('Create Map Mark')
+
+  NewRedCloseButton
+    id: closeButton
+    focusable: false
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin-top: 10
+    margin-right: 10
+  PoppinsSemibold12
+    id: positionTitle
+    color: #a0b0c0
+    !text: tr('Position')
+    anchors.top: base_name.bottom
+    anchors.left: parent.left
+    margin-top: 16
+    margin-left: 16
+
+  UIWidget
+    id: positionBox
+    height: 28
+    phantom: true
+    focusable: false
+    image-source: /images/pka/theme/panel/newui/background_2
+    image-border: 10
+    anchors.top: positionTitle.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 6
+    margin-left: 16
+    margin-right: 16
+
+    PoppinsSemibold13
+      id: position
+      color: #e6edf5
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 12
+
+  PoppinsSemibold12
+    id: descriptionTitle
+    color: #a0b0c0
+    !text: tr('Description')
+    anchors.top: positionBox.bottom
+    anchors.left: parent.left
+    margin-top: 14
+    margin-left: 16
+
+  EntergameTextEdit
+    id: description
+    height: 28
+    font: poppins semibold 12
+    color: white
+    text-offset: 14 4
+    placeholder-offset: 14 4
+    placeholder-color: #88909a
+    !placeholder: tr('Name this spot')
+    focusable: true
+    image-source: /modules/client_entergame/images/labelbox_noselect
+    anchors.top: descriptionTitle.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 6
+    margin-left: 16
+    margin-right: 16
+
+    $focus:
+      image-source: /modules/client_entergame/images/labelbox_select
+
+  PoppinsSemibold12
+    id: iconTitle
+    color: #a0b0c0
+    !text: tr('Icon')
+    anchors.top: description.bottom
+    anchors.left: parent.left
+    margin-top: 14
+    margin-left: 16
+
+  UIWidget
+    id: flagPanel
+    height: 80
+    focusable: false
+    image-source: /images/pka/theme/panel/newui/background_2
+    image-border: 10
+    padding: 8
+    anchors.top: iconTitle.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 8
+    margin-left: 16
+    margin-right: 16
+    // Grade por indice em vez de ancoras encadeadas prev.right: assim uma celula que mude de
+    // tamanho nao arrasta a linha inteira. Sem flow: true, senao numColumns muda com a largura.
+    layout:
+      type: grid
+      cell-size: 30 30
+      cell-spacing: 4
+      num-columns: 10
+
+    MinimapFlagCheckBox
+      id: flag0
+    MinimapFlagCheckBox
+      id: flag1
+    MinimapFlagCheckBox
+      id: flag2
+    MinimapFlagCheckBox
+      id: flag3
+    MinimapFlagCheckBox
+      id: flag4
+    MinimapFlagCheckBox
+      id: flag5
+    MinimapFlagCheckBox
+      id: flag6
+    MinimapFlagCheckBox
+      id: flag7
+    MinimapFlagCheckBox
+      id: flag8
+    MinimapFlagCheckBox
+      id: flag9
+    MinimapFlagCheckBox
+      id: flag10
+    MinimapFlagCheckBox
+      id: flag11
+    MinimapFlagCheckBox
+      id: flag12
+    MinimapFlagCheckBox
+      id: flag13
+    MinimapFlagCheckBox
+      id: flag14
+    MinimapFlagCheckBox
+      id: flag15
+    MinimapFlagCheckBox
+      id: flag16
+    MinimapFlagCheckBox
+      id: flag17
+    MinimapFlagCheckBox
+      id: flag18
+    MinimapFlagCheckBox
+      id: flag19
+
+  NewBlueButton
+    id: okButton
+    size: 90 30
+    font: poppins semibold 12
+    text-align: center
+    !text: tr('Ok')
+    anchors.right: parent.horizontalCenter
+    anchors.bottom: parent.bottom
+    margin-right: 6
+    margin-bottom: 16
+
+  NewRedButton
+    id: cancelButton
+    size: 90 30
+    font: poppins semibold 12
+    text-align: center
+    !text: tr('Cancel')
+    anchors.left: parent.horizontalCenter
+    anchors.bottom: parent.bottom
+    margin-left: 6
+    margin-bottom: 16
+
+// Row in the PokedexLegendRow mould: pin on the left, label, SwitchBox on the right.
+MinimapInstanceChip < UIWidget
+  height: 20
+  image-source: /images/general_ui/bordered_background
+  image-border: 8
+  image-color: #249ddf
+  icon-source: @fa solid 10 f5fd
+  icon-color: #ffffff
+  icon-align: left
+  icon-offset: 6 0
+  text-offset: 18 0
+  font: poppins semiboldoutline 10
+  text-align: left
+  color: #ffffff
+  visible: false
+  focusable: false
+  swallow-mouse-release: true
+
+MinimapLegendRow < UIWidget
+  // no anchors here: the rows live in a verticalBox, which stretches them to the panel width and
+  // rejects anchors outright ("the parent widget doesn't use anchor layout")
+  height: 26
+
+  Label
+    id: name
+    font: poppins semibold 12
+    color: #e8eaed
+    text-auto-resize: true
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    phantom: true
+
+  SwitchBox
+    id: check
+    checked: true
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+
+
+MinimapWindow < UIMiniWindow
+  height: 210
+  image-source: /images/general_ui/bordered_background
+  focusable: false
+  minimizedHeight: 26
+  image-border: 12
+
+  ContainerMiniWindowTopbar
+    id: miniwindowTopBar
+    padding: 3
+
+  UIWidget
+    id: miniwindowIcon
+    size: 16 16
+    anchors.left: miniwindowTopBar.left
+    margin-left: 6
+    anchors.verticalCenter: miniwindowTopBar.verticalCenter
+    image-source: /images/ui/topbuttons/icons/minimap_window
+    phantom: true
+    focusable: false
+
+  Label
+    id: miniwindowName
+    text-auto-resize: true
+    anchors.left: miniwindowIcon.right
+    margin-left: 4
+    anchors.verticalCenter: miniwindowIcon.verticalCenter
+    anchors.right: optionsButton.left
+    margin-right: 2
+    font: poppins semiboldoutline 12
+    phantom: true
+    focusable: false
+    !text: tr('Minimap')
+    text-offset: 0 4
+
+  NewButton
+    id: closeButton
+    anchors.top: miniwindowTopBar.top
+    anchors.right: miniwindowTopBar.right
+    margin-top: 8
+    margin-right: 7
+    size: 11 11
+    image-source: /images/newui/miniwindow/close
+    opacity: 1.0
+
+    $hover:
+      opacity: 0.5
+
+    $pressed:
+      opacity: 0.75
+
+  NewButton
+    id: minimizeButton
+    anchors.right: closeButton.left
+    margin-right: 5
+    anchors.verticalCenter: closeButton.verticalCenter
+    size: 11 7
+    image-source: /images/newui/miniwindow/arrows
+    image-clip: 0 0 11 7
+    opacity: 1.0
+
+    $hover:
+      opacity: 0.5
+
+    $on:
+      image-clip: 0 7 11 7
+
+  NewButton
+    id: lockButton
+    anchors.right: minimizeButton.left
+    anchors.verticalCenter: closeButton.verticalCenter
+    margin-right: 5
+    size: 13 15
+    image-source: /images/newui/miniwindow/lock
+    image-clip: 0 15 13 15
+    opacity: 1.0
+
+    $hover:
+      opacity: 0.5
+
+    $on:
+      image-clip: 0 0 13 15
+
+  DockableOptionsButton
+    id: optionsButton
+    anchors.right: lockButton.left
+    anchors.verticalCenter: closeButton.verticalCenter
+    margin-right: 5
+
+  ResizeBorder
+    id: bottomResizeBorder
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    height: 3
+    minimum: 48
+    margin-left: 3
+    margin-right: 3
+    background: #ffffff88
+
+  ScrollablePanel
+    id: contentsPanel
+    anchors.top: miniwindowTopBar.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin-top: 4
+    margin-left: 6
+    margin-right: 6
+    margin-bottom: 6
+
+    Minimap
+      id: minimap
+      anchors.fill: parent
+
+      // Fullmap overlays (hidden by default, shown in fullmap mode)
+      NewRedCloseButton
+        id: fullmapCloseButton
+        visible: false
+        anchors.top: parent.top
+        anchors.right: parent.right
+        margin-top: 30
+        margin-right: 30
+        // Na instancia, e nao no NewRedCloseButton: aquele estilo e usado por dezenas de janelas
+        // que nao tem nada a ver com o autowalk do minimapa. Ver a nota no MinimapBarButton.
+        swallow-mouse-release: true
+
+      // Legend: toggles for the icon layers drawn over the full map. Shown only in fullmap mode.
+      NewOpaqueWindow
+        id: fullmapLegendPanel
+        visible: false
+        draggable: false
+        size: 272 144
+        anchors.top: fullmapTimePanel.bottom
+        anchors.left: fullmapTimePanel.left
+        margin-top: 10
+
+        Label
+          id: fullmapLegendTitle
+          !text: tr('Legend')
+          font: poppins semiboldoutline 11
+          color: #8b93a1
+          text-auto-resize: true
+          anchors.top: parent.top
+          anchors.left: parent.left
+          margin-top: 10
+          margin-left: 12
+          phantom: true
+
+        UIWidget
+          id: fullmapLegendCollapse
+          size: 16 16
+          anchors.top: parent.top
+          anchors.right: parent.right
+          margin-top: 9
+          margin-right: 12
+          icon-source: @fa solid 12 f077
+          icon-color: #aaaaaa
+          cursor: pointer
+
+        UIWidget
+          id: fullmapLegendRows
+          anchors.top: fullmapLegendTitle.bottom
+          anchors.left: parent.left
+          anchors.right: parent.right
+          margin-top: 4
+          margin-left: 12
+          margin-right: 12
+          height: 104
+          layout:
+            type: verticalBox
+
+          MinimapLegendRow
+            id: houses
+
+          MinimapLegendRow
+            id: dungeons
+
+          MinimapLegendRow
+            id: instances
+
+          MinimapLegendRow
+            id: pillars
+
+
+      NewOpaqueWindow
+        id: fullmapTimePanel
+        image-source: /images/general_ui/bordered_background
+        image-border: 8
+        visible: false
+        draggable: false
+        size: 120 36
+        anchors.top: parent.top
+        anchors.left: parent.left
+        margin-top: 15
+        margin-left: 15
+        // Nao e phantom: phantom faria o clique atravessar ate o minimapa, que trata
+        // release como clique no mapa e chama player:autoWalk. Ver MinimapBarButton.
+        // focusable: false porque o NewOpaqueWindow e focavel por padrao.
+        focusable: false
+        swallow-mouse-release: true
+
+        UIWidget
+          id: fullmapTimeIcon
+          size: 22 22
+          anchors.verticalCenter: parent.verticalCenter
+          anchors.left: parent.left
+          margin-left: 10
+          phantom: true
+
+        Label
+          id: fullmapTime
+          font: poppins semibold 14
+          text-auto-resize: true
+          color: white
+          anchors.verticalCenter: parent.verticalCenter
+          anchors.right: parent.right
+          margin-right: 12
+          phantom: true
+
+      NewOpaqueWindow
+        id: fullmapCoordsPanel
+        image-source: /images/general_ui/bordered_background
+        image-border: 8
+        visible: false
+        draggable: false
+        size: 120 28
+        anchors.bottom: parent.bottom
+        anchors.right: parent.right
+        margin-bottom: 15
+        margin-right: 15
+        // Nao e phantom: phantom faria o clique atravessar ate o minimapa, que trata
+        // release como clique no mapa e chama player:autoWalk. Ver MinimapBarButton.
+        // focusable: false porque o NewOpaqueWindow e focavel por padrao.
+        focusable: false
+        swallow-mouse-release: true
+
+        Label
+          id: fullmapCoords
+          font: poppins semiboldoutline 11
+          text-auto-resize: true
+          color: white
+          anchors.verticalCenter: parent.verticalCenter
+          anchors.horizontalCenter: parent.horizontalCenter
+          phantom: true
+
+      MinimapInstanceChip
+        id: fullmapInstancePanel
+        anchors.right: fullmapCoordsPanel.left
+        anchors.verticalCenter: fullmapCoordsPanel.verticalCenter
+        margin-right: 4
+
+      NewOpaqueWindow
+        id: fullmapButtonBarBg
+        image-source: /images/general_ui/bordered_background
+        image-border: 8
+        visible: false
+        draggable: false
+        opacity: 0.5
+        size: 158 24
+        anchors.bottom: fullmapCoordsPanel.top
+        anchors.right: parent.right
+        margin-bottom: 5
+        margin-right: 30
+        // Nao e phantom: phantom faria o clique atravessar ate o minimapa, que trata
+        // release como clique no mapa e chama player:autoWalk. Ver MinimapBarButton.
+        // focusable: false porque o NewOpaqueWindow e focavel por padrao.
+        focusable: false
+        swallow-mouse-release: true
+
+      UIWidget
+        id: fullmapButtonBar
+        visible: false
+        height: 24
+        anchors.bottom: fullmapCoordsPanel.top
+        anchors.right: parent.right
+        margin-bottom: 5
+        margin-right: 30
+        layout:
+          type: horizontalBox
+          spacing: 2
+          fit-children: true
+
+        MinimapBarButton
+          id: floorUpWidget
+          icon-source: @fa solid 14 f062
+          !tooltip: tr('Floor up')
+
+        MinimapBarButton
+          id: floorDownWidget
+          icon-source: @fa solid 14 f063
+          !tooltip: tr('Floor down')
+
+        MinimapBarButton
+          id: resetWidget
+          icon-source: @fa solid 14 f05b
+          !tooltip: tr('Center')
+
+        MinimapBarButton
+          id: searchWidget
+          icon-source: @fa solid 14 f002
+          !tooltip: tr('Search Coordinates')
+
+        MinimapBarButton
+          id: zoomInWidget
+          icon-source: @fa solid 14 2b
+          !tooltip: tr('Zoom in')
+
+        MinimapBarButton
+          id: zoomOutWidget
+          icon-source: @fa solid 14 f068
+          !tooltip: tr('Zoom out')
+
+  NewOpaqueWindow
+    id: minimapCoordsPanel
+    image-source: /images/general_ui/bordered_background
+    image-border: 8
+    draggable: false
+    focusable: false
+    anchors.top: contentsPanel.top
+    anchors.left: contentsPanel.left
+    margin-top: 4
+    margin-left: 4
+    height: 20
+    width: 86
+    cursor: pointer
+    !tooltip: tr('Search Coordinates')
+
+    Label
+      id: minimapCoords
+      font: poppins semiboldoutline 10
+      text-align: center
+      anchors.fill: parent
+      text-offset: 2 2
+      color: white
+      phantom: true
+
+  MinimapInstanceChip
+    id: instancePanel
+    anchors.top: minimapCoordsPanel.bottom
+    anchors.left: minimapCoordsPanel.left
+    margin-top: 3
+
+  NewOpaqueWindow
+    id: minimapTimePanel
+    image-source: /images/general_ui/bordered_background
+    image-border: 8
+    draggable: false
+    focusable: false
+    anchors.top: contentsPanel.top
+    anchors.right: contentsPanel.right
+    margin-top: 4
+    margin-right: 4
+    height: 20
+    width: 60
+
+    UIWidget
+      id: minimapTimeIcon
+      size: 16 16
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: parent.left
+      margin-left: 5
+      phantom: true
+
+    Label
+      id: minimapTime
+      font: poppins semiboldoutline 10
+      text-align: center
+      anchors.top: parent.top
+      anchors.bottom: parent.bottom
+      anchors.left: minimapTimeIcon.right
+      anchors.right: parent.right
+      margin-right: 2
+      text-offset: 0 2
+      color: white
+      phantom: true
+
+  NewOpaqueWindow
+    id: minimapButtonBarBg
+    image-source: /images/general_ui/bordered_background
+    image-border: 8
+    draggable: false
+    focusable: false
+    opacity: 0.5
+    anchors.bottom: contentsPanel.bottom
+    anchors.horizontalCenter: contentsPanel.horizontalCenter
+    margin-bottom: 4
+    height: 24
+    width: 170
+
+  UIWidget
+    id: minimapButtonBar
+    height: 22
+    anchors.bottom: contentsPanel.bottom
+    anchors.horizontalCenter: contentsPanel.horizontalCenter
+    margin-bottom: 5
+    layout:
+      type: horizontalBox
+      spacing: 2
+      fit-children: true
+
+    MinimapBarButton
+      id: floorUpWidget
+      size: 22 22
+      icon-source: @fa solid 12 f062
+      !tooltip: tr('Floor up')
+
+    MinimapBarButton
+      id: floorDownWidget
+      size: 22 22
+      icon-source: @fa solid 12 f063
+      !tooltip: tr('Floor down')
+
+    MinimapBarButton
+      id: resetWidget
+      size: 22 22
+      icon-source: @fa solid 12 f05b
+      !tooltip: tr('Center')
+
+    MinimapBarButton
+      id: searchWidget
+      size: 22 22
+      icon-source: @fa solid 12 f002
+      !tooltip: tr('Search Coordinates')
+
+    MinimapBarButton
+      id: zoomInWidget
+      size: 22 22
+      icon-source: @fa solid 12 2b
+      !tooltip: tr('Zoom in')
+
+    MinimapBarButton
+      id: zoomOutWidget
+      size: 22 22
+      icon-source: @fa solid 12 f068
+      !tooltip: tr('Zoom out')
+
+    MinimapBarButton
+      id: fullscreenWidget
+      size: 22 22
+      icon-source: @fa solid 12 f065
+      !tooltip: tr('Full map')
+

@@ -1,0 +1,10 @@
+OptionPanel
+  OptionCheckBox
+    id: screenshotShinyCatches
+    !text: tr('Take a screenshot of Shiny catches')
+    !tooltip: tr('Saved to the screenshots folder in your client profile')
+
+  OptionCheckBox
+    id: screenshotRegularCatches
+    !text: tr('Take a screenshot of regular catches')
+    !tooltip: tr('Saved to the screenshots folder in your client profile')

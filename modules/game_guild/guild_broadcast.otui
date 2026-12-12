@@ -1,0 +1,222 @@
+BroadcastPinnedRow < GuildListCard
+  height: 56
+  clipping: true
+
+  NewRedButton
+    id: delete
+    size: 88 32
+    font: poppins semiboldoutline 11
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 12
+    focusable: false
+    !text: tr('Delete')
+
+  GuildBrowserText
+    id: text
+    height: 36
+    anchors.left: parent.left
+    anchors.right: delete.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 12
+    margin-right: 12
+    color: #ffffff
+    text-wrap: true
+    text-align: topLeft
+
+ShadowedWindow
+  id: guildbroadcast
+  size: 460 588
+  focusable: true
+  opacity: 1
+  visible: false
+  image-source: /images/newui/window_shadow
+  image-border: 32
+  UIWidget
+    id: windowSurface
+    anchors.fill: parent
+    margin-top: 16
+    margin-left: 20
+    margin-right: 20
+    margin-bottom: 20
+    image-source: /images/pka/theme/window/newui/window_fill
+    image-border: 15
+    phantom: true
+    focusable: false
+
+  AllianceTitleBar
+    id: titleBarBackground
+    height: 36
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    anchors.right: windowSurface.right
+    image-source: /images/pka/title_bar
+
+  UIWidget
+    id: base_name
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    size: 260 36
+
+    UIWidget
+      id: base_icon
+      size: 16 16
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: parent.left
+      margin-left: 16
+      icon-source: @fa solid 14 f0a1
+      icon-color: #ffffff
+      phantom: true
+
+    Label
+      id: base_text
+      anchors.left: base_icon.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 8
+      font: poppins semiboldflatoutline 16
+      color: #ffffff
+      text-auto-resize: true
+      !text: tr("Guild Broadcast")
+
+  NewRedCloseButton
+    id: closeBtn
+    anchors.verticalCenter: base_name.verticalCenter
+    anchors.right: windowSurface.right
+    size: 20 20
+    margin-right: 12
+    !tooltip: tr("Close")
+
+  PoppinsSemibold12
+    id: messageLabel
+    height: 18
+    anchors.top: base_name.bottom
+    anchors.left: windowSurface.left
+    margin-top: 16
+    margin-left: 16
+    color: #b8c9de
+    !text: tr("Message:")
+
+  PoppinsSemibold12
+    id: counter
+    anchors.verticalCenter: messageLabel.verticalCenter
+    anchors.right: windowSurface.right
+    margin-right: 16
+    color: #8fa3bd
+
+  ProfileTextEdit
+    id: message
+    height: 96
+    anchors.top: messageLabel.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    margin-top: 8
+    margin-left: 16
+    margin-right: 16
+    font: poppins semibold 12
+    text-offset: 12 10
+    multiline: true
+    text-wrap: true
+    max-length: 200
+    focusable: true
+
+  UIWidget
+    id: pinRow
+    height: 28
+    anchors.top: message.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    margin-top: 16
+    margin-left: 16
+    margin-right: 16
+
+    PoppinsSemibold13
+      id: pinLabel
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      color: #ffffff
+      !text: tr("Pin this message")
+
+    SwitchBox
+      id: pin
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+      opacity: 1.0
+
+  PoppinsSemibold12
+    id: hint
+    height: 90
+    anchors.top: pinRow.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    margin-top: 8
+    margin-left: 16
+    margin-right: 16
+    color: #8fa3bd
+    text-auto-resize: false
+    text-wrap: true
+    text-align: topLeft
+
+  AllianceStraightBlueButton
+    id: button
+    size: 120 32
+    anchors.top: hint.bottom
+    anchors.right: windowSurface.right
+    margin-top: 16
+    margin-right: 16
+    font: poppins semiboldflat 13
+    text-align: center
+    !text: tr("Send")
+
+  PoppinsSemibold13
+    id: costLabel
+    height: 20
+    anchors.verticalCenter: button.verticalCenter
+    anchors.left: windowSurface.left
+    anchors.right: button.left
+    margin-left: 16
+    margin-right: 16
+    color: #e0c050
+    text-auto-resize: false
+    text-align: left
+
+  UIWidget
+    id: pinnedHeader
+    height: 28
+    anchors.top: button.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    margin-top: 16
+    margin-left: 16
+    margin-right: 16
+    border-width-bottom: 1
+    border-color: #314865
+
+    Label
+      id: pinnedTitle
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      font: poppins semibold 13
+      color: #ffffff
+      text-auto-resize: true
+
+  PoppinsSemibold12
+    id: pinnedEmpty
+    anchors.top: pinnedHeader.bottom
+    anchors.horizontalCenter: windowSurface.horizontalCenter
+    margin-top: 16
+    color: #8fa3bd
+    !text: tr("No pinned messages.")
+
+  UIWidget
+    id: pinnedList
+    anchors.top: pinnedHeader.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    anchors.bottom: windowSurface.bottom
+    margin-top: 8
+    margin-left: 16
+    margin-right: 16
+    margin-bottom: 16
+    layout:
+      type: verticalBox
+      spacing: 8

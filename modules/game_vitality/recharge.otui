@@ -1,0 +1,235 @@
+VitalityPartyCard < UIWidget
+  size: 158 58
+  image-source: /images/pka/theme/indigo/card
+  image-border: 12
+  focusable: false
+  cursor: pointer
+  $on:
+    image-source: /images/pka/theme/indigo/card_focused
+
+  UICreature
+    id: icon
+    size: 42 42
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 4
+    phantom: true
+
+  UILabel
+    id: species
+    anchors.top: parent.top
+    anchors.left: icon.right
+    anchors.right: parent.right
+    margin: 5 6 0 4
+    height: 18
+    font: poppins semibold 11
+    text-align: left
+    phantom: true
+
+  UILabel
+    id: minutes
+    anchors.top: species.bottom
+    anchors.left: species.left
+    anchors.right: species.right
+    height: 16
+    font: poppins semiboldflatoutline 11
+    color: #bdd3e3
+    text-align: left
+    phantom: true
+
+  UIWidget
+    id: track
+    anchors.top: minutes.bottom
+    anchors.left: minutes.left
+    size: 98 4
+    margin-top: 3
+    background-color: #101c2c
+    phantom: true
+
+    UIWidget
+      id: fill
+      anchors.top: parent.top
+      anchors.left: parent.left
+      anchors.bottom: parent.bottom
+      background-color: #41c6ad
+      phantom: true
+
+NewOpaqueWindow
+  id: vitalityWindow
+  size: 532 400
+  anchors.centerIn: parent
+  focusable: true
+
+  AllianceTitleBar
+    id: titleBar
+    height: 36
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+
+  PoppinsSemibold14
+    anchors.left: parent.left
+    anchors.verticalCenter: titleBar.verticalCenter
+    margin-left: 16
+    !text: tr('Pokemon vitality')
+
+  NewRedCloseButton
+    id: closeButton
+    anchors.right: parent.right
+    anchors.verticalCenter: titleBar.verticalCenter
+    margin-right: 12
+    !tooltip: tr('Close')
+
+  PoppinsSemibold14
+    id: partyTitle
+    anchors.top: titleBar.bottom
+    anchors.left: parent.left
+    margin-top: 8
+    margin-left: 18
+    !text: tr('Pokemon in your bag')
+
+  ScrollablePanel
+    id: party
+    anchors.top: partyTitle.bottom
+    anchors.left: partyTitle.left
+    size: 488 122
+    margin-top: 5
+    vertical-scrollbar: partyScroll
+    layout:
+      type: grid
+      cell-size: 158 58
+      cell-spacing: 6
+      num-columns: 3
+
+  AllianceVerticalScrollBar
+    id: partyScroll
+    width: 10
+    anchors.left: party.right
+    anchors.top: party.top
+    anchors.bottom: party.bottom
+    step: 64
+    visible: false
+    $on:
+      visible: true
+
+  UILabel
+    id: partyStatus
+    anchors.fill: party
+    font: poppins semibold 12
+    text-align: center
+    color: #bdd3e3
+    phantom: true
+
+  UIWidget
+    id: slot
+    size: 62 62
+    anchors.top: party.bottom
+    anchors.left: party.left
+    margin-top: 14
+    image-source: /images/pka/theme/indigo/card_focused
+    image-border: 18
+    icon-source: @fa solid 22 f0e7
+    icon-align: center
+    icon-color: #5792ae
+    focusable: false
+
+    UICreature
+      id: portrait
+      anchors.fill: parent
+      margin: 8
+      background-color: #17283b
+      phantom: true
+      visible: false
+
+    UICreature
+      id: outgoingPortrait
+      anchors.fill: portrait
+      background-color: #17283b
+      phantom: true
+      visible: false
+
+    UIWidget
+      id: clearSelection
+      size: 18 18
+      anchors.right: parent.right
+      anchors.top: parent.top
+      margin: 1 1 0 0
+      icon-source: @fa solid 10 f00d
+      icon-align: center
+      icon-color: #c2a1a8
+      cursor: pointer
+      focusable: false
+      !tooltip: tr('Clear selection')
+      visible: false
+      $hover:
+        icon-color: #ff8585
+
+  PoppinsSemibold14
+    id: name
+    anchors.top: slot.top
+    anchors.left: slot.right
+    margin-left: 12
+    margin-top: 4
+
+  AllianceProgressBar
+    id: bar
+    anchors.top: slot.top
+    anchors.left: name.left
+    anchors.right: parent.right
+    margin-top: 36
+    margin-right: 18
+    height: 18
+    percent: 0
+
+  UILabel
+    id: time
+    anchors.fill: bar
+    text-align: center
+    font: poppins semiboldflatoutline 11
+    phantom: true
+
+  PoppinsSemibold14
+    id: restLabel
+    anchors.top: slot.bottom
+    anchors.left: slot.left
+    margin-top: 8
+    !text: tr('Rest hours')
+
+  UILabel
+    id: rate
+    anchors.top: restLabel.bottom
+    anchors.left: slot.left
+    margin-top: 2
+    text-auto-resize: true
+    font: poppins semibold 12
+    color: #bdd3e3
+    phantom: true
+
+  AllianceAmountSpinner
+    id: restSpinner
+    width: 150
+    anchors.top: slot.bottom
+    anchors.right: bar.right
+    margin-top: 10
+
+  UILabel
+    id: status
+    anchors.top: restSpinner.bottom
+    anchors.left: slot.left
+    anchors.right: bar.right
+    margin-top: 4
+    height: 42
+    text-align: center
+    text-wrap: true
+    font: poppins semibold 12
+    color: #b3e5da
+    phantom: true
+
+  NewStraightBlueButton
+    id: buy
+    size: 236 32
+    anchors.bottom: parent.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-bottom: 14
+    !text: tr('Recharge')
+    enabled: false

@@ -1,0 +1,731 @@
+HuntSearchEdit < EntergameTextEdit
+  font: poppins semiboldplain 12
+  height: 30
+  margin-top: 3
+  text-offset: 10 8
+  color: white
+  focusable: true
+  image-source: /images/pka/theme/panel/modules/client_entergame/new_images/input
+  image-border: 4
+  image-border-repeated: false
+  image-smooth: true
+  placeholder-color: #8fa3bd
+  placeholder-offset: 10 8
+
+  $focus:
+    image-source: /images/pka/theme/panel/modules/client_entergame/new_images/input_focused
+
+HuntPill < Label
+  height: 20
+  padding: 0 10 0 10
+  image-source: /modules/game_huntfinder/images/pill
+  image-border: 10
+  font: poppins semiboldoutline 11
+  text-align: center
+  text-auto-resize: true
+  phantom: true
+
+HuntTypeDot < UIWidget
+  size: 16 16
+  image-smooth: true
+  phantom: true
+
+HuntPoke < UIWidget
+  size: 48 70
+
+  UICreature
+    id: creature
+    size: 44 44
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 2
+    fixed-creature-size: true
+    old-scaling: true
+    phantom: true
+
+  UIWidget
+    id: sprite
+    size: 44 44
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 2
+    image-fixed-ratio: true
+    image-smooth: true
+    visible: false
+    phantom: true
+
+  UIWidget
+    id: types
+    height: 16
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-bottom: 4
+    phantom: true
+    layout:
+      type: horizontalBox
+      spacing: 2
+      align-center: true
+
+HuntRecommended < UIWidget
+  size: 34 34
+
+  UICreature
+    id: creature
+    anchors.fill: parent
+    fixed-creature-size: true
+    old-scaling: true
+    phantom: true
+
+  UIWidget
+    id: sprite
+    anchors.fill: parent
+    image-fixed-ratio: true
+    image-smooth: true
+    visible: false
+    phantom: true
+
+HuntZoneTile < UIButton
+  size: 68 72
+  font: poppins semiboldoutline 11
+  color: #8fa3bd
+  text-align: bottom
+  text-offset: 0 0
+  cursor: pointer
+  change-cursor-image: true
+  image-source: /modules/game_huntfinder/images/zone_circle
+  image-rect: 10 0 48 48
+  image-border: 0
+  icon-rect: 18 8 32 32
+  icon-color: #8fa3bd
+
+  $hover !on:
+    color: #ffffff
+    icon-color: #ffffff
+    image-source: /modules/game_huntfinder/images/zone_circle_hover
+
+  $on:
+    color: #ffffff
+    icon-color: #ffffff
+
+HuntElementButton < UIButton
+  height: 30
+  font: poppins semiboldplain 12
+  color: #ffffff
+  text-align: left
+  text-offset: 10 0
+  cursor: pointer
+  change-cursor-image: true
+  image-source: /images/pka/theme/panel/general_ui/combobox_background
+
+  UIWidget
+    id: pill
+    size: 69 18
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 8
+    image-smooth: true
+    visible: false
+    phantom: true
+
+  UIWidget
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.right: parent.right
+    image-source: /images/general_ui/combobox_option
+    phantom: true
+
+    UIWidget
+      anchors.centerIn: parent
+      image-source: /images/general_ui/combobox_assign
+      phantom: true
+
+HuntElementMenu < DropdownPopupMenu
+  padding: 6
+
+HuntElementRow < UIWidget
+  height: 22
+  margin-top: 4
+  phantom: false
+  layout:
+    type: horizontalBox
+    spacing: 4
+
+HuntElementCell < UIButton
+  size: 76 22
+  font: poppins semiboldoutline 11
+  color: #ffffff
+  text-align: center
+  cursor: pointer
+  change-cursor-image: true
+
+  UIWidget
+    id: halo
+    anchors.fill: parent
+    image-source: /modules/game_huntfinder/images/pill
+    image-border: 10
+    image-color: #249ddf
+    visible: false
+    phantom: true
+
+  UIWidget
+    id: pill
+    size: 72 19
+    anchors.centerIn: parent
+    image-smooth: true
+    phantom: true
+
+  Label
+    id: name
+    anchors.fill: parent
+    font: poppins semiboldoutline 11
+    color: #ffffff
+    text-align: center
+    phantom: true
+
+PokeNameTooltip < UITooltip
+  width: 120
+  border: 1 #313D4F
+  background-color: #101f34
+  padding: 6
+  phantom: true
+  layout: verticalBox
+    fit-children: true
+
+  Label
+    id: nameLabel
+    font: poppins semiboldoutline 11
+    color: #ffffff
+    text-align: center
+    height: 16
+
+HuntTrackArrow < UIWidget
+  size: 24 24
+  anchors.left: parent.left
+  anchors.top: parent.top
+  phantom: true
+  focusable: false
+  icon-source: @fa blackrounded 18 f054
+  icon-color: #5cd65c
+  icon-smooth: true
+
+HuntTrackArrived < UIWidget
+  size: 28 28
+  margin-top: -26
+  phantom: true
+  focusable: false
+  icon-source: @fa blackrounded 22 f063
+  icon-color: #5cd65c
+
+HuntRow < UIWidget
+  size: 660 92
+  image-source: /images/pka/theme/panel/modules/game_pokedex/images/ui/card
+  image-border: 12
+  focusable: true
+
+  UIWidget
+    id: accent
+    width: 3
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    margin-top: 12
+    margin-bottom: 12
+    margin-left: 5
+    background-color: #249ddf
+    visible: false
+    phantom: true
+
+  UIWidget
+    id: star
+    focusable: false
+    size: 20 20
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 16
+    icon-source: @fa solid 16 f005
+    icon-color: #4d5866
+    cursor: pointer
+    change-cursor-image: true
+    !tooltip: tr("Favorite")
+
+    $hover:
+      icon-color: #f5c342
+
+  UIWidget
+    id: pokes
+    focusable: false
+    anchors.left: star.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 10
+    height: 70
+    width: 148
+    layout:
+      type: horizontalBox
+      spacing: 2
+
+  UIWidget
+    id: info
+    anchors.left: pokes.right
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    anchors.right: rightCol.left
+    margin-left: 14
+    margin-right: 12
+    focusable: false
+
+    UIWidget
+      id: lock
+      focusable: false
+      size: 12 12
+      anchors.left: parent.left
+      anchors.top: parent.top
+      margin-top: 12
+      icon-source: @fa solid 11 f023
+      icon-color: #f5b342
+      visible: false
+
+    Label
+      id: recLabel
+      font: poppins semiboldoutline 9
+      color: #7d8da3
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-top: -22
+      text-auto-resize: true
+      visible: false
+      phantom: true
+
+    UIWidget
+      id: recRow
+      height: 34
+      anchors.top: recLabel.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 3
+      visible: false
+      focusable: false
+      layout:
+        type: horizontalBox
+        spacing: 4
+
+  UIWidget
+    id: rightCol
+    width: 120
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    anchors.right: parent.right
+    margin-right: 18
+    phantom: true
+
+    Label
+      id: level
+      font: poppins semiboldplain 14
+      color: #ffffff
+      anchors.top: parent.top
+      anchors.right: parent.right
+      margin-top: 8
+      text-auto-resize: true
+      phantom: true
+
+    HuntPill
+      id: tierBadge
+      anchors.top: level.bottom
+      anchors.right: parent.right
+      margin-top: 5
+
+    HuntPill
+      id: zoneBadge
+      anchors.top: tierBadge.bottom
+      anchors.right: parent.right
+      margin-top: 5
+
+ShadowedWindow
+  id: huntFinderWindow
+  size: 980 690
+  anchors.centerIn: parent
+  draggable: true
+  focusable: true
+
+  UIWidget
+    id: windowSurface
+    anchors.fill: parent
+    margin-top: 16
+    margin-left: 20
+    margin-right: 20
+    margin-bottom: 24
+    image-source: /images/pka/theme/window/newui/window_fill
+    image-border: 15
+    phantom: true
+    focusable: false
+
+  AllianceTitleBar
+    id: titleBarBackground
+    height: 36
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    anchors.right: windowSurface.right
+
+  UIWidget
+    id: base_name
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    size: 240 36
+
+    UIWidget
+      id: headerIcon
+      size: 16 16
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: parent.left
+      margin-left: 12
+      icon-source: @fa solid 16 f002
+      icon-color: #ffffff
+      phantom: true
+
+    Label
+      id: titleLabel
+      anchors.left: headerIcon.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 8
+      font: poppins semiboldflatoutline 18
+      color: #ffffff
+      text-auto-resize: true
+      !text: tr("Hunt Finder")
+
+  Label
+    id: subtitleLabel
+    font: poppins semiboldoutline 11
+    color: #8fb7d6
+    !text: tr("Find the best hunting grounds for your level and element")
+    anchors.left: base_name.right
+    anchors.verticalCenter: base_name.verticalCenter
+    margin-left: 12
+    text-auto-resize: true
+    phantom: true
+
+  NewRedCloseButton
+    id: close
+    anchors.verticalCenter: base_name.verticalCenter
+    anchors.right: windowSurface.right
+    size: 20 20
+    margin-right: 10
+  Panel
+    id: sidebar
+    phantom: false
+    focusable: true
+    width: 214
+    anchors.left: windowSurface.left
+    anchors.top: base_name.bottom
+    anchors.bottom: windowSurface.bottom
+    margin-left: 14
+    margin-top: 16
+    margin-bottom: 14
+
+    Label
+      id: lblSearch
+      font: poppins semiboldoutline 11
+      color: #8fa3bd
+      !text: tr("Search")
+      anchors.top: parent.top
+      anchors.left: parent.left
+      text-auto-resize: true
+
+    HuntSearchEdit
+      id: searchEdit
+      anchors.top: lblSearch.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      !placeholder: tr('Hunt name...')
+
+    Label
+      id: lblLevel
+      font: poppins semiboldoutline 11
+      color: #8fa3bd
+      !text: tr("Level range")
+      anchors.top: searchEdit.bottom
+      anchors.left: parent.left
+      margin-top: 8
+      text-auto-resize: true
+
+    HuntSearchEdit
+      id: minEdit
+      width: 99
+      anchors.top: lblLevel.bottom
+      anchors.left: parent.left
+      !placeholder: tr('Min')
+
+    HuntSearchEdit
+      id: maxEdit
+      width: 99
+      anchors.top: lblLevel.bottom
+      anchors.right: parent.right
+      !placeholder: tr('Max')
+
+    Label
+      id: lblUsed
+      font: poppins semiboldoutline 11
+      color: #8fa3bd
+      !text: tr("Pokemon used")
+      anchors.top: minEdit.bottom
+      anchors.left: parent.left
+      margin-top: 8
+      text-auto-resize: true
+
+    HuntSearchEdit
+      id: usedEdit
+      anchors.top: lblUsed.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      !placeholder: tr('e.g. Magmar')
+
+    Label
+      id: usedHelp
+      font: poppins semiboldoutline 10
+      color: #5c6773
+      height: 28
+      !text: tr("Shows hunts your Pokemon is strong against")
+      anchors.top: usedEdit.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 4
+      text-wrap: true
+
+    Label
+      id: lblTarget
+      font: poppins semiboldoutline 11
+      color: #8fa3bd
+      !text: tr("Target Pokemon")
+      anchors.top: usedHelp.bottom
+      anchors.left: parent.left
+      margin-top: 8
+      text-auto-resize: true
+
+    HuntSearchEdit
+      id: targetEdit
+      anchors.top: lblTarget.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      !placeholder: tr('e.g. Dratini')
+
+    Label
+      id: lblElement
+      font: poppins semiboldoutline 11
+      color: #8fa3bd
+      !text: tr("Target element")
+      anchors.top: targetEdit.bottom
+      anchors.left: parent.left
+      margin-top: 8
+      text-auto-resize: true
+
+    HuntElementButton
+      id: elementButton
+      anchors.top: lblElement.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 3
+
+    Label
+      id: lblTier
+      font: poppins semiboldoutline 11
+      color: #8fa3bd
+      !text: tr("Shiny tier")
+      anchors.top: elementButton.bottom
+      anchors.left: parent.left
+      margin-top: 8
+      text-auto-resize: true
+
+    OptionsComboBox
+      font: poppins semiboldplain 12
+      id: tierCombo
+      height: 30
+      anchors.top: lblTier.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 3
+
+    Label
+      id: lblZone
+      font: poppins semiboldoutline 11
+      color: #8fa3bd
+      !text: tr("Zone")
+      anchors.top: tierCombo.bottom
+      anchors.left: parent.left
+      margin-top: 8
+      text-auto-resize: true
+
+    UIWidget
+      id: zoneToggle
+      height: 72
+      anchors.top: lblZone.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 3
+      layout:
+        type: horizontalBox
+        spacing: 5
+
+      HuntZoneTile
+        id: zoneNormal
+        !text: tr("Normal")
+        icon-source: /images/ui/zones/normal_32
+        $on:
+          image-source: /modules/game_huntfinder/images/zone_circle_normal
+          icon-source: /images/ui/zones/normal_anim_32
+      HuntZoneTile
+        id: zoneWildscape
+        !text: tr("Wildscape")
+        icon-source: /images/ui/zones/wildscape_32
+        $on:
+          image-source: /modules/game_huntfinder/images/zone_circle_wildscape
+          icon-source: /images/ui/zones/wildscape_anim_32
+      HuntZoneTile
+        id: zonePrimal
+        !text: tr("Primal")
+        icon-source: /images/ui/zones/primal_32
+        $on:
+          image-source: /modules/game_huntfinder/images/zone_circle_primal
+          icon-source: /images/ui/zones/primal_anim_32
+
+    Label
+      id: lblContinent
+      font: poppins semiboldoutline 11
+      color: #8fa3bd
+      !text: tr("Continent")
+      anchors.top: zoneToggle.bottom
+      anchors.left: parent.left
+      margin-top: 8
+      text-auto-resize: true
+
+    OptionsComboBox
+      font: poppins semiboldplain 12
+      id: continentCombo
+      height: 30
+      anchors.top: lblContinent.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 3
+
+    AllianceNeutralButton
+      font: poppins semiboldplain 12
+      id: resetButton
+      height: 30
+      !text: tr("Reset filters")
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.bottom: parent.bottom
+
+  Label
+    id: sortLabel
+    font: poppins semiboldoutline 11
+    color: #b8c9de
+    !text: tr("Sort by")
+    anchors.left: sidebar.right
+    anchors.top: base_name.bottom
+    margin-left: 16
+    margin-top: 22
+    text-auto-resize: true
+    phantom: true
+
+  OptionsComboBox
+    font: poppins semiboldplain 12
+    id: sortCombo
+    width: 130
+    height: 28
+    anchors.left: sortLabel.right
+    anchors.top: base_name.bottom
+    margin-left: 10
+    margin-top: 16
+
+  UIScrollArea
+    id: huntList
+    anchors.left: sidebar.right
+    anchors.top: sortCombo.bottom
+    anchors.right: windowSurface.right
+    anchors.bottom: footerBar.top
+    margin-left: 16
+    margin-top: 12
+    margin-right: 28
+    margin-bottom: 10
+    vertical-scrollbar: huntScroll
+    layout:
+      type: grid
+      cell-size: 660 92
+      cell-spacing: 8
+      num-columns: 1
+
+  Label
+    id: emptyLabel
+    anchors.top: huntList.top
+    anchors.left: huntList.left
+    anchors.right: huntList.right
+    margin-top: 120
+    font: poppins semiboldplain 13
+    color: #8fa3bd
+    text-align: center
+    text-wrap: true
+    text-auto-resize: true
+    visible: false
+    phantom: true
+
+  AllianceVerticalScrollBar
+    id: huntScroll
+    anchors.top: sortCombo.bottom
+    anchors.bottom: footerBar.top
+    anchors.right: windowSurface.right
+    margin-top: 12
+    margin-bottom: 10
+    margin-right: 12
+    step: 20
+    pixels-scroll: true
+
+  UIWidget
+    id: footerBar
+    focusable: false
+    height: 54
+    anchors.left: sidebar.right
+    anchors.right: windowSurface.right
+    anchors.bottom: windowSurface.bottom
+    margin-left: 16
+    margin-right: 14
+    margin-bottom: 12
+
+    Label
+      id: selectedTitle
+      font: poppins semiboldoutline 10
+      color: #8fa3bd
+      !text: tr("Selected hunt")
+      anchors.left: parent.left
+      anchors.top: parent.top
+      text-auto-resize: true
+      phantom: true
+
+    Label
+      id: selectedName
+      font: poppins semiboldplain 12
+      color: #c8d2da
+      !text: tr("None - click a hunt to select it")
+      anchors.left: parent.left
+      anchors.top: selectedTitle.bottom
+      margin-top: 3
+      text-auto-resize: true
+      phantom: true
+
+    AllianceOkButton
+      font: poppins semiboldplain 12
+      id: trackButton
+      size: 150 32
+      text-offset: 0 3
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+      !text: tr("Track Enter Place")
+      enabled: false
+
+    AllianceNeutralButton
+      font: poppins semiboldplain 12
+      id: showButton
+      size: 150 32
+      text-offset: 0 3
+      anchors.right: trackButton.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-right: 10
+      !text: tr("Show Enter Place")
+      enabled: false

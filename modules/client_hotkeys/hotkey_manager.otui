@@ -1,0 +1,360 @@
+ActionWidget < UIWidget
+  height: 27
+  margin: 2
+  border: 1 alpha
+  background-color: #00000000
+  $hover:
+    background-color: #355d8940
+  $focus:
+    border: 1 #4a90d9
+    background-color: #355d8960
+
+  Label
+    id: actionName
+    size: 125 25
+    font: poppins semibold 12
+    text-align: center
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: primaryKey.left
+    margin-top: 1
+
+  AllianceSoftBlackButton
+    id: tertiaryKey
+    size: 150 25
+    margin-left: 0
+    font: poppins semibold 12
+    text-align: center
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin-right: 5
+    margin-top: 1
+
+  AllianceSoftBlackButton
+    id: secondaryKey
+    size: 150 25
+    margin-left: 0
+    font: poppins semibold 12
+    text-align: center
+    anchors.top: parent.top
+    anchors.right: prev.left
+    margin-right: 5
+    margin-top: 1
+
+  AllianceSoftBlackButton
+    id: primaryKey
+    size: 150 25
+    margin-left: 0
+    font: poppins semibold 12
+    text-align: center
+    anchors.top: parent.top
+    anchors.right: prev.left
+    margin-right: 5
+    margin-top: 1
+
+HotkeyPresetRow < UIWidget
+  height: 43
+  image-source: /images/pka/theme/indigo/card
+  image-border: 12
+  icon-source: @fa regular 14 f111
+  icon-align: left
+  icon-offset: 10 0
+  icon-color: #849ab1
+  cursor: pointer
+  change-cursor-image: true
+  $hover !on:
+    image-source: /images/pka/theme/indigo/card_hover
+  $on:
+    image-source: /images/pka/theme/indigo/card_focused
+    icon-source: @fa solid 14 f058
+    icon-color: #66c9ed
+
+  Label
+    id: presetName
+    height: 20
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin: 3 9 0 32
+    text-align: left
+    text-ellipsis: true
+    font: poppins semibold 12
+    color: #edf4fa
+    phantom: true
+
+  Label
+    id: presetCount
+    height: 16
+    anchors.left: presetName.left
+    anchors.top: presetName.bottom
+    anchors.right: presetStatus.left
+    margin-right: 4
+    text-align: left
+    text-ellipsis: true
+    font: poppins semibold 10
+    color: #b8c9de
+    phantom: true
+
+  Label
+    id: presetStatus
+    height: 16
+    anchors.top: presetName.bottom
+    anchors.right: parent.right
+    margin-right: 9
+    text-horizontal-auto-resize: true
+    font: poppins semibold 10
+    color: #9dd5ec
+    phantom: true
+
+ShadowedWindow
+  id: hotkeyWindow
+  size: 1000 650
+  anchors.centerIn: parent
+
+  UIWidget
+    id: windowSurface
+    anchors.fill: parent
+    margin-top: 16
+    margin-left: 20
+    margin-right: 20
+    margin-bottom: 24
+    image-source: /images/pka/theme/window/newui/window_fill
+    image-border: 15
+    phantom: true
+    focusable: false
+
+  AllianceTitleBar
+    id: titleBarBackground
+    height: 36
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    anchors.right: windowSurface.right
+
+  UIWidget
+    id: base_name
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    size: 220 36
+
+    UIWidget
+      id: base_icon
+      size: 16 16
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: parent.left
+      margin-left: 12
+      icon-source: @fa solid 16 f11c
+      icon-color: #ffffff
+      phantom: true
+
+    Label
+      id: base_text
+      anchors.left: base_icon.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 8
+      font: poppins semiboldflatoutline 18
+      color: #ffffff
+      text-auto-resize: true
+      !text: tr("Hotkeys")
+
+  NewRedCloseButton
+    id: closeButton
+    size: 20 20
+    anchors.verticalCenter: base_name.verticalCenter
+    anchors.right: windowSurface.right
+    margin-right: 10
+
+  UIWidget
+    id: presetSidebar
+    width: 208
+    anchors.top: base_name.bottom
+    anchors.left: windowSurface.left
+    anchors.bottom: windowSurface.bottom
+    margin-top: 12
+    margin-left: 16
+    margin-bottom: 15
+    image-source: /images/pka/theme/indigo/cell
+    image-border: 10
+    phantom: true
+
+  Label
+    id: presetsHeading
+    height: 28
+    anchors.top: presetSidebar.top
+    anchors.left: presetSidebar.left
+    anchors.right: presetSidebar.right
+    margin: 4 10 0 10
+    text-align: left
+    font: poppins semiboldflat 14
+    color: #8fb7d6
+    !text: tr("Hotkey presets")
+
+  Panel
+    id: presetList
+    anchors.left: presetSidebar.left
+    anchors.right: presetSidebar.right
+    anchors.top: presetsHeading.bottom
+    anchors.bottom: newPreset.top
+    margin: 3 6 5 6
+    layout:
+      type: verticalBox
+      spacing: 4
+
+  AllianceNeutralButton
+    id: newPreset
+    height: 32
+    anchors.left: presetSidebar.left
+    anchors.right: presetSidebar.horizontalCenter
+    anchors.bottom: presetSidebar.bottom
+    margin-left: 6
+    margin-right: 3
+    margin-bottom: 6
+    !text: tr("New")
+
+  AllianceNeutralButton
+    id: duplicatePreset
+    height: 32
+    anchors.left: newPreset.right
+    anchors.right: presetSidebar.right
+    anchors.bottom: newPreset.bottom
+    margin-left: 6
+    margin-right: 6
+    !text: tr("Duplicate")
+
+  NewComboBox
+    id: hotkeyProfile
+    height: 32
+    font: poppins semibold 14
+    color: #edf4fa
+    text-offset: 12 0
+    text-horizontal-auto-resize: true
+    padding-right: 32
+    image-source: /images/pka/theme/indigo/card
+    image-border: 12
+    icon-source: @fa solid 10 f078
+    icon-align: right
+    icon-offset: -10 0
+    icon-color: #9eb6ca
+    cursor: pointer
+    $hover !on:
+      image-source: /images/pka/theme/indigo/card_hover
+    $on:
+      image-source: /images/pka/theme/indigo/card_focused
+    anchors.top: base_name.bottom
+    anchors.left: presetSidebar.right
+    margin-top: 12
+    margin-left: 18
+    focusable: false
+
+  AllianceOkButton
+    id: saveProfile
+    size: 80 32
+    text-offset: 0 3
+    !text: tr("Save")
+    anchors.top: base_name.bottom
+    anchors.right: resetProfile.left
+    margin-top: 12
+    margin-right: 8
+
+  AllianceNeutralButton
+    id: resetProfile
+    size: 80 32
+    text-offset: 0 3
+    !text: tr("Reset")
+    anchors.top: base_name.bottom
+    anchors.right: windowSurface.right
+    margin-top: 12
+    margin-right: 16
+
+  HorizontalSeparator
+    anchors.top: hotkeyProfile.bottom
+    anchors.left: hotkeyProfile.left
+    anchors.right: windowSurface.right
+    margin-top: 15
+    margin-right: 16
+
+  OptionsComboBox
+    id: actionProfile
+    anchors.top: prev.bottom
+    anchors.left: hotkeyProfile.left
+    anchors.right: windowSurface.right
+    margin-top: 10
+    margin-right: 16
+
+  UIWidget
+    id: headerRow
+    height: 30
+    anchors.top: actionProfile.bottom
+    anchors.left: hotkeyProfile.left
+    anchors.right: windowSurface.right
+    margin-top: 10
+    margin-right: 42
+
+    Label
+      id: headerAction
+      font: poppins semiboldflat 14
+      color: #8fb7d6
+      text-align: center
+      anchors.top: parent.top
+      anchors.left: parent.left
+      anchors.right: headerPrimary.left
+      !text: tr("Action")
+      height: 30
+
+    Label
+      id: headerTertiary
+      size: 150 30
+      font: poppins semiboldflat 14
+      color: #8fb7d6
+      text-align: center
+      anchors.top: parent.top
+      anchors.right: parent.right
+      margin-right: 5
+      !text: tr("Terciary Key")
+
+    Label
+      id: headerSecondary
+      size: 150 30
+      font: poppins semiboldflat 14
+      color: #8fb7d6
+      text-align: center
+      anchors.top: parent.top
+      anchors.right: headerTertiary.left
+      margin-right: 5
+      !text: tr("Secondary Key")
+
+    Label
+      id: headerPrimary
+      size: 150 30
+      font: poppins semiboldflat 14
+      color: #8fb7d6
+      text-align: center
+      anchors.top: parent.top
+      anchors.right: headerSecondary.left
+      margin-right: 5
+      !text: tr("Primary Key")
+
+  AllianceVerticalScrollBar
+    id: scrollBar
+    anchors.top: headerRow.bottom
+    anchors.right: windowSurface.right
+    anchors.bottom: windowSurface.bottom
+    step: 14
+    pixels-scroll: true
+    margin: 15
+    margin-top: 5
+
+  ScrollablePanel
+    id: actionsPanel
+    anchors.top: headerRow.bottom
+    anchors.left: hotkeyProfile.left
+    anchors.right: scrollBar.left
+    anchors.bottom: windowSurface.bottom
+    margin: 15
+    margin-left: 0
+    margin-top: 5
+    vertical-scrollbar: scrollBar
+    layout:
+      type: verticalBox
+      cell-size: 104 104
+      cell-spacing: 2
+      flow: true

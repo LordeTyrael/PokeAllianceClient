@@ -1,0 +1,105 @@
+ActionBarProfileLabel < Label
+  font: poppins semibold 12
+  anchors.left: parent.left
+  text-align: left
+  text-auto-resize: true
+  phantom: true
+
+ActionBarProfilePicker < OptionsComboBox
+  size: 224 30
+  font: poppins semibold 12
+  text-ellipsis: true
+  anchors.right: parent.right
+  mouse-scroll: false
+  menu-scroll: true
+  menu-scroll-after: 6
+  menu-height: 180
+
+  $disabled:
+    opacity: 0.75
+    cursor: default
+
+ActionBarProfilePickerPopupMenu < DropdownPopupMenu
+
+ActionBarProfilePickerPopupMenuButton < DropdownPopupMenuButton
+
+ActionBarProfilePickerPopupScrollMenu < DropdownPopupScrollMenu
+
+ActionBarProfilePickerPopupScrollMenuButton < DropdownPopupMenuButton
+
+MainWindow
+  id: actionBarProfiles
+  size: 464 298
+  !text: tr('Action bar profiles')
+
+  ActionBarProfilePicker
+    id: current
+    anchors.top: parent.top
+
+  ActionBarProfileLabel
+    anchors.verticalCenter: current.verticalCenter
+    !text: tr('Active bar profile')
+
+  ActionBarProfilePicker
+    id: map
+    anchors.top: current.bottom
+    margin-top: 8
+
+  ActionBarProfileLabel
+    anchors.verticalCenter: map.verticalCenter
+    !text: tr('Default on the map')
+
+  ActionBarProfilePicker
+    id: primal
+    anchors.top: map.bottom
+    margin-top: 8
+
+  ActionBarProfileLabel
+    anchors.verticalCenter: primal.verticalCenter
+    !text: tr('Default in Primal')
+
+  PkaInput
+    id: profileName
+    height: 30
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.top: primal.bottom
+    margin-top: 15
+    max-length: 24
+    text-align: left
+    placeholder-align: left
+    text-offset: 8 0
+    placeholder-offset: 8 0
+    !placeholder: tr('Name (optional)')
+
+  AllianceOkButton
+    id: createEmpty
+    width: 202
+    height: 30
+    anchors.top: profileName.bottom
+    anchors.left: parent.left
+    margin-top: 6
+    !text: tr('Create empty profile')
+
+  AllianceNeutralButton
+    id: create
+    anchors.top: createEmpty.top
+    anchors.bottom: createEmpty.bottom
+    anchors.left: createEmpty.right
+    anchors.right: parent.right
+    margin-left: 8
+    !text: tr('Copy current profile')
+
+  AllianceCancelButton
+    id: deleteProfile
+    size: 170 30
+    anchors.left: parent.left
+    anchors.bottom: parent.bottom
+    !text: tr('Delete profile')
+
+  AllianceOkButton
+    id: close
+    size: 110 30
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    !text: tr('Close')

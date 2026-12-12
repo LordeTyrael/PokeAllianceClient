@@ -1,0 +1,44 @@
+PlayerBuff < UIWidget
+  draggable: true
+  focusable: false
+  width: 40
+  height: 36
+  anchors.top: parent.top
+  anchors.left: parent.left
+  anchors.right: parent.right
+  margin-top: 4
+  margin-left: 4
+  margin-right: 4
+
+  // ROW_SPACING in gamebuffs.cpp
+  $!first:
+    anchors.top: prev.bottom
+    margin-top: 12
+
+  UIWidget
+    id: icon
+    size: 32 32
+    focusable: false
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    draggable: true
+
+  // The timer is centered in the 16 px between this icon and the next one (4 px of the row plus the
+  // row spacing), so its 13 px of ink never covers an icon.
+  UIWidget
+    id: duration
+    font: poppins semiboldcompact 12
+    focusable: false
+    anchors.top: icon.bottom
+    anchors.left: icon.left
+    anchors.right: icon.right
+    height: 16
+    draggable: true
+
+PlayerBuffsWindow < UIWindow
+  id: playerBuffsWindow
+  size: 40 36
+  focusable: false
+  image-source: /images/ui/background/default_full
+  draggable: true

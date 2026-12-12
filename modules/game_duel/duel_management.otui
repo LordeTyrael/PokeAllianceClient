@@ -1,0 +1,626 @@
+DuelSwitchButton < UIWidget
+  size: 22 22
+  cursor: pointer
+  change-cursor-image: true
+  icon-source: @fa solid 14 f0ec
+  icon-color: #b8c9de
+
+  $hover:
+    icon-color: #ffffff
+
+DuelRejectButton < UIWidget
+  size: 22 22
+  cursor: pointer
+  change-cursor-image: true
+  icon-source: @fa solid 14 f00d
+  icon-color: #8fa3bd
+
+  $hover:
+    icon-color: #ffffff
+
+InvitedItemWidget < UIWidget
+  size: 236 44
+  background-color: #00000000
+  border-width-bottom: 1
+  border-color: #314865
+
+  $hover:
+    background-color: #ffffff0f
+
+  UIWidget
+    id: playerIcon
+    size: 20 20
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.left: parent.left
+    margin-left: 16
+    icon-source: @fa solid 14 f007
+    icon-color: #b8c9de
+    phantom: true
+
+  Label
+    id: playerName
+    height: 38
+    anchors.left: playerIcon.right
+    anchors.right: rejectButton.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 10
+    margin-right: 6
+    font: poppins semibold 12
+    color: #ffffff
+    text-align: left
+    text-offset: 0 2
+    text-wrap: true
+    text-auto-resize: false
+    phantom: true
+
+  DuelRejectButton
+    id: rejectButton
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 20
+    !tooltip: tr("Cancel Invite")
+
+PlayerListWidget < UIWidget
+  size: 224 56
+  background-color: #00000000
+  border-width-bottom: 1
+  border-color: #314865
+
+  $hover:
+    background-color: #ffffff0f
+
+  UIWidget
+    id: playerIcon
+    size: 20 20
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.left: parent.left
+    margin-left: 16
+    icon-source: @fa solid 16 f007
+    icon-color: #b8c9de
+    phantom: true
+
+  Label
+    id: playerName
+    height: 18
+    anchors.left: playerIcon.right
+    anchors.right: parent.right
+    anchors.top: parent.top
+    margin-left: 10
+    margin-right: 22
+    margin-top: 12
+    font: poppins semibold 12
+    color: #ffffff
+    phantom: true
+
+  Label
+    id: description
+    height: 16
+    anchors.left: playerIcon.right
+    anchors.right: switchButton.left
+    anchors.top: playerName.bottom
+    margin-left: 10
+    margin-right: 6
+    font: poppins semiboldoutline 11
+    color: #8fa3bd
+    phantom: true
+
+  DuelSwitchButton
+    id: switchButton
+    anchors.right: kickButton.left
+    anchors.bottom: parent.bottom
+    margin-right: 2
+    margin-bottom: 9
+    !tooltip: tr("Switch Team")
+
+  DuelRejectButton
+    id: kickButton
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin-right: 20
+    margin-bottom: 9
+    !tooltip: tr("Kick Player")
+
+PokeballButton < UIButton
+  size: 24 24
+  image-source: /images/game/icons/profile/white_filled/nav_brokes
+  image-color: #3d5578
+  image-smooth: true
+
+  $hover !on:
+    image-color: #5a7599
+
+  $on:
+    image-color: #249ddf
+
+ShadowedWindow
+  id: duelManagementWindow
+  size: 780 520
+  anchors.centerIn: parent
+  draggable: true
+  focusable: true
+  opacity: 1
+
+  UIWidget
+    id: windowSurface
+    anchors.fill: parent
+    margin-top: 16
+    margin-left: 20
+    margin-right: 20
+    margin-bottom: 24
+    image-source: /images/pka/theme/window/newui/window_fill
+    image-border: 15
+    phantom: true
+    focusable: false
+
+  AllianceTitleBar
+    id: titleBarBackground
+    height: 36
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    anchors.right: windowSurface.right
+
+  UIWidget
+    id: base_name
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    size: 300 36
+
+    UIWidget
+      id: titleIcon
+      size: 24 24
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: parent.left
+      margin-left: 10
+      image-source: /modules/game_duel/images/title_icon
+      image-smooth: true
+      phantom: true
+
+    Label
+      id: titleName
+      anchors.left: titleIcon.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 8
+      font: poppins semiboldflatoutline 18
+      color: #ffffff
+      text-auto-resize: true
+      !text: tr("Duel Management")
+
+  NewRedCloseButton
+    id: closeButton
+    anchors.verticalCenter: base_name.verticalCenter
+    anchors.right: windowSurface.right
+    size: 20 20
+    margin-right: 10
+    !tooltip: tr("Close")
+  ProfilePanel
+    id: firstPanel
+    anchors.top: base_name.bottom
+    anchors.left: windowSurface.left
+    anchors.bottom: windowSurface.bottom
+    width: 224
+    margin-top: 12
+    margin-left: 16
+    margin-bottom: 16
+
+    Label
+      id: firstTeamTitle
+      anchors.left: parent.left
+      anchors.top: parent.top
+      margin-top: 14
+      margin-left: 16
+      font: poppins semiboldflat 14
+      color: #ffffff
+      text-auto-resize: true
+      phantom: true
+      !text: tr("First Team")
+
+    Label
+      id: firstTeamCount
+      anchors.right: parent.right
+      anchors.verticalCenter: firstTeamTitle.verticalCenter
+      margin-right: 16
+      font: poppins semibold 12
+      color: #8fa3bd
+      text-auto-resize: true
+      phantom: true
+
+    ProfileDivider
+      id: firstDivider
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.top: firstTeamTitle.bottom
+      margin-top: 12
+
+    UIScrollArea
+      id: firstTeam
+      anchors.top: firstDivider.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.bottom: parent.bottom
+      margin-top: 6
+      margin-bottom: 6
+      vertical-scrollbar: firstScrollableBar
+      layout:
+        type: grid
+        num-columns: 1
+        cell-size: 224 56
+        cell-spacing: 0
+
+    AllianceVerticalScrollBar
+      id: firstScrollableBar
+      width: 10
+      anchors.top: firstTeam.top
+      anchors.bottom: firstTeam.bottom
+      anchors.right: parent.right
+      margin-right: 6
+      step: 30
+      pixels-scroll: true
+
+    UIWidget
+      id: emptyState
+      size: 180 80
+      anchors.horizontalCenter: parent.horizontalCenter
+      anchors.verticalCenter: parent.verticalCenter
+      margin-top: 24
+      phantom: true
+
+      UIWidget
+        id: emptyIcon
+        size: 32 32
+        anchors.top: parent.top
+        anchors.horizontalCenter: parent.horizontalCenter
+        icon-source: @fa solid 28 f0c0
+        icon-color: #5a6f8c
+        phantom: true
+
+      Label
+        id: emptyLabel
+        anchors.top: emptyIcon.bottom
+        anchors.horizontalCenter: parent.horizontalCenter
+        margin-top: 10
+        font: poppins semibold 12
+        color: #8fa3bd
+        text-auto-resize: true
+        phantom: true
+        !text: tr("No players")
+
+  ProfilePanel
+    id: secondPanel
+    anchors.top: base_name.bottom
+    anchors.right: windowSurface.right
+    anchors.bottom: windowSurface.bottom
+    width: 224
+    margin-top: 12
+    margin-right: 16
+    margin-bottom: 16
+
+    Label
+      id: secondTeamTitle
+      anchors.left: parent.left
+      anchors.top: parent.top
+      margin-top: 14
+      margin-left: 16
+      font: poppins semiboldflat 14
+      color: #ffffff
+      text-auto-resize: true
+      phantom: true
+      !text: tr("Second Team")
+
+    Label
+      id: secondTeamCount
+      anchors.right: parent.right
+      anchors.verticalCenter: secondTeamTitle.verticalCenter
+      margin-right: 16
+      font: poppins semibold 12
+      color: #8fa3bd
+      text-auto-resize: true
+      phantom: true
+
+    ProfileDivider
+      id: secondDivider
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.top: secondTeamTitle.bottom
+      margin-top: 12
+
+    UIScrollArea
+      id: secondTeam
+      anchors.top: secondDivider.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.bottom: parent.bottom
+      margin-top: 6
+      margin-bottom: 6
+      vertical-scrollbar: secondScrollableBar
+      layout:
+        type: grid
+        num-columns: 1
+        cell-size: 224 56
+        cell-spacing: 0
+
+    AllianceVerticalScrollBar
+      id: secondScrollableBar
+      width: 10
+      anchors.top: secondTeam.top
+      anchors.bottom: secondTeam.bottom
+      anchors.right: parent.right
+      margin-right: 6
+      step: 30
+      pixels-scroll: true
+
+    UIWidget
+      id: emptyState
+      size: 180 80
+      anchors.horizontalCenter: parent.horizontalCenter
+      anchors.verticalCenter: parent.verticalCenter
+      margin-top: 24
+      phantom: true
+
+      UIWidget
+        id: emptyIcon
+        size: 32 32
+        anchors.top: parent.top
+        anchors.horizontalCenter: parent.horizontalCenter
+        icon-source: @fa solid 28 f0c0
+        icon-color: #5a6f8c
+        phantom: true
+
+      Label
+        id: emptyLabel
+        anchors.top: emptyIcon.bottom
+        anchors.horizontalCenter: parent.horizontalCenter
+        margin-top: 10
+        font: poppins semibold 12
+        color: #8fa3bd
+        text-auto-resize: true
+        phantom: true
+        !text: tr("No players")
+
+  ProfilePanel
+    id: centralPanel
+    anchors.top: base_name.bottom
+    anchors.bottom: windowSurface.bottom
+    anchors.left: firstPanel.right
+    anchors.right: secondPanel.left
+    margin-top: 12
+    margin-left: 12
+    margin-right: 12
+    margin-bottom: 16
+
+    Label
+      id: manageTitle
+      anchors.left: parent.left
+      anchors.top: parent.top
+      margin-top: 14
+      margin-left: 16
+      font: poppins semiboldflat 14
+      color: #ffffff
+      text-auto-resize: true
+      phantom: true
+      !text: tr("Manage")
+
+    ProfileDivider
+      id: manageDivider
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.top: manageTitle.bottom
+      margin-top: 12
+
+    Label
+      id: pokeballLabel
+      anchors.left: parent.left
+      anchors.top: manageDivider.bottom
+      margin-top: 14
+      margin-left: 16
+      font: poppins semibold 12
+      color: #b8c9de
+      text-auto-resize: true
+      phantom: true
+      !text: tr("Number of Pokemon")
+
+    Label
+      id: pokeballCount
+      anchors.right: parent.right
+      anchors.verticalCenter: pokeballLabel.verticalCenter
+      margin-right: 16
+      font: poppins semibold 12
+      color: #249ddf
+      text-auto-resize: true
+      phantom: true
+
+    UIWidget
+      id: pokeballs
+      size: 174 24
+      anchors.left: parent.left
+      anchors.top: pokeballLabel.bottom
+      margin-top: 8
+      margin-left: 16
+      layout:
+        type: grid
+        num-columns: 6
+        cell-size: 24 24
+        cell-spacing: 6
+
+    ProfileDivider
+      id: pokeballsDivider
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.top: pokeballs.bottom
+      margin-top: 14
+
+    UIWidget
+      id: invitedPanel
+      anchors.top: pokeballsDivider.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.bottom: buttonsDivider.top
+
+      Label
+        id: invitedTitle
+        anchors.left: parent.left
+        anchors.top: parent.top
+        margin-top: 12
+        margin-left: 16
+        font: poppins semibold 12
+        color: #b8c9de
+        text-auto-resize: true
+        phantom: true
+        !text: tr("Invites")
+
+      UIScrollArea
+        id: pendingInvites
+        anchors.top: invitedTitle.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+        margin-top: 8
+        vertical-scrollbar: pendingInvitesScrollBar
+        layout:
+          type: grid
+          num-columns: 1
+          cell-size: 236 44
+          cell-spacing: 0
+
+      AllianceVerticalScrollBar
+        id: pendingInvitesScrollBar
+        width: 10
+        anchors.top: pendingInvites.top
+        anchors.bottom: pendingInvites.bottom
+        anchors.right: parent.right
+        margin-right: 6
+        step: 30
+        pixels-scroll: true
+
+      UIWidget
+        id: emptyState
+        size: 180 70
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.verticalCenter: parent.verticalCenter
+        margin-top: 14
+        phantom: true
+
+        UIWidget
+          id: emptyIcon
+          size: 28 28
+          anchors.top: parent.top
+          anchors.horizontalCenter: parent.horizontalCenter
+          icon-source: @fa solid 24 f2b6
+          icon-color: #5a6f8c
+          phantom: true
+
+        Label
+          id: emptyLabel
+          anchors.top: emptyIcon.bottom
+          anchors.horizontalCenter: parent.horizontalCenter
+          margin-top: 8
+          font: poppins semibold 12
+          color: #8fa3bd
+          text-auto-resize: true
+          phantom: true
+          !text: tr("No pending invites")
+
+    ProfileDivider
+      id: buttonsDivider
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.bottom: startButton.top
+      margin-bottom: 14
+
+    AllianceOkButton
+      id: startButton
+      height: 34
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.bottom: inviteButton.top
+      margin-left: 16
+      margin-right: 16
+      margin-bottom: 8
+      visible: false
+      !text: tr("Start")
+    AllianceNeutralButton
+      id: inviteButton
+      height: 34
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.bottom: cancelButton.top
+      margin-left: 16
+      margin-right: 16
+      margin-bottom: 8
+      visible: false
+      !text: tr("Invite")
+    AllianceCancelButton
+      id: cancelButton
+      height: 34
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.bottom: parent.bottom
+      margin-left: 16
+      margin-right: 16
+      margin-bottom: 16
+      !text: tr("Leave")
+  UIWidget
+    id: invitePanel
+    anchors.top: base_name.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    anchors.bottom: windowSurface.bottom
+    margin-left: 6
+    margin-right: 6
+    margin-bottom: 6
+    background-color: #0b1422e8
+    visible: false
+
+    ProfilePanel
+      id: inviteCard
+      size: 380 190
+      anchors.centerIn: parent
+
+    Label
+      id: inviteLabel
+      anchors.top: inviteCard.top
+      anchors.horizontalCenter: inviteCard.horizontalCenter
+      margin-top: 22
+      font: poppins semiboldflatoutline 16
+      color: #ffffff
+      text-auto-resize: true
+      !text: tr("Invite Player")
+
+    ProfileTextEdit
+      id: searchItemEdit
+      size: 328 34
+      anchors.top: inviteLabel.bottom
+      anchors.horizontalCenter: inviteCard.horizontalCenter
+      margin-top: 22
+      font: poppins semibold 12
+      text-offset: 36 2
+      placeholder-offset: 36 -2
+      text-align: left
+      focusable: true
+      !placeholder: tr("Player Name")
+
+    UIWidget
+      id: inviteIcon
+      size: 16 16
+      anchors.left: searchItemEdit.left
+      anchors.verticalCenter: searchItemEdit.verticalCenter
+      margin-left: 12
+      icon-source: @fa solid 14 f234
+      icon-color: #8fb7d6
+      phantom: true
+
+    AllianceOkButton
+      id: confirmButton
+      size: 130 34
+      anchors.right: inviteCard.horizontalCenter
+      anchors.bottom: inviteCard.bottom
+      margin-right: 6
+      margin-bottom: 22
+      !text: tr("Invite")
+    AllianceNeutralButton
+      id: cancelButton
+      size: 130 34
+      anchors.left: inviteCard.horizontalCenter
+      anchors.bottom: inviteCard.bottom
+      margin-left: 6
+      margin-bottom: 22
+      !text: tr("Cancel")

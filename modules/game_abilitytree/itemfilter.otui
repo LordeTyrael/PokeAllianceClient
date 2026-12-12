@@ -1,0 +1,160 @@
+ItemFilterSprite < UIItem
+  size: 32 32
+  image-source: /images/newui/containers/item
+  virtual: true
+  phantom: true
+  focusable: false
+
+// 400x44 rows: 10 + check 14 + 8 + item 32 + 10 + name + 8 + count 120 + 10.
+// Width comes from the list's verticalBox layout (padding width), so hidden rows leave no gap.
+ItemFilterRow < UIButton
+  height: 44
+  background-color: #101d2baa
+  border-width: 1
+  border-color: #1d2f42
+  icon-source: @fa solid 14 f00c
+  icon-color: #ffffff00
+  icon-align: left
+  icon-offset: 10 0
+  change-cursor-image: true
+  cursor: pointer
+
+  $hover:
+    background-color: #182a3caa
+
+  $checked:
+    background-color: #35c1ee22
+    border-color: #35c1ee
+    icon-color: #35c1ee
+
+  ItemFilterSprite
+    id: itemSprite
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.left: parent.left
+    margin-left: 32
+
+  Label
+    id: talentCount
+    width: 120
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    anchors.right: parent.right
+    margin-right: 10
+    text-align: right
+    font: poppins semiboldoutline 11
+    color: #8ea3b8
+    focusable: false
+
+  Label
+    id: itemName
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    anchors.left: itemSprite.right
+    anchors.right: talentCount.left
+    margin-left: 10
+    margin-right: 8
+    text-align: left
+    font: poppins semibold 12
+    color: #dfe7ef
+    focusable: false
+
+// 442 = 12 + 400 (rows) + 6 + 12 (scrollbar) + 12
+// 529 = 36 (title) + 12 + 32 (search) + 10 + 380 (8 rows of 44 + 7 gaps of 4) + 12 + 32 (buttons) + 15
+ItemFilterWindow < NewOpaqueWindow
+  id: itemFilterWindow
+  size: 442 529
+  anchors.centerIn: parent
+
+  UIWidget
+    id: base_name
+    anchors.left: parent.left
+    anchors.top: parent.top
+    size: 280 36
+    image-source: /images/general_ui/name_base
+
+    Label
+      id: base_text
+      text-auto-resize: true
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 14
+      margin-top: 4
+      font: poppins semibold 16
+      !text: tr('Filter by item')
+
+  NewRedCloseButton
+    id: closeButton
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin-top: 8
+    margin-right: 8
+
+  PkaInput
+    id: searchEdit
+    height: 32
+    anchors.top: base_name.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 12
+    margin-left: 12
+    margin-right: 12
+    icon-source: @fa solid 13 f002
+    icon-color: #8ea3b8
+    icon-align: left
+    icon-offset: 12 0
+    text-offset: 34 6
+    placeholder-offset: 34 6
+    !placeholder: tr('Search')
+
+  UIScrollArea
+    id: itemList
+    focusable: false
+    anchors.top: searchEdit.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: doneButton.top
+    margin-top: 10
+    margin-left: 12
+    margin-right: 12
+    margin-bottom: 12
+    padding-right: 18
+    vertical-scrollbar: itemListScrollBar
+    layout:
+      type: verticalBox
+      spacing: 4
+
+  AllianceVerticalScrollBar
+    id: itemListScrollBar
+    width: 12
+    anchors.top: itemList.top
+    anchors.bottom: itemList.bottom
+    anchors.right: itemList.right
+    step: 48
+    pixels-scroll: true
+
+  PoppinsSemibold12
+    id: noMatchLabel
+    anchors.centerIn: itemList
+    color: #6b7280
+    !text: tr('No item matches your search.')
+    visible: false
+
+  NewStraightBlueButton
+    id: doneButton
+    anchors.bottom: parent.bottom
+    anchors.right: parent.horizontalCenter
+    margin-bottom: 15
+    margin-right: 6
+    font: poppins semibold 12
+    text-align: center
+    !text: tr('Done')
+
+  NewRedButton
+    id: clearButton
+    anchors.bottom: parent.bottom
+    anchors.left: parent.horizontalCenter
+    margin-bottom: 15
+    margin-left: 6
+    font: poppins semibold 12
+    text-align: center
+    !text: tr('Clear')

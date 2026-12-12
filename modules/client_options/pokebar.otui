@@ -1,0 +1,65 @@
+OptionPanel
+  OptionCheckBox
+    id: pokebarSolidBackground
+    !text: tr('Solid Pokebar background')
+    !tooltip: tr('Disable to show the map between Pokemon slots without fading portraits or bars.')
+
+  OptionCheckBox
+    id: pokemonInUseAlwaysOnTop
+    !text: tr('Pokemon in Use Always on Top')
+    !tooltip: tr('When enabled, the pokeball in use will always appear at the top of the pokebar')
+
+  Panel
+    height: 23
+    margin-top: 8
+
+    UILabel
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      !text: tr("Pokebar Scale")
+      text-offset: 5 0
+      font: poppins semiboldflat 14
+      text-auto-resize: true
+
+    OptionsComboBox
+      id: pokebarScaleMode
+      width: 200
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+  Panel
+    height: 23
+    margin-top: 8
+
+    UILabel
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      !text: tr("Pokebar Size")
+      text-offset: 5 0
+      font: poppins semiboldflat 14
+      text-auto-resize: true
+
+    OptionsComboBox
+      id: pokebarSizeMode
+      width: 200
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+  OptionCheckBox
+    id: pokebarShowPortrait
+    !text: tr('Show Pokebar Portrait')
+
+  OptionCheckBox
+    id: pokebarShowHpPercent
+    !text: tr('Show Pokebar HP Percent')
+
+  OptionCheckBox
+    id: pokebarShowCooldownText
+    !text: tr('Show Pokebar Cooldown Text')
+
+  OptionCheckBox
+    id: showPokebarHotkeys
+    !text: tr('Show Pokebar Hotkeys')
+
+  OptionCheckBox
+    id: hidePassiveMoves
+    !text: tr('Hide passive moves in hotbar')
+    !tooltip: tr('Only hides passive moves. Hotkeys and Smart Combo stay unchanged.')

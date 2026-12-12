@@ -1,0 +1,171 @@
+DifficultyButton < AllianceSoftBlackButton
+  size: 80 25
+  draggable: false
+  opacity: 0.5
+  cursor: pointer
+  text-align: center
+  textColor: #ffffff
+
+  $hover:
+    opacity: 0.8
+
+  $!on:
+    opacity: 0.5
+
+  $on:
+    opacity: 1.0
+
+NewOpaqueWindow
+  size: 640 400
+  anchors.centerIn: parent
+  UIWidget
+    anchors.fill: parent
+    phantom: true
+    draggable: false
+    image-source: /modules/game_dungeon/images/background_effect
+
+  PoppinsSemibold22
+    id: dungeonName
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    text-auto-resize: true
+    margin-top: 10
+    font: poppins semiboldoutline 22
+
+  AllianceHorizontalSeparator
+    anchors.top: prev.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 3
+
+  UIWidget
+    id: dungeonImage
+    size: 300 300
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 20
+
+  AllianceOkButton
+    id: buttonStart
+    size: 150 35
+    anchors.bottom: parent.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-bottom: 20
+    !text: tr("Start")
+    !tooltip: tr("Start Dungeon")
+
+  PoppinsSemibold14
+    anchors.bottom: PanelDifficult.top
+    margin-bottom: 5
+    anchors.horizontalCenter: PanelDifficult.horizontalCenter
+    !text: tr("Informations")
+    textColor: #b8c9de
+
+  Panel
+    id: PanelDifficult
+    height: 90
+    anchors.left: parent.left
+    anchors.right: buttonStart.horizontalCenter
+    anchors.top: dungeonImage.top
+    margin-top: 50
+    margin-left: 20
+    margin-right: 30
+
+    Panel
+      id: DifficultyButtons
+      size: 240 30
+      anchors.top: parent.top
+      anchors.horizontalCenter: parent.horizontalCenter
+      margin-top: 5
+      layout:
+        type: horizontalBox
+        spacing: 5
+        align-center: true
+
+    PoppinsSemibold12
+      id: LabelLevelMinimo
+      anchors.top: DifficultyButtons.bottom
+      anchors.left: DifficultyButtons.left
+      margin-top: 10
+      margin-left: 5
+      textColor: #b8c9de
+
+    Label
+      id: LabelPlayers
+      anchors.top: LabelLevelMinimo.bottom
+      anchors.left: DifficultyButtons.left
+      font: poppins semibold 12
+      text-auto-resize: true
+      margin-top: 5
+      icon: images/player
+      icon-align: left
+      text-offset: 20 2
+      icon-offset: 0 0
+      icon-size: 20 20
+
+  Panel
+    id: PanelRequerimentos
+    height: 60
+    anchors.top: prev.bottom
+    anchors.left: parent.left
+    anchors.right: prev.right
+    margin-top: 20
+    margin-left: 30
+
+    PoppinsSemibold12
+      !text: tr("Required Items")
+      anchors.left: parent.left
+      anchors.top: parent.top
+      margin-left: 5
+      textColor: #b8c9de
+
+    ScrollablePanel
+      id: RequerimentoList
+      anchors.top: prev.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.bottom: parent.bottom
+      margin-left: 5
+      margin-top: 5
+      layout:
+        type: grid
+        cell-size: 35 35
+        cell-spacing: 8
+        flow: true
+
+  Panel
+    id: PanelRecompense
+    height: 100
+    anchors.top: PanelRequerimentos.bottom
+    anchors.left: parent.left
+    anchors.right: prev.right
+    margin-top: 6
+    margin-left: 30
+
+    PoppinsSemibold12
+      !text: tr("Available Rewards")
+      anchors.left: parent.left
+      anchors.top: parent.top
+      margin-left: 5
+      textColor: #b8c9de
+
+    ScrollablePanel
+      id: RewardList
+      anchors.top: prev.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-right: 50
+      anchors.bottom: parent.bottom
+      margin-left: 5
+      layout:
+        type: grid
+        cell-size: 32 32
+        cell-spacing: 1
+        num-columns: 6
+        num-lines: 2
+
+  NewRedCloseButton
+    id: close
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin-top: 10
+    margin-right: 10

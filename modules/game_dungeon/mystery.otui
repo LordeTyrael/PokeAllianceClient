@@ -1,0 +1,207 @@
+MysteryPanel < UIWidget
+  image-source: /images/pka/theme/window/newui/background_popup
+  image-border: 12
+  padding: 12
+
+MysteryHeading < Label
+  height: 24
+  font: poppins semibold 15
+  text-align: left
+  color: #f2d589
+  phantom: true
+
+MysteryDifficultyTab < Button
+  $on:
+    image-source: /images/pka/buttons/primary
+
+MysteryRewardSlot < UIWidget
+  size: 58 46
+  background-color: #172f49
+  border: 1 #34506c
+  UIItem
+    id: item
+    size: 32 32
+    anchors.horizontalCenter: parent.horizontalCenter
+    anchors.top: parent.top
+    margin-top: 1
+    virtual: true
+    phantom: true
+  Label
+    id: amount
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    height: 15
+    text-align: center
+    font: poppins semiboldoutline 11
+    phantom: true
+
+NewSolidWindow
+  id: mysteryDungeon
+  size: 568 448
+  anchors.centerIn: parent
+  AllianceTitleBar
+    id: bar
+    height: 38
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    Label
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 14
+      text-auto-resize: true
+      font: poppins semiboldoutline 17
+      !text: tr('Mystery Dungeon')
+  NewRedCloseButton
+    id: closeButton
+    anchors.right: bar.right
+    anchors.verticalCenter: bar.verticalCenter
+    margin-right: 12
+  UIWidget
+    id: difficultyTabs
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.top: bar.bottom
+    margin: 12 14 0 14
+    height: 30
+    layout:
+      type: grid
+      cell-size: 132 30
+      cell-spacing: 4
+      num-columns: 4
+    MysteryDifficultyTab
+      id: easy
+      !text: tr('Easy')
+      on: true
+    MysteryDifficultyTab
+      id: medium
+      !text: tr('Medium')
+    MysteryDifficultyTab
+      id: hard
+      !text: tr('Hard')
+    MysteryDifficultyTab
+      id: extreme
+      !text: tr('Extreme')
+  MysteryPanel
+    id: portrait
+    width: 158
+    height: 178
+    anchors.left: parent.left
+    anchors.top: difficultyTabs.bottom
+    margin-left: 14
+    margin-top: 8
+    UIWidget
+      id: bossPortrait
+      size: 92 92
+      anchors.bottom: bossName.top
+      anchors.horizontalCenter: parent.horizontalCenter
+      image-fixed-ratio: true
+      image-smooth: true
+      phantom: true
+    Label
+      id: bossName
+      anchors.bottom: parent.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      height: 26
+      text-align: center
+      font: poppins semiboldoutline 16
+      text-wrap: true
+      text-vertical-auto-resize: true
+  MysteryPanel
+    id: rulesPanel
+    anchors.left: portrait.right
+    anchors.top: portrait.top
+    anchors.bottom: portrait.bottom
+    anchors.right: parent.right
+    margin-left: 8
+    margin-right: 14
+    MysteryHeading
+      id: rulesTitle
+      anchors.top: parent.top
+      anchors.left: parent.left
+      anchors.right: parent.right
+      !text: tr("Requirements")
+    ScrollablePanel
+      id: rulesView
+      anchors.top: rulesTitle.bottom
+      anchors.bottom: parent.bottom
+      anchors.left: parent.left
+      anchors.right: rulesScroll.left
+      vertical-scrollbar: rulesScroll
+      Label
+        id: requirements
+        anchors.top: parent.top
+        anchors.left: parent.left
+        anchors.right: parent.right
+        text-wrap: true
+        text-vertical-auto-resize: true
+        text-align: topLeft
+        font: poppins semibold 12
+        color: #c1d2e4
+    VerticalScrollBar
+      id: rulesScroll
+      anchors.top: rulesTitle.bottom
+      anchors.bottom: parent.bottom
+      anchors.right: parent.right
+      step: 18
+  MysteryPanel
+    id: rewardsPanel
+    height: 108
+    anchors.top: portrait.bottom
+    anchors.left: portrait.left
+    anchors.right: rulesPanel.right
+    margin-top: 8
+    MysteryHeading
+      id: rewardsTitle
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.top: parent.top
+      !text: tr("Available Rewards")
+    ScrollablePanel
+      id: rewardList
+      anchors.top: rewardsTitle.bottom
+      anchors.left: parent.left
+      anchors.right: rewardScroll.left
+      anchors.bottom: parent.bottom
+      vertical-scrollbar: rewardScroll
+      layout:
+        type: grid
+        cell-size: 58 46
+        cell-spacing: 4
+        flow: true
+    VerticalScrollBar
+      id: rewardScroll
+      anchors.top: rewardsTitle.bottom
+      anchors.right: parent.right
+      anchors.bottom: parent.bottom
+      step: 50
+    Label
+      id: emptyRewards
+      anchors.fill: rewardList
+      text-align: left
+      font: poppins semibold 12
+      color: #9aafc8
+      !text: tr("No rewards configured.")
+      phantom: true
+  NewBlueButton
+    id: enter
+    enabled: false
+    size: 152 36
+    anchors.right: rewardsPanel.right
+    anchors.bottom: parent.bottom
+    margin-bottom: 14
+    font: poppins semibold 13
+    !text: tr("Start Dungeon")
+  Label
+    id: status
+    anchors.left: portrait.left
+    anchors.top: rewardsPanel.bottom
+    anchors.bottom: parent.bottom
+    anchors.right: enter.left
+    margin-right: 10
+    text-wrap: true
+    font: poppins semibold 12
+    color: #f2d589
+    text-align: left

@@ -1,0 +1,350 @@
+GuildGuestColumn < UIWidget
+  height: 164
+
+ShadowedWindow
+  id: guestGuild
+  size: 640 450
+  anchors.centerIn: parent
+  draggable: true
+  focusable: true
+  opacity: 1
+  image-source: /images/newui/window_shadow
+  image-border: 32
+  UIWidget
+    id: windowSurface
+    anchors.fill: parent
+    margin-top: 16
+    margin-left: 20
+    margin-right: 20
+    margin-bottom: 20
+    image-source: /images/pka/theme/window/newui/window_fill
+    image-border: 15
+    phantom: true
+    focusable: false
+
+  AllianceTitleBar
+    id: titleBarBackground
+    height: 36
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    anchors.right: windowSurface.right
+    image-source: /images/pka/title_bar
+
+  UIWidget
+    id: base_name
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    size: 240 36
+
+    UIWidget
+      id: base_icon
+      size: 16 16
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: parent.left
+      margin-left: 16
+      image-source: /images/ui/topbuttons/icons/guild
+      phantom: true
+
+    Label
+      id: base_text
+      anchors.left: base_icon.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 8
+      font: poppins semiboldflatoutline 16
+      color: #ffffff
+      text-auto-resize: true
+      !text: tr("Guild Options")
+
+  NewRedCloseButton
+    id: close
+    anchors.verticalCenter: base_name.verticalCenter
+    anchors.right: windowSurface.right
+    size: 20 20
+    margin-right: 12
+    !tooltip: tr("Close")
+
+  UIWidget
+    id: heroPanel
+    height: 84
+    anchors.top: base_name.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    margin-top: 16
+    margin-left: 16
+    margin-right: 16
+
+    UIWidget
+      id: heroIcon
+      size: 56 56
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      image-source: /images/guildIcons/0
+      image-smooth: true
+      phantom: true
+
+    Label
+      id: heroTitle
+      height: 22
+      anchors.top: parent.top
+      anchors.left: heroIcon.right
+      anchors.right: parent.right
+      margin-left: 16
+      font: poppins semiboldoutline 16
+      color: #ffffff
+      !text: tr("PokeAlliance Guild System")
+
+    Label
+      id: heroDesc
+      height: 32
+      anchors.top: heroTitle.bottom
+      anchors.left: heroIcon.right
+      anchors.right: parent.right
+      margin-top: 4
+      margin-left: 16
+      text-auto-resize: false
+      text-wrap: true
+      text-align: topLeft
+      font: poppins semiboldoutline 11
+      color: #b8c9de
+      !text: tr("Join other trainers to battle together, defeat daily Bosses and earn exclusive perks!")
+
+    UIWidget
+      id: heroPerks
+      height: 18
+      anchors.top: heroDesc.bottom
+      anchors.left: heroIcon.right
+      anchors.right: parent.right
+      margin-top: 8
+      margin-left: 16
+
+      UIWidget
+        id: perkBossIcon
+        size: 14 14
+        anchors.left: parent.left
+        anchors.verticalCenter: parent.verticalCenter
+        icon-source: @fa solid 12 f521
+        icon-color: #e8c66a
+        phantom: true
+
+      Label
+        id: perkBoss
+        anchors.left: perkBossIcon.right
+        anchors.verticalCenter: parent.verticalCenter
+        margin-left: 8
+        font: poppins semiboldoutline 11
+        color: #d0d4d8
+        text-auto-resize: true
+        !text: tr("Guild Bosses")
+
+      UIWidget
+        id: perkBuffIcon
+        size: 14 14
+        anchors.left: perkBoss.right
+        anchors.verticalCenter: parent.verticalCenter
+        margin-left: 16
+        icon-source: @fa solid 12 f0e7
+        icon-color: #249ddf
+        phantom: true
+
+      Label
+        id: perkBuff
+        anchors.left: perkBuffIcon.right
+        anchors.verticalCenter: parent.verticalCenter
+        margin-left: 8
+        font: poppins semiboldoutline 11
+        color: #d0d4d8
+        text-auto-resize: true
+        !text: tr("Passive Buffs")
+
+      UIWidget
+        id: perkShopIcon
+        size: 14 14
+        anchors.left: perkBuff.right
+        anchors.verticalCenter: parent.verticalCenter
+        margin-left: 16
+        icon-source: @fa solid 12 f290
+        icon-color: #abffbb
+        phantom: true
+
+      Label
+        id: perkShop
+        anchors.left: perkShopIcon.right
+        anchors.verticalCenter: parent.verticalCenter
+        margin-left: 8
+        font: poppins semiboldoutline 11
+        color: #d0d4d8
+        text-auto-resize: true
+        !text: tr("Guild Shop")
+
+  ProfileDivider
+    id: heroDivider
+    anchors.top: heroPanel.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    margin-top: 16
+    margin-left: 16
+    margin-right: 16
+
+  ProfileVDivider
+    id: columnDivider
+    height: 164
+    anchors.top: heroDivider.bottom
+    anchors.horizontalCenter: windowSurface.horizontalCenter
+    margin-top: 16
+
+  GuildGuestColumn
+    id: createCard
+    anchors.top: heroDivider.bottom
+    anchors.left: windowSurface.left
+    anchors.right: columnDivider.left
+    margin-top: 16
+    margin-left: 16
+    margin-right: 16
+
+    UIWidget
+      id: createIcon
+      size: 40 40
+      anchors.horizontalCenter: parent.horizontalCenter
+      anchors.top: parent.top
+      icon-source: @fa solid 34 f521
+      icon-color: #e8c66a
+      phantom: true
+
+    Label
+      id: createTitle
+      height: 22
+      anchors.top: createIcon.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 8
+      font: poppins semibold 15
+      color: #ffffff
+      text-align: center
+      !text: tr("Found a New Guild")
+
+    Label
+      id: createDesc
+      height: 16
+      anchors.top: createTitle.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 4
+      font: poppins semiboldoutline 11
+      color: #b8c9de
+      text-align: center
+      !text: tr("Form a team and lead your allies.")
+
+    Label
+      id: createCost
+      height: 18
+      anchors.top: createDesc.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 8
+      font: poppins semiboldflat 12
+      color: #ffe584
+      text-align: center
+      !text: tr("Cost: 5KK ($5,000,000)")
+
+    AllianceOkButton
+      id: create
+      size: 180 32
+      anchors.bottom: parent.bottom
+      anchors.horizontalCenter: parent.horizontalCenter
+      font: poppins semiboldflat 13
+      !text: tr('Create Guild')
+
+  GuildGuestColumn
+    id: invitesCard
+    anchors.top: heroDivider.bottom
+    anchors.left: columnDivider.right
+    anchors.right: windowSurface.right
+    margin-top: 16
+    margin-left: 16
+    margin-right: 16
+
+    UIWidget
+      id: invitesIcon
+      size: 40 40
+      anchors.horizontalCenter: parent.horizontalCenter
+      anchors.top: parent.top
+      icon-source: @fa solid 34 f0e0
+      icon-color: #8fb7d6
+      phantom: true
+
+    Label
+      id: invitesTitle
+      height: 22
+      anchors.top: invitesIcon.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 8
+      font: poppins semibold 15
+      color: #ffffff
+      text-align: center
+      !text: tr("Pending Invitations")
+
+    Label
+      id: invitesDesc
+      height: 16
+      anchors.top: invitesTitle.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 4
+      font: poppins semiboldoutline 11
+      color: #b8c9de
+      text-align: center
+      !text: tr("Check invites from other guilds.")
+
+    Label
+      id: invitesStatus
+      height: 18
+      anchors.top: invitesDesc.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 8
+      font: poppins semiboldflat 12
+      color: #abffbb
+      text-align: center
+      !text: tr("Free Entry")
+
+    AllianceOkButton
+      id: invites
+      size: 180 32
+      anchors.bottom: parent.bottom
+      anchors.horizontalCenter: parent.horizontalCenter
+      font: poppins semiboldflat 13
+      !text: tr('Invite List')
+
+  ProfileDivider
+    id: footerDivider
+    anchors.top: createCard.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    margin-top: 16
+    margin-left: 16
+    margin-right: 16
+
+  AllianceNeutralButton
+    id: browse
+    size: 180 32
+    anchors.right: windowSurface.right
+    anchors.bottom: windowSurface.bottom
+    margin-right: 16
+    margin-bottom: 16
+    font: poppins semiboldflat 13
+    !text: tr('Browse Guilds')
+
+  Label
+    id: bottomTip
+    height: 32
+    anchors.left: windowSurface.left
+    anchors.right: browse.left
+    anchors.verticalCenter: browse.verticalCenter
+    margin-left: 16
+    margin-right: 16
+    font: poppins semiboldoutline 10
+    color: #8fa3bd
+    text-wrap: true
+    text-align: left
+    !text: tr("Tip: Accept an invite or create a guild to unlock the full guild panel.")

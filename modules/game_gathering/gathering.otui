@@ -1,0 +1,73 @@
+GatherPrompt < UIWidget
+  size: 120 30
+  phantom: true
+  focusable: false
+
+  Label
+    id: label
+    anchors.horizontalCenter: parent.horizontalCenter
+    anchors.bottom: parent.top
+    text-align: center
+    text-auto-resize: true
+    padding: 2 6 2 6
+    background-color: #000000bb
+    color: #ffffff
+    phantom: true
+
+  UIWidget
+    id: resbg
+    anchors.horizontalCenter: parent.horizontalCenter
+    anchors.bottom: parent.top
+    margin-bottom: 4
+    width: 40
+    height: 6
+    image-source: /images/modules/progressbar_background
+    image-smooth: true
+    phantom: true
+    visible: false
+
+    UIWidget
+      id: resfill
+      anchors.top: parent.top
+      anchors.left: parent.left
+      anchors.bottom: parent.bottom
+      margin-top: 1
+      margin-bottom: 1
+      margin-left: 1
+      width: 0
+      image-source: /images/modules/progressbar_fill_white
+      image-color: #49acf3
+      image-smooth: true
+      phantom: true
+
+GatherHudLine < Label
+  text-vertical-auto-resize: true
+  text-align: center
+  phantom: true
+
+GatherHud < UIWidget
+  width: 172
+  padding: 4 0
+  layout:
+    type: verticalBox
+    fit-children: true
+    spacing: 2
+  anchors.right: parent.right
+  anchors.verticalCenter: parent.verticalCenter
+  margin-right: 14
+  background-color: #000000cc
+  phantom: true
+  visible: false
+
+  GatherHudLine
+    id: title
+    !text: tr("Mining")
+    color: #ffd257
+
+  GatherHudLine
+    id: charges
+    color: #ffffff
+
+  GatherHudLine
+    id: eta
+    color: #b8b8b8

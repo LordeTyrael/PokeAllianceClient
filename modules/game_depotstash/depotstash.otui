@@ -1,0 +1,223 @@
+DepotStashItem < UIWidget
+  size: 40 40
+  change-cursor-image: true
+  cursor: pointer
+  background-color: #ffffff05
+  border-width: 1
+  border-color: #314865
+
+  $hover:
+    background-color: #249ddf14
+    border-color: #249ddf
+
+  UIItem
+    id: stashItem
+    size: 32 32
+    anchors.centerIn: parent
+    virtual: true
+    phantom: true
+
+ShadowedWindow
+  id: depotStashWindow
+  size: 560 580
+  draggable: true
+  focusable: true
+  anchors.centerIn: parent
+  UIWidget
+    id: windowSurface
+    anchors.fill: parent
+    margin-top: 16
+    margin-left: 20
+    margin-right: 20
+    margin-bottom: 24
+    image-source: /images/pka/theme/window/newui/window_fill
+    image-border: 15
+    phantom: true
+    focusable: false
+
+  AllianceTitleBar
+    id: titleBarBackground
+    height: 36
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    anchors.right: windowSurface.right
+
+  UIWidget
+    id: base_name
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    size: 260 36
+    phantom: true
+
+    UIWidget
+      id: titleIcon
+      size: 16 16
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 12
+      icon-source: @fa solid 16 f494
+      icon-color: #ffffff
+      phantom: true
+
+    Label
+      color: #ffffff
+      id: titleName
+      text-auto-resize: true
+      anchors.left: titleIcon.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 8
+      font: poppins semiboldflatoutline 18
+      !text: tr("Depot Stash")
+
+  NewRedCloseButton
+    id: closeButton
+    size: 20 20
+    anchors.verticalCenter: base_name.verticalCenter
+    anchors.right: windowSurface.right
+    margin-right: 10
+    !tooltip: tr("Close")
+  UIWidget
+    id: toolbar
+    height: 32
+    anchors.top: base_name.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    margin-top: 12
+    margin-left: 16
+    margin-right: 16
+
+    ProfileSearchEdit
+      id: searchItemEdit
+      size: 260 32
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      text-offset: 30 2
+      placeholder-offset: 30 -2
+      text-align: left
+      font: poppins semibold 12
+      focusable: true
+      !placeholder: tr("Search")
+    UIWidget
+      id: lupa
+      size: 16 16
+      anchors.left: searchItemEdit.left
+      anchors.verticalCenter: searchItemEdit.verticalCenter
+      margin-left: 4
+      icon-source: @fa solid 14 f002
+      icon-size: 14 14
+      icon-color: #8fb7d6
+      phantom: true
+
+    Label
+      id: quickCollectStashDesc
+      anchors.right: quickCollectStash.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-right: 10
+      font: poppins semibold 12
+      color: #b8c9de
+      text-auto-resize: true
+      !text: tr("Quick Collect")
+
+    UIWidget
+      id: quickCollectStash
+      size: 24 24
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+      image-source: /images/pka/theme/indigo/cell
+      image-border: 10
+      icon-source: @fa solid 12 f00c
+      icon-color: #00000000
+      cursor: pointer
+      change-cursor-image: true
+      $on:
+        icon-color: #249ddf
+
+  ProfilePanel
+    id: stashBackground
+    anchors.top: toolbar.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    anchors.bottom: hintLabel.top
+    margin-top: 12
+    margin-left: 16
+    margin-right: 16
+    margin-bottom: 10
+    phantom: true
+
+  AllianceWindowEmblem
+    id: stashEmblem
+    size: 240 240
+    anchors.right: stashBackground.right
+    anchors.bottom: stashBackground.bottom
+    margin-right: 24
+    margin-bottom: 10
+
+  UIScrollArea
+    id: stashPanel
+    anchors.left: stashBackground.left
+    anchors.right: scrollableBar.left
+    anchors.top: stashBackground.top
+    anchors.bottom: stashBackground.bottom
+    margin: 8
+    margin-right: 6
+    vertical-scrollbar: scrollableBar
+    layout:
+      type: grid
+      cell-size: 40 40
+      num-columns: 10
+      cell-spacing: 6
+
+  AllianceVerticalScrollBar
+    id: scrollableBar
+    width: 10
+    anchors.top: stashBackground.top
+    anchors.bottom: stashBackground.bottom
+    anchors.right: stashBackground.right
+    margin-top: 8
+    margin-bottom: 8
+    margin-right: 6
+    step: 30
+    pixels-scroll: true
+
+
+  UIWidget
+    id: emptyState
+    size: 240 80
+    anchors.centerIn: stashBackground
+    visible: false
+    phantom: true
+
+    UIWidget
+      id: emptyIcon
+      size: 32 32
+      anchors.top: parent.top
+      anchors.horizontalCenter: parent.horizontalCenter
+      icon-source: @fa solid 28 f494
+      icon-color: #5a6f8c
+      phantom: true
+
+    Label
+      id: emptyLabel
+      anchors.top: emptyIcon.bottom
+      anchors.horizontalCenter: parent.horizontalCenter
+      margin-top: 10
+      font: poppins semibold 12
+      color: #8fa3bd
+      text-auto-resize: true
+      phantom: true
+      !text: tr("No items found")
+
+  Label
+    id: hintLabel
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    anchors.bottom: windowSurface.bottom
+    margin-left: 20
+    margin-right: 20
+    margin-bottom: 16
+    font: poppins rounded 11
+    color: #8fa3bd
+    text-align: left
+    text-wrap: true
+    text-auto-resize: true
+    !text: tr("Click an item to withdraw it. Turn on Quick Collect to take the whole stack.")

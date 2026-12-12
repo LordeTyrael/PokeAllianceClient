@@ -1,0 +1,94 @@
+ShadowedWindow
+  id: store
+  size: 440 410
+  anchors.centerIn: parent
+  opacity: 1
+  UIWidget
+    id: windowSurface
+    anchors.fill: parent
+    margin-top: 16
+    margin-left: 20
+    margin-right: 20
+    margin-bottom: 24
+    image-source: /images/pka/theme/window/newui/window_fill
+    image-border: 15
+    phantom: true
+    focusable: false
+
+  AllianceTitleBar
+    id: titleBarBackground
+    height: 36
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    anchors.right: windowSurface.right
+
+  UIWidget
+    id: base_name
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    size: 368 36
+
+    PoppinsSemibold20
+      color: #ffffff
+      id: title
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: parent.left
+      margin-left: 14
+      !text: tr("Donate Credit Card")
+
+  NewRedCloseButton
+    id: closeButton
+    anchors.verticalCenter: base_name.verticalCenter
+    anchors.right: windowSurface.right
+    size: 20 20
+    margin-right: 10
+  Label
+    id: bonusInfo
+    anchors.horizontalCenter: windowSurface.horizontalCenter
+    anchors.top: base_name.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    margin-top: 10
+    margin-left: 16
+    margin-right: 16
+    text-auto-resize: true
+    text-align: center
+    font: poppins boldbordered 14
+    color: #4a99e3
+    !text: tr("+100 Diamonds - 10%% Bonus\n+150 Diamonds - 15%% Bonus\n+200 Diamonds - 20%% Bonus\n+400 Diamonds - 30%% Bonus\nStreamer Code +10%% Bonus")
+
+  DonateFieldLabel
+    id: quantidade
+    anchors.top: bonusInfo.bottom
+    margin-top: 16
+    !text: tr("Quantity")
+
+  DonateField
+    id: quantidadeEdit
+    anchors.top: quantidade.bottom
+
+  DonateFieldLabel
+    id: cupom
+    anchors.top: quantidadeEdit.bottom
+    margin-top: 8
+    !text: tr("Coupon")
+
+  DonateField
+    id: cupomEdit
+    anchors.top: cupom.bottom
+
+  AllianceOkButton
+    id: confirmButton
+    anchors.bottom: windowSurface.bottom
+    anchors.right: windowSurface.horizontalCenter
+    margin-bottom: 10
+    margin-right: 6
+    !text: tr("Confirm")
+
+  AllianceCancelButton
+    id: cancelButton
+    anchors.bottom: windowSurface.bottom
+    anchors.left: windowSurface.horizontalCenter
+    margin-bottom: 10
+    margin-left: 6
+    !text: tr("Cancel")

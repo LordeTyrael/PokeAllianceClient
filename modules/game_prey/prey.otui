@@ -1,0 +1,295 @@
+PreyWidget < UIWidget
+  size: 325 124
+  image-source: /images/pka/theme/indigo/card
+  image-border: 18
+  focusable: true
+  $hover:
+    image-source: /images/pka/theme/indigo/card_hover
+  UIWidget
+    id: portraitWell
+    size: 96 96
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 13
+    image-source: /images/pka/theme/indigo/cell
+    image-border: 10
+    image-color: #7d8da2
+    phantom: true
+  UIWidget
+    id: emptyMark
+    size: 20 20
+    anchors.centerIn: portraitWell
+    icon-source: @fa solid 18 f05b
+    icon-color: #526b89
+    phantom: true
+  UIWidget
+    id: pokemonImage
+    size: 80 80
+    anchors.centerIn: portraitWell
+    image-smooth: true
+    visible: false
+    phantom: true
+  Label
+    id: slotLabel
+    anchors.left: portraitWell.right
+    anchors.top: portraitWell.top
+    margin-left: 16
+    margin-top: 2
+    font: poppins semiboldoutline 11
+    color: #8fa3bd
+    text-auto-resize: true
+    phantom: true
+    text: 01
+  UIWidget
+    id: lockButton
+    size: 20 20
+    anchors.right: closeButton.left
+    anchors.verticalCenter: closeButton.verticalCenter
+    margin-right: 6
+    icon-source: @fa solid 14 f09c
+    icon-color: #8fa3bd
+    visible: false
+    cursor: pointer
+    change-cursor-image: true
+    $hover !on:
+      icon-color: #ffffff
+    $on:
+      icon-source: @fa solid 14 f023
+      icon-color: #249ddf
+  UIWidget
+    id: closeButton
+    size: 20 20
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin-top: 10
+    margin-right: 13
+    icon-source: @fa solid 14 f00d
+    icon-color: #8fa3bd
+    cursor: pointer
+    change-cursor-image: true
+    visible: false
+    !tooltip: tr("Remove Prey")
+    $hover:
+      icon-color: #ffffff
+  Label
+    id: emptyLabel
+    anchors.left: portraitWell.right
+    anchors.top: portraitWell.top
+    margin-left: 16
+    margin-top: 24
+    font: poppins semibold 14
+    color: #8fa3bd
+    text-auto-resize: true
+    !text: tr("Empty")
+  Label
+    id: pokemonName
+    anchors.left: portraitWell.right
+    anchors.top: portraitWell.top
+    margin-left: 16
+    margin-top: 22
+    font: poppins semibold 14
+    color: #ffffff
+    text-auto-resize: true
+    visible: false
+  UIWidget
+    id: buffIcon
+    size: 24 24
+    anchors.left: portraitWell.right
+    anchors.top: pokemonName.bottom
+    margin-left: 16
+    margin-top: 4
+    image-smooth: true
+    visible: false
+  Label
+    id: buffLabel
+    anchors.left: buffIcon.right
+    anchors.verticalCenter: buffIcon.verticalCenter
+    margin-left: 8
+    font: poppins semibold 12
+    color: #b8c9de
+    text-auto-resize: true
+    visible: false
+  AllianceOkButton
+    id: confirmButton
+    height: 32
+    anchors.left: portraitWell.right
+    anchors.right: parent.right
+    anchors.bottom: portraitWell.bottom
+    margin-left: 16
+    margin-right: 18
+    !text: tr("Select Prey")
+  UIWidget
+    id: progressBackground
+    height: 16
+    anchors.left: portraitWell.right
+    anchors.right: parent.right
+    anchors.bottom: portraitWell.bottom
+    margin-left: 16
+    margin-right: 18
+    visible: false
+    Label
+      id: progressText
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+      font: poppins semiboldoutline 11
+      color: #ffffff
+      text-auto-resize: true
+      !text: tr("0/0")
+    ProfileProgressBar
+      id: bar
+      anchors.left: parent.left
+      anchors.right: progressText.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-right: 10
+
+ShadowedWindow
+  id: preyMainWindow
+  size: 740 580
+  anchors.centerIn: parent
+  draggable: true
+  focusable: true
+  opacity: 1
+  UIWidget
+    id: windowSurface
+    anchors.fill: parent
+    margin-top: 16
+    margin-left: 20
+    margin-right: 20
+    margin-bottom: 24
+    image-source: /images/pka/theme/window/newui/window_fill
+    image-border: 15
+    phantom: true
+    focusable: false
+  AllianceTitleBar
+    id: titleBarBackground
+    height: 36
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    anchors.right: windowSurface.right
+  UIWidget
+    id: base_name
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    size: 280 36
+    UIWidget
+      id: titleIcon
+      size: 16 16
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: parent.left
+      margin-left: 12
+      icon-source: @fa solid 16 f05b
+      icon-color: #ffffff
+      phantom: true
+    Label
+      id: titleName
+      anchors.left: titleIcon.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 8
+      font: poppins semiboldflatoutline 18
+      color: #ffffff
+      text-auto-resize: true
+      !text: tr("Pokémon Prey")
+  NewRedCloseButton
+    id: closeButton
+    anchors.verticalCenter: base_name.verticalCenter
+    anchors.right: windowSurface.right
+    size: 20 20
+    margin-right: 10
+  Label
+    id: subtitle
+    anchors.left: windowSurface.left
+    anchors.top: base_name.bottom
+    margin-left: 18
+    margin-top: 14
+    font: poppins semiboldflat 12
+    color: #b8c9de
+    text-auto-resize: false
+    !text: tr("Choose a Pokemon and assign a hunt bonus to each slot")
+    anchors.right: buttonsPanel.left
+    margin-right: 12
+    text-wrap: true
+    height: 38
+  UIWidget
+    id: buttonsPanel
+    size: 104 36
+    anchors.right: buyCards.left
+    anchors.top: base_name.bottom
+    margin-right: 8
+    margin-top: 14
+    image-source: /images/pka/theme/indigo/cell
+    image-border: 10
+    phantom: true
+    UIItem
+      id: preyCardIcon
+      size: 26 26
+      virtual: true
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: parent.left
+      margin-left: 10
+      item-id: 47864
+    Label
+      id: preyCardName
+      text-auto-resize: true
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: preyCardIcon.right
+      margin-left: 8
+      font: poppins semiboldflat 12
+      color: #b8c9de
+      visible: false
+      !text: tr("Prey Cards")
+    Label
+      id: preyCardCount
+      text-auto-resize: true
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.right: parent.right
+      margin-right: 12
+      font: poppins semiboldflat 14
+      color: #ffffff
+      !text: tr("0x")
+  AllianceNeutralButton
+    id: buyCards
+    size: 144 36
+    anchors.right: windowSurface.right
+    anchors.top: base_name.bottom
+    margin-right: 16
+    margin-top: 14
+    !text: tr("Buy cards")
+  ProfileDivider
+    id: headerDivider
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    anchors.top: buttonsPanel.bottom
+    margin-left: 14
+    margin-right: 14
+    margin-top: 12
+  ProfilePanel
+    id: preysBackground
+    anchors.top: headerDivider.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    anchors.bottom: windowSurface.bottom
+    margin-top: 12
+    margin-left: 14
+    margin-right: 14
+    margin-bottom: 14
+    clipping: true
+    phantom: true
+    AllianceWindowEmblem
+      id: preyEmblem
+      size: 300 300
+      anchors.right: parent.right
+      anchors.bottom: parent.bottom
+      margin-right: 10
+      margin-bottom: 10
+  UIScrollArea
+    id: preysPanel
+    anchors.top: preysBackground.top
+    anchors.left: preysBackground.left
+    anchors.right: preysBackground.right
+    anchors.bottom: preysBackground.bottom
+    margin: 6
+    layout:
+      type: grid
+      cell-size: 325 124
+      num-columns: 2
+      cell-spacing: 8

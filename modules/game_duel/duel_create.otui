@@ -1,0 +1,276 @@
+DuelInviteAccept < UIWidget
+  size: 24 24
+  cursor: pointer
+  change-cursor-image: true
+  icon-source: @fa solid 14 f00c
+  icon-color: #249ddf
+
+  $hover:
+    icon-color: #6cc4f0
+
+DuelInviteReject < UIWidget
+  size: 24 24
+  cursor: pointer
+  change-cursor-image: true
+  icon-source: @fa solid 14 f00d
+  icon-color: #8fa3bd
+
+  $hover:
+    icon-color: #ffffff
+
+InviteItemWidget < UIWidget
+  size: 300 48
+  background-color: #00000000
+  border-width-bottom: 1
+  border-color: #314865
+
+  $hover:
+    background-color: #ffffff0f
+
+  UIWidget
+    id: playerIcon
+    size: 20 20
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.left: parent.left
+    margin-left: 14
+    icon-source: @fa solid 16 f007
+    icon-color: #b8c9de
+    phantom: true
+
+  Label
+    id: playerName
+    height: 38
+    anchors.left: playerIcon.right
+    anchors.right: acceptButton.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 10
+    margin-right: 6
+    font: poppins semibold 13
+    color: #ffffff
+    text-align: left
+    text-offset: 0 2
+    text-wrap: true
+    text-auto-resize: false
+    phantom: true
+
+  DuelInviteAccept
+    id: acceptButton
+    anchors.right: rejectButton.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 2
+    !tooltip: tr("Accept Duel")
+
+  DuelInviteReject
+    id: rejectButton
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 24
+    !tooltip: tr("Reject Duel")
+
+ShadowedWindow
+  id: duelCreateWindow
+  size: 640 460
+  anchors.centerIn: parent
+  draggable: true
+  focusable: true
+  opacity: 1
+
+  UIWidget
+    id: windowSurface
+    anchors.fill: parent
+    margin-top: 16
+    margin-left: 20
+    margin-right: 20
+    margin-bottom: 24
+    image-source: /images/pka/theme/window/newui/window_fill
+    image-border: 15
+    phantom: true
+    focusable: false
+
+  AllianceTitleBar
+    id: titleBarBackground
+    height: 36
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    anchors.right: windowSurface.right
+
+  UIWidget
+    id: base_name
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    size: 180 36
+
+    UIWidget
+      id: titleIcon
+      size: 24 24
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: parent.left
+      margin-left: 10
+      image-source: /modules/game_duel/images/title_icon
+      image-smooth: true
+      phantom: true
+
+    Label
+      id: titleName
+      anchors.left: titleIcon.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 8
+      font: poppins semiboldflatoutline 18
+      color: #ffffff
+      text-auto-resize: true
+      !text: tr("Duel")
+
+  NewRedCloseButton
+    id: closeButton
+    anchors.verticalCenter: base_name.verticalCenter
+    anchors.right: windowSurface.right
+    size: 20 20
+    margin-right: 10
+    !tooltip: tr("Close")
+  ProfilePanel
+    id: inviteList_background
+    anchors.top: base_name.bottom
+    anchors.left: windowSurface.left
+    anchors.bottom: windowSurface.bottom
+    width: 300
+    margin-top: 12
+    margin-left: 16
+    margin-bottom: 16
+
+    Label
+      id: invitesTitle
+      anchors.left: parent.left
+      anchors.top: parent.top
+      margin-top: 14
+      margin-left: 16
+      font: poppins semiboldflat 14
+      color: #ffffff
+      text-auto-resize: true
+      phantom: true
+      !text: tr("Duel Invites")
+
+    Label
+      id: invitesCount
+      anchors.right: parent.right
+      anchors.verticalCenter: invitesTitle.verticalCenter
+      margin-right: 16
+      font: poppins semibold 12
+      color: #249ddf
+      text-auto-resize: true
+      phantom: true
+
+    ProfileDivider
+      id: invitesDivider
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.top: invitesTitle.bottom
+      margin-top: 12
+
+    UIScrollArea
+      id: invitePanel
+      anchors.top: invitesDivider.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.bottom: parent.bottom
+      margin-top: 6
+      margin-bottom: 6
+      vertical-scrollbar: scrollableBar
+      layout:
+        type: grid
+        num-columns: 1
+        cell-size: 300 48
+        cell-spacing: 0
+
+    AllianceVerticalScrollBar
+      id: scrollableBar
+      width: 10
+      anchors.top: invitePanel.top
+      anchors.bottom: invitePanel.bottom
+      anchors.right: parent.right
+      margin-right: 6
+      step: 30
+      pixels-scroll: true
+
+    UIWidget
+      id: emptyState
+      size: 220 80
+      anchors.horizontalCenter: parent.horizontalCenter
+      anchors.verticalCenter: parent.verticalCenter
+      margin-top: 24
+      phantom: true
+
+      UIWidget
+        id: emptyIcon
+        size: 32 32
+        anchors.top: parent.top
+        anchors.horizontalCenter: parent.horizontalCenter
+        icon-source: @fa solid 28 f2b6
+        icon-color: #5a6f8c
+        phantom: true
+
+      Label
+        id: emptyLabel
+        anchors.top: emptyIcon.bottom
+        anchors.horizontalCenter: parent.horizontalCenter
+        margin-top: 10
+        font: poppins semibold 12
+        color: #8fa3bd
+        text-auto-resize: true
+        phantom: true
+        !text: tr("No pending invites")
+
+  ProfilePanel
+    id: createCard
+    anchors.top: base_name.bottom
+    anchors.right: windowSurface.right
+    anchors.bottom: windowSurface.bottom
+    anchors.left: inviteList_background.right
+    margin-top: 12
+    margin-left: 12
+    margin-right: 16
+    margin-bottom: 16
+
+    AllianceWindowEmblem
+      id: emblem
+      size: 224 224
+      anchors.horizontalCenter: parent.horizontalCenter
+      anchors.top: parent.top
+      margin-top: 16
+
+    UIWidget
+      id: newBadge
+      size: 64 64
+      anchors.horizontalCenter: parent.horizontalCenter
+      anchors.verticalCenter: emblem.verticalCenter
+      margin-top: 45
+      image-source: /modules/game_duel/images/badge_circle
+      image-color: #2a4260
+      image-smooth: true
+      icon-source: @fa solid 26 f067
+      icon-color: #ffffff
+      phantom: true
+
+    Label
+      id: createHint
+      anchors.top: emblem.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 4
+      margin-left: 44
+      margin-right: 44
+      height: 40
+      font: poppins semibold 12
+      color: #b8c9de
+      text-align: center
+      text-wrap: true
+      text-auto-resize: false
+      phantom: true
+      !text: tr("Create a duel and invite other trainers.")
+
+    AllianceOkButton
+      id: createNewDuel
+      size: 160 34
+      anchors.top: createHint.bottom
+      anchors.horizontalCenter: parent.horizontalCenter
+      margin-top: 18
+      !text: tr("Create Duel")

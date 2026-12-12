@@ -1,0 +1,570 @@
+AnalyzerCategoryButton < UIWidget
+  height: 32
+  font: poppins semiboldflat 13
+  color: #9fb1c6
+  cursor: pointer
+  border-width-bottom: 1
+  border-color-bottom: #364963
+  $on:
+    color: #ffcf68
+    border-color-bottom: #ffcf68
+
+AnalyzerSortButton < UIWidget
+  height: 26
+  font: poppins semibold 12
+  text-align: center
+  color: #b8c9de
+  cursor: pointer
+
+AnalyzerSortIcon < UIWidget
+  size: 10 12
+  phantom: true
+  visible: false
+  anchors.verticalCenter: parent.verticalCenter
+
+AnalyzerSearchEdit < PkaInput
+  height: 28
+  font: poppins semibold 12
+  text-align: left
+  placeholder-align: left
+  text-offset: 0 0
+  placeholder-offset: 0 0
+  padding: 0 10 0 32
+  placeholder-color: #a9bbcf
+  icon-source: @fa solid 13 f002
+  icon-align: left
+  icon-offset: 10 0
+  icon-color: #8fb7d6
+  focusable: true
+  $focus:
+    icon-color: #bde7ff
+
+AnalyzerLootItemWidget < UIWidget
+  size: 40 40
+  cursor: pointer
+
+  UIItem
+    id: itemIcon
+    anchors.fill: parent
+    size: 40 40
+    virtual: true
+    phantom: true
+
+  Label
+    id: itemCount
+    anchors.bottom: parent.bottom
+    anchors.right: parent.right
+    margin-bottom: 1
+    margin-right: 2
+    font: poppins semiboldoutline 12
+    text-auto-resize: true
+    textColor: #ffffff
+    phantom: true
+
+AnalyzerLootDetailRow < UIWidget
+  height: 22
+  margin-top: 1
+
+  Label
+    id: dropTime
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 4
+    font: poppins semibold 12
+    text-auto-resize: true
+    textColor: #7f8fa4
+
+  PoppinsSemibold12
+    id: dropCount
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 4
+    text-auto-resize: true
+    textColor: #ffffff
+
+AnalyzerDamageRow < UIWidget
+  height: 48
+  clipping: true
+  border-width-bottom: 1
+  border-color-bottom: #ffffff12
+
+  UICreature
+    id: creatureOutfit
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    size: 48 48
+    fixed-creature-size: true
+    old-scaling: true
+    phantom: true
+
+  Label
+    id: creatureName
+    anchors.left: creatureOutfit.right
+    anchors.right: creatureCount.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 8
+    text-align: left
+    font: poppins semibold 13
+
+  Label
+    id: creatureCount
+    width: 80
+    anchors.right: damageValue.left
+    anchors.verticalCenter: parent.verticalCenter
+    text-align: center
+    font: poppins semibold 12
+
+  Label
+    id: damageValue
+    width: 92
+    anchors.right: damageTakenValue.left
+    anchors.verticalCenter: parent.verticalCenter
+    text-align: center
+    phantom: false
+    color: #ffffff
+    font: poppins semibold 13
+
+  Label
+    id: damageTakenValue
+    width: 92
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    text-align: center
+    phantom: false
+    color: #ff6666
+    font: poppins semibold 13
+
+ShadowedWindow
+  id: analyzerDetailsWindow
+  size: 680 604
+  draggable: true
+  visible: false
+  anchors.centerIn: parent
+
+  UIWidget
+    id: windowSurface
+    anchors.fill: parent
+    margin-top: 16
+    margin-left: 20
+    margin-right: 20
+    margin-bottom: 24
+    image-source: /images/pka/theme/window/newui/window_fill
+    image-border: 15
+    phantom: true
+    focusable: false
+
+  AllianceTitleBar
+    id: titleBarBackground
+    height: 36
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    anchors.right: windowSurface.right
+
+  UIWidget
+    id: titleBackground
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    size: 368 36
+    phantom: true
+
+    UIWidget
+      id: iconWidget
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: parent.left
+      margin-left: 12
+      size: 21 17
+      phantom: true
+      image-source: /modules/game_analyzer/images/icon
+
+    Label
+      color: #ffffff
+      id: title
+      anchors.left: iconWidget.right
+      margin-left: 10
+      anchors.verticalCenter: parent.verticalCenter
+      !text: tr("Hunt Analyzer")
+      font: poppins semiboldflatoutline 18
+      text-auto-resize: true
+
+  NewRedCloseButton
+    id: closeIcon
+    size: 20 20
+    anchors.verticalCenter: titleBackground.verticalCenter
+    anchors.right: windowSurface.right
+    margin-right: 10
+
+  UIWidget
+    id: sidebar
+    anchors.left: windowSurface.left
+    anchors.top: titleBackground.bottom
+    anchors.right: windowSurface.right
+    height: 32
+    margin-top: 4
+    margin-left: 14
+    margin-right: 14
+
+    AnalyzerCategoryButton
+      id: tabLoot
+      anchors.left: parent.left
+      anchors.right: parent.horizontalCenter
+      anchors.top: parent.top
+      !text: tr("Loot")
+
+    AnalyzerCategoryButton
+      id: tabDamage
+      anchors.left: parent.horizontalCenter
+      anchors.right: parent.right
+      anchors.top: parent.top
+      !text: tr("Damage")
+
+  UIWidget
+    id: contentArea
+    anchors.left: sidebar.left
+    anchors.right: sidebar.right
+    anchors.top: sidebar.bottom
+    anchors.bottom: bottomBar.top
+    margin-top: 5
+    image-source: /images/pka/theme/indigo/panel
+    image-border: 10
+    padding: 8
+    clipping: true
+
+    UIWidget
+      id: lootFilterRow
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.top: parent.top
+      height: 0
+      visible: false
+
+      AnalyzerSortButton
+        id: lootSortCount
+        width: 80
+        anchors.left: parent.left
+        anchors.verticalCenter: parent.verticalCenter
+        !text: tr('Qty.')
+
+      AnalyzerSortIcon
+        id: lootSortCountIcon
+        anchors.right: lootSortCount.right
+
+      AnalyzerSortButton
+        id: lootSortName
+        width: 90
+        anchors.left: lootSortCount.right
+        anchors.verticalCenter: parent.verticalCenter
+        !text: tr('Name')
+
+      AnalyzerSortIcon
+        id: lootSortNameIcon
+        anchors.right: lootSortName.right
+
+      AnalyzerSortButton
+        id: lootSortRecent
+        width: 100
+        anchors.left: lootSortName.right
+        anchors.verticalCenter: parent.verticalCenter
+        !text: tr('Recent')
+
+      AnalyzerSortIcon
+        id: lootSortRecentIcon
+        anchors.right: lootSortRecent.right
+
+      AnalyzerSearchEdit
+        id: lootSearch
+        width: 194
+        anchors.right: parent.right
+        anchors.verticalCenter: parent.verticalCenter
+        !placeholder: tr('Search item')
+
+    Label
+      id: emptyLabel
+      anchors.centerIn: parent
+      font: poppins semiboldflat 13
+      color: #8fa3bd
+      text-align: center
+      text-wrap: true
+      width: 320
+      text-auto-resize: true
+      visible: false
+      phantom: true
+
+    ScrollablePanel
+      id: lootGrid
+      anchors.left: parent.left
+      anchors.right: lootGridScrollBar.left
+      anchors.top: lootFilterRow.bottom
+      anchors.bottom: parent.bottom
+      margin-right: 4
+      vertical-scrollbar: lootGridScrollBar
+      padding: 4
+      layout:
+        type: grid
+        cell-size: 40 40
+        cell-spacing: 4
+        num-columns: 10
+        flow: true
+
+    AllianceVerticalScrollBar
+      id: lootGridScrollBar
+      anchors.top: lootFilterRow.bottom
+      anchors.right: parent.right
+      margin-right: 9
+      anchors.bottom: parent.bottom
+      step: 44
+      pixels-scroll: true
+
+    NewOpaqueWindow
+      id: lootDetailPanel
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.bottom: parent.bottom
+      visible: false
+      image-border: 4
+      draggable: false
+
+      UIWidget
+        id: detailHeader
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.top: parent.top
+        height: 30
+
+        UIItem
+          id: detailIcon
+          anchors.left: parent.left
+          anchors.verticalCenter: parent.verticalCenter
+          margin-left: 8
+          size: 24 24
+          virtual: true
+          phantom: true
+
+        Label
+          id: detailName
+          anchors.right: priceCaption.left
+          text-align: left
+          anchors.left: prev.right
+          anchors.verticalCenter: parent.verticalCenter
+          margin-left: 8
+          font: poppins semibold 13
+          textColor: #ffffff
+
+        Label
+          id: priceCaption
+          anchors.right: unitPrice.left
+          anchors.verticalCenter: parent.verticalCenter
+          margin-right: 6
+          text-auto-resize: true
+          !text: tr('Value/unit')
+
+        TextEdit
+          id: unitPrice
+          size: 106 24
+          anchors.right: confirmPrice.left
+          margin-right: 4
+          anchors.verticalCenter: parent.verticalCenter
+          max-length: 10
+
+        AllianceOkButton
+          id: confirmPrice
+          anchors.right: detailClose.left
+          margin-right: 8
+          anchors.verticalCenter: parent.verticalCenter
+          size: 32 24
+          icon-source: @fa solid 12 f00c
+          !tooltip: tr('Save unit value')
+
+        NewRedCloseButton
+          id: detailClose
+          anchors.verticalCenter: parent.verticalCenter
+          anchors.right: parent.right
+          margin-right: 6
+
+      UIScrollArea
+        id: detailList
+        anchors.left: parent.left
+        anchors.right: detailListScrollBar.left
+        anchors.top: detailHeader.bottom
+        anchors.bottom: detailPagination.top
+        margin-left: 4
+        margin-right: 4
+        margin-bottom: 2
+        layout:
+          type: verticalBox
+        vertical-scrollbar: detailListScrollBar
+
+      AllianceVerticalScrollBar
+        id: detailListScrollBar
+        anchors.top: detailHeader.bottom
+        anchors.right: parent.right
+        anchors.bottom: detailPagination.top
+        margin-right: 9
+        margin-bottom: 2
+        step: 22
+        pixels-scroll: true
+
+      UIWidget
+        id: detailPagination
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+        height: 22
+
+        UIWidget
+          id: detailPrevPage
+          size: 8 14
+          anchors.left: parent.left
+          anchors.verticalCenter: parent.verticalCenter
+          margin-left: 8
+          cursor: pointer
+          image-source: /images/modules/arrow_left
+
+        Label
+          id: detailPageLabel
+          anchors.centerIn: parent
+          text-align: center
+          font: poppins semibold 12
+          text-auto-resize: true
+
+        UIWidget
+          id: detailNextPage
+          size: 8 14
+          anchors.right: parent.right
+          anchors.verticalCenter: parent.verticalCenter
+          margin-right: 8
+          cursor: pointer
+          image-source: /images/modules/arrow_right
+
+    UIWidget
+      id: damageHeaderRow
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.top: parent.top
+      height: 32
+      visible: false
+
+      AnalyzerSortButton
+        id: col2
+        width: 82
+        anchors.left: parent.left
+        margin-left: 48
+        anchors.verticalCenter: parent.verticalCenter
+
+      AnalyzerSortIcon
+        id: col2Icon
+        anchors.right: col2.right
+
+      AnalyzerSearchEdit
+        id: damageSearch
+        anchors.left: col2.right
+        anchors.right: col1.left
+        margin: 0 6
+        anchors.verticalCenter: parent.verticalCenter
+        !placeholder: tr('Search Pokemon')
+
+      AnalyzerSortButton
+        id: col1
+        width: 80
+        anchors.right: col3.left
+        anchors.verticalCenter: parent.verticalCenter
+
+      AnalyzerSortIcon
+        id: col1Icon
+        anchors.right: col1.right
+
+      AnalyzerSortButton
+        id: col3
+        width: 92
+        anchors.right: sortTaken.left
+        anchors.verticalCenter: parent.verticalCenter
+
+      AnalyzerSortIcon
+        id: col3Icon
+        anchors.right: col3.right
+
+      AnalyzerSortButton
+        id: sortTaken
+        width: 92
+        anchors.right: parent.right
+        anchors.verticalCenter: parent.verticalCenter
+
+      AnalyzerSortIcon
+        id: sortTakenIcon
+        anchors.right: sortTaken.right
+
+    UIWidget
+      id: entryList
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.top: damageHeaderRow.bottom
+      anchors.bottom: parent.bottom
+      visible: false
+      layout:
+        type: verticalBox
+
+  UIWidget
+    id: bottomBar
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    anchors.bottom: windowSurface.bottom
+    height: 40
+    margin-left: 14
+    margin-right: 14
+    margin-bottom: 8
+
+    UIWidget
+      id: pagination
+      anchors.centerIn: parent
+      size: 260 26
+
+      UIWidget
+        id: firstPage
+        size: 14 14
+        anchors.left: parent.left
+        anchors.verticalCenter: parent.verticalCenter
+        cursor: pointer
+        image-source: /images/modules/doublearrow_left
+
+      UIWidget
+        id: prevPage
+        size: 8 14
+        anchors.left: prev.right
+        anchors.verticalCenter: parent.verticalCenter
+        margin-left: 12
+        cursor: pointer
+        image-source: /images/modules/arrow_left
+
+      Label
+        id: pageLabel
+        anchors.centerIn: parent
+        text-align: center
+        !text: tr("Page: %d/%d", 1, 1)
+        font: poppins semibold 13
+        textColor: #ffffff
+        text-auto-resize: true
+
+      UIWidget
+        id: nextPage
+        size: 8 14
+        anchors.right: lastPage.left
+        anchors.verticalCenter: parent.verticalCenter
+        margin-right: 12
+        cursor: pointer
+        image-source: /images/modules/arrow_right
+
+      UIWidget
+        id: lastPage
+        size: 14 14
+        anchors.right: parent.right
+        anchors.verticalCenter: parent.verticalCenter
+        cursor: pointer
+        image-source: /images/modules/doublearrow_right
+
+    AllianceOkButton
+      id: resetBtn
+      size: 140 30
+      icon-align: left
+      icon-offset: 5 0
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+      !text: tr("Reset filters")

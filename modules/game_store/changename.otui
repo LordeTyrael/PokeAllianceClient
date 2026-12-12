@@ -1,0 +1,58 @@
+ShadowedWindow
+  id: store
+  size: 420 220
+  anchors.centerIn: parent
+  opacity: 1
+  UIWidget
+    id: windowSurface
+    anchors.fill: parent
+    margin-top: 16
+    margin-left: 20
+    margin-right: 20
+    margin-bottom: 24
+    image-source: /images/pka/theme/window/newui/window_fill
+    image-border: 15
+    phantom: true
+    focusable: false
+
+  AllianceTitleBar
+    id: titleBarBackground
+    height: 36
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    anchors.right: windowSurface.right
+
+  UIWidget
+    id: base_name
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    size: 368 36
+
+    PoppinsSemibold20
+      color: #ffffff
+      id: username
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: parent.left
+      margin-left: 14
+      !text: tr("New Name")
+
+  EntergameTextEdit
+    id: changeNameTextEdit
+    text-align: center
+    text-offset: 0 0
+    size: 248 36
+    anchors.horizontalCenter: windowSurface.horizontalCenter
+    anchors.top: base_name.bottom
+    margin-top: 16
+    color: white
+    image-source: /modules/client_entergame/images/labelbox_noselect
+
+    $focus:
+      image-source: /modules/client_entergame/images/labelbox_select
+
+  AllianceOkButton
+    id: confirmChangeName
+    anchors.horizontalCenter: windowSurface.horizontalCenter
+    anchors.bottom: windowSurface.bottom
+    margin-bottom: 10
+    !text: tr("Confirm")

@@ -1,0 +1,98 @@
+NewOpaqueWindow
+  id: reportRuleWindow
+  size: 460 344
+  anchors.centerIn: parent
+  focusable: true
+  image-source: /images/pka/theme/indigo/window
+  image-border: 26
+  clipping: false
+
+  AllianceTitleBar
+    id: titleBar
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.top: parent.top
+    height: 36
+    image-source: /images/pka/title_bar
+    phantom: true
+
+    Label
+      id: titleLabel
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 12
+      font: poppins semiboldflatoutline 18
+      color: #ffffff
+      text-auto-resize: true
+      !text: tr('Report Rule Violation')
+
+  NewRedCloseButton
+    id: closeButton
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin-top: 8
+    margin-right: 10
+
+  Label
+    id: infoLabel
+    height: 84
+    text-auto-resize: false
+    anchors.top: titleBar.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 18
+    margin-left: 24
+    margin-right: 24
+    font: poppins semibold 12
+    color: #b8c9de
+    text-align: topLeft
+    text-wrap: true
+    !text: tr('Please state the rule violation in one clear sentence and wait for a reply from a gamemaster. Please note that your message will disappear if you close the channel.')
+
+  TextEdit
+    id: text
+    height: 96
+    anchors.top: infoLabel.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 14
+    margin-left: 24
+    margin-right: 24
+    multiline: true
+    text-wrap: true
+    max-length: 255
+    padding: 12
+    font: poppins semibold 13
+    color: #ffffff
+    image-source: /images/pka/theme/indigo/cell
+    image-border: 10
+
+  UIWidget
+    id: footer
+    height: 72
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    image-source: /modules/game_market/new_images/modal_footer
+    image-border: 26
+    phantom: true
+
+  AllianceOkButton
+    id: okButton
+    size: 130 38
+    anchors.right: parent.horizontalCenter
+    anchors.bottom: parent.bottom
+    margin-right: 6
+    margin-bottom: 17
+    font: poppins semibold 14
+    !text: tr('Send')
+
+  AllianceCancelButton
+    id: cancelButton
+    size: 130 38
+    anchors.left: parent.horizontalCenter
+    anchors.bottom: parent.bottom
+    margin-left: 6
+    margin-bottom: 17
+    font: poppins semibold 14
+    !text: tr('Cancel')

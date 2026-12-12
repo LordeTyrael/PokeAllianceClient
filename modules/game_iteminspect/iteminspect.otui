@@ -1,0 +1,345 @@
+ItemInspectDescription < UILabel
+  font: poppins semibold 13
+  color: #e8c66a
+  text-align: center
+  text-wrap: true
+  text-vertical-auto-resize: true
+  margin-top: 4
+
+ItemInspectAttribute < UIWidget
+  height: 21
+  phantom: true
+
+  UILabel
+    id: label
+    font: poppins semibold 13
+    color: #9eb6cf
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    text-auto-resize: true
+
+  UILabel
+    id: value
+    font: poppins semibold 13
+    color: #ffffff
+    anchors.right: parent.right
+    anchors.left: label.right
+    margin-left: 6
+    anchors.verticalCenter: parent.verticalCenter
+    text-align: right
+    text-wrap: true
+    text-vertical-auto-resize: true
+
+  UIWidget
+    id: check
+    size: 15 15
+    icon-source: @fa solid 13 f00c
+    icon-color: #4ade80
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    visible: false
+
+ItemInspectSprite < UIItem
+  size: 34 34
+  fixed-item-frame: true
+  virtual: true
+
+ItemInspectSprites < UIWidget
+  height: 38
+  layout:
+    type: horizontalBox
+    spacing: 4
+
+ItemInspectSkill < UIWidget
+  height: 32
+  margin-top: 4
+  phantom: true
+
+  UILabel
+    id: name
+    font: poppins semibold 12
+    color: #e8eaed
+    anchors.left: parent.left
+    anchors.top: parent.top
+    text-auto-resize: true
+
+  UILabel
+    id: level
+    font: poppins semibold 12
+    color: #8a9099
+    anchors.right: parent.right
+    anchors.top: parent.top
+    text-align: right
+    text-auto-resize: true
+
+  UIWidget
+    id: track
+    height: 4
+    background-color: #262b32
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin-bottom: 3
+
+    UIProgressBar
+      id: bar
+      background-color: #e8c66a
+      anchors.fill: parent
+
+ItemInspectSection < UIWidget
+  focusable: false
+  layout:
+    type: verticalBox
+    fit-children: true
+
+  UIButton
+    id: header
+    height: 24
+    font: poppins semibold 13
+    color: #ffffff
+    text-align: center
+    background-color: alpha
+    icon-source: @fa solid 9 f078
+    icon-align: right
+    icon-color: #8a9099
+    icon-offset-x: -4
+    margin-top: 6
+
+  UIWidget
+    id: rows
+    focusable: false
+    layout:
+      type: verticalBox
+      fit-children: true
+
+ItemInspectHeading < UILabel
+  height: 24
+  margin-top: 7
+  margin-bottom: 3
+  font: poppins semibold 12
+  color: #9dd9f5
+  text-align: left
+  text-offset: 8 0
+  image-source: /images/pka/theme/indigo/cell
+  image-border: 8
+
+ItemInspectEffectText < UILabel
+  font: poppins semibold 13
+  color: #f0f5fb
+  text-align: left
+  text-wrap: true
+  text-vertical-auto-resize: true
+  margin-top: 2
+  margin-bottom: 4
+
+ItemInspectDungeonActions < UIWidget
+  height: 30
+  margin-top: 4
+
+  AllianceNeutralButton
+    id: show
+    height: 30
+    anchors.left: parent.left
+    anchors.right: parent.horizontalCenter
+    margin-right: 4
+    anchors.verticalCenter: parent.verticalCenter
+    !text: tr('Show Enter Place')
+
+  AllianceOkButton
+    id: track
+    height: 30
+    anchors.left: parent.horizontalCenter
+    anchors.right: parent.right
+    margin-left: 4
+    anchors.verticalCenter: parent.verticalCenter
+    !text: tr('Track Enter Place')
+
+ItemInspectBody < UIWidget
+  focusable: false
+  layout:
+    type: verticalBox
+    fit-children: true
+
+  UIWidget
+    id: titleBar
+    height: 18
+
+    UIButton
+      id: pinButton
+      size: 16 16
+      background-color: alpha
+      icon-source: @fa solid 11 f08d
+      icon-color: #8a9099
+      anchors.left: parent.left
+      anchors.top: parent.top
+      !tooltip: tr('Keep this window open')
+
+    UIButton
+      id: copyButton
+      size: 18 16
+      background-color: alpha
+      icon-source: @fa solid 12 f0c5
+      icon-color: #4a9eff
+      anchors.right: parent.right
+      anchors.top: parent.top
+      !tooltip: tr('Copy the look text')
+
+    UIButton
+      id: closeButton
+      size: 16 16
+      background-color: alpha
+      icon-source: @fa solid 11 f00d
+      icon-color: #8a9099
+      anchors.right: copyButton.left
+      anchors.top: parent.top
+      margin-right: 4
+      visible: false
+      !tooltip: tr('Close')
+
+  UIWidget
+    id: hero
+    height: 50
+    phantom: true
+
+    UIWidget
+      id: portrait
+      size: 50 50
+      phantom: true
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      image-source: /images/pka/theme/indigo/cell
+      image-border: 9
+      $on:
+        size: 76 68
+
+      ItemInspectSprite
+        id: sprite
+        size: 44 44
+        phantom: true
+        anchors.centerIn: parent
+
+      UIWidget
+        id: pokemon
+        size: 64 64
+        phantom: true
+        anchors.centerIn: parent
+        visible: false
+
+      ItemInspectSprite
+        id: ball
+        size: 26 26
+        phantom: true
+        anchors.right: parent.right
+        anchors.top: parent.top
+        visible: false
+
+    UILabel
+      id: title
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+      text-wrap: true
+      text-vertical-auto-resize: true
+      font: poppins semibold 15
+      color: #ffffff
+      text-align: left
+      $on:
+        anchors.left: portrait.right
+        margin-left: 10
+
+  AllianceChip
+    id: unique
+    size: 92 22
+    fixed-size: true
+    text-align: center
+    color: #e8b84a
+    image-color: #e8b84a
+    !text: tr('Unique')
+    visible: false
+
+  UIWidget
+    id: chips
+    focusable: false
+    phantom: true
+    margin-top: 4
+    visible: false
+    layout:
+      type: verticalBox
+      spacing: 4
+      fit-children: true
+
+    UIWidget
+      id: types
+      height: 22
+      fixed-size: true
+      focusable: false
+      phantom: true
+      layout:
+        type: horizontalBox
+        spacing: 4
+        fit-children: true
+
+    UIWidget
+      id: stats
+      height: 22
+      fixed-size: true
+      focusable: false
+      phantom: true
+      layout:
+        type: horizontalBox
+        spacing: 4
+        fit-children: true
+
+  UIWidget
+    id: sections
+    focusable: false
+    layout:
+      type: verticalBox
+      fit-children: true
+
+  UILabel
+    id: pinHint
+    height: 19
+    font: poppins semibold 11
+    color: #9aadc2
+    text-align: center
+    margin-top: 8
+    !text: tr('Hold Shift to pin')
+
+ItemInspectWindow < UITooltip
+  width: 304
+  padding: 12
+  image-source: /images/pka/theme/indigo/panel
+  image-border: 12
+  focusable: false
+
+  UIWindow
+    id: outline
+    anchors.fill: parent
+    margin: -12
+    phantom: true
+    focusable: false
+    draggable: false
+    window-frame: true
+    window-frame-color: #ffffff38
+    window-frame-radius: 10
+    window-frame-shadow-size: 0
+
+  AllianceVerticalScrollBar
+    id: scrollBar
+    anchors.top: parent.top
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    step: 24
+
+  UIScrollArea
+    id: viewport
+    anchors.fill: parent
+    focusable: false
+    clipping: true
+    vertical-scrollbar: scrollBar
+    layout:
+      type: verticalBox
+
+    ItemInspectBody
+      id: body

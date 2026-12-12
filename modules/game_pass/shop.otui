@@ -1,0 +1,129 @@
+GamePassShopItemWidget < UIWidget
+  size: 155 130
+  border-width-right: 1
+  border-width-bottom: 1
+  border-color: #314865
+  focusable: true
+  cursor: pointer
+
+  UIItem
+    id: itemIcon
+    anchors.verticalCenter: outfitIcon.verticalCenter
+    anchors.horizontalCenter: outfitIcon.horizontalCenter
+    margin-top: 10
+    size: 32 32
+    virtual: true
+    phantom: true
+
+  UICreature
+    id: outfitIcon
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 5
+    size: 60 60
+    visible: false
+    phantom: true
+    old-scaling: true
+
+  Label
+    id: itemName
+    size: 135 34
+    anchors.top: outfitIcon.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 4
+    color: #ffffff
+    font: poppins semiboldoutline 11
+    !text: tr('Item Name')
+    text-align: center
+    text-auto-resize: false
+    text-wrap: true
+
+  UIWidget
+    id: itemCostPanel
+    anchors.bottom: parent.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-bottom: 6
+    height: 16
+    layout:
+      type: horizontalBox
+      spacing: 3
+      fit-children: true
+    phantom: true
+
+    UIWidget
+      id: costIcon
+      size: 16 16
+      image-source: /modules/game_pass/images/points
+      image-size: 16 16
+      phantom: true
+
+    Label
+      id: costValue
+      font: poppins semiboldoutline 11
+      color: #ffcc00
+      text: 0
+      text-auto-resize: true
+      phantom: true
+
+Panel
+  id: ShopPanel
+
+  UIWidget
+    id: loading
+    anchors.centerIn: parent
+    size: 28 28
+    image-source: /modules/game_pass/images/loading
+    visible: false
+
+  UIWidget
+    id: itemsBackground
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: shopSearchField.top
+    margin-bottom: 8
+    image-source: /images/pka/theme/indigo/panel
+    image-border: 10
+    phantom: true
+
+  UIScrollArea
+    id: shopItemsPanel
+    anchors.fill: itemsBackground
+    margin-top: 8
+    margin-left: 8
+    margin-right: 24
+    margin-bottom: 8
+    vertical-scrollbar: shopScrollBar
+    layout:
+      type: grid
+      cell-size: 155 130
+      num-columns: 5
+      cell-spacing: 0
+
+  AllianceVerticalScrollBar
+    id: shopScrollBar
+    anchors.top: shopItemsPanel.top
+    anchors.right: itemsBackground.right
+    anchors.bottom: shopItemsPanel.bottom
+    margin-right: 4
+    step: 100
+    pixels-scroll: true
+
+  ProfileSearchEdit
+    id: shopSearchField
+    text-offset: 30 2
+    placeholder-offset: 30 -2
+    size: 220 28
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    margin-bottom: 4
+    margin-left: 8
+    text-align: left
+    placeholder: Search Item
+    UIWidget
+      id: lupa
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: parent.left
+      size: 22 22
+      image-source: /images/game/icons/lupa
+      phantom: true

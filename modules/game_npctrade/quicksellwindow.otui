@@ -1,0 +1,193 @@
+QuickSellItem < UIItem
+  size: 40 40
+  virtual: true
+  cursor: pointer
+  font: poppins semiboldoutline 10
+  border-width: 1
+  border-color: #314865
+  background-color: #ffffff05
+
+  $hover:
+    border-color: #249ddf
+
+QuickSellPinIcon < UIWidget
+  size: 14 14
+  anchors.top: parent.top
+  anchors.right: parent.right
+  margin-top: 1
+  margin-right: 1
+  icon-source: @fa solid 12 f08d
+  icon-color: #249ddf
+  phantom: true
+
+ShadowedWindow
+  id: quickSellWindow
+  size: 470 560
+  anchors.centerIn: parent
+  focusable: true
+  UIWidget
+    id: windowSurface
+    anchors.fill: parent
+    margin-top: 16
+    margin-left: 20
+    margin-right: 20
+    margin-bottom: 24
+    image-source: /images/pka/theme/window/newui/window_fill
+    image-border: 15
+    phantom: true
+    focusable: false
+
+  AllianceTitleBar
+    id: titleBarBackground
+    height: 36
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    anchors.right: windowSurface.right
+
+  UIWidget
+    id: titleBar
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    size: 240 36
+    phantom: true
+
+    UIWidget
+      id: titleIcon
+      size: 16 16
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 12
+      icon-source: @fa solid 16 f155
+      icon-color: #ffffff
+      phantom: true
+
+    Label
+      color: #ffffff
+      text-auto-resize: true
+      anchors.left: titleIcon.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 8
+      font: poppins semiboldflatoutline 18
+      !text: tr('Quick Sell')
+
+  NewRedCloseButton
+    id: closeButton
+    anchors.verticalCenter: titleBar.verticalCenter
+    anchors.right: windowSurface.right
+    size: 20 20
+    margin-right: 10
+    !tooltip: tr("Close")
+
+  Label
+    id: confirmLabel
+    anchors.top: titleBar.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    margin-top: 14
+    margin-left: 20
+    margin-right: 20
+    text-align: left
+    text-wrap: true
+    text-auto-resize: true
+    font: poppins semibold 13
+    color: #ffffff
+
+  ProfilePanel
+    id: sellPanelBackground
+    anchors.top: confirmLabel.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    margin-top: 14
+    margin-left: 16
+    margin-right: 16
+    height: 232
+    phantom: true
+
+  ScrollablePanel
+    id: sellPanel
+    anchors.top: sellPanelBackground.top
+    anchors.left: sellPanelBackground.left
+    anchors.right: sellScroll.left
+    anchors.bottom: sellPanelBackground.bottom
+    margin: 8
+    margin-right: 6
+    vertical-scrollbar: sellScroll
+    layout:
+      type: grid
+      cell-size: 40 40
+      cell-spacing: 4
+      flow: true
+
+  AllianceVerticalScrollBar
+    id: sellScroll
+    width: 10
+    anchors.top: sellPanelBackground.top
+    anchors.bottom: sellPanelBackground.bottom
+    anchors.right: sellPanelBackground.right
+    margin-top: 8
+    margin-bottom: 8
+    margin-right: 6
+    step: 20
+    pixels-scroll: true
+
+  Label
+    id: pinnedLabel
+    anchors.top: sellPanelBackground.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    margin-top: 14
+    margin-left: 20
+    margin-right: 20
+    text-align: left
+    text-auto-resize: true
+    font: poppins semibold 12
+    color: #b8c9de
+    !text: tr('The following items will NOT be sold:')
+
+  UIWidget
+    id: pinnedPanel
+    anchors.top: pinnedLabel.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    margin-top: 8
+    margin-left: 20
+    margin-right: 20
+    height: 48
+    clipping: true
+    layout:
+      type: grid
+      cell-size: 40 40
+      cell-spacing: 4
+      flow: true
+
+  Label
+    id: hintLabel
+    anchors.top: pinnedPanel.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    margin-top: 10
+    margin-left: 20
+    margin-right: 20
+    text-align: left
+    text-wrap: true
+    text-auto-resize: true
+    font: poppins rounded 11
+    color: #8fa3bd
+    !text: tr('Right-click any item to pin it to your block list.')
+
+  AllianceCancelButton
+    id: cancelButton
+    size: 140 36
+    anchors.left: windowSurface.horizontalCenter
+    anchors.bottom: windowSurface.bottom
+    margin-left: 8
+    margin-bottom: 16
+    !text: tr('Cancel')
+  AllianceOkButton
+    id: sellButton
+    size: 140 36
+    anchors.right: windowSurface.horizontalCenter
+    anchors.bottom: windowSurface.bottom
+    margin-right: 8
+    margin-bottom: 16
+    !text: tr('Sell')

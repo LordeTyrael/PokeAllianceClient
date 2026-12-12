@@ -1,0 +1,260 @@
+SpectateZoneTooltip < UITooltip
+  width: 150
+  border: 1 #313D4F
+  background-color: #101f34
+  padding: 6
+  phantom: true
+  layout: verticalBox
+    fit-children: true
+
+  Label
+    id: zoneLabel
+    font: poppins semiboldoutline 11
+    color: #ffffff
+    text-align: center
+    text-wrap: true
+    text-vertical-auto-resize: true
+
+SpectateHostSlot < UIWidget
+  size: 160 140
+  focusable: false
+  phantom: true
+
+HostPanel < UIWidget
+  anchors.fill: parent
+  focusable: false
+  phantom: false
+
+  UIWidget
+    id: background
+    size: 160 114
+    anchors.left: parent.left
+    anchors.top: parent.top
+    image-source: /images/pka/theme/panel/modules/game_spectate/images/channel_list/background_camera
+
+    Label
+      id: name
+      anchors.left: parent.left
+      margin-left: 5
+      anchors.top: parent.top
+      margin-top: 5
+      font: poppins semibold 13
+      text-auto-resize: true
+
+    UIWidget
+      id: guildIcon
+      size: 14 14
+      anchors.left: prev.left
+      anchors.top: prev.bottom
+      image-source: /images/guildIcons/0
+
+    Label
+      id: guildName
+      anchors.top: prev.top
+      anchors.left: prev.right
+      margin-left: 5
+      !text: tr("No Guild")
+      font: poppins semiboldoutline 10
+      text-auto-resize: true
+
+    Label
+      id: playerLevel
+      anchors.top: guildName.bottom
+      anchors.left: guildIcon.left
+      !text: tr("Lv. 0")
+      font: poppins semiboldoutline 10
+      text-auto-resize: true
+
+    Panel
+      id: viewer_icon
+      anchors.left: prev.left
+      anchors.top: prev.bottom
+      margin-top: 5
+      image-source: /modules/game_spectate/images/channel_list/view
+      size: 16 13
+
+    Label
+      id: viewers
+      anchors.left: prev.right
+      anchors.verticalCenter: prev.verticalCenter
+      margin-left: 5
+      text-align: left
+      color: white
+      text-auto-resize: true
+      shadow: true
+
+    PoppinsSemibold11
+      id: desc
+      anchors.top: viewer_icon.bottom
+      anchors.left: viewer_icon.left
+      anchors.right: parent.right
+      margin-right: 5
+      margin-top: 5
+      text-horizontal-auto-resize: false
+      text-align: left
+      color: #dfdfdf
+      shadow: true
+
+    UIWidget
+      id: pass
+      anchors.right: parent.right
+      anchors.bottom: desc.bottom
+      margin-right: 5
+      size: 16 18
+      image-source: /modules/game_spectate/images/channel_list/lock
+
+    UIWidget
+      id: camerabackGround
+      size: 32 32
+      anchors.top: parent.top
+      anchors.right: parent.right
+      image-source: /images/pka/theme/panel/modules/game_spectate/images/channel_list/camera_background
+
+      UIItem
+        id: cameraIcon
+        size: 22 22
+        anchors.verticalCenter: parent.verticalCenter
+        anchors.right: parent.right
+        margin-right: 3
+        virtual: true
+        item-id: 5080
+
+    PoppinsSemibold10
+      id: zoneName
+      anchors.verticalCenter: playerLevel.verticalCenter
+      anchors.left: playerLevel.right
+      anchors.right: parent.right
+      margin-left: 5
+      margin-right: 5
+      text-horizontal-auto-resize: false
+      phantom: false
+      text-align: right
+      font: poppins semiboldoutline 10
+      color: #b8c9de
+      shadow: true
+
+  NewButton
+    id: watchButton
+    size: 94 22
+    anchors.top: prev.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    !text: tr("Watch")
+    font: poppins semibold 12
+    image-source: /modules/game_spectate/images/channel_list/watch_button
+    text-align: center
+
+NewOpaqueWindow
+  id: mainWindow
+  size: 730 460
+  anchors.centerIn: parent
+
+  AllianceTitleBar
+    id: titleBarBackground
+    height: 36
+    anchors.left: parent.left
+    anchors.top: parent.top
+    anchors.right: parent.right
+
+  UIWidget
+    id: titleBackground
+    size: 368 36
+    anchors.top: parent.top
+    anchors.left: parent.left
+    phantom: true
+    focusable: false
+
+    UIWidget
+      id: cameraIcon
+      size: 20 20
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: parent.left
+      margin-left: 12
+      icon-source: @fa solid 18 f03d
+      icon-color: #ffffff
+      phantom: true
+
+    Label
+      color: #ffffff
+      !text: tr("Channel List")
+      font: poppins semiboldflatoutline 18
+      text-align: left
+      anchors.left: prev.right
+      margin-left: 8
+      anchors.verticalCenter: prev.verticalCenter
+      text-auto-resize: true
+
+  ScrollablePanel
+    id: hosts
+    anchors.top: parent.top
+    anchors.left: parent.left
+    size: 700 380
+    margin-top: 40
+    margin-left: 10
+    focusable: false
+    padding: 1
+    vertical-scrollbar: hostsScroll
+    auto-focus: none
+    layout:
+      type: grid
+      num-columns: 4
+      cell-size: 160 140
+      cell-spacing: 10
+      flow: true
+
+  AllianceVerticalScrollBar
+    id: hostsScroll
+    anchors.top: hosts.top
+    anchors.bottom: hosts.bottom
+    anchors.right: hosts.right
+    margin-bottom: 10
+    step: 100
+    pixels-scroll: true
+
+  HorizontalSeparator
+    id: separator
+    anchors.top: hosts.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 5
+
+  NewButton
+    id: closeButton
+    size: 20 20
+    anchors.bottom: hostsScroll.top
+    anchors.horizontalCenter: hostsScroll.horizontalCenter
+    margin-bottom: 10
+    image-source: /modules/game_spectate/images/close
+
+  SwitchBox
+    id: hideCheck
+    anchors.verticalCenter: searchCameraName.verticalCenter
+    anchors.left: hosts.left
+    checked: true
+
+  Label
+    id: hideText
+    !text: tr("Hide password protected")
+    text-auto-resize: true
+    font: poppins semibold 12
+    anchors.left: hideCheck.right
+    margin-left: 5
+    anchors.verticalCenter: hideCheck.verticalCenter
+
+  UITextEdit
+    id: searchCameraName
+    anchors.right: hosts.right
+    anchors.top: separator.bottom
+    margin-top: 4
+    padding: 6
+    padding-right: 14
+    size: 177 26
+    image-source: /images/pka/theme/panel/modules/game_spectate/images/channel_list/search_background
+    font: poppins semibold 12
+
+  UIWidget
+    size: 11 12
+    anchors.verticalCenter: searchCameraName.verticalCenter
+    anchors.right: searchCameraName.right
+    margin-right: 6
+    phantom: true
+    image-source: /modules/game_spectate/images/channel_list/search_icon

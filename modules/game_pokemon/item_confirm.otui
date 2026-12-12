@@ -1,0 +1,94 @@
+ShadowedWindow
+  id: itemConfirmDialog
+  size: 440 300
+  anchors.centerIn: parent
+  focusable: true
+
+  UIWidget
+    id: windowSurface
+    anchors.fill: parent
+    margin: 16 20 20 20
+    image-source: /images/pka/theme/window/newui/window_fill
+    image-border: 15
+    phantom: true
+    focusable: false
+
+  AllianceTitleBar
+    id: titleBarBackground
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    anchors.top: windowSurface.top
+    height: 36
+
+  UIWidget
+    id: titleIcon
+    size: 16 16
+    anchors.left: windowSurface.left
+    anchors.verticalCenter: titleBarBackground.verticalCenter
+    margin-left: 12
+    icon-source: @fa solid 14 f05a
+    icon-color: #ffffff
+    phantom: true
+    focusable: false
+
+  Label
+    id: title
+    anchors.left: titleIcon.right
+    anchors.verticalCenter: titleBarBackground.verticalCenter
+    margin-left: 8
+    font: poppins semiboldflatoutline 16
+    color: #ffffff
+    text-auto-resize: true
+
+  NewRedCloseButton
+    id: close
+    anchors.right: windowSurface.right
+    anchors.verticalCenter: titleBarBackground.verticalCenter
+    margin-right: 10
+    !tooltip: tr('Close')
+
+  UIWidget
+    id: itemFrame
+    size: 92 92
+    anchors.top: titleBarBackground.bottom
+    anchors.horizontalCenter: windowSurface.horizontalCenter
+    margin-top: 10
+    image-source: /images/pka/theme/indigo/cell
+    image-border: 8
+    phantom: true
+    focusable: false
+
+  UIItem
+    id: item
+    size: 80 80
+    virtual: true
+    anchors.centerIn: itemFrame
+
+  Label
+    id: message
+    size: 380 48
+    anchors.top: itemFrame.bottom
+    anchors.horizontalCenter: windowSurface.horizontalCenter
+    margin-top: 10
+    font: poppins semiboldflat 13
+    color: #ffffff
+    text-align: center
+    text-wrap: true
+
+  AllianceOkButton
+    id: yes
+    size: 100 32
+    !text: tr('Yes')
+    anchors.bottom: windowSurface.bottom
+    anchors.right: windowSurface.horizontalCenter
+    margin-right: 8
+    margin-bottom: 12
+
+  AllianceCancelButton
+    id: no
+    size: 100 32
+    !text: tr('No')
+    anchors.bottom: windowSurface.bottom
+    anchors.left: windowSurface.horizontalCenter
+    margin-left: 8
+    margin-bottom: 12

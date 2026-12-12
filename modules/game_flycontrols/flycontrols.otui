@@ -1,0 +1,17 @@
+FlyControlButton < NewOpaqueWindow
+  window-frame: false
+  size: 48 48
+  image-source: /images/general_ui/bordered_background
+  image-border: 12
+  focusable: false
+  draggable: false
+  cursor: pointer
+  phantom: false
+
+  UIEffect
+    id: effect
+    anchors.centerIn: parent
+    size: 32 32
+    effect-centered: true
+    effect-scale: 1.0
+    phantom: true

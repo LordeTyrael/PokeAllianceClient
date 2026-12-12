@@ -1,0 +1,278 @@
+PokemonStarIcon < UIWidget
+  size: 13 12
+  image-source: /modules/game_stars/images/yellow_star
+  visible: false
+  phantom: true
+
+PokemonHeldSlot < UIItem
+  size: 24 24
+  virtual: true
+  focusable: false
+  visible: false
+  background-color: #0000004d
+
+PokemonSellCard < UIWidget
+  size: 175 225
+  opacity: 1
+  focusable: false
+  background-color: #ffffff05
+  border-width: 1
+  border-color: #314865
+
+  $hover:
+    background-color: #ffffff0a
+
+  UIWidget
+    id: cardBackground
+    size: 175 210
+    anchors.horizontalCenter: parent.horizontalCenter
+    anchors.top: parent.top
+    phantom: true
+
+  UIWidget
+    id: priceIcon
+    size: 24 24
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 10
+    margin-top: 11
+    icon-source: @fa solid 14 f155
+    icon-color: #249ddf
+    phantom: true
+
+  PoppinsSemibold12
+    id: priceLabel
+    color: #ffffff
+    !text: tr("")
+    anchors.left: priceIcon.right
+    anchors.verticalCenter: priceIcon.verticalCenter
+    margin-left: 2
+
+  UIWidget
+    id: heldsPanel
+    size: 52 24
+    anchors.right: parent.right
+    anchors.verticalCenter: priceIcon.verticalCenter
+    margin-right: 10
+    phantom: true
+
+    PokemonHeldSlot
+      id: heldX
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+
+    PokemonHeldSlot
+      id: heldY
+      anchors.right: prev.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-right: 4
+
+  UIWidget
+    id: portraitClip
+    size: 64 64
+    anchors.horizontalCenter: parent.horizontalCenter
+    anchors.top: parent.top
+    margin-top: 38
+    image-source: /images/pka/theme/indigo/cell
+    image-border: 10
+    phantom: true
+
+    UIWidget
+      id: pokemonImage
+      anchors.fill: parent
+      margin: 4
+      image-smooth: true
+      phantom: true
+
+  UIWidget
+    id: starsPanel
+    size: 69 12
+    anchors.horizontalCenter: parent.horizontalCenter
+    anchors.top: portraitClip.bottom
+    margin-top: 4
+    phantom: true
+    layout:
+      type: horizontalBox
+      spacing: 1
+      fit-children: true
+
+    PokemonStarIcon
+      id: star1
+
+    PokemonStarIcon
+      id: star2
+
+    PokemonStarIcon
+      id: star3
+
+    PokemonStarIcon
+      id: star4
+
+    PokemonStarIcon
+      id: star5
+
+  PoppinsSemibold12
+    id: pokemonName
+    color: white
+    !text: tr("")
+    anchors.horizontalCenter: parent.horizontalCenter
+    anchors.top: starsPanel.bottom
+    margin-top: 4
+
+  PoppinsSemibold11
+    id: pokemonBoost
+    color: #8fa3bd
+    !text: tr("")
+    anchors.horizontalCenter: parent.horizontalCenter
+    anchors.top: pokemonName.bottom
+    margin-top: 2
+
+  UIWidget
+    id: sellBackground
+    size: 175 45
+    anchors.horizontalCenter: parent.horizontalCenter
+    anchors.bottom: parent.bottom
+    phantom: true
+
+  PoppinsSemibold10
+    id: location
+    color: #80b9cf
+    anchors.horizontalCenter: parent.horizontalCenter
+    anchors.top: pokemonBoost.bottom
+    margin-top: 1
+    phantom: true
+
+  AllianceOkButton
+    id: sellButton
+    size: 110 32
+    anchors.horizontalCenter: parent.horizontalCenter
+    anchors.bottom: parent.bottom
+    margin-bottom: 10
+    !text: tr("Sell")
+
+ShadowedWindow
+  id: pokemonShopWindow
+  size: 623 385
+  anchors.centerIn: parent
+  draggable: true
+  focusable: true
+
+  UIWidget
+    id: windowSurface
+    anchors.fill: parent
+    margin-top: 16
+    margin-left: 20
+    margin-right: 20
+    margin-bottom: 24
+    image-source: /images/pka/theme/window/newui/window_fill
+    image-border: 15
+    phantom: true
+    focusable: false
+
+  AllianceTitleBar
+    id: titleBarBackground
+    height: 36
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    anchors.right: windowSurface.right
+
+  UIWidget
+    id: titleBackground
+    size: 368 36
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    phantom: true
+
+    UIWidget
+      id: titleIcon
+      size: 16 27
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 15
+      icon-source: @fa solid 22 f155
+      icon-color: #ffffff
+
+    PoppinsSemibold20
+      id: titleLabel
+      color: white
+      !text: tr("Pokemon Seller")
+      anchors.left: titleIcon.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 10
+
+  NewRedCloseButton
+    id: close
+    anchors.verticalCenter: titleBackground.verticalCenter
+    anchors.right: windowSurface.right
+    margin-right: 10
+
+  ProfilePanel
+    id: pokemonsPanel
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    anchors.top: titleBackground.bottom
+    anchors.bottom: quickSell.top
+    margin-left: 10
+    margin-right: 10
+    margin-top: 8
+    margin-bottom: 8
+
+    Panel
+      id: pokemons
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.top: parent.top
+      anchors.bottom: parent.bottom
+      focusable: false
+      margin-left: 5
+      margin-right: 5
+      margin-top: 5
+      margin-bottom: 5
+      padding: 8
+      layout:
+        type: grid
+        cell-size: 175 225
+        cell-spacing: 6
+        num-columns: 3
+        auto-spacing: true
+
+    PoppinsSemibold14
+      id: emptyLabel
+      color: #6b7280
+      !text: tr("You have no Pokemon to sell.")
+      anchors.centerIn: parent
+      visible: false
+
+  UIWidget
+    id: balanceIcon
+    size: 20 20
+    anchors.left: windowSurface.left
+    anchors.verticalCenter: quickSell.verticalCenter
+    margin-left: 10
+    icon-source: @fa solid 16 f155
+    icon-color: #b8c9de
+
+  PoppinsSemibold14
+    id: balanceLabel
+    color: white
+    !text: tr("0")
+    anchors.left: balanceIcon.right
+    anchors.verticalCenter: balanceIcon.verticalCenter
+    margin-left: 6
+
+  AllianceNeutralButton
+    id: quickSell
+    width: 110
+    anchors.right: windowSurface.right
+    anchors.bottom: windowSurface.bottom
+    margin-right: 10
+    margin-bottom: 10
+    !text: tr("Quick Sell")
+    font: poppins semibold 12
+    color: white
+
+  AlliancePagination
+    id: pagination
+    width: 200
+    anchors.horizontalCenter: parent.horizontalCenter
+    anchors.verticalCenter: quickSell.verticalCenter

@@ -1,0 +1,122 @@
+ShadowedWindow
+  id: purchaseLevelWindow
+  size: 380 250
+  anchors.centerIn: parent
+  visible: false
+  focusable: true
+  opacity: 1
+  UIWidget
+    id: windowSurface
+    anchors.fill: parent
+    margin-top: 16
+    margin-left: 20
+    margin-right: 20
+    margin-bottom: 24
+    image-source: /images/pka/theme/window/newui/window_fill
+    image-border: 20
+    phantom: true
+    focusable: false
+
+  AllianceTitleBar
+    id: titleBarBackground
+    height: 36
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    anchors.right: windowSurface.right
+
+  UIWidget
+    id: base_name
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    size: 200 36
+
+    UIWidget
+      id: titleIcon
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: parent.left
+      margin-left: 12
+      icon-source: @fa solid 16 f091
+      icon-color: #ffffff
+      phantom: true
+
+    Label
+      id: titleLabel
+      anchors.left: titleIcon.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 8
+      font: poppins semiboldflatoutline 16
+      color: #ffffff
+      text-auto-resize: true
+      !text: tr("Buy Level")
+
+  NewRedCloseButton
+    id: closeButton
+    anchors.verticalCenter: base_name.verticalCenter
+    anchors.right: windowSurface.right
+    size: 20 20
+    margin-right: 10
+    !tooltip: tr("Close")
+  Label
+    id: messageLabel
+    anchors.top: base_name.bottom
+    anchors.horizontalCenter: windowSurface.horizontalCenter
+    margin-top: 16
+    font: poppins semiboldflat 12
+    color: #8fb7d6
+    text-auto-resize: true
+    text-align: center
+    !text: tr("How many levels do you want to buy?")
+
+  AllianceHorizontalScrollBar
+    id: quantityScrollBar
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    anchors.top: messageLabel.bottom
+    margin-left: 20
+    margin-right: 20
+    margin-top: 14
+    focusable: false
+
+  Panel
+    id: costPanel
+    anchors.top: quantityScrollBar.bottom
+    anchors.horizontalCenter: windowSurface.horizontalCenter
+    margin-top: 10
+    height: 32
+    layout:
+      type: horizontalBox
+      spacing: 8
+      fit-children: true
+
+    Label
+      id: levelCountLabel
+      font: poppins semiboldflat 13
+      color: #ffe584
+      text-auto-resize: true
+      text: 1 Level
+      margin-top: 8
+
+    UIItem
+      id: diamondItem
+      size: 32 32
+      item-id: 3028
+      item-count: 4
+      phantom: true
+      virtual: true
+
+  AllianceOkButton
+    id: confirmButton
+    size: 105 32
+    anchors.bottom: windowSurface.bottom
+    anchors.right: windowSurface.horizontalCenter
+    margin-right: 6
+    margin-bottom: 12
+    !text: tr("Ok")
+  AllianceCancelButton
+    id: cancelButton
+    size: 105 32
+    anchors.bottom: windowSurface.bottom
+    anchors.left: windowSurface.horizontalCenter
+    margin-left: 6
+    margin-bottom: 12
+    !text: tr("Cancel")

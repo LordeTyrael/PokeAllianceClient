@@ -1,0 +1,283 @@
+ItemSlot < UIItem
+  size: 32 32
+  virtual: true
+  phantom: true
+  image-source: /modules/game_poketask/images/itemslot
+
+RewardsTooltip < UITooltip
+  width: 160
+  follow-mouse-offset: -180 -40
+  border: 1 #313D4F
+  background-color: #101f34
+  padding: 4
+  padding-left: 9
+  padding-right: 9
+
+  layout: verticalBox
+    fit-children: true
+
+  Label
+    height: 25
+    font: poppins semiboldflat 12
+    text-align: center
+    color: #ffffff
+    !text: tr("Rewards")
+    phantom: true
+
+  Panel
+    id: rewards
+    height: 34
+    phantom: true
+    layout:
+      type: grid
+      cell-size: 34 34
+      cell-spacing: 2
+      num-columns: 4
+      flow: true
+
+TaskPanel < UIWidget
+  size: 540 98
+  background-color: #00000000
+  border-width-bottom: 1
+  border-color: #314865
+  clipping: false
+
+  $on:
+    background-color: #249ddf14
+    border-width-left: 2
+    border-color-left: #249ddf
+
+  UIWidget
+    id: portraitWell
+    size: 56 56
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 14
+    margin-top: 10
+    image-source: /images/pka/theme/indigo/cell
+    image-border: 10
+    phantom: true
+
+  UICreature
+    id: outfit
+    size: 46 46
+    anchors.centerIn: portraitWell
+    phantom: true
+    new-scaling: true
+
+  Label
+    id: taskProgress
+    anchors.horizontalCenter: portraitWell.horizontalCenter
+    anchors.top: portraitWell.bottom
+    margin-top: 2
+    font: poppins semiboldoutline 11
+    color: #ffffff
+    text-auto-resize: true
+    phantom: true
+
+  AllianceOkButton
+    id: startButton
+    size: 108 32
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 16
+    !text: tr('Start')
+
+  AllianceCancelButton
+    id: cancelButton
+    size: 108 32
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 16
+    !text: tr('Cancel')
+    visible: false
+
+  UIWidget
+    id: favoriteButton
+    size: 20 20
+    anchors.right: startButton.left
+    anchors.verticalCenter: startButton.verticalCenter
+    margin-right: 12
+    icon-source: @fa solid 16 f005
+    icon-color: #6b7c8d
+    cursor: pointer
+    change-cursor-image: true
+    !tooltip: tr('Favorite')
+
+  UIWidget
+    id: chest
+    size: 20 20
+    anchors.right: favoriteButton.left
+    anchors.verticalCenter: startButton.verticalCenter
+    margin-right: 12
+    icon-source: @fa solid 16 f06b
+    icon-color: #b8c9de
+    cursor: pointer
+    change-cursor-image: true
+    visible: false
+
+    $hover:
+      icon-color: #ffffff
+
+  Label
+    id: taskName
+    height: 22
+    anchors.left: portraitWell.right
+    anchors.right: chest.left
+    anchors.top: parent.top
+    margin-left: 14
+    margin-right: 12
+    margin-top: 10
+    font: poppins semibold 14
+    color: #ffffff
+    text-auto-resize: false
+    phantom: true
+
+  Label
+    id: taskDescription
+    height: 54
+    anchors.left: taskName.left
+    anchors.right: chest.left
+    anchors.top: taskName.bottom
+    margin-top: 2
+    margin-right: 12
+    font: poppins regular 12
+    color: #b8c9de
+    text-wrap: true
+    text-auto-resize: false
+    phantom: true
+
+ShadowedWindow
+  id: linkedTasksWindow
+  size: 640 520
+  anchors.centerIn: parent
+  draggable: true
+  focusable: true
+  opacity: 1
+  UIWidget
+    id: windowSurface
+    anchors.fill: parent
+    margin-top: 16
+    margin-left: 20
+    margin-right: 20
+    margin-bottom: 24
+    image-source: /images/pka/theme/window/newui/window_fill
+    image-border: 15
+    phantom: true
+    focusable: false
+
+  AllianceTitleBar
+    id: titleBarBackground
+    height: 36
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    anchors.right: windowSurface.right
+
+  UIWidget
+    id: base_name
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    size: 300 36
+
+    UIWidget
+      id: titleIcon
+      size: 16 16
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: parent.left
+      margin-left: 12
+      icon-source: @fa solid 16 f0c1
+      icon-color: #ffffff
+      phantom: true
+
+    Label
+      id: titleName
+      anchors.left: titleIcon.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 8
+      font: poppins semiboldflatoutline 18
+      color: #ffffff
+      text-auto-resize: true
+      !text: tr("Linked Tasks")
+
+  NewRedCloseButton
+    id: closeButton
+    anchors.verticalCenter: base_name.verticalCenter
+    anchors.right: windowSurface.right
+    size: 20 20
+    margin-right: 10
+    !tooltip: tr("Close")
+  ProfilePanel
+    id: listBackground
+    anchors.top: base_name.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    anchors.bottom: windowSurface.bottom
+    margin-top: 12
+    margin-left: 16
+    margin-right: 16
+    margin-bottom: 16
+    phantom: true
+
+  AllianceWindowEmblem
+    id: listEmblem
+    size: 300 300
+    anchors.right: listBackground.right
+    anchors.bottom: listBackground.bottom
+    margin-right: 26
+    margin-bottom: 10
+
+  UIScrollArea
+    id: taskList
+    anchors.top: listBackground.top
+    anchors.left: listBackground.left
+    anchors.right: taskListScrollBar.left
+    anchors.bottom: listBackground.bottom
+    margin-top: 6
+    margin-left: 6
+    margin-right: 6
+    margin-bottom: 6
+    vertical-scrollbar: taskListScrollBar
+    layout:
+      type: grid
+      cell-size: 540 98
+      num-columns: 1
+      cell-spacing: 0
+
+  AllianceVerticalScrollBar
+    id: taskListScrollBar
+    width: 10
+    anchors.top: listBackground.top
+    anchors.bottom: listBackground.bottom
+    anchors.right: listBackground.right
+    margin-top: 6
+    margin-bottom: 6
+    margin-right: 6
+    step: 28
+    pixels-scroll: true
+
+  UIWidget
+    id: emptyLabel
+    size: 280 96
+    anchors.centerIn: listBackground
+    visible: false
+    phantom: true
+
+    UIWidget
+      id: emptyIcon
+      size: 32 32
+      anchors.top: parent.top
+      anchors.horizontalCenter: parent.horizontalCenter
+      icon-source: @fa solid 28 f0c1
+      icon-color: #5a6f8c
+      phantom: true
+
+    Label
+      id: emptyTitle
+      anchors.top: emptyIcon.bottom
+      anchors.horizontalCenter: parent.horizontalCenter
+      margin-top: 10
+      font: poppins semibold 14
+      color: #b8c9de
+      text-auto-resize: true
+      phantom: true
+      !text: tr("No linked tasks")

@@ -1,0 +1,346 @@
+MedalTooltipLine < Label
+  font: poppins semibold 12
+  text-align: center
+  text-auto-resize: true
+  fixed-size: true
+  margin-top: 4
+
+MedalTooltip < NewOpaqueWindow
+  width: 150
+  padding: 2 12 8 12
+  phantom: true
+  focusable: false
+  layout:
+    type: verticalBox
+  MedalTooltipLine
+    id: pokemonName
+    font: poppins semibold 13
+  MedalTooltipLine
+    id: level
+  MedalTooltipLine
+    id: experience
+  MedalTooltipLine
+    id: buff
+  MedalTooltipLine
+    id: debuff
+  MedalTooltipLine
+    id: itemCount
+    font: poppins semiboldoutline 12
+    color: #35e6f1
+
+AttributeLabel < UIWidget
+  height: 15
+  Label
+    id: attributeName
+    anchors.left: parent.left
+    anchors.right: attributeValue.left
+    margin-right: 6
+    anchors.verticalCenter: parent.verticalCenter
+    font: poppins semiboldoutline 11
+    text-align: left
+    text-vertical-auto-resize: true
+    text-ellipsis: true
+    textColor: "#35e6f1"
+  Label
+    id: attributeValue
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    font: poppins semiboldoutline 11
+    text-align: right
+    text-auto-resize: true
+
+EquippedMedalWidget < NewButton
+  size: 50 50
+  image-source: /modules/game_medals/images/equipped_medal
+  UIWidget
+    size: 18 18
+    anchors.centerIn: parent
+    image-source: /modules/game_medals/images/add_icon
+    phantom: true
+  UIItem
+    id: pokemonItem
+    size: 40 40
+    anchors.centerIn: parent
+    phantom: true
+
+MedalWidget < NewButton
+  size: 32 32
+  UIItem
+    id: pokemonItem
+    size: 32 32
+    anchors.fill: parent
+    phantom: true
+
+MedalsScrollBar < AllianceVerticalScrollBar
+  anchors.top: medalsPanel.top
+  anchors.bottom: medalsPanel.bottom
+  anchors.right: medalsPanel.right
+  margin-right: 10
+  margin-top: 15
+  margin-bottom: 15
+  step: 30
+  pixels-scroll: true
+
+ShadowedWindow
+  id: medalWindow
+  size: 811 425
+  anchors.centerIn: parent
+  draggable: true
+  opacity: 1
+  UIWidget
+    id: windowSurface
+    anchors.fill: parent
+    margin-top: 16
+    margin-left: 20
+    margin-right: 20
+    margin-bottom: 24
+    image-source: /images/pka/theme/window/newui/window_fill
+    image-border: 15
+    phantom: true
+    focusable: false
+  AllianceTitleBar
+    id: titleBarBackground
+    height: 36
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    anchors.right: windowSurface.right
+  UIWidget
+    id: titleBackground
+    size: 368 36
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    UIWidget
+      id: titleIcon
+      size: 29 29
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: parent.left
+      margin-left: 10
+      image-source: /modules/game_medals/images/title_icon
+    PoppinsSemibold20
+      color: #ffffff
+      id: titleName
+      anchors.verticalCenter: titleIcon.verticalCenter
+      text-auto-resize: true
+      anchors.left: prev.right
+      margin-left: 5
+      phantom: true
+      !text: tr("Pokémon Emblem")
+  UIWidget
+    id: medalsBackground
+    anchors.left: leftPanel.left
+    anchors.right: rightPanel.right
+    anchors.top: leftPanel.top
+    anchors.bottom: leftPanel.bottom
+    image-source: /images/pka/theme/indigo/panel
+    image-border: 10
+    phantom: true
+  UIWidget
+    id: leftPanel
+    size: 345 239
+    anchors.horizontalCenter: windowSurface.horizontalCenter
+    anchors.verticalCenter: windowSurface.verticalCenter
+    margin-right: 205
+  UIScrollArea
+    id: attributeArea
+    anchors.left: leftPanel.left
+    anchors.right: emblems_background.left
+    anchors.bottom: leftPanel.bottom
+    anchors.top: leftPanel.top
+    vertical-scrollbar: attributeAreaScrollableBar
+    padding: 16 4 20 20
+    layout:
+      type: verticalBox
+      spacing: 4
+  AllianceVerticalScrollBar
+    id: attributeAreaScrollableBar
+    anchors.top: attributeArea.top
+    anchors.bottom: attributeArea.bottom
+    anchors.left: attributeArea.left
+    margin-top: 10
+    margin-bottom: 20
+    margin-left: 4
+    step: 30
+    pixels-scroll: true
+    visible: false
+  UIWidget
+    id: rightPanel
+    size: 335 239
+    anchors.horizontalCenter: windowSurface.horizontalCenter
+    anchors.verticalCenter: windowSurface.verticalCenter
+    margin-left: 205
+  UIWidget
+    id: presetPanel
+    size: 150 30
+    anchors.right: rightPanel.right
+    anchors.top: rightPanel.bottom
+    margin-top: 20
+    margin-right: 10
+    UIWidget
+      id: presetButtons
+      anchors.top: parent.top
+      anchors.horizontalCenter: parent.horizontalCenter
+      size: 150 30
+      layout:
+        type: horizontalBox
+        spacing: 0
+        fit-children: true
+      ProfileGhostButton
+        id: preset1
+        !text: tr("1")
+        size: 30 30
+        text-align: center
+        font: poppins semiboldoutline 16
+      ProfileGhostButton
+        id: preset2
+        !text: tr("2")
+        size: 30 30
+        text-align: center
+        font: poppins semiboldoutline 16
+      ProfileGhostButton
+        id: preset3
+        !text: tr("3")
+        size: 30 30
+        text-align: center
+        font: poppins semiboldoutline 16
+      ProfileGhostButton
+        id: preset4
+        !text: tr("4")
+        size: 30 30
+        text-align: center
+        font: poppins semiboldoutline 16
+      ProfileGhostButton
+        id: preset5
+        !text: tr("5")
+        size: 30 30
+        text-align: center
+        font: poppins semiboldoutline 16
+  UIWidget
+    id: hideLockedPanel
+    height: 20
+    anchors.left: leftPanel.left
+    anchors.right: presetPanel.left
+    anchors.verticalCenter: presetPanel.verticalCenter
+    margin-left: 10
+    margin-right: 15
+    SwitchBox
+      id: hideLocked
+      focusable: false
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+    Label
+      id: hideLockedLabel
+      !text: tr('Hide locked')
+      font: poppins semibold 12
+      color: #dfdfdf
+      text-auto-resize: true
+      anchors.left: hideLocked.right
+      anchors.verticalCenter: parent.verticalCenter
+      phantom: true
+  ProfileSearchEdit
+    id: searchPokemon
+    size: 190 28
+    text-offset: 30 2
+    placeholder-offset: 30 -2
+    text-align: left
+    anchors.bottom: rightPanel.top
+    margin-bottom: 8
+    anchors.right: rightPanel.right
+    !placeholder: tr('Search')
+    UIWidget
+      id: lupa
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: parent.left
+      size: 22 22
+      image-source: /images/game/icons/lupa
+      phantom: true
+  UIWidget
+    id: emblems_background
+    anchors.verticalCenter: windowSurface.verticalCenter
+    anchors.horizontalCenter: windowSurface.horizontalCenter
+    size: 284 284
+    image-source: /modules/game_medals/images/emblems_background
+  UIScrollArea
+    id: medalsPanel
+    size: 210 230
+    padding: 10
+    anchors.verticalCenter: rightPanel.verticalCenter
+    anchors.right: rightPanel.right
+    margin-right: 15
+    vertical-scrollbar: scrollableBar
+    layout:
+      type: grid
+      cell-size: 32 32
+      num-columns: 5
+      cell-spacing: 4
+  EquippedMedalWidget
+    id: medal1
+    anchors.horizontalCenter: emblems_background.horizontalCenter
+    anchors.verticalCenter: emblems_background.verticalCenter
+    margin-bottom: 97
+    margin-right: 30
+  EquippedMedalWidget
+    id: medal2
+    anchors.horizontalCenter: emblems_background.horizontalCenter
+    anchors.verticalCenter: emblems_background.verticalCenter
+    margin-bottom: 60
+    margin-right: 82
+  EquippedMedalWidget
+    id: medal3
+    anchors.horizontalCenter: emblems_background.horizontalCenter
+    anchors.verticalCenter: emblems_background.verticalCenter
+    margin-right: 102
+  EquippedMedalWidget
+    id: medal4
+    anchors.horizontalCenter: emblems_background.horizontalCenter
+    anchors.verticalCenter: emblems_background.verticalCenter
+    margin-top: 60
+    margin-right: 82
+  EquippedMedalWidget
+    id: medal5
+    anchors.horizontalCenter: emblems_background.horizontalCenter
+    anchors.verticalCenter: emblems_background.verticalCenter
+    margin-top: 95
+    margin-right: 30
+  EquippedMedalWidget
+    id: medal6
+    anchors.horizontalCenter: emblems_background.horizontalCenter
+    anchors.verticalCenter: emblems_background.verticalCenter
+    margin-top: 95
+    margin-left: 30
+  EquippedMedalWidget
+    id: medal7
+    anchors.horizontalCenter: emblems_background.horizontalCenter
+    anchors.verticalCenter: emblems_background.verticalCenter
+    margin-top: 60
+    margin-left: 82
+  EquippedMedalWidget
+    id: medal8
+    anchors.horizontalCenter: emblems_background.horizontalCenter
+    anchors.verticalCenter: emblems_background.verticalCenter
+    margin-left: 102
+  EquippedMedalWidget
+    id: medal9
+    anchors.horizontalCenter: emblems_background.horizontalCenter
+    anchors.verticalCenter: emblems_background.verticalCenter
+    margin-bottom: 60
+    margin-left: 82
+  EquippedMedalWidget
+    id: medal10
+    anchors.horizontalCenter: emblems_background.horizontalCenter
+    anchors.verticalCenter: emblems_background.verticalCenter
+    margin-bottom: 97
+    margin-left: 30
+  AllianceVerticalScrollBar
+    id: scrollableBar
+    anchors.top: medalsPanel.top
+    anchors.bottom: medalsPanel.bottom
+    anchors.right: medalsPanel.right
+    margin-top: 15
+    margin-bottom: 15
+    step: 30
+    pixels-scroll: true
+  NewRedCloseButton
+    id: close
+    anchors.verticalCenter: titleBackground.verticalCenter
+    anchors.right: windowSurface.right
+    margin-right: 10

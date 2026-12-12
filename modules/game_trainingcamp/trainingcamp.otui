@@ -1,0 +1,274 @@
+ItemSlot < UIItem
+  size: 32 32
+  virtual: true
+  phantom: true
+  image-source: images/itemslot
+
+TrainingSlot < Panel
+  height: 100
+  image-source: images/missionbg
+  focusable: false
+
+  ItemSlot
+    id: pokeball
+    anchors.top: parent.top
+    anchors.left: parent.left
+    margin-top: 14
+    margin-left: 20
+
+  UIWidget
+    id: leftInstructionLabel
+    size: 145 50
+    anchors.verticalCenter: pokeball.verticalCenter
+    anchors.left: pokeball.right
+    margin-left: 5
+    phantom: true
+
+    Label
+      font: poppins semibold 14
+      size: 110 50
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: awesomeIcon.right
+      !text: tr('Put your Pokémon here')
+      margin-left: 5
+      text-wrap: true
+      text-align: center
+
+    Label
+      id: awesomeIcon
+      size: 30 30
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: parent.left
+      icon-source: @fa solid 16 f060
+
+  Label
+    id: progress
+    anchors.top: parent.top
+    anchors.left: pokeball.right
+    margin-top: 12
+    margin-left: 10
+    width: 138
+    font: poppins semibold 13
+    text-align: left
+    visible: false
+
+  // Barra no molde do gerenciamento de pokebola (pokeball_management.otui, skillProgress): o widget
+  // de fora e' a moldura escura de 1px, o trilho cinza fica dentro e o preenchimento verde cresce
+  // por largura (setWidth no Lua).
+  UIWidget
+    id: skillProgress
+    background-color: #111111
+    anchors.top: progress.bottom
+    anchors.left: pokeball.right
+    margin-top: 4
+    margin-left: 10
+    width: 138
+    height: 18
+    visible: false
+
+    UIWidget
+      id: progressTrack
+      background-color: #2c2c2c
+      anchors.fill: parent
+      margin: 1
+
+      UIWidget
+        id: progressFill
+        background-color: #4CAF50
+        anchors.left: parent.left
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
+        width: 0
+
+    Label
+      id: skillPercent
+      text: 0%
+      font: poppins semibold 12
+      color: #ffffff
+      text-auto-resize: true
+      text-offset: 0 1
+      anchors.centerIn: parent
+
+  OptionsComboBox
+    id: skill
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    margin-bottom: 12
+    margin-left: 20
+    width: 180
+    visible: false
+
+  NewButton
+    id: play
+    anchors.top: parent.top
+    anchors.left: skill.right
+    margin-left: 12
+    size: 103 36
+    image-source: images/missionheader
+    font: poppins bold 16
+    text-offset: 0 -6
+    !text: tr("PLAY")
+    visible: false
+
+  NewButton
+    id: retrieve
+    anchors.top: parent.top
+    anchors.left: play.right
+    margin-left: 6
+    size: 103 36
+    image-source: images/mission_headerc
+    font: poppins bold 16
+    text-offset: 0 -6
+    !text: tr("RETRIEVE")
+    visible: false
+
+  Label
+    id: chargeType
+    anchors.bottom: chargeBar.top
+    anchors.horizontalCenter: chargeBar.horizontalCenter
+    margin-bottom: 3
+    font: poppins semibold 12
+    text-auto-resize: true
+    text-align: center
+
+  ProgressBar
+    id: chargeBar
+    anchors.bottom: parent.bottom
+    anchors.left: skill.right
+    margin-bottom: 12
+    margin-left: 12
+    size: 180 16
+    font: poppins semiboldoutline 11
+    text-align: center
+
+  UIWidget
+    id: rightInstructionLabel
+    size: 130 50
+    anchors.verticalCenter: charger.verticalCenter
+    anchors.right: charger.left
+    margin-right: 5
+    phantom: true
+
+    Label
+      font: poppins semibold 14
+      size: 100 50
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.right: awesomeIcon.left
+      !text: tr('Put a charger here')
+      text-wrap: true
+      text-align: center
+
+    Label
+      id: awesomeIcon
+      size: 30 30
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.right: parent.right
+      icon-source: @fa solid 16 f061
+
+  ItemSlot
+    id: charger
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.right: parent.right
+    margin-right: 20
+
+  Label
+    id: timer
+    anchors.bottom: parent.bottom
+    anchors.right: charger.right
+    margin-bottom: 8
+    margin-right: 4
+    icon-source: @fa solid 16 f017
+    icon-align: right
+    font: poppins semibold 14
+    text-auto-resize: true
+    text-align: right
+    icon-offset: 18 0
+    text-offset: 0 3
+    visible: false
+
+TrainingSlotLocked < Panel
+  height: 100
+  image-source: images/missionbg
+  focusable: false
+
+  Label
+    id: lockIcon
+    size: 30 30
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.left: parent.left
+    margin-left: 22
+    icon-source: @fa solid 20 f023
+
+  Label
+    id: title
+    anchors.top: parent.top
+    anchors.left: lockIcon.right
+    margin-top: 24
+    margin-left: 10
+    font: poppins bold 16
+    text-auto-resize: true
+
+  Label
+    id: cost
+    anchors.top: title.bottom
+    anchors.left: title.left
+    margin-top: 4
+    font: poppins semibold 13
+    text-auto-resize: true
+
+  NewButton
+    id: unlock
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.right: parent.right
+    margin-right: 20
+    size: 103 36
+    image-source: images/missionheader
+    font: poppins bold 16
+    text-offset: 0 -6
+    !text: tr("UNLOCK")
+
+NewOpaqueWindow
+  anchors.centerIn: parent
+  size: 672 469
+  focusable: true
+
+  UIWidget
+    id: header
+    anchors.top: parent.top
+    anchors.left: parent.left
+    size: 368 37
+    image-offset: 1 0
+    image-source: images/header
+    font: poppins bold 20
+    text-align: left
+    text-offset: 10 0
+    !text: tr("Training Camp")
+
+  NewRedCloseButton
+    id: close
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin: 10 10 0 0
+    size: 20 20
+    !tooltip: tr("Close")
+
+  ScrollablePanel
+    id: slots
+    anchors.top: header.bottom
+    anchors.left: parent.left
+    margin-top: 15
+    margin-left: 15
+    padding: 8
+    size: 630 405
+    vertical-scrollbar: scrollBar
+    layout: verticalBox
+      spacing: 5
+
+  AllianceVerticalScrollBar
+    id: scrollBar
+    anchors.top: prev.top
+    anchors.bottom: prev.bottom
+    anchors.left: prev.right
+    margin-left: 3
+    pixels-scroll: true
+    step: 40

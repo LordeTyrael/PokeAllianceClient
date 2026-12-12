@@ -1,0 +1,54 @@
+Item < UIItem
+  size: 32 32
+  padding: 1
+  image-source: /images/pka/theme/panel/general_ui/flatpanel
+  font: poppins semiboldoutline 10
+  border-color: white
+  color: white
+
+  $disabled:
+    color: #646464
+
+ContainerItem < UIItem
+  size: 34 34
+  padding: 1
+  background-color: #00000000
+  border-width: 1
+  border-color: #1d3150
+  font: poppins semiboldoutline 10
+  color: white
+
+  $hover:
+    background-color: #ffffff12
+
+  $disabled:
+    color: #646464
+
+NewUIItem < UIItem
+  size: 34 34
+  padding: 1
+  image-source: /images/ui/newItem
+  font: poppins semiboldoutline 10
+  border-color: white
+  color: white
+  searchable: true
+  virtual: true
+
+  $disabled:
+    color: #646464
+
+// Created by UIItem:onItemChange on every searchable item that holds an item.
+ItemSearchButton < UIWidget
+  id: itemSearchButton
+  size: 16 16
+  anchors.top: parent.top
+  anchors.left: parent.left
+  image-source: /images/game/icons/lupa
+  image-smooth: true
+  opacity: 0.8
+  focusable: false
+  cursor: pointer
+  !tooltip: tr('Browse Drops')
+
+  $hover:
+    opacity: 1.0

@@ -1,0 +1,69 @@
+NewOpaqueWindow
+  id: houseLeaveWindow
+  size: 360 180
+  anchors.centerIn: parent
+  visible: false
+  focusable: true
+  AllianceTitleBar
+    id: titleBarBackground
+    height: 36
+    anchors.left: parent.left
+    anchors.top: parent.top
+    anchors.right: parent.right
+  UIWidget
+    id: base_name
+    anchors.left: parent.left
+    anchors.top: parent.top
+    size: 220 36
+    Label
+      color: #ffffff
+      id: base_text
+      text-auto-resize: true
+      anchors.left: parent.left
+      margin-left: 15
+      anchors.verticalCenter: parent.verticalCenter
+      margin-top: 2
+      font: poppins semiboldoutline 16
+      !text: tr('Leave House')
+  NewRedCloseButton
+    id: cancelButton
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin-top: 13
+    margin-right: 16
+  AllianceStraightBlueButton
+    id: yesButton
+    size: 120 32
+    font: poppins semibold 14
+    text-align: center
+    anchors.bottom: parent.bottom
+    anchors.right: parent.horizontalCenter
+    margin-bottom: 15
+    margin-right: 5
+    !text: tr('Yes')
+  NewStraightGrayButton
+    id: noButton
+    size: 120 32
+    font: poppins semibold 14
+    text-align: center
+    anchors.bottom: parent.bottom
+    anchors.left: parent.horizontalCenter
+    margin-bottom: 15
+    margin-left: 5
+    !text: tr('No')
+  Label
+    id: confirmLabel
+    anchors.top: base_name.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: yesButton.top
+    margin-left: 18
+    margin-right: 18
+    margin-top: 10
+    margin-bottom: 10
+    text-wrap: true
+    text-align: center
+    text-auto-resize: false
+    font: poppins semibold 13
+    color: #ffffff
+    !text: tr('Are you sure you want to leave this house?')

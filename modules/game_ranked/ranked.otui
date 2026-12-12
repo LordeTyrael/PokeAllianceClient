@@ -1,0 +1,694 @@
+RankedCell < Label
+  font: poppins semibold 12
+  color: #dce6f3
+  text-align: left
+  text-auto-resize: false
+  height: 20
+  phantom: true
+
+RankedHeaderCell < Label
+  font: poppins semiboldoutline 11
+  color: #8fa3bd
+  text-align: left
+  text-auto-resize: false
+  height: 20
+  phantom: true
+
+RankedRowLine < UIWidget
+  height: 1
+  anchors.left: parent.left
+  anchors.right: parent.right
+  anchors.bottom: parent.bottom
+  background-color: #1f3652
+  phantom: true
+
+RankedLeaderboardRow < UIWidget
+  focusable: false
+  size: 776 28
+  background-color: #00000000
+  $alternate:
+    background-color: #ffffff05
+  $hover:
+    background-color: #ffffff0a
+
+  RankedCell
+    id: rank
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 8
+    width: 40
+    text-align: center
+
+  RankedCell
+    id: name
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 64
+    width: 248
+    color: #ffffff
+
+  RankedCell
+    id: tier
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 328
+    width: 184
+    color: #e8c35a
+
+  RankedCell
+    id: prestige
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 16
+    width: 104
+    text-align: right
+    color: #ffffff
+
+  RankedCell
+    id: record
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 520
+    width: 136
+
+  RankedRowLine
+
+RankedHistoryRow < UIWidget
+  focusable: false
+  size: 776 28
+  background-color: #00000000
+  $alternate:
+    background-color: #ffffff05
+  $hover:
+    background-color: #ffffff0a
+
+  RankedCell
+    id: result
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 16
+    width: 120
+
+  RankedCell
+    id: opponent
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 152
+    width: 360
+    color: #ffffff
+
+  RankedCell
+    id: delta
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 112
+    width: 104
+    text-align: right
+
+  RankedCell
+    id: duration
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 16
+    width: 80
+    text-align: right
+
+  RankedRowLine
+
+RankedEmptyRow < Label
+  focusable: false
+  size: 776 56
+  font: poppins semibold 12
+  text-align: center
+  color: #8fa3bd
+
+RankedInfoLabel < Label
+  font: poppins semibold 12
+  color: #8fa3bd
+  text-auto-resize: false
+  height: 20
+  text-align: left
+
+RankedTabButton < UIWidget
+  size: 128 32
+  font: poppins semibold 14
+  text-align: center
+  color: #8fa3bd
+  background-color: #00000000
+  border-width-bottom: 2
+  border-color-bottom: #00000000
+  cursor: pointer
+  $hover !on !checked:
+    color: #ffffff
+  $on:
+    color: #ffffff
+    border-color-bottom: #249ddf
+  $checked:
+    color: #ffffff
+    border-color-bottom: #249ddf
+  $disabled:
+    color: #ffffff
+    border-color-bottom: #249ddf
+
+RankedPageButton < AllianceNeutralButton
+  size: 32 32
+  icon-color: #b8c9de
+  $hover !disabled:
+    icon-color: #ffffff
+  $disabled:
+    icon-color: #5f7796
+
+RankedStatIcon < UIWidget
+  size: 16 16
+  anchors.top: parent.top
+  margin-top: 120
+  icon-color: #8fa3bd
+  phantom: true
+
+RankedStatDivider < UIWidget
+  width: 1
+  height: 32
+  anchors.top: parent.top
+  margin-top: 112
+  background-color: #314865
+  phantom: true
+
+ShadowedWindow
+  id: rankedWindow
+  size: 880 680
+  anchors.centerIn: parent
+  opacity: 1
+  focusable: true
+  image-source: /images/newui/window_shadow
+  image-border: 32
+
+  UIWidget
+    id: windowSurface
+    anchors.fill: parent
+    margin-top: 16
+    margin-left: 20
+    margin-right: 20
+    margin-bottom: 24
+    image-source: /images/pka/theme/window/newui/window_fill
+    image-border: 15
+    phantom: true
+    focusable: false
+
+  AllianceTitleBar
+    id: titleBarBackground
+    height: 36
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    anchors.right: windowSurface.right
+
+  UIWidget
+    id: titleIcon
+    size: 20 20
+    anchors.top: windowSurface.top
+    anchors.left: windowSurface.left
+    margin-top: 8
+    margin-left: 16
+    image-source: /modules/game_ranked/images/swords
+    image-smooth: true
+    phantom: true
+
+  Label
+    id: title
+    anchors.left: titleIcon.right
+    anchors.verticalCenter: titleIcon.verticalCenter
+    margin-left: 8
+    font: poppins semiboldflatoutline 18
+    color: #ffffff
+    text-auto-resize: true
+    !text: tr("Coliseum")
+    phantom: true
+
+  NewRedCloseButton
+    id: closeButton
+    anchors.top: windowSurface.top
+    anchors.right: windowSurface.right
+    margin-top: 8
+    margin-right: 10
+    !tooltip: tr("Close")
+
+  UIWidget
+    id: banner
+    height: 128
+    anchors.top: windowSurface.top
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    margin-top: 52
+    margin-left: 16
+    margin-right: 16
+    image-source: /modules/game_ranked/images/banner
+    image-smooth: true
+    phantom: true
+
+  RankedInfoLabel
+    id: seasonLabel
+    height: 24
+    anchors.top: banner.top
+    anchors.horizontalCenter: banner.horizontalCenter
+    margin-top: 12
+    padding-left: 16
+    padding-right: 16
+    font: poppins semibold 12
+    color: #e8c35a
+    text-align: center
+    text-horizontal-auto-resize: true
+    image-source: /modules/game_ranked/images/pill
+    image-border: 12
+    phantom: true
+
+  UIWidget
+    id: statsPanel
+    focusable: false
+    size: 456 168
+    anchors.top: banner.bottom
+    anchors.left: windowSurface.left
+    margin-top: 16
+    margin-left: 16
+    image-source: /images/pka/theme/indigo/panel
+    image-border: 10
+
+    UIWidget
+      id: tierEmblem
+      size: 64 64
+      anchors.top: parent.top
+      anchors.left: parent.left
+      margin-top: 16
+      margin-left: 16
+      image-source: /modules/game_ranked/images/tier_emblem
+      image-smooth: true
+      icon-source: @fa solid 24 f091
+      icon-color: #e8c35a
+      phantom: true
+
+    RankedInfoLabel
+      id: tierLabel
+      height: 24
+      anchors.top: parent.top
+      anchors.left: tierEmblem.right
+      anchors.right: parent.right
+      margin-top: 16
+      margin-left: 16
+      margin-right: 16
+      font: poppins semibold 18
+      color: #e8c35a
+
+    RankedInfoLabel
+      id: prestigeLabel
+      anchors.top: tierLabel.bottom
+      anchors.left: tierLabel.left
+      anchors.right: tierLabel.right
+
+    RankedInfoLabel
+      id: recordLabel
+      width: 112
+      height: 48
+      anchors.top: parent.top
+      anchors.left: parent.left
+      margin-top: 104
+      margin-left: 40
+      text-wrap: true
+      color: #ffffff
+
+    RankedInfoLabel
+      id: streakLabel
+      width: 88
+      height: 48
+      anchors.top: parent.top
+      anchors.left: parent.left
+      margin-top: 104
+      margin-left: 192
+      text-wrap: true
+      color: #f59e42
+
+    RankedInfoLabel
+      id: rankLabel
+      width: 120
+      height: 48
+      anchors.top: parent.top
+      anchors.left: parent.left
+      margin-top: 104
+      margin-left: 320
+      text-wrap: true
+      color: #ffffff
+
+    RankedInfoLabel
+      id: nextTierLabel
+      anchors.top: prestigeLabel.bottom
+      anchors.left: tierLabel.left
+      anchors.right: tierLabel.right
+
+    UIWidget
+      id: statsDivider
+      height: 1
+      anchors.top: parent.top
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 96
+      margin-left: 16
+      margin-right: 16
+      background-color: #314865
+      phantom: true
+
+    RankedStatIcon
+      id: recordIcon
+      anchors.left: parent.left
+      margin-left: 16
+      icon-source: @fa solid 14 e473
+
+    RankedStatDivider
+      id: streakDivider
+      anchors.left: parent.left
+      margin-left: 160
+
+    RankedStatIcon
+      id: streakIcon
+      anchors.left: parent.left
+      margin-left: 168
+      icon-source: @fa solid 14 f7e4
+      icon-color: #f59e42
+
+    RankedStatDivider
+      id: rankDivider
+      anchors.left: parent.left
+      margin-left: 288
+
+    RankedStatIcon
+      id: rankIcon
+      anchors.left: parent.left
+      margin-left: 296
+      icon-source: @fa solid 14 f091
+
+  UIWidget
+    id: queuePanel
+    focusable: false
+    height: 168
+    anchors.top: banner.bottom
+    anchors.left: statsPanel.right
+    anchors.right: windowSurface.right
+    margin-top: 16
+    margin-left: 16
+    margin-right: 16
+    image-source: /images/pka/theme/indigo/panel
+    image-border: 10
+
+    RankedInfoLabel
+      id: queueStateLabel
+      anchors.top: parent.top
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 16
+      margin-left: 16
+      margin-right: 16
+      font: poppins semibold 14
+      color: #ffffff
+
+    RankedInfoLabel
+      id: queueInfoLabel
+      height: 36
+      anchors.top: parent.top
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 38
+      margin-left: 16
+      margin-right: 16
+      text-wrap: true
+
+    NewStraightBlueButton
+      id: joinButton
+      height: 36
+      anchors.top: parent.top
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 80
+      margin-left: 16
+      margin-right: 16
+      font: poppins semibold 14
+      !text: tr("Join queue")
+
+    AllianceCancelButton
+      id: leaveButton
+      height: 36
+      anchors.top: parent.top
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 80
+      margin-left: 16
+      margin-right: 16
+      font: poppins semibold 14
+      !text: tr("Leave queue")
+      visible: false
+
+    RankedInfoLabel
+      id: statusLabel
+      height: 32
+      anchors.top: parent.top
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 120
+      margin-left: 16
+      margin-right: 16
+      font: poppins semiboldoutline 11
+      text-wrap: true
+      color: #ffd37a
+
+  UIWidget
+    id: matchPanel
+    focusable: false
+    height: 64
+    anchors.left: banner.left
+    anchors.right: banner.right
+    anchors.bottom: banner.bottom
+    margin-left: 12
+    margin-right: 12
+    margin-bottom: 12
+    image-source: /images/pka/theme/indigo/cell
+    image-border: 10
+    visible: false
+
+    RankedInfoLabel
+      id: matchTitle
+      anchors.top: parent.top
+      anchors.left: parent.left
+      anchors.right: acceptButton.left
+      margin-top: 12
+      margin-left: 16
+      margin-right: 16
+      font: poppins semibold 14
+      color: #ffffff
+
+    RankedInfoLabel
+      id: matchStatus
+      anchors.top: matchTitle.bottom
+      anchors.left: matchTitle.left
+      anchors.right: matchTitle.right
+
+    NewStraightBlueButton
+      id: acceptButton
+      size: 104 32
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.right: declineButton.left
+      margin-right: 8
+      font: poppins semibold 14
+      !text: tr("Accept")
+
+    AllianceCancelButton
+      id: declineButton
+      size: 104 32
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.right: parent.right
+      margin-right: 16
+      font: poppins semibold 14
+      !text: tr("Decline")
+
+  RankedTabButton
+    id: leaderboardButton
+    anchors.top: statsPanel.bottom
+    anchors.left: windowSurface.left
+    margin-top: 16
+    margin-left: 16
+    !text: tr("Leaderboard")
+
+  RankedTabButton
+    id: historyButton
+    anchors.top: leaderboardButton.top
+    anchors.left: leaderboardButton.right
+    margin-left: 8
+    !text: tr("History")
+
+  UIWidget
+    id: tabsDivider
+    height: 1
+    anchors.top: leaderboardButton.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    margin-left: 16
+    margin-right: 16
+    background-color: #314865
+    phantom: true
+
+  RankedPageButton
+    id: nextPageButton
+    anchors.top: leaderboardButton.top
+    anchors.right: windowSurface.right
+    margin-right: 16
+    icon-source: @fa solid 12 f054
+
+    !tooltip: tr("Next page")
+
+  Label
+    id: pageLabel
+    width: 104
+    height: 20
+    anchors.verticalCenter: nextPageButton.verticalCenter
+    anchors.right: nextPageButton.left
+    margin-right: 8
+    font: poppins semibold 12
+    color: #dce6f3
+    text-align: center
+    text-auto-resize: false
+
+  RankedPageButton
+    id: prevPageButton
+    anchors.top: leaderboardButton.top
+    anchors.right: pageLabel.left
+    margin-right: 8
+    icon-source: @fa solid 12 f053
+
+    !tooltip: tr("Previous page")
+
+  UIWidget
+    id: tablePanel
+    anchors.top: tabsDivider.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    anchors.bottom: windowSurface.bottom
+    margin-top: 8
+    margin-left: 16
+    margin-right: 16
+    margin-bottom: 16
+    image-source: /images/pka/theme/indigo/panel
+    image-border: 10
+    phantom: true
+
+  RankedLeaderboardRow
+    id: leaderboardHeader
+    height: 32
+    anchors.top: tablePanel.top
+    anchors.left: tablePanel.left
+    anchors.right: tablePanel.right
+    margin-right: 20
+    phantom: true
+
+    RankedHeaderCell
+      id: rankHeader
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 8
+      width: 40
+      text-align: center
+      text: #
+
+    RankedHeaderCell
+      id: nameHeader
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 64
+      width: 248
+      !text: tr("Trainer")
+
+    RankedHeaderCell
+      id: tierHeader
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 328
+      width: 184
+      !text: tr("Tier")
+
+    RankedHeaderCell
+      id: recordHeader
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 520
+      width: 136
+      !text: tr("Record")
+
+    RankedHeaderCell
+      id: prestigeHeader
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-right: 16
+      width: 104
+      text-align: right
+      !text: tr("Points")
+
+  RankedHistoryRow
+    id: historyHeader
+    height: 32
+    anchors.top: tablePanel.top
+    anchors.left: tablePanel.left
+    anchors.right: tablePanel.right
+    margin-right: 20
+    phantom: true
+    visible: false
+
+    RankedHeaderCell
+      id: resultHeader
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 16
+      width: 120
+      !text: tr("Result")
+
+    RankedHeaderCell
+      id: opponentHeader
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 152
+      width: 360
+      !text: tr("Player")
+
+    RankedHeaderCell
+      id: deltaHeader
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-right: 112
+      width: 104
+      text-align: right
+      !text: tr("Points")
+
+    RankedHeaderCell
+      id: durationHeader
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-right: 16
+      width: 80
+      text-align: right
+      !text: tr("Time")
+
+  ScrollablePanel
+    id: listContent
+    anchors.top: leaderboardHeader.bottom
+    anchors.left: tablePanel.left
+    anchors.right: tablePanel.right
+    anchors.bottom: tablePanel.bottom
+    margin-right: 20
+    margin-bottom: 4
+    focusable: false
+    vertical-scrollbar: listScroll
+
+    layout:
+      type: verticalBox
+
+  AllianceVerticalScrollBar
+    id: listScroll
+    anchors.top: listContent.top
+    anchors.bottom: listContent.bottom
+    anchors.right: tablePanel.right
+    margin-top: 4
+    margin-right: 4
+    step: 28
+    pixels-scroll: true

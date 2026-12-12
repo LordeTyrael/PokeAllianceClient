@@ -1,0 +1,17 @@
+AllianceCountPill < UIWidget
+  size: 28 18
+  image-source: /images/newui/blueStraight
+  image-border-repeated: false
+  image-border: 6
+  phantom: true
+  focusable: false
+  visible: false
+
+  Label
+    id: value
+    anchors.fill: parent
+    font: poppins semiboldoutline 10
+    color: #ffffff
+    text-align: center
+    phantom: true
+    focusable: false
