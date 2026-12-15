@@ -14,7 +14,7 @@ AbilityRecipeCell < UIWidget
     $checked:
       shader: talentRegistered
   UIWidget
-    id: frame
+    id: ownedFrame
     anchors.fill: item
     border-width: 1
     border-color: #00000000
@@ -24,7 +24,7 @@ AbilityRecipeCell < UIWidget
     $on:
       border-color: #249ddf
   PoppinsSemibold11
-    id: stock
+    id: countLabel
     anchors.top: item.bottom
     anchors.bottom: parent.bottom
     anchors.left: parent.left
@@ -35,150 +35,202 @@ AbilityRecipeCell < UIWidget
     focusable: false
 
 AbilityItemWidget < UIWidget
-  height: 81
-  background-color: #00000000
-  margin-right: 18
-  border-width-bottom: 1
-  border-color: #314865
+  height: 46
+  margin-bottom: 4
+  margin-right: 14
+  image-source: /images/pka/theme/indigo/card
+  image-border: 12
   focusable: false
-  border-width-left: 0
+  cursor: pointer
+  change-cursor-image: true
+  $hover:
+    image-source: /images/pka/theme/indigo/card_hover
   $checked:
-    border-width-left: 3
     border-color-left: #3fcc59
-    background-color: #3fcc591f
+    border-width-left: 3
+  $on:
+    image-source: /images/pka/theme/indigo/card_focused
   UIWidget
     id: mainImage
-    size: 48 48
+    size: 26 26
     anchors.verticalCenter: parent.verticalCenter
     anchors.left: parent.left
-    margin-left: 16
+    margin-left: 8
     phantom: true
-    opacity: 1.0
+  PoppinsSemibold12
+    id: shortTitle
+    height: 21
+    anchors.left: mainImage.right
+    anchors.right: parent.right
+    anchors.top: parent.top
+    margin: 3 6 0 8
+    text-auto-resize: false
+    text-ellipsis: true
+    text-align: left
+    phantom: true
+  PoppinsSemibold11
+    id: shortInfo
+    anchors.left: shortTitle.left
+    anchors.right: shortTitle.right
+    anchors.top: shortTitle.bottom
+    anchors.bottom: parent.bottom
+    text-auto-resize: false
+    text-align: left
+    phantom: true
+
+TalentLink < UIWidget
+  height: 3
+  background-color: #30445c
+  phantom: true
+  $checked:
+    background-color: #249ddf
   UIWidget
-    id: desc
-    anchors.right: recipe.left
-    margin-right: 8
+    id: sweep
+    anchors.left: parent.left
     anchors.top: parent.top
     anchors.bottom: parent.bottom
-    anchors.left: mainImage.right
-    margin-top: 8
-    margin-bottom: 8
-    margin-left: 17
-    text-align: left
-    text-wrap: true
-    font: poppins semibold 12
-    color: #dfe7ef
+    width: 0
+    background-color: #249ddf
     phantom: true
-  UIWidget
-    id: recipe
-    anchors.verticalCenter: parent.verticalCenter
-    anchors.right: parent.right
-    margin-right: 16
-    focusable: false
-    layout:
-      type: grid
-      cell-size: 120 52
-      num-columns: 3
-      cell-spacing: 3
-  UIWidget
-    id: levelRequirement
-    height: 22
-    anchors.left: desc.left
-    anchors.right: desc.right
-    anchors.bottom: parent.bottom
-    margin-bottom: 8
-    visible: false
-    phantom: true
-    focusable: false
-    UIWidget
-      id: lockIcon
-      size: 14 16
-      anchors.left: parent.left
-      anchors.verticalCenter: parent.verticalCenter
-      icon-source: @fa solid 12 f023
-      icon-color: #e8bd78
-      phantom: true
-      focusable: false
-    PoppinsSemibold11
-      id: text
-      text-auto-resize: false
-      anchors.left: lockIcon.right
-      anchors.right: parent.right
-      anchors.top: parent.top
-      anchors.bottom: parent.bottom
-      margin-left: 6
-      text-align: left
-      color: #e8bd78
-      phantom: true
-      focusable: false
-
-TalentTierNotice < UIWidget
-  id: tierNotice
-  visible: false
-  margin-right: 18
-  padding-top: 14
-  padding-bottom: 14
-  border-width-bottom: 1
-  border-color: #314865
-  background-color: #e8bd780d
-  icon-source: @fa solid 16 f023
-  icon-color: #e8bd78
-  icon-align: left
-  icon-offset: 33 0
-  text-offset: 81 0
-  text-align: left
-  !text: tr('Unlock this tier to start earning these talents.')
-  text-wrap: true
-  text-vertical-auto-resize: true
-  font: poppins semibold 13
-  color: #c6d8e5
-  phantom: true
-  focusable: false
 
 TalentTierChip < UIWidget
-  image-source: /images/pka/theme/indigo/cell
-  image-border: 6
-  image-border-repeated: false
-  font: poppins semibold 11
-  color: #6f8199
-  icon-source: @fa solid 10 f023
-  icon-color: #6f8199
-  icon-align: left
-  icon-offset: 5 0
-  text-offset: 10 0
   focusable: false
-  $on:
-    image-source: /images/pka/theme/indigo/cell_focus
-    icon-color: #e8b84a
-    color: #f3d488
-  $checked:
-    icon-source: @fa solid 10 f00c
-    icon-color: #3fcc59
-    color: #dfe7ef
-
-TalentBonusPill < UIWidget
-  height: 22
-  image-source: /images/pka/theme/indigo/cell
-  image-border: 10
-  image-border-repeated: false
-  font: poppins semibold 11
-  text-align: center
-  color: #dfe7ef
-  focusable: false
-
-TalentBonusRow < UIWidget
-  height: 26
-  focusable: false
-  TalentBonusPill
-    id: gain
+  change-cursor-image: true
+  cursor: pointer
+  TalentLink
+    id: before
     anchors.left: parent.left
+    anchors.right: node.left
+    anchors.verticalCenter: node.verticalCenter
+  TalentLink
+    id: after
+    anchors.left: node.right
+    anchors.right: parent.right
+    anchors.verticalCenter: node.verticalCenter
+  UIWidget
+    id: halo
+    anchors.centerIn: node
+    size: 44 44
+    icon-source: @fa solid 40 f111
+    icon-color: #249ddf
+    opacity: 0
+    phantom: true
+  UIWidget
+    id: node
+    size: 34 34
+    anchors.horizontalCenter: parent.horizontalCenter
+    anchors.top: parent.top
+    icon-source: @fa solid 30 f111
+    icon-color: #30445c
+    phantom: true
+    $checked:
+      icon-color: #249ddf
+    UIWidget
+      id: mark
+      anchors.fill: parent
+      icon-source: @fa solid 10 f023
+      icon-color: #91a4b7
+      phantom: true
+      $checked:
+        icon-source: @fa solid 12 f00c
+        icon-color: #ffffff
+  PoppinsSemibold11
+    id: caption
+    anchors.top: node.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    text-auto-resize: false
+    text-align: center
+    phantom: true
+    color: #91a4b7
+    $on:
+      color: #ffffff
+
+TalentDetailText < PoppinsSemibold12
+  text-auto-resize: false
+  text-wrap: true
+  text-vertical-auto-resize: true
+  text-align: topLeft
+  phantom: true
+
+TalentDetails < UIWidget
+  id: talentDetail
+  anchors.top: abilityPanel.top
+  anchors.bottom: abilityPanel.bottom
+  anchors.left: abilityPanel.right
+  anchors.right: windowSurface.right
+  margin-left: 8
+  margin-right: 12
+  image-source: /images/pka/theme/indigo/panel
+  image-border: 10
+  TalentDetailText
+    id: detailEmpty
+    anchors.left: parent.left
+    anchors.right: parent.right
     anchors.verticalCenter: parent.verticalCenter
-  TalentBonusPill
-    id: total
-    anchors.left: gain.right
-    anchors.verticalCenter: parent.verticalCenter
-    margin-left: 6
-    color: #f3d488
+    margin: 0 12
+    text-align: center
+    !text: tr('Select a talent to see its recipe.')
+  UIScrollArea
+    id: detailBody
+    anchors.fill: parent
+    margin: 12 18 12 12
+    layout:
+      type: verticalBox
+      spacing: 8
+    vertical-scrollbar: detailScroll
+    visible: false
+    UIWidget
+      height: 54
+      UIWidget
+        id: detailIcon
+        size: 40 40
+        anchors.left: parent.left
+        anchors.verticalCenter: parent.verticalCenter
+        phantom: true
+      PoppinsSemibold13
+        id: detailTitle
+        anchors.left: detailIcon.right
+        anchors.right: parent.right
+        anchors.top: parent.top
+        margin-left: 8
+        height: 31
+        text-auto-resize: false
+        text-wrap: true
+        text-align: left
+      PoppinsSemibold11
+        id: detailInfo
+        anchors.left: detailTitle.left
+        anchors.right: parent.right
+        anchors.top: detailTitle.bottom
+        anchors.bottom: parent.bottom
+        text-auto-resize: false
+        text-align: left
+    TalentDetailText
+      id: detailText
+    HorizontalSeparator
+    TalentDetailText
+      !text: tr('Recipe')
+    UIWidget
+      id: detailRecipe
+      layout:
+        type: grid
+        num-columns: 3
+        cell-size: 92 54
+        cell-spacing: 2
+    TalentDetailText
+      id: detailHint
+      color: #8ea3b8
+  AllianceVerticalScrollBar
+    id: detailScroll
+    width: 12
+    anchors.left: detailBody.right
+    anchors.top: detailBody.top
+    anchors.bottom: detailBody.bottom
+    step: 24
+    pixels-scroll: true
+    visible: false
 
 TalentBonusWindow < NewOpaqueWindow
   size: 480 420
@@ -369,9 +421,9 @@ TalentCategoryHeader < UIWidget
     text-align: right
     font: poppins semibold 12
     color: #8fb7d6
-  AllianceProgressBar
+  ProfileProgressBar
     id: headerProgress
-    size: 140 10
+    width: 140
     anchors.verticalCenter: parent.verticalCenter
     anchors.right: headerCount.left
     margin-right: 10
@@ -406,14 +458,13 @@ AbilityPanel < UIScrollArea
   anchors.top: tierBar.bottom
   anchors.bottom: windowSurface.bottom
   anchors.left: filterPanelScrollBar.right
-  anchors.right: windowSurface.right
+  width: 258
+  padding: 6
   margin-top: 11
   margin-bottom: 12
   margin-left: 12
-  margin-right: 12
   vertical-scrollbar: abilityPanelScrollBar
   layout: verticalBox
-  TalentTierNotice
 
 AbilityPanelScrollBar < AllianceVerticalScrollBar
   id: abilityPanelScrollBar
@@ -421,7 +472,7 @@ AbilityPanelScrollBar < AllianceVerticalScrollBar
   anchors.top: abilityPanel.top
   anchors.bottom: abilityPanel.bottom
   anchors.right: abilityPanel.right
-  step: 87
+  step: 50
   pixels-scroll: true
 
 ShadowedWindow
@@ -477,6 +528,7 @@ ShadowedWindow
   TalentCategoryHeader
   AbilityPanel
   AbilityPanelScrollBar
+  TalentDetails
   UIWidget
     id: tierBar
     height: 60
@@ -485,73 +537,23 @@ ShadowedWindow
     anchors.top: header.bottom
     margin-top: 6
     focusable: false
-    OptionsComboBox
-      id: tierSelector
-      width: 200
-      height: 30
-      anchors.left: parent.left
-      anchors.top: parent.top
-      font: poppins semibold 12
-      color: #dfe7ef
-      opacity: 1.0
-      image-border: 3
-      image-border-repeated: false
-      image-color: #c7d6e5
-      $hover !disabled:
-        image-color: #ffffff
-        color: #ffffff
-      $on:
-        image-color: #ffffff
-        color: #50cfff
-      $disabled:
-        color: #8995a3
-        opacity: 0.6
-    AllianceStraightBlueButton
-      id: unlockButton
-      width: 220
-      height: 30
-      anchors.right: parent.right
-      anchors.top: parent.top
-      visible: false
     UIWidget
       id: tierLevels
-      anchors.top: tierSelector.bottom
+      anchors.top: parent.top
       anchors.left: parent.left
       anchors.right: parent.right
-      margin-top: 6
-      focusable: false
       layout:
         type: grid
         num-columns: 4
-        cell-size: 118 24
-        cell-spacing: 4
-    PoppinsSemibold11
-      id: bonusLabel
-      !text: tr('Unlock bonus:')
-      text-auto-resize: true
-      anchors.left: parent.left
+        cell-size: 144 52
+    AllianceStraightBlueButton
+      id: unlockButton
+      width: 220
+      height: 26
+      anchors.horizontalCenter: parent.horizontalCenter
       anchors.top: tierLevels.bottom
-      margin-top: 8
-      focusable: false
-    UIScrollArea
-      id: bonusRows
-      anchors.top: tierLevels.bottom
-      anchors.left: bonusLabel.right
-      anchors.right: bonusScroll.left
-      margin-left: 8
-      margin-top: 4
-      layout: verticalBox
-      vertical-scrollbar: bonusScroll
-      focusable: false
-    AllianceVerticalScrollBar
-      id: bonusScroll
-      width: 12
-      anchors.right: parent.right
-      anchors.top: tierLevels.bottom
-      anchors.bottom: parent.bottom
-      margin-top: 4
-      step: 26
-      pixels-scroll: true
+      margin-top: 3
+      visible: false
   AllianceStraightBlueButton
     id: bonusesButton
     focusable: false
@@ -562,7 +564,14 @@ ShadowedWindow
     !text: tr('Talent bonuses')
   PoppinsSemibold13
     id: emptyLabel
-    anchors.centerIn: abilityPanel
+    anchors.left: abilityPanel.left
+    anchors.right: abilityPanel.right
+    anchors.verticalCenter: abilityPanel.verticalCenter
+    margin: 0 16
+    text-auto-resize: false
+    text-wrap: true
+    text-vertical-auto-resize: true
+    text-align: center
     color: #6b7280
     !text: tr('No talent in this category uses the selected items.')
     visible: false

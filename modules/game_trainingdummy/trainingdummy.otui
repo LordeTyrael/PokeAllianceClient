@@ -1,0 +1,243 @@
+TrainingDummyRowLabel < UILabel
+  size: 160 30
+  font: poppins semibold 12
+  color: #bdd3e3
+  text-align: left
+  phantom: true
+  focusable: false
+
+// One of three: the window's gray button while it is not the version in use, its blue one
+// while it is, and the disabled gray for a version the species does not have. Not the
+// category button: its idle texture fades out to the right, which reads as a cut button.
+TrainingDummyVersionButton < NewStraightGrayButton
+  size: 104 30
+  font: poppins semibold 12
+  focusable: false
+
+  $on:
+    image-source: /images/pka/buttons/primary
+
+TrainingDummySwitch < SwitchBox
+  opacity: 1.0
+
+  $disabled:
+    opacity: 0.4
+
+// Width: 20 + 4 * 119 + 3 * 8 + 20. Height: 36 title, 14, 62 plate, 16, 30 version,
+// 10, 30 prey, 10, 32 hazard, 8, 36 status, 10, 32 buttons, 14.
+NewOpaqueWindow
+  id: trainingDummyWindow
+  size: 540 340
+  anchors.centerIn: parent
+  focusable: true
+
+  AllianceTitleBar
+    id: titleBar
+    height: 36
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+
+  PoppinsSemibold14
+    anchors.left: parent.left
+    anchors.verticalCenter: titleBar.verticalCenter
+    margin-left: 16
+    !text: tr('Training Dummy')
+
+  NewRedCloseButton
+    id: closeButton
+    anchors.right: parent.right
+    anchors.verticalCenter: titleBar.verticalCenter
+    margin-right: 12
+    !tooltip: tr('Close')
+
+  UIWidget
+    id: plate
+    size: 62 62
+    anchors.top: titleBar.bottom
+    anchors.left: parent.left
+    margin-top: 14
+    margin-left: 20
+    image-source: /images/pka/theme/indigo/card_focused
+    image-border: 18
+    icon-source: @fa solid 22 f140
+    icon-align: center
+    icon-color: #5792ae
+    focusable: false
+    phantom: true
+
+    UIWidget
+      id: portrait
+      anchors.fill: parent
+      margin: 6
+      background-color: #17283b
+      image-smooth: true
+      phantom: true
+      visible: false
+
+      UICreature
+        id: creature
+        anchors.fill: parent
+        new-scaling: true
+        min-scale: 2.0
+        max-scale: 2.0
+        phantom: true
+
+  NewStraightBlueButton
+    id: chooseButton
+    size: 150 32
+    anchors.right: parent.right
+    anchors.verticalCenter: plate.verticalCenter
+    margin-right: 20
+    font: poppins semibold 12
+    !text: tr('Choose Pokemon')
+
+  PoppinsSemibold14
+    id: name
+    anchors.top: plate.top
+    anchors.left: plate.right
+    margin-top: 4
+    margin-left: 12
+
+  UILabel
+    id: hint
+    anchors.top: name.bottom
+    anchors.left: name.left
+    anchors.right: chooseButton.left
+    margin-top: 2
+    margin-right: 10
+    height: 36
+    font: poppins semibold 12
+    color: #bdd3e3
+    text-align: topleft
+    text-wrap: true
+    phantom: true
+    !text: tr('Choose the Pokemon your dummy will turn into.')
+
+  TrainingDummyRowLabel
+    id: versionLabel
+    anchors.top: plate.bottom
+    anchors.left: plate.left
+    margin-top: 16
+    !text: tr('Version')
+
+  TrainingDummyVersionButton
+    id: versionPrimal
+    anchors.verticalCenter: versionLabel.verticalCenter
+    anchors.right: parent.right
+    margin-right: 20
+    !text: tr('Primal')
+
+  TrainingDummyVersionButton
+    id: versionWildscape
+    anchors.verticalCenter: versionLabel.verticalCenter
+    anchors.right: versionPrimal.left
+    margin-right: 6
+    !text: tr('Wildscape')
+
+  TrainingDummyVersionButton
+    id: versionNormal
+    anchors.verticalCenter: versionLabel.verticalCenter
+    anchors.right: versionWildscape.left
+    margin-right: 6
+    !text: tr('Normal')
+
+  TrainingDummyRowLabel
+    id: preyLabel
+    anchors.top: versionLabel.bottom
+    anchors.left: plate.left
+    margin-top: 10
+    !text: tr('Attack prey')
+
+  TrainingDummySwitch
+    id: preySwitch
+    anchors.verticalCenter: preyLabel.verticalCenter
+    anchors.right: parent.right
+    margin-right: 20
+
+  // Narrower than the other two: the note beside it needs the room in German.
+  TrainingDummyRowLabel
+    id: hazardLabel
+    size: 130 32
+    anchors.top: preyLabel.bottom
+    anchors.left: plate.left
+    margin-top: 10
+    !text: tr('Hazard level')
+
+  AllianceAmountSpinner
+    id: hazardSpinner
+    width: 150
+    anchors.verticalCenter: hazardLabel.verticalCenter
+    anchors.right: parent.right
+    margin-right: 20
+
+  UILabel
+    id: hazardNote
+    height: 32
+    anchors.verticalCenter: hazardLabel.verticalCenter
+    anchors.left: hazardLabel.right
+    anchors.right: hazardSpinner.left
+    margin-left: 8
+    margin-right: 10
+    font: poppins semiboldoutline 11
+    color: #8fa3bd
+    text-align: right
+    phantom: true
+    visible: false
+    !text: tr('Primal version only')
+
+  UILabel
+    id: status
+    anchors.top: hazardLabel.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 8
+    margin-left: 20
+    margin-right: 20
+    height: 36
+    font: poppins semibold 12
+    color: #f2b8b5
+    text-align: center
+    text-wrap: true
+    phantom: true
+
+  NewStraightBlueButton
+    id: resetButton
+    size: 119 32
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    margin-bottom: 14
+    margin-left: 20
+    font: poppins semibold 12
+    !text: tr('Reset')
+    enabled: false
+
+  NewStraightGrayButton
+    id: healButton
+    size: 119 32
+    anchors.bottom: resetButton.bottom
+    anchors.left: resetButton.right
+    margin-left: 8
+    font: poppins semibold 12
+    !text: tr('Heal HP')
+    enabled: false
+
+  NewStraightGrayButton
+    id: cureButton
+    size: 119 32
+    anchors.bottom: resetButton.bottom
+    anchors.left: healButton.right
+    margin-left: 8
+    font: poppins semibold 12
+    !text: tr('Cure status')
+    enabled: false
+
+  NewRedButton
+    id: removeButton
+    size: 119 32
+    anchors.bottom: resetButton.bottom
+    anchors.left: cureButton.right
+    margin-left: 8
+    font: poppins semibold 12
+    !text: tr('Remove')
+    enabled: false

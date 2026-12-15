@@ -25,6 +25,79 @@ CompendiumIcon < UIWidget
   phantom: true
   focusable: false
 
+CompendiumTooltipText < CompendiumText
+  height: 18
+  text-auto-resize: false
+  text-vertical-auto-resize: true
+  text-align: center
+  text-wrap: true
+
+CompendiumRewardTooltip < UITooltip
+  size: 248 203
+  image-source: /images/pka/popup/panel
+  image-border: 10
+  padding: 10 14
+  phantom: true
+  focusable: false
+  follow-mouse: true
+  layout:
+    type: verticalBox
+    fit-children: true
+    spacing: 4
+
+  CompendiumTooltipText
+    id: sourceLabel
+    color: #8fd9ff
+
+  UIWidget
+    height: 108
+    phantom: true
+    focusable: false
+    UIWidget
+      size: 108 108
+      anchors.centerIn: parent
+      image-source: /images/pka/theme/indigo/card_focused
+      image-border: 18
+      phantom: true
+      focusable: false
+    UIItem
+      id: previewItem
+      anchors.centerIn: parent
+      size: 96 96
+      virtual: true
+      fixed-item-frame: true
+      phantom: true
+      focusable: false
+    AllianceChip
+      id: quantity
+      anchors.right: parent.right
+      anchors.bottom: parent.bottom
+      margin-right: 18
+      height: 24
+      padding: 0 10
+      font: poppins semibold 13
+      text-horizontal-auto-resize: true
+      text-align: center
+      image-color: #65caff
+      color: #e1f5ff
+      phantom: true
+      focusable: false
+
+  CompendiumTooltipText
+    id: rewardName
+    height: 22
+    font: poppins semibold 14
+    color: #ffda78
+
+  UIWidget
+    height: 1
+    background-color: #314962
+    phantom: true
+    focusable: false
+
+  CompendiumTooltipText
+    id: statusLabel
+
 // State badge on the corner of a card or a medal: claimed, ready, locked, buy...
 CompendiumPip < UIWidget
   size: 18 18
@@ -55,6 +128,10 @@ CompendiumCard < UIWidget
     size: 44 44
     anchors.centerIn: parent
     virtual: true
+    // Every phase of an animated item is trimmed to its own opaque box. Scaled to a size that is not a multiple
+    // of the sprite, each box rounds to a different place and the whole sprite shakes while it animates (the
+    // store draws at 64 px, where nothing rounds). The fixed frame draws every phase in the same rectangle.
+    fixed-item-frame: true
     phantom: true
     focusable: false
 
@@ -108,6 +185,8 @@ CompendiumMedal < UIWidget
     size: 26 26
     anchors.centerIn: parent
     virtual: true
+    // same reason as the item of CompendiumCard
+    fixed-item-frame: true
     phantom: true
     focusable: false
 
@@ -164,6 +243,42 @@ CompendiumMarker < UIWidget
     image-smooth: true
     phantom: true
 
+// Progress of a mission: the pill of ProfileProgressBar, which stretches to the size it is given.
+// AllianceProgressBar draws 16 px of art and clips what does not fit a shorter box, top and bottom. Two differences
+// from ProfileProgressBar: the image is on `fill`, the child gamecompendium.cpp tints when the mission is complete,
+// and the track is darkened (to the colour of AllianceProgressBar's) to stand out on the card.
+CompendiumMissionBar < UIWidget
+  __class: UIAllianceProgressBar
+  pill: true
+  height: 8
+  phantom: true
+
+  UIWidget
+    id: bg
+    anchors.fill: parent
+    image-source: /images/pka/theme/indigo/pill_track
+    image-border: 4
+    image-color: #8492a2
+    phantom: true
+
+  UIWidget
+    id: clipper
+    anchors.left: parent.left
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    width: 0
+    phantom: true
+
+    UIWidget
+      id: fill
+      anchors.fill: parent
+      image-source: /images/pka/theme/indigo/pill_fill
+      image-border: 4
+      phantom: true
+
+// One mission. The title has the whole row: translated titles reach 222 px (the Ice mission in Polish), more than
+// the 189 px that were left beside the reward. On the row below, the bar takes what the count and the reward
+// leave, so a longer count ("10 / 10") shortens the bar and never reaches the reward.
 CompendiumMission < UIWidget
   size: 334 56
   image-source: /images/pka/theme/indigo/cell
@@ -191,10 +306,11 @@ CompendiumMission < UIWidget
 
   UILabel
     id: reward
-    size: 72 26
+    size: 72 24
     anchors.right: parent.right
-    anchors.verticalCenter: parent.verticalCenter
+    anchors.bottom: parent.bottom
     margin-right: 9
+    margin-bottom: 6
     image-source: /images/pka/buttons/secondary
     image-border: 12
     font: poppins semibold 12
@@ -202,39 +318,39 @@ CompendiumMission < UIWidget
     text-align: center
     icon-align: left
     icon-offset: 8 0
-    phantom: true
+    phantom: false
 
   UILabel
     id: title
     height: 20
     anchors.left: well.right
-    anchors.right: reward.left
+    anchors.right: parent.right
     anchors.top: parent.top
     margin-left: 10
-    margin-right: 6
-    margin-top: 6
+    margin-right: 10
+    margin-top: 7
     font: poppins semibold 12
     color: #e6eef7
     text-auto-resize: false
-    phantom: true
-
-  AllianceProgressBar
-    id: bar
-    width: 150
-    height: 12
-    anchors.left: title.left
-    anchors.top: title.bottom
-    margin-top: 5
+    text-ellipsis: true
+    phantom: false
 
   CompendiumSmall
     id: count
-    anchors.left: bar.right
-    anchors.verticalCenter: bar.verticalCenter
-    margin-left: 8
+    anchors.right: reward.left
+    anchors.verticalCenter: reward.verticalCenter
+    margin-right: 8
+
+  CompendiumMissionBar
+    id: bar
+    anchors.left: title.left
+    anchors.right: count.left
+    anchors.verticalCenter: reward.verticalCenter
+    margin-right: 8
 
 NewOpaqueWindow
   id: compendiumWindow
-  size: 720 628
+  size: 720 640
   anchors.centerIn: parent
   focusable: true
 
@@ -428,15 +544,16 @@ NewOpaqueWindow
       !text: tr('Max level: missions now move the global goal')
       phantom: true
 
+    // 164 px and the text 12 px left of the middle: "Comprar por 999" (114 px) ends 5 px before the diamond
     NewGreenButton
       id: buy
-      size: 156 28
+      size: 164 28
       anchors.left: editionTitle.left
       anchors.bottom: parent.bottom
       margin-bottom: 8
       font: poppins semibold 12
       text-align: center
-      text-offset: -10 0
+      text-offset: -12 0
 
       UIWidget
         size: 18 18
@@ -447,15 +564,19 @@ NewOpaqueWindow
         image-smooth: true
         phantom: true
 
+    // Room for three lines (18 px each), which Spanish, German and Polish need. The text sits on the bottom of the
+    // box, so two lines stay level with the button and a third one grows upwards, into free banner.
     CompendiumSmall
       id: buyHint
       anchors.left: buy.right
-      anchors.verticalCenter: buy.verticalCenter
+      anchors.bottom: parent.bottom
       margin-left: 12
+      margin-bottom: 3
       text-wrap: true
       text-auto-resize: false
+      text-align: bottomLeft
       width: 228
-      height: 44
+      height: 54
 
   // ---- personal rewards
   CompendiumHeading
@@ -472,9 +593,10 @@ NewOpaqueWindow
     margin-left: 12
     color: #4fd18b
 
+  // 168 px: "Odbierz wszystko (10)" measures 151
   NewGreenButton
     id: claimPersonal
-    size: 150 26
+    size: 168 26
     anchors.right: hero.right
     anchors.verticalCenter: personalTitle.verticalCenter
     font: poppins semibold 12
@@ -505,6 +627,8 @@ NewOpaqueWindow
       margin-left: 27
 
   // ---- global goal: medals on a route over the map
+  // The header takes two lines: the points beside the title, the count of goals reached below it. With goals in
+  // the millions the two texts do not fit side by side (in Spanish they add up to 73 px more than the row has).
   CompendiumIcon
     id: globalIcon
     size: 16 16
@@ -521,24 +645,25 @@ NewOpaqueWindow
     margin-left: 6
     !text: tr('Global goal')
 
-  CompendiumSmall
-    id: globalSub
-    anchors.left: globalTitle.right
-    anchors.verticalCenter: globalIcon.verticalCenter
-    margin-left: 8
-
   CompendiumText
     id: globalTotal
     anchors.right: hero.right
     anchors.verticalCenter: globalIcon.verticalCenter
     color: #ffffff
 
+  CompendiumSmall
+    id: globalSub
+    anchors.left: globalTitle.left
+    anchors.top: globalIcon.bottom
+    margin-top: -1
+
+  // margin-top: the 8 px there were under a header of one line plus the 12 the second line takes
   ScrollablePanel
     id: mapArea
     size: 688 208
     anchors.left: hero.left
     anchors.top: globalIcon.bottom
-    margin-top: 8
+    margin-top: 20
     horizontal-scrollbar: mapScroll
     clipping: true
     image-source: /images/pka/theme/indigo/panel

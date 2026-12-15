@@ -1,0 +1,199 @@
+// Cell: 3 + sprite 64 + name 50 + 1. The name is 100 wide and takes up to three lines, which
+// is what "Shiny Smeargle Fighting" needs: a line of this font is a 20px box and each one
+// after the first adds 15. It hangs from its top, so every name starts under the sprite.
+// The sprite's own image is the Pokedex picture of the species. One that has none (a mega, a
+// few shinies) is drawn as it looks in game by the creature widget: at twice its size while
+// that fits the 64px, and brought down to them when it is larger.
+TrainingDummySpecies < UIWidget
+  size: 108 118
+  background-color: #ffffff05
+  border-width: 1
+  border-color: #314865
+  cursor: pointer
+  change-cursor-image: true
+  focusable: false
+
+  $hover:
+    background-color: #ffffff0f
+
+  UIWidget
+    id: sprite
+    size: 64 64
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 3
+    image-smooth: true
+    phantom: true
+
+    UICreature
+      id: creature
+      anchors.fill: parent
+      new-scaling: true
+      min-scale: 2.0
+      max-scale: 2.0
+      phantom: true
+
+  UILabel
+    id: nameLabel
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin-left: 4
+    margin-right: 4
+    margin-bottom: 1
+    height: 50
+    font: poppins semiboldoutline 11
+    color: #ffffff
+    text-align: top
+    text-wrap: true
+    phantom: true
+
+// 780 wide = 20 + surface 740 + 20; surface = 16 + plate 708 + 16; plate = 6 + grid 678 + 24 for
+// the scrollbar; grid = 6 * 108 + 5 * 6.
+ShadowedWindow
+  id: trainingDummyPicker
+  size: 780 600
+  anchors.centerIn: parent
+  draggable: true
+  focusable: true
+  opacity: 1
+
+  UIWidget
+    id: windowSurface
+    anchors.fill: parent
+    margin-top: 16
+    margin-left: 20
+    margin-right: 20
+    margin-bottom: 24
+    image-source: /images/pka/theme/window/newui/window_fill
+    image-border: 15
+    phantom: true
+    focusable: false
+
+  AllianceTitleBar
+    id: titleBar
+    height: 36
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    anchors.right: windowSurface.right
+
+  UILabel
+    id: title
+    anchors.verticalCenter: titleBar.verticalCenter
+    anchors.left: windowSurface.left
+    margin-left: 14
+    font: poppins semiboldflatoutline 18
+    color: #ffffff
+    text-auto-resize: true
+    phantom: true
+    !text: tr('Choose Pokemon')
+
+  NewRedCloseButton
+    id: closeButton
+    anchors.verticalCenter: titleBar.verticalCenter
+    anchors.right: windowSurface.right
+    margin-right: 10
+    !tooltip: tr('Close')
+
+  UILabel
+    id: subtitle
+    anchors.left: windowSurface.left
+    anchors.top: titleBar.bottom
+    margin-left: 16
+    margin-top: 10
+    font: poppins semiboldoutline 11
+    color: #b8c9de
+    text-auto-resize: true
+    phantom: true
+    !text: tr('Choose the Pokemon your dummy will turn into.')
+
+  ProfileSearchEdit
+    id: searchEdit
+    size: 280 32
+    anchors.top: subtitle.bottom
+    anchors.left: windowSurface.left
+    margin-top: 10
+    margin-left: 16
+    text-offset: 30 2
+    placeholder-offset: 30 2
+    text-align: left
+    font: poppins semibold 12
+    focusable: true
+    !placeholder: tr('Search Pokemon')
+
+    UIWidget
+      id: searchIcon
+      size: 16 16
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: parent.left
+      margin-left: 6
+      icon-source: @fa solid 14 f002
+      icon-color: #b8c9de
+      phantom: true
+
+  ProfilePanel
+    id: listPlate
+    anchors.top: searchEdit.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    anchors.bottom: windowSurface.bottom
+    margin-top: 12
+    margin-left: 16
+    margin-right: 16
+    margin-bottom: 12
+    phantom: true
+
+  AllianceWindowEmblem
+    id: emblem
+    size: 300 300
+    anchors.right: listPlate.right
+    anchors.bottom: listPlate.bottom
+    margin-right: 24
+    margin-bottom: 14
+
+  UIScrollArea
+    id: speciesPanel
+    anchors.top: listPlate.top
+    anchors.left: listPlate.left
+    anchors.right: listPlate.right
+    anchors.bottom: listPlate.bottom
+    margin-top: 6
+    margin-left: 6
+    margin-right: 24
+    margin-bottom: 6
+    vertical-scrollbar: speciesScroll
+    layout:
+      type: grid
+      cell-size: 108 118
+      num-columns: 6
+      cell-spacing: 6
+
+  AllianceVerticalScrollBar
+    id: speciesScroll
+    anchors.top: speciesPanel.top
+    anchors.bottom: speciesPanel.bottom
+    anchors.right: listPlate.right
+    margin-top: 6
+    margin-bottom: 6
+    margin-right: 6
+    step: 30
+    pixels-scroll: true
+
+  UILabel
+    id: loadingLabel
+    anchors.centerIn: speciesPanel
+    text-auto-resize: true
+    font: poppins semiboldflat 14
+    color: #b8c9de
+    phantom: true
+    !text: tr('Loading Pokemon...')
+
+  UILabel
+    id: emptyState
+    anchors.centerIn: speciesPanel
+    text-auto-resize: true
+    font: poppins semibold 14
+    color: #8fa3bd
+    phantom: true
+    visible: false
+    !text: tr('No Pokemon found.')

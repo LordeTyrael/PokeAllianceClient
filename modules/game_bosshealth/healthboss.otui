@@ -1,60 +1,117 @@
-bossHealthWindow < HeadlessWindow
-  id: window
-  size: 543 116
+BossHealthPart < UIWidget
   anchors.left: parent.left
   anchors.top: parent.top
-  margin-left: 30
-  margin-top: 30
-  image-source: ""
-  opacity: 0.95
+  phantom: true
+  focusable: false
+
+BossHealthLabel < BossHealthPart
+  color: #f7fbff
+  font: poppins semibold 22
+  text-auto-resize: false
+  text-ellipsis: true
+  text-offset: 0 2
+
+BossHealthMark < BossHealthPart
+  size: 3 15
+  margin-top: 66
+  background-color: #0415297a
+
+UIWidget
+  id: bossHealthLayer
+  anchors.top: gameTopBar.bottom
+  anchors.bottom: gameBottomActionPanel.top
+  anchors.left: gameLeftActionPanel.right
+  anchors.right: gameRightActionPanel.left
+  phantom: true
+  focusable: false
 
   UIWidget
-    id: hpBackground
-    size: 416 60
-    anchors.verticalCenter: boss_background.verticalCenter
-    anchors.left: boss_background.horizontalCenter
-    image-source: /images/pka/theme/panel/newui/background_3
-    image-border: 15
-    focusable: false
-
-  UIProgressBar
-    id: health_bar
-    size: 416 56
-    anchors.top: hpBackground.top
-    anchors.right: hpBackground.right
+    id: bossHealthWindow
+    size: 539 148
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 18
     phantom: true
     focusable: false
-    background-color: #08b365
-    margin-top: 2
-    margin-bottom: 2
-    margin-right: 2
-    opacity: 0.9
 
-  UIWidget
-    id: boss_background
-    size: 100 100
-    anchors.verticalCenter: parent.verticalCenter
-    anchors.left: parent.left
-    image-source: /images/modules/guild/boss_base
+    BossHealthPart
+      id: bossTimer
+      size: 230 84
+      margin-left: 155
+      margin-top: 64
+      image-source: /modules/game_bosshealth/images/alliance_timer
+      image-smooth: true
+      visible: false
 
-  UICreature
-    id: bossPhoto
-    size: 96 96
-    new-scaling: true
-    max-scale: 2.0
-    min-scale: 2.0
-    scale: 0.7
-    anchors.verticalCenter: parent.verticalCenter
-    anchors.left: parent.left
-    focusable: false
+      BossHealthLabel
+        id: dungeonTimer
+        size: 128 44
+        margin-left: 66
+        margin-top: 30
+        text-align: center
 
-  UIWidget
-    id: hpPercent
-    text-auto-resize: true
-    color: #ffffff
-    font: poppins regular 22
-    text-align: center
-    text: #
-    anchors.centerIn: health_bar
-    phantom: true
-    focusable: false
+    BossHealthPart
+      id: bossPlate
+      size: 539 116
+      image-source: /modules/game_bosshealth/images/alliance_plate
+      image-smooth: true
+
+    BossHealthPart
+      id: bossPortrait
+      size: 112 112
+      margin-left: -1
+      margin-top: -1
+      image-smooth: true
+      visible: false
+
+    UICreature
+      id: bossPhoto
+      size: 92 92
+      anchors.left: parent.left
+      anchors.top: parent.top
+      margin-left: 10
+      margin-top: 10
+      new-scaling: true
+      phantom: true
+      focusable: false
+      visible: false
+
+    BossHealthLabel
+      id: bossName
+      size: 281 37
+      margin-left: 149
+      margin-top: 23
+      text-align: left
+      font: poppins semibold 23
+
+    BossHealthLabel
+      id: hpPercent
+      size: 80 37
+      margin-left: 433
+      margin-top: 23
+      text-align: right
+      color: #ffaea4
+
+    BossHealthPart
+      id: health_bar
+      size: 394 15
+      margin-left: 118
+      margin-top: 66
+      image-source: /modules/game_bosshealth/images/alliance_fill
+      image-smooth: true
+
+    UIWidget
+      id: healthEdge
+      size: 3 15
+      anchors.right: health_bar.right
+      anchors.top: health_bar.top
+      background-color: #ffaea4
+      phantom: true
+      focusable: false
+
+    BossHealthMark
+      margin-left: 215
+    BossHealthMark
+      margin-left: 314
+    BossHealthMark
+      margin-left: 411

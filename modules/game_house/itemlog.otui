@@ -1,0 +1,422 @@
+// 900 wide = 16 + table 868 + 16; a row is 868 - 20 (scrollbar) = 848.
+// Row: 8 + date 84 + 4 + player 124 + 4 + action 96 + 4 + icon 32 + 6 + item 190 + 4 + from 140 + 4 + to 120 + 4 + map 16 + 8.
+// Row height: 36, plus the contents grid when it held items: lines of 20 slots (20 * 32 + 19 * 4 = 716 wide), 4 apart, 6 below.
+// 516 tall = title 36 + 12 + filters 25 + 12 + header 24 + 2 + list 360 (10 rows of 36) + 8 + pager 22 + 15.
+
+HouseItemLogCell < Label
+  font: poppins semibold 12
+  color: #dce6f3
+  text-align: left
+  text-auto-resize: false
+  height: 20
+  phantom: true
+  focusable: false
+
+HouseItemLogHeaderCell < Label
+  font: poppins semibold 11
+  color: #8fa3bd
+  text-align: left
+  text-auto-resize: false
+  height: 20
+  phantom: true
+  focusable: false
+
+HouseItemLogSpot < UIWidget
+  font: poppins semibold 12
+  color: #9fd0ff
+  text-align: left
+  height: 20
+  focusable: false
+
+  $hover:
+    color: #ffffff
+
+// Virtual: a picture of an item that moved, not a slot to drag from or to use.
+HouseItemLogSlot < UIItem
+  size: 32 32
+  virtual: true
+  focusable: false
+
+HouseItemLogMore < UIWidget
+  size: 32 32
+  font: poppins semibold 11
+  color: #8fa3bd
+  text-align: center
+  focusable: false
+
+HouseItemLogRow < UIWidget
+  focusable: false
+  size: 848 36
+  background-color: #00000000
+
+  $hover:
+    background-color: #ffffff0a
+
+  HouseItemLogCell
+    id: date
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 8
+    margin-top: 8
+    width: 84
+    color: #a9b8cc
+
+  HouseItemLogCell
+    id: player
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 96
+    margin-top: 8
+    width: 124
+    color: #ffffff
+
+  HouseItemLogCell
+    id: action
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 224
+    margin-top: 8
+    width: 96
+
+  HouseItemLogSlot
+    id: item
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 324
+    margin-top: 2
+
+  HouseItemLogCell
+    id: itemText
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 362
+    margin-top: 8
+    width: 190
+
+  HouseItemLogSpot
+    id: from
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 556
+    margin-top: 8
+    width: 140
+
+  HouseItemLogSpot
+    id: to
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 700
+    margin-top: 8
+    width: 120
+
+  UIWidget
+    id: showOnMap
+    size: 16 16
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 824
+    margin-top: 10
+    icon-source: @fa solid 13 f3c5
+    icon-color: #8fa3bd
+    cursor: pointer
+    focusable: false
+    !tooltip: tr('Show on the map')
+
+    $hover:
+      icon-color: #ffffff
+
+  UIWidget
+    id: contents
+    size: 716 32
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 96
+    margin-top: 36
+    visible: false
+    phantom: true
+    focusable: false
+    layout:
+      type: grid
+      cell-size: 32 32
+      cell-spacing: 4
+      num-columns: 20
+
+  UIWidget
+    height: 1
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    background-color: #1f3652
+    phantom: true
+    focusable: false
+
+HouseItemLogEmptyRow < Label
+  focusable: false
+  phantom: true
+  height: 60
+  font: poppins semibold 12
+  color: #8fa3bd
+  text-align: center
+  text-auto-resize: false
+
+NewOpaqueWindow
+  id: houseItemLogWindow
+  size: 900 516
+  anchors.centerIn: parent
+  visible: false
+  focusable: true
+
+  AllianceTitleBar
+    id: titleBarBackground
+    height: 36
+    anchors.left: parent.left
+    anchors.top: parent.top
+    anchors.right: parent.right
+
+  UIWidget
+    id: base_name
+    anchors.left: parent.left
+    anchors.top: parent.top
+    size: 700 36
+    phantom: true
+    focusable: false
+
+    Label
+      color: #ffffff
+      id: base_text
+      text-auto-resize: true
+      anchors.left: parent.left
+      margin-left: 15
+      anchors.verticalCenter: parent.verticalCenter
+      margin-top: 2
+      font: poppins semiboldoutline 16
+
+  NewRedCloseButton
+    id: closeButton
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin-top: 13
+    margin-right: 16
+
+  // Opens helpPanel; the width follows the text (renderHelp).
+  UIWidget
+    id: helpButton
+    size: 180 24
+    anchors.right: closeButton.left
+    anchors.verticalCenter: titleBarBackground.verticalCenter
+    margin-right: 14
+    cursor: pointer
+    focusable: false
+
+    UIWidget
+      id: helpIcon
+      size: 16 16
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+      icon-source: @fa solid 14 f05a
+      icon-color: #9fd0ff
+      phantom: true
+      focusable: false
+
+    PoppinsSemibold12
+      id: helpText
+      anchors.right: helpIcon.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-right: 6
+      color: #9fd0ff
+
+  // Filters: 16 + 170 + 8 + 170 + 8 + 160 = 532; chip 540 to 720; readers button from 734.
+  // Combo boxes fit the longest option of the five languages ("Ostatnie 24 godziny") at 12px.
+  OptionsComboBox
+    id: actionFilter
+    size: 170 25
+    font: poppins semibold 12
+    anchors.top: base_name.bottom
+    anchors.left: parent.left
+    margin-top: 12
+    margin-left: 16
+    focusable: false
+
+  OptionsComboBox
+    id: periodFilter
+    size: 170 25
+    font: poppins semibold 12
+    anchors.top: actionFilter.top
+    anchors.left: actionFilter.right
+    margin-left: 8
+    focusable: false
+
+  EntergameTextEdit
+    id: nameFilter
+    size: 160 25
+    font: poppins semibold 12
+    text-offset: 10 2
+    placeholder-offset: 10 2
+    max-length: 30
+    color: white
+    focusable: true
+    image-source: /modules/client_entergame/images/labelbox_noselect
+    anchors.top: actionFilter.top
+    anchors.left: periodFilter.right
+    margin-left: 8
+    !placeholder: tr('Player name')
+    !tooltip: tr('Type a name and press Enter')
+
+    $focus:
+      image-source: /modules/client_entergame/images/labelbox_select
+
+  UIWidget
+    id: positionChip
+    size: 180 25
+    anchors.top: actionFilter.top
+    anchors.left: nameFilter.right
+    margin-left: 8
+    visible: false
+    focusable: false
+
+    PoppinsSemibold12
+      id: positionText
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      color: #9fd0ff
+
+    NewRedCloseButton
+      id: positionClear
+      size: 14 14
+      anchors.left: positionText.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 8
+      focusable: false
+      !tooltip: tr('Show every position')
+
+  AllianceStraightBlueButton
+    id: viewersButton
+    size: 150 25
+    font: poppins semibold 12
+    text-align: center
+    anchors.top: actionFilter.top
+    anchors.right: parent.right
+    margin-right: 16
+    visible: false
+    focusable: false
+    !text: tr('Who can read it')
+    !tooltip: tr('Choose who else may read the item log of your house')
+
+  UIWidget
+    id: tableHeader
+    height: 24
+    anchors.top: actionFilter.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 12
+    margin-left: 16
+    margin-right: 16
+    background-color: #0000002e
+    phantom: true
+    focusable: false
+
+    HouseItemLogHeaderCell
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 8
+      width: 84
+      !text: tr('Date')
+
+    HouseItemLogHeaderCell
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 96
+      width: 124
+      !text: tr('Player')
+
+    HouseItemLogHeaderCell
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 224
+      width: 96
+      !text: tr('Action')
+
+    HouseItemLogHeaderCell
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 324
+      width: 228
+      !text: tr('Item')
+
+    HouseItemLogHeaderCell
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 556
+      width: 140
+      !text: tr('From')
+
+    HouseItemLogHeaderCell
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 700
+      width: 120
+      !text: tr('To')
+
+  ScrollablePanel
+    id: listContent
+    anchors.top: tableHeader.bottom
+    anchors.left: tableHeader.left
+    anchors.right: tableHeader.right
+    anchors.bottom: pagination.top
+    margin-top: 2
+    margin-right: 20
+    margin-bottom: 8
+    focusable: false
+    vertical-scrollbar: listScroll
+
+    layout:
+      type: verticalBox
+
+  AllianceVerticalScrollBar
+    id: listScroll
+    anchors.top: listContent.top
+    anchors.bottom: listContent.bottom
+    anchors.right: tableHeader.right
+    margin-right: 4
+    step: 36
+    pixels-scroll: true
+
+  // Over the list and its scrollbar while it is open: what the log shows and what it does not.
+  UIWidget
+    id: helpPanel
+    anchors.top: listContent.top
+    anchors.bottom: listContent.bottom
+    anchors.left: tableHeader.left
+    anchors.right: tableHeader.right
+    background-color: #0c1828
+    border-width: 1
+    border-color: #1f3652
+    visible: false
+    focusable: false
+
+    Label
+      id: helpBody
+      anchors.fill: parent
+      margin: 18
+      font: poppins semibold 13
+      color: #d2e0ee
+      text-wrap: true
+      text-align: topLeft
+      text-auto-resize: false
+      phantom: true
+      focusable: false
+
+  PoppinsSemibold11
+    id: statusLabel
+    anchors.left: parent.left
+    anchors.verticalCenter: pagination.verticalCenter
+    margin-left: 16
+    color: #a0b0c0
+
+  AlliancePagination
+    id: pagination
+    width: 200
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin-right: 16
+    margin-bottom: 15

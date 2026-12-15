@@ -13,10 +13,10 @@ QuestTrackerObjective < UIWidget
     phantom: true
 
     $on:
-      color: #55bbff
+      color: #59dca4
 
     $!on:
-      color: #ffffff
+      color: #55bbff
 
   Label
     id: text
@@ -30,7 +30,7 @@ QuestTrackerObjective < UIWidget
     text-align: left
     text-auto-resize: false
     text-vertical-auto-resize: true
-    text-ellipsis: true
+    text-wrap: true
     phantom: true
 
 QuestTrackerEntry < UIWidget
@@ -69,7 +69,7 @@ QuestTrackerEntry < UIWidget
       text-align: left
       text-auto-resize: false
       text-vertical-auto-resize: true
-      text-ellipsis: true
+      text-wrap: true
       phantom: true
 
 UIMiniWindow
@@ -97,7 +97,7 @@ UIMiniWindow
       text-ellipsis: true
       anchors.fill: parent
       font: poppins semiboldoutline 12
-      !text: tr('Quest Tracker')
+      !text: tr('Quests')
       text-offset: 0 0
       phantom: true
       text-align: left

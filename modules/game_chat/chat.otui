@@ -95,27 +95,6 @@ ChatPreviewPanel < Panel
 ConsoleTabBar < MoveableTabBar
   height: 28
 
-ServerLogHistoryBar < UIWidget
-  height: 27
-  anchors.top: parent.top
-  anchors.left: parent.left
-  anchors.right: parent.right
-  margin-right: 15
-  focusable: false
-  Label
-    id: shown
-    anchors.left: parent.left
-    anchors.verticalCenter: parent.verticalCenter
-    text-auto-resize: true
-    font: poppins semibold 11
-    color: #b8c9de
-  AllianceNeutralButton
-    id: older
-    size: 144 24
-    anchors.verticalCenter: parent.verticalCenter
-    anchors.right: parent.right
-    focusable: false
-
 ConsoleTabBarPanel < MoveableTabBarPanel
   id: consoleTab
   moveable: true

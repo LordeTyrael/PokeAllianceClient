@@ -31,10 +31,14 @@ PokeballBrokesWidget < UIWidget
     !text: tr("0")
 
 BrokesLoadingRow < UIWidget
-  height: 54
-  margin-bottom: 4
+  size: 800 54
+  anchors.top: parent.top
+  anchors.horizontalCenter: parent.horizontalCenter
   background-color: #152842
   phantom: true
+  $!first:
+    anchors.top: prev.bottom
+    margin-top: 4
 
   UIWidget
     size: 36 36

@@ -154,6 +154,18 @@ NewOpaqueWindow
     anchors.right: parent.right
     margin-right: 30
     color: #ffffff
+  // Shown for an owned house, where the auction rows are hidden: it takes their place.
+  AllianceStraightBlueButton
+    id: logButton
+    size: 200 28
+    font: poppins semibold 13
+    text-align: center
+    anchors.top: priceKey.bottom
+    anchors.left: ownerKey.left
+    margin-top: 16
+    visible: false
+    !text: tr('Item log')
+    !tooltip: tr('Who put, took or moved what inside this house')
   AllianceStraightBlueButton
     id: bidButton
     size: 200 34

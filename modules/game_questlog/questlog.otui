@@ -71,14 +71,21 @@ QuestRow < UIWidget
 
   UIWidget
     id: trackedMark
-    size: 16 16
+    size: 26 28
     anchors.verticalCenter: parent.verticalCenter
     anchors.right: parent.right
-    margin-right: 14
-    icon-source: @fa solid 13 f06e
-    icon-color: #249ddf
-    visible: false
-    phantom: true
+    margin-right: 8
+    icon-source: @fa solid 14 f06e
+    icon-color: #73879e
+    cursor: pointer
+    focusable: false
+    !tooltip: tr('Quest Tracker')
+
+    $on:
+      icon-color: #55bbff
+
+    $hover:
+      background-color: #249ddf22
 
   Label
     id: title
@@ -111,7 +118,8 @@ QuestRow < UIWidget
     phantom: true
 
 QuestText < Label
-  font: poppins regular 13
+  margin-top: 12
+  font: poppins regular 12
   color: #b8c9de
   text-wrap: true
   text-vertical-auto-resize: true
@@ -141,26 +149,51 @@ QuestSection < Label
   text-auto-resize: false
   phantom: true
 
-QuestStage < Label
-  margin-top: 8
-  font: poppins regular 13
-  text-wrap: true
-  text-vertical-auto-resize: true
+QuestTrailLink < UIWidget
+  size: 2 8
+  fixed-size: true
   text-align: left
-  text-offset: 22 0
-  icon-align: topLeft
-  icon-offset: 0 2
+  margin-left: 7
+  background-color: #365877
   phantom: true
 
-  $on:
-    color: #ffffff
-    icon-source: @fa solid 12 f061
-    icon-color: #249ddf
+QuestTrailNode < UIWidget
+  padding: 3 8 3 24
+  icon-align: topLeft
+  icon-offset: 1 5
+  icon-source: @fa solid 14 f058
+  icon-color: #379fd7
+  focusable: false
+  layout:
+    type: verticalBox
+    fit-children: true
 
-  $!on:
-    color: #8fa3bd
-    icon-source: @fa solid 12 f00c
-    icon-color: #5a6f8c
+QuestTrailCurrent < QuestTrailNode
+  background-color: #203854
+  border-width-left: 2
+  border-color-left: #37aefa
+  icon-source: @fa solid 14 f192
+
+QuestTrailLocked < QuestTrailNode
+  icon-source: @fa solid 12 f023
+  icon-color: #697e97
+
+QuestTrailComplete < QuestTrailNode
+  icon-color: #59dca4
+
+QuestStageText < Label
+  font: poppins regular 12
+  color: #c7d6e6
+  text-align: left
+  text-wrap: true
+  text-auto-resize: false
+  text-vertical-auto-resize: true
+  phantom: true
+
+QuestReady < QuestStageText
+  margin-top: 4
+  color: #59dca4
+  !text: tr('Ready. All objectives for this stage are complete.')
 
 QuestObjective < UIWidget
   height: 34
@@ -178,10 +211,10 @@ QuestObjective < UIWidget
     phantom: true
 
     $on:
-      color: #249ddf
+      color: #59dca4
 
     $!on:
-      color: #ffffff
+      color: #55bbff
 
   Label
     id: text
@@ -197,11 +230,28 @@ QuestObjective < UIWidget
     text-ellipsis: true
     phantom: true
 
-  ProfileProgressBar
+  UIWidget
+    __class: UIAllianceProgressBar
+    pill: true
+    height: 6
+    background-color: #34465c
+    phantom: true
     id: bar
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.bottom: parent.bottom
+
+    UIWidget
+      id: clipper
+      anchors.left: parent.left
+      anchors.top: parent.top
+      anchors.bottom: parent.bottom
+      width: 0
+      background-color: #35adf5
+      phantom: true
+
+      $on:
+        background-color: #59dca4
 
 QuestRewardValue < Label
   height: 30
@@ -227,23 +277,13 @@ QuestRewardMoney < QuestRewardValue
   icon-source: @fa solid 13 f51e
   !tooltip: tr('Money')
 
-QuestRewardValues < UIWidget
-  height: 30
-  margin-top: 8
-  phantom: false
-  focusable: false
-  layout:
-    type: horizontalBox
-    spacing: 6
-
-QuestRewardItems < UIWidget
-  margin-top: 8
-  phantom: false
+QuestRewards < UIWidget
+  margin-top: 6
   focusable: false
   layout:
     type: grid
-    cell-size: 40 40
-    cell-spacing: 6
+    cell-size: 116 36
+    cell-spacing: 4
     flow: true
     fit-children: true
 
@@ -255,10 +295,21 @@ QuestReward < UIWidget
 
   UIItem
     id: item
-    anchors.fill: parent
-    margin: 4
-    font: poppins semiboldflat 12
+    size: 30 30
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.left: parent.left
+    margin-left: 6
     virtual: true
+    phantom: true
+
+  Label
+    id: quantity
+    anchors.left: item.right
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 4
+    text-align: left
+    font: poppins semibold 12
     phantom: true
 
 ShadowedWindow
@@ -321,24 +372,6 @@ ShadowedWindow
     margin-right: 10
     !tooltip: tr("Close")
 
-  UIWidget
-    id: trackerButton
-    size: 20 20
-    anchors.verticalCenter: base_name.verticalCenter
-    anchors.right: close.left
-    margin-right: 12
-    icon-source: @fa solid 15 f06e
-    icon-color: #cfd6df
-    cursor: pointer
-    focusable: false
-    !tooltip: tr('Quest Tracker')
-
-    $hover !disabled:
-      icon-color: #55bbff
-
-    $disabled:
-      icon-color: #5a6f8c
-
   ProfilePanel
     id: questsPanel
     anchors.top: base_name.bottom
@@ -397,36 +430,6 @@ ShadowedWindow
       step: 26
       pixels-scroll: true
 
-    UIWidget
-      id: questsEmpty
-      size: 240 90
-      anchors.centerIn: parent
-      margin-top: 24
-      visible: false
-      phantom: true
-
-      UIWidget
-        id: emptyIcon
-        size: 32 32
-        anchors.top: parent.top
-        anchors.horizontalCenter: parent.horizontalCenter
-        icon-source: @fa solid 28 f0ae
-        icon-color: #5a6f8c
-        phantom: true
-
-      Label
-        id: emptyLabel
-        anchors.top: emptyIcon.bottom
-        anchors.left: parent.left
-        anchors.right: parent.right
-        margin-top: 10
-        font: poppins semibold 12
-        color: #8fa3bd
-        text-align: center
-        text-wrap: true
-        text-auto-resize: true
-        phantom: true
-
   ProfilePanel
     id: detailPanel
     anchors.top: base_name.bottom
@@ -474,7 +477,6 @@ ShadowedWindow
       text-wrap: true
       text-auto-resize: true
       phantom: true
-      !text: tr("Select a quest to see its details.")
 
   Panel
     id: detail
@@ -492,63 +494,24 @@ ShadowedWindow
       anchors.left: parent.left
       anchors.right: parent.right
       height: 46
-
-      UIWidget
-        id: actions
-        height: 24
-        anchors.top: parent.top
-        anchors.right: parent.right
-        focusable: false
-        layout:
-          type: horizontalBox
-          fit-children: true
-          spacing: 8
-
-        AllianceStraightBlueButton
-          id: track
-          size: 140 24
-          font: poppins semiboldoutline 11
-          text-align: center
-          focusable: false
-          visible: false
-
-        NewRedButton
-          id: abandon
-          size: 96 24
-          font: poppins semiboldoutline 11
-          text-align: center
-          focusable: false
-          visible: false
-          !text: tr('Abandon')
+      font: poppins bold 18
 
       Label
         id: detailTitle
         anchors.top: parent.top
         anchors.left: parent.left
-        anchors.right: actions.left
-        margin-right: 10
         font: poppins bold 18
         color: #ffffff
         text-align: left
-        text-auto-resize: false
-        text-vertical-auto-resize: true
-        text-ellipsis: true
-
-      Label
-        id: detailWhen
-        anchors.top: detailTitle.bottom
-        anchors.right: parent.right
-        margin-top: 2
-        font: poppins semiboldoutline 11
-        color: #8fa3bd
-        text-align: right
         text-auto-resize: true
+        phantom: false
+        focusable: false
 
       Label
         id: detailMeta
         anchors.top: detailTitle.bottom
         anchors.left: parent.left
-        anchors.right: detailWhen.left
+        anchors.right: parent.right
         margin-top: 2
         margin-right: 10
         font: poppins semiboldoutline 11
@@ -570,7 +533,7 @@ ShadowedWindow
       anchors.top: headerDivider.bottom
       anchors.left: parent.left
       anchors.right: detailScrollBar.left
-      anchors.bottom: parent.bottom
+      anchors.bottom: actions.top
       margin-top: 12
       margin-right: 8
       vertical-scrollbar: detailScrollBar
@@ -581,8 +544,40 @@ ShadowedWindow
       id: detailScrollBar
       width: 10
       anchors.top: headerDivider.bottom
-      anchors.bottom: parent.bottom
+      anchors.bottom: actions.top
       anchors.right: parent.right
       margin-top: 12
       step: 28
       pixels-scroll: true
+
+    UIWidget
+      id: actions
+      height: 36
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.bottom: parent.bottom
+      focusable: false
+
+      AllianceStraightBlueButton
+        id: track
+        size: 152 26
+        anchors.left: parent.left
+        anchors.bottom: parent.bottom
+        font: poppins semiboldoutline 11
+        focusable: false
+
+      UIButton
+        id: abandon
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+        height: 26
+        text-horizontal-auto-resize: true
+        text-align: right
+        color: #ff818c
+        font: poppins semibold 12
+        cursor: pointer
+        focusable: false
+        !text: tr('Abandon quest')
+
+        $hover:
+          color: #ffb3ba

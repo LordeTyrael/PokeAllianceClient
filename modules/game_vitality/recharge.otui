@@ -159,7 +159,7 @@ NewOpaqueWindow
       icon-color: #c2a1a8
       cursor: pointer
       focusable: false
-      !tooltip: tr('Clear selection')
+      !tooltip: tr('Clear Pokemon selection')
       visible: false
       $hover:
         icon-color: #ff8585

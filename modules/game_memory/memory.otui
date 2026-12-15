@@ -328,6 +328,7 @@ UIMiniWindow
       text-ellipsis: true
       font: poppins semibold 12
       text-align: left
+      phantom: false
       !text: tr("Copied Pokemon")
 
     Label

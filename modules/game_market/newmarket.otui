@@ -265,9 +265,14 @@ MarketLabel < UILabel
 MarketMarketRowBase < MarketRowCell
   height: 48
 
+  $on !focus:
+    image-source: /modules/game_market/new_images/row_hover
+    image-color: #ffffff
+
   UIWidget
     id: background
     anchors.fill: parent
+    phantom: true
 
   MarketLabel
     id: itemNumber
@@ -1854,6 +1859,7 @@ ShadowedWindow
     !tooltip: tr("Refresh")
     cursor: pointer
     focusable: false
+    opacity: 1
     $hover:
       icon-color: white
     $disabled:
@@ -2191,6 +2197,7 @@ ShadowedWindow
       size: 240 34
       anchors.top: parent.top
       anchors.right: parent.right
+      max-length: 60
       !placeholder: tr("Filter by item")
 
     MarketComboBox

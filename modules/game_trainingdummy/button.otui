@@ -1,0 +1,22 @@
+UIWidget
+  id: trainingDummyButton
+  size: 48 48
+  image-source: /images/general_ui/bordered_background
+  image-border: 12
+  image-color: #ffffff
+  icon-source: @fa solid 22 f140
+  icon-align: center
+  icon-color: #b8c9de
+  cursor: pointer
+  change-cursor-image: true
+  focusable: false
+  !tooltip: tr('Training Dummy')
+
+  $hover:
+    icon-color: #ffffff
+
+  $pressed:
+    image-color: #ccd4de
+
+  $on:
+    icon-color: #5bd6c0
