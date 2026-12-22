@@ -21,9 +21,19 @@ OptionPanel
   OptionCheckBox
     id: limitUnfocusedFrameRate
     !text: tr('Limit frame rate in background')
+
   OptionCheckBox
     id: showFps
     !text: tr('Show frame rate')
+
+  OptionCheckBox
+    id: compactFps
+    !text: tr('Compact FPS display')
+    !tooltip: tr('Show only the frame rate and the ping indicator.')
+
+  OptionCheckBox
+    id: showPing
+    !text: tr('Show connection ping')
 
   OptionCheckBox
     id: enableLights

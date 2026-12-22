@@ -96,7 +96,7 @@ GuildRecruitmentInviteRow < GuildRecruitmentCard
       image-color: #e5484d59
 
 GuildRecruitmentTab < ProfileTab
-  size: 170 36
+  size: 190 36
   opacity: 1.0
   focusable: false
   $disabled:
@@ -104,7 +104,7 @@ GuildRecruitmentTab < ProfileTab
 
 ShadowedWindow
   id: guildRecruitment
-  size: 860 600
+  size: 860 588
   focusable: true
   draggable: true
   opacity: 1
@@ -128,7 +128,6 @@ ShadowedWindow
     anchors.left: windowSurface.left
     anchors.top: windowSurface.top
     anchors.right: windowSurface.right
-    image-source: /images/pka/title_bar
 
   UIWidget
     id: title
@@ -317,7 +316,7 @@ ShadowedWindow
     anchors.bottom: windowSurface.bottom
     anchors.left: applicationsTab.left
     anchors.right: windowSurface.right
-    margin-bottom: 12
+    margin-bottom: 16
     margin-right: 16
     color: #5f7796
     text-auto-resize: false
@@ -333,7 +332,7 @@ ShadowedWindow
     margin-right: 16
     margin-top: 8
     margin-bottom: 8
-    step: 64
+    step: 62
 
   UIScrollArea
     id: list

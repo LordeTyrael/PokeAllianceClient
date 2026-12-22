@@ -28,7 +28,6 @@ ShadowedWindow
     anchors.left: windowSurface.left
     anchors.top: windowSurface.top
     anchors.right: windowSurface.right
-    image-source: /images/pka/title_bar
 
   UIWidget
     id: base_name
@@ -84,7 +83,7 @@ ShadowedWindow
 
     Label
       id: heroTitle
-      height: 22
+      height: 26
       anchors.top: parent.top
       anchors.left: heroIcon.right
       anchors.right: parent.right
@@ -99,7 +98,6 @@ ShadowedWindow
       anchors.top: heroTitle.bottom
       anchors.left: heroIcon.right
       anchors.right: parent.right
-      margin-top: 4
       margin-left: 16
       text-auto-resize: false
       text-wrap: true
@@ -224,11 +222,11 @@ ShadowedWindow
 
     Label
       id: createDesc
-      height: 16
+      height: 20
       anchors.top: createTitle.bottom
       anchors.left: parent.left
       anchors.right: parent.right
-      margin-top: 4
+      margin-top: 2
       font: poppins semiboldoutline 11
       color: #b8c9de
       text-align: center
@@ -240,7 +238,7 @@ ShadowedWindow
       anchors.top: createDesc.bottom
       anchors.left: parent.left
       anchors.right: parent.right
-      margin-top: 8
+      margin-top: 6
       font: poppins semiboldflat 12
       color: #ffe584
       text-align: center
@@ -286,11 +284,11 @@ ShadowedWindow
 
     Label
       id: invitesDesc
-      height: 16
+      height: 20
       anchors.top: invitesTitle.bottom
       anchors.left: parent.left
       anchors.right: parent.right
-      margin-top: 4
+      margin-top: 2
       font: poppins semiboldoutline 11
       color: #b8c9de
       text-align: center
@@ -302,7 +300,7 @@ ShadowedWindow
       anchors.top: invitesDesc.bottom
       anchors.left: parent.left
       anchors.right: parent.right
-      margin-top: 8
+      margin-top: 6
       font: poppins semiboldflat 12
       color: #abffbb
       text-align: center

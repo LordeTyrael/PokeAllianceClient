@@ -96,8 +96,6 @@ ModalDialog < MainWindow
     anchors.left: parent.left
     anchors.top: parent.top
     anchors.right: parent.right
-    image-source: /images/pka/title_bar
-    phantom: true
 
   UIWidget
     id: titleDivider

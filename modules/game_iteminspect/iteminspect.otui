@@ -50,6 +50,42 @@ ItemInspectSprites < UIWidget
     type: horizontalBox
     spacing: 4
 
+ItemInspectTmPokemon < UIWidget
+  height: 32
+  margin-top: 2
+  phantom: true
+  image-source: /images/pka/theme/indigo/cell
+  image-border: 8
+
+  UIWidget
+    id: portrait
+    size: 30 30
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 5
+    phantom: true
+
+  UILabel
+    id: name
+    anchors.left: portrait.right
+    anchors.right: tier.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 7
+    margin-right: 5
+    font: poppins semiboldoutline 12
+    text-align: left
+    color: #f0f5fb
+    text-vertical-auto-resize: true
+
+  UILabel
+    id: tier
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 8
+    font: poppins semiboldoutline 11
+    text-auto-resize: true
+    color: #8ed7ff
+
 ItemInspectSkill < UIWidget
   height: 32
   margin-top: 4

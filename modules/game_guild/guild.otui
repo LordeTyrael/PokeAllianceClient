@@ -257,8 +257,8 @@ RankMember < UIWidget
     anchors.right: parent.right
     anchors.bottom: parent.bottom
     margin-left: 8
-    margin-top: 12
-    margin-bottom: 12
+    margin-top: 10
+    margin-bottom: 10
     margin-right: 8
     UIWidget
       id: name
@@ -333,7 +333,7 @@ MemberRow < UIWidget
     anchors.left: prev.right
   CommonCell
     id: level
-    width: 56
+    width: 64
     color: #b6bcc4
     anchors.left: prev.right
   CommonCell
@@ -515,7 +515,6 @@ ShadowedWindow
     anchors.left: windowSurface.left
     anchors.top: windowSurface.top
     anchors.right: windowSurface.right
-    image-source: /images/pka/title_bar
   UIWidget
     id: base_name
     anchors.left: windowSurface.left
@@ -1273,7 +1272,7 @@ GuildDailyTierTab < GuildTabButton
     icon-source: /images/ui/zones/primal_anim_32
 
 GuildDailyElementCell < UIWidget
-  size: 112 34
+  size: 120 34
   focusable: true
   cursor: pointer
   background-color: #00000000
@@ -1339,13 +1338,13 @@ GuildDailyPicker < UIWidget
     margin: -12
   UIWidget
     id: elementGrid
-    size: 472 202
+    size: 504 202
     anchors.top: elementStep.bottom
     anchors.horizontalCenter: parent.horizontalCenter
     margin-top: 20
     layout:
       type: grid
-      cell-size: 112 34
+      cell-size: 120 34
       cell-spacing: 8
       num-columns: 4
   AllianceOkButton

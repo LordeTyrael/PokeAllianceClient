@@ -1,0 +1,807 @@
+GenesisShopLabel < Label
+  text-auto-resize: false
+  font: poppins semiboldoutline 11
+  text-align: left
+  color: #f3f8ff
+  height: 20
+  focusable: false
+  phantom: true
+
+GenesisShopSmall < GenesisShopLabel
+  font: poppins boldbordered 10
+
+GenesisShopHint < GenesisShopLabel
+  color: #d7e7f8
+
+GenesisShopPrice < GenesisShopLabel
+  color: #ffcf62
+  text-horizontal-auto-resize: true
+  height: 20
+  text-offset: 20 0
+  icon-offset: 0 2
+  icon-source: /modules/game_dungeon/images/genesis/token
+  icon-size: 16 16
+  icon-align: left
+  font: poppins semiboldflatoutline 12
+
+GenesisShopItem < UIItem
+  size: 37 37
+  virtual: true
+  phantom: true
+  focusable: false
+
+GenesisShopArt < UIWidget
+  phantom: true
+  focusable: false
+
+GenesisShopReward < UIWidget
+  size: 194 52
+  focusable: false
+  cursor: pointer
+  image-source: /modules/game_dungeon/images/genesis/reward
+  $on:
+    image-source: /modules/game_dungeon/images/genesis/reward_active
+  $hover !on:
+    image-color: #bce8ff
+  $pressed:
+    opacity: 0.85
+
+  GenesisShopItem
+    id: item
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 8
+
+  GenesisShopLabel
+    id: name
+    font: poppins boldoutline 10
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.top: parent.top
+    margin: 5 10 0 48
+    text-ellipsis: true
+
+  GenesisShopPrice
+    id: price
+    anchors.left: name.left
+    anchors.top: name.bottom
+    font: poppins semiboldoutline 11
+    text-offset: 18 0
+    icon-offset: 0 2
+    icon-size: 14 14
+
+GenesisShopTier < NewStraightGrayButton
+  size: 83 30
+  font: poppins semiboldoutline 11
+  text-align: center
+  focusable: false
+  $on:
+    image-source: /images/pka/buttons/primary
+
+GenesisShopType < UIWidget
+  size: 142 30
+  image-source: /modules/game_dungeon/images/genesis/elements
+  image-clip: 0 0 185 46
+  text-align: left
+  text-offset: 34 0
+  font: poppins semiboldoutline 11
+  color: #f3f8ff
+  focusable: false
+  cursor: pointer
+  $hover !on:
+    image-color: #cdeaff
+    color: #87daff
+  $pressed:
+    opacity: 0.8
+
+GenesisShopOption < UIWidget
+  focusable: false
+  cursor: pointer
+  image-source: /images/pka/buttons/secondary
+  image-border: 10
+  image-border-repeated: false
+  $on:
+    image-source: /images/pka/buttons/primary
+  $hover !on:
+    image-color: #bce8ff
+  $pressed:
+    opacity: 0.85
+
+GenesisShopStone < GenesisShopOption
+  size: 142 30
+  icon-source: @fa solid 11 f00c
+  icon-size: 12 12
+  icon-offset: 122 9
+  icon-color: #c9f7ff00
+  $on:
+    icon-color: #c9f7ff
+
+  GenesisShopItem
+    id: product
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 3
+    size: 29 29
+
+  GenesisShopLabel
+    id: stoneName
+    anchors.left: product.right
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin: 0 19 0 3
+    text-ellipsis: true
+
+GenesisShopHeld < GenesisShopOption
+  size: 55 102
+
+  GenesisShopLabel
+    id: rank
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 6
+    text-align: center
+    font: poppins boldoutline 12
+
+  GenesisShopItem
+    id: product
+    size: 44 44
+    anchors.centerIn: parent
+
+  GenesisShopPrice
+    id: cost
+    anchors.bottom: parent.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-bottom: 6
+    icon-size: 13 13
+    icon-offset: 0 3
+    font: poppins semiboldoutline 11
+
+GenesisShopCollection < GenesisShopOption
+  size: 208 102
+
+  GenesisShopArt
+    id: slot
+    anchors.left: parent.left
+    anchors.top: parent.top
+    size: 58 58
+    margin: 9 0 0 12
+    image-source: /modules/game_dungeon/images/genesis/slot
+    image-border: 9
+    image-border-repeated: false
+
+  GenesisShopItem
+    id: disc
+    size: 52 52
+    anchors.centerIn: slot
+
+  GenesisShopArt
+    id: badge
+    anchors.left: slot.right
+    anchors.top: parent.top
+    margin: 14 0 0 9
+    size: 22 22
+    image-source: /modules/game_dungeon/images/genesis/badges
+    image-clip: 0 0 28 28
+
+  GenesisShopLabel
+    id: element
+    anchors.left: badge.right
+    anchors.right: parent.right
+    anchors.verticalCenter: badge.verticalCenter
+    margin: 0 6 0 5
+    font: poppins semiboldoutline 12
+    text-ellipsis: true
+
+  GenesisShopLabel
+    id: tier
+    anchors.horizontalCenter: slot.horizontalCenter
+    anchors.top: slot.bottom
+    margin-top: 3
+    width: 82
+    text-align: center
+    font: poppins semiboldoutline 11
+    color: #88dfff
+
+  GenesisShopHint
+    id: names
+    anchors.left: badge.left
+    anchors.right: parent.right
+    anchors.top: badge.bottom
+    margin: 3 6 0 0
+    height: 57
+    font: poppins semiboldoutline 11
+    text-wrap: true
+    text-align: topLeft
+    text-ellipsis: true
+
+GenesisShopStep < NewStraightGrayButton
+  size: 27 27
+  font: poppins semiboldflatoutline 14
+  focusable: false
+  $disabled:
+    opacity: 0.52
+
+GenesisShopCounter < UIWidget
+  size: 92 29
+  image-source: /modules/game_dungeon/images/genesis/amount
+
+GenesisShopConfirm < FramedWindow
+  id: genesisShopConfirm
+  anchors.centerIn: parent
+  size: 277 288
+  window-frame-radius: 9
+  image-source: /modules/game_dungeon/images/genesis/dialog
+  image-border: 13
+  image-border-repeated: false
+
+  GenesisShopArt
+    id: slot
+    size: 61 61
+    anchors.horizontalCenter: parent.horizontalCenter
+    anchors.top: parent.top
+    margin-top: 17
+    image-source: /modules/game_dungeon/images/genesis/slot
+    image-border: 9
+    image-border-repeated: false
+
+  GenesisShopItem
+    id: item
+    anchors.centerIn: slot
+    size: 59 59
+
+  GenesisShopLabel
+    id: title
+    anchors.top: slot.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 9
+    height: 25
+    font: poppins bold 15
+    text-align: center
+    !text: tr('Confirm exchange?')
+
+  GenesisShopLabel
+    id: purchase
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.top: title.bottom
+    margin: 3 9 0 9
+    height: 31
+    text-align: center
+    text-wrap: true
+
+  GenesisShopHint
+    id: quantity
+    anchors.left: parent.left
+    anchors.verticalCenter: counter.verticalCenter
+    margin-left: 18
+    width: 127
+    !text: tr('Quantity')
+
+  GenesisShopCounter
+    id: counter
+    anchors.right: parent.right
+    anchors.top: purchase.bottom
+    margin: 5 18 0 0
+
+    GenesisShopStep
+      id: down
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 1
+      text: -
+
+    GenesisShopStep
+      id: up
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-right: 1
+      text: +
+
+    UIAllianceSpinBox
+      id: amount
+      anchors.left: down.right
+      anchors.right: up.left
+      anchors.verticalCenter: parent.verticalCenter
+      height: 25
+      max-length: 2
+      font: poppins semiboldflatoutline 12
+      color: #f3f8ff
+      selection-color: #ffffff
+      selection-background-color: #2177b0
+      text-align: center
+      focusable: true
+
+  GenesisShopHint
+    id: caption
+    anchors.left: quantity.left
+    anchors.top: counter.bottom
+    margin-top: 8
+    width: 142
+    !text: tr('Total')
+
+  GenesisShopPrice
+    id: total
+    anchors.right: parent.right
+    anchors.verticalCenter: caption.verticalCenter
+    margin-right: 18
+
+  GenesisShopHint
+    id: remainingLabel
+    anchors.left: caption.left
+    anchors.top: caption.bottom
+    margin-top: 5
+    width: 164
+    !text: tr('Balance after exchange')
+
+  GenesisShopPrice
+    id: remaining
+    anchors.right: total.right
+    anchors.verticalCenter: remainingLabel.verticalCenter
+
+  NewStraightGrayButton
+    id: cancelButton
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    size: 117 34
+    margin: 0 0 15 17
+    font: poppins semiboldoutline 11
+    !text: tr('Back')
+
+  NewBlueButton
+    id: confirmButton
+    anchors.right: parent.right
+    anchors.bottom: cancelButton.bottom
+    size: 117 34
+    margin-right: 17
+    font: poppins semiboldoutline 11
+    !text: tr('Confirm')
+
+GenesisShopPreview < UIWidget
+  anchors.fill: tmPanel
+  image-source: /modules/game_dungeon/images/genesis/slot
+  image-border: 9
+  image-border-repeated: false
+  focusable: false
+  visible: false
+
+FramedWindow
+  id: genesisShop
+  size: 691 468
+  anchors.centerIn: parent
+  window-frame-radius: 10
+  image-source: /modules/game_dungeon/images/genesis/shell
+
+  GenesisShopLabel
+    id: subtitle
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: balancePlate.left
+    margin: 7 12 0 61
+    color: #80d4ff
+    !text: tr('MYSTERY DUNGEON')
+
+  GenesisShopLabel
+    id: title
+    anchors.top: subtitle.bottom
+    anchors.left: subtitle.left
+    anchors.right: subtitle.right
+    margin-top: -4
+    height: 27
+    font: poppins bold 16
+    !text: tr('Genesis Institute Shop')
+
+  GenesisShopArt
+    id: balancePlate
+    anchors.left: balance.left
+    anchors.right: closeButton.left
+    anchors.verticalCenter: closeButton.verticalCenter
+    margin: 0 15 0 -49
+    height: 39
+    image-source: /modules/game_dungeon/images/genesis/shell
+    image-clip: 679 19 153 39
+    image-border-left: 40
+    image-border-right: 20
+    image-border-repeated: false
+
+  GenesisShopLabel
+    id: balance
+    anchors.verticalCenter: closeButton.verticalCenter
+    anchors.right: balanceUnit.left
+    margin-right: 5
+    text-horizontal-auto-resize: true
+    height: 22
+    font: poppins semiboldflatoutline 13
+    color: #ffcf62
+    text-align: right
+
+  GenesisShopSmall
+    id: balanceUnit
+    anchors.verticalCenter: closeButton.verticalCenter
+    anchors.right: closeButton.left
+    margin-right: 34
+    text-horizontal-auto-resize: true
+    color: #d7e7f8
+    !text: tr('tokens')
+
+  NewRedCloseButton
+    id: closeButton
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin: 18 15 0 0
+    size: 22 22
+
+  GenesisShopLabel
+    id: rewardsTitle
+    anchors.top: parent.top
+    anchors.left: parent.left
+    margin: 76 0 0 23
+    text-offset: 18 0
+    icon-source: @fa solid 11 f06b
+    icon-align: left
+    icon-color: #80d4ff
+    width: 127
+    !text: tr('Rewards')
+
+  GenesisShopHint
+    id: rewardsRange
+    anchors.verticalCenter: rewardsTitle.verticalCenter
+    anchors.right: rewards.right
+    text-align: right
+    width: 73
+    color: #80d4ff
+
+  ScrollablePanel
+    id: rewards
+    anchors.top: rewardsTitle.bottom
+    anchors.left: parent.left
+    margin: 7 0 0 21
+    size: 194 280
+    vertical-scrollbar: rewardsScroll
+    phantom: false
+    layout:
+      type: verticalBox
+      spacing: 5
+    $on:
+      margin-left: 18
+
+  VerticalScrollBar
+    id: rewardsScroll
+    anchors.top: rewards.top
+    anchors.bottom: rewards.bottom
+    anchors.left: rewards.right
+    margin-left: 3
+    step: 57
+    opacity: 1
+    $!on:
+      opacity: 0
+
+  UIWidget
+    id: tmPanel
+    anchors.top: parent.top
+    anchors.right: parent.right
+    size: 437 324
+    margin: 70 14 0 0
+
+    GenesisShopArt
+      id: banner
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.top: parent.top
+      height: 66
+      image-source: /modules/game_dungeon/images/genesis/hero
+
+      GenesisShopArt
+        id: burst
+        anchors.fill: parent
+        image-source: /modules/game_dungeon/images/genesis/burst
+
+      GenesisShopItem
+        id: tmItem
+        anchors.left: parent.left
+        anchors.verticalCenter: parent.verticalCenter
+        margin-left: 5
+        size: 76 76
+
+      GenesisShopLabel
+        id: tmName
+        anchors.left: parent.left
+        anchors.top: parent.top
+        margin: 4 0 0 86
+        text-horizontal-auto-resize: true
+        height: 22
+        font: poppins bold 15
+
+      GenesisShopArt
+        id: typeBadge
+        size: 22 22
+        anchors.left: tmName.right
+        anchors.verticalCenter: tmName.verticalCenter
+        margin-left: 9
+        image-source: /modules/game_dungeon/images/genesis/badges
+        image-clip: 0 0 28 28
+
+      GenesisShopLabel
+        id: typeName
+        anchors.left: typeBadge.right
+        anchors.verticalCenter: typeBadge.verticalCenter
+        margin-left: 4
+        width: 127
+
+      UIWidget
+        id: funds
+        anchors.top: parent.top
+        anchors.right: parent.right
+        margin: 8 9 0 0
+        size: 132 25
+        image-source: /modules/game_dungeon/images/genesis/slot
+        image-border: 9
+        image-border-repeated: false
+        visible: false
+        focusable: false
+
+        GenesisShopPrice
+          id: money
+          anchors.centerIn: parent
+          text-horizontal-auto-resize: false
+          width: 116
+          text-align: right
+          text-ellipsis: true
+          icon-source: @fa solid 15 f155
+          icon-color: #ffcf62
+          icon-size: 10 15
+          text-offset: 15 0
+
+      GenesisShopHint
+        id: hint
+        anchors.top: tmName.bottom
+        anchors.left: tmName.left
+        anchors.right: parent.right
+        margin-right: 10
+        height: 39
+        text-wrap: true
+        text-ellipsis: true
+
+    UIWidget
+      id: tiers
+      anchors.top: banner.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 8
+      height: 30
+      layout:
+        type: grid
+        cell-size: 83 30
+        cell-spacing: 5
+        num-columns: 5
+
+    UIWidget
+      id: types
+      anchors.top: tiers.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.bottom: parent.bottom
+      margin-top: 8
+      layout:
+        type: grid
+        cell-size: 142 30
+        cell-spacing: 5
+        num-columns: 3
+
+    UIWidget
+      id: stoneRanges
+      anchors.fill: tiers
+      visible: false
+      layout:
+        type: grid
+        cell-size: 216 30
+        cell-spacing: 5
+        num-columns: 2
+
+      GenesisShopTier
+        id: advanced
+        !text: tr('Advanced (+26 to +30)')
+
+      GenesisShopTier
+        id: fortified
+        !text: tr('Fortified (+31 to +35)')
+
+    UIWidget
+      id: stones
+      anchors.fill: types
+      visible: false
+      layout:
+        type: grid
+        cell-size: 142 30
+        cell-spacing: 5
+        num-columns: 3
+
+    UIWidget
+      id: collectionPanel
+      anchors.top: tiers.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.bottom: parent.bottom
+      margin-top: 8
+      visible: false
+
+      ScrollablePanel
+        id: collections
+        anchors.left: parent.left
+        anchors.right: collectionsScroll.left
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
+        margin-right: 7
+        vertical-scrollbar: collectionsScroll
+        phantom: false
+        layout:
+          type: grid
+          cell-size: 208 102
+          cell-spacing: 7
+          num-columns: 2
+
+      VerticalScrollBar
+        id: collectionsScroll
+        anchors.top: parent.top
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+        step: 109
+        opacity: 1
+        $!on:
+          opacity: 0
+
+  GenesisShopPreview
+    id: heldPanel
+
+    GenesisShopArt
+      anchors.fill: parent
+      image-source: /modules/game_dungeon/images/genesis/sky
+      image-color: #46bbff
+
+    GenesisShopArt
+      id: heldRing
+      anchors.horizontalCenter: parent.horizontalCenter
+      anchors.top: parent.top
+      margin-top: 4
+      size: 138 138
+      image-source: /modules/game_dungeon/images/genesis/ring
+      image-color: #46bbff
+
+    GenesisShopItem
+      id: heldItem
+      anchors.centerIn: heldRing
+      size: 88 88
+
+    GenesisShopLabel
+      id: heldName
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.top: heldRing.bottom
+      margin-top: -8
+      height: 26
+      font: poppins bold 16
+      text-align: center
+
+    GenesisShopHint
+      id: heldDescription
+      anchors.top: heldName.bottom
+      anchors.horizontalCenter: parent.horizontalCenter
+      width: 398
+      height: 38
+      text-align: center
+      text-wrap: true
+
+    UIWidget
+      id: heldTiers
+      anchors.horizontalCenter: parent.horizontalCenter
+      anchors.bottom: parent.bottom
+      margin-bottom: 12
+      size: 415 102
+      layout:
+        type: grid
+        cell-size: 55 102
+        cell-spacing: 5
+        num-columns: 7
+
+  GenesisShopPreview
+    id: itemPanel
+
+    GenesisShopArt
+      id: sky
+      anchors.fill: parent
+      image-source: /modules/game_dungeon/images/genesis/sky
+
+    GenesisShopArt
+      id: ring
+      anchors.horizontalCenter: parent.horizontalCenter
+      anchors.top: parent.top
+      margin-top: 29
+      size: 176 176
+      image-source: /modules/game_dungeon/images/genesis/ring
+
+    GenesisShopItem
+      id: previewItem
+      anchors.centerIn: ring
+      size: 106 106
+
+    GenesisShopLabel
+      id: previewName
+      anchors.top: ring.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: -12
+      height: 27
+      margin-left: 13
+      margin-right: 13
+      text-ellipsis: true
+      font: poppins bold 17
+      text-align: center
+
+    GenesisShopHint
+      id: description
+      anchors.horizontalCenter: parent.horizontalCenter
+      anchors.top: previewName.bottom
+      margin-top: 7
+      width: 324
+      height: 38
+      text-align: center
+      text-wrap: true
+
+    GenesisShopPrice
+      id: unitPrice
+      anchors.top: description.bottom
+      anchors.horizontalCenter: parent.horizontalCenter
+      margin-top: 6
+
+  GenesisShopHint
+    id: remainingLabel
+    anchors.left: parent.left
+    anchors.verticalCenter: exchange.verticalCenter
+    text-horizontal-auto-resize: true
+    margin-left: 15
+
+  GenesisShopPrice
+    id: remaining
+    anchors.left: remainingLabel.right
+    anchors.verticalCenter: exchange.verticalCenter
+    margin-left: 7
+
+  GenesisShopLabel
+    id: feedback
+    anchors.left: remaining.right
+    anchors.right: exchange.left
+    anchors.verticalCenter: exchange.verticalCenter
+    margin: 0 9
+    color: #a1e5da
+    text-align: center
+    text-wrap: true
+    height: 40
+
+  NewBlueButton
+    id: exchange
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin: 0 14 12 0
+    size: 166 36
+
+    GenesisShopLabel
+      id: action
+      height: 20
+      anchors.left: parent.left
+      anchors.right: total.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin: 0 4 0 8
+      font: poppins semiboldflatoutline 12
+      text-align: center
+      !text: tr('Exchange for')
+
+    GenesisShopPrice
+      id: total
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-right: 14
+      height: 22
+      icon-offset: 0 3
+      color: #fff4c1
+      font: poppins semiboldflatoutline 13

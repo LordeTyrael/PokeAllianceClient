@@ -54,15 +54,6 @@ TopMenuPanel < Panel
   image-repeated: true
   focusable: false
 
-TopMenuFrameCounterLabel < Label
-  font: poppins semiboldoutline 10
-  color: white
-  margin-top: 4
-  margin-left: 5  
-
-TopMenuPingLabel < Label
-  font: poppins semiboldoutline 10
-
 TopMenu < TopMenuPanel
   id: topMenu
   phantom: true
@@ -84,21 +75,6 @@ TopMenu < TopMenuPanel
     anchors.left: prev.right
     visible: false
     image-border: 25    
-
-  TopMenuFrameCounterLabel
-    id: fpsLabel
-    text-auto-resize: true
-    text-align: center
-    anchors.top: parent.top
-    anchors.bottom: parent.bottom
-    anchors.left: leftGameButtonsPanel.right
-
-  TopMenuPingLabel
-    color: white
-    id: pingLabel
-    text-auto-resize: true
-    anchors.top: fpsLabel.bottom
-    anchors.left: fpsLabel.left
 
   Label
     id: onlineLabel

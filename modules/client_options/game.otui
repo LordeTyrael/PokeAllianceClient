@@ -73,6 +73,10 @@ OptionPanel
     !text: tr('Show a Special Icon on Shinies')
 
   OptionCheckBox
+    id: tmCollectionIcon
+    !text: tr('Show the TM icon on transformed Pokémon')
+
+  OptionCheckBox
     id: shinyCorpse
     !text: tr('Show a Special Shader on Shinies Corpses')
 
@@ -88,6 +92,32 @@ OptionPanel
     id: showFlyButtons
     !text: tr('Show Fly Up/Down buttons while flying')
     !tooltip: tr('Show on-screen buttons above/below the player to ascend/descend while flying')
+
+  OptionCheckBox
+    id: showBossHealthBar
+    !text: tr('Show Boss health bar')
+
+  Panel
+    height: 26
+    margin-top: 8
+
+    UILabel
+      id: bossHealthBarScaleLabel
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      text-offset: 5 0
+      font: poppins semiboldflat 14
+      text-auto-resize: true
+
+    AllianceHorizontalScrollBar
+      id: bossHealthBarScale
+      size: 200 26
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+      minimum: 0
+      maximum: 100
+      step: 1
+      !tooltip: tr('At 0%% the bar is hidden. The Dungeon timer stays visible.')
 
   Panel
     height: 23

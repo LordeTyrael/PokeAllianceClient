@@ -92,7 +92,7 @@ NewSolidWindow
   height: 514
   anchors.centerIn: parent
   $checked:
-    height: 460
+    height: 458
 
   AllianceTitleBar
     id: bar

@@ -38,7 +38,6 @@ ShadowedWindow
     anchors.left: windowSurface.left
     anchors.top: windowSurface.top
     anchors.right: windowSurface.right
-    image-source: /images/pka/title_bar
 
   UIWidget
     id: base_name

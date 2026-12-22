@@ -25,7 +25,6 @@ RenameGuildWindow < ShadowedWindow
     anchors.left: windowSurface.left
     anchors.top: windowSurface.top
     anchors.right: windowSurface.right
-    image-source: /images/pka/title_bar
 
   UIWidget
     id: base_name
@@ -100,7 +99,7 @@ RenameGuildWindow < ShadowedWindow
 
   Label
     id: costLabel
-    height: 18
+    height: 20
     anchors.top: nameEdit.bottom
     anchors.left: costIcon.right
     anchors.right: windowSurface.right

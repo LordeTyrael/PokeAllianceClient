@@ -155,8 +155,6 @@ FixedActionButton < UIButton
     margin-top: -4
     margin-left: 4
 
-// PAUSE/PLAY of the daily energy. The icon is set from C++ and names what a click does; the look outside a
-// protection zone is dimmed from C++ too, because the button has to stay clickable to say why it is locked.
 EnergyToggleButton < NewButton
   size: 14 14
   focusable: false

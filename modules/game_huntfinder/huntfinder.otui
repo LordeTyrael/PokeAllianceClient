@@ -196,7 +196,7 @@ PokeNameTooltip < UITooltip
     font: poppins semiboldoutline 11
     color: #ffffff
     text-align: center
-    height: 16
+    height: 20
 
 HuntTrackArrow < UIWidget
   size: 24 24

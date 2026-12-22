@@ -22,8 +22,8 @@ ConversionSelectionRing < UIWidget
 ConversionItemCount < UIWidget
   anchors.right: parent.right
   anchors.bottom: parent.bottom
-  margin-right: 4
-  margin-bottom: 2
+  margin-right: -8
+  margin-bottom: -8
   padding: 1 0
   font: poppins boldbordered 10
   color: #ffffff
@@ -137,7 +137,7 @@ ConversionResultsTooltip < UITooltip
     anchors.left: parent.left
     anchors.bottom: parent.bottom
     margin: 96 0 16 16
-    width: 396
+    width: 395
     focusable: false
     vertical-scrollbar: outcomeScroll
     layout:
@@ -163,18 +163,12 @@ NewOpaqueWindow
   anchors.centerIn: parent
   focusable: true
 
-  UIWidget
+  AllianceTitleBar
     id: titleBar
     anchors.top: parent.top
     anchors.left: parent.left
     anchors.right: parent.right
     height: 40
-    image-source: /images/pka/title_bar
-    image-border: 8
-    image-border-bottom: 0
-    image-border-repeated: false
-    phantom: true
-    focusable: false
 
     UIWidget
       id: titleIcon
@@ -536,8 +530,8 @@ NewOpaqueWindow
         anchors.top: parent.top
         anchors.left: parent.left
         anchors.right: parent.right
-        margin: 112 0 0 0
-        height: 32
+        margin: 108 0 0 0
+        height: 36
         text-align: left
         !text: tr('Click a selected item to edit its quantity.')
 

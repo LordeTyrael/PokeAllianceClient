@@ -46,6 +46,10 @@ Font
     boldplain:
       file: poppins-bold
       hinting: crisp
+    boldoutline:
+      file: poppins-bold
+      hinting: crisp
+      outline-width: 1.4
     boldbordered:
       file: poppins-bold
       hinting: crisp

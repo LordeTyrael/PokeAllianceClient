@@ -94,7 +94,7 @@ PlayerListWidget < UIWidget
 
   Label
     id: description
-    height: 16
+    height: 20
     anchors.left: playerIcon.right
     anchors.right: switchButton.left
     anchors.top: playerName.bottom

@@ -33,17 +33,16 @@ NpcPanel < UIWidget
 
   Label
     id: rowAction
-    height: 16
+    height: 20
     anchors.left: npcName.left
     anchors.right: npcName.right
     anchors.top: npcName.bottom
-    margin-top: 2
     font: poppins semiboldoutline 11
     color: #8fa3bd
     text-align: left
     text-auto-resize: false
     phantom: true
-    !text: tr("Defeat")
+    !text: tr("Defeat:")
 
   UIWidget
     id: npcDivider

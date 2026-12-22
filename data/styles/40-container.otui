@@ -1,3 +1,18 @@
+BackpackTmTier < TmTierBadge
+  anchors.top: parent.top
+  anchors.left: parent.left
+  margin-left: 2
+  size: 28 14
+  text-align: left
+
+BackpackTmCategory < TmTierBadge
+  id: tmCategory
+  anchors.bottom: parent.bottom
+  anchors.left: parent.left
+  margin-left: 1
+  size: 9 13
+  font: poppins boldoutline 9
+
 BackpackSlot < UIItem
   size: 32 32
   image-source: /modules/game_playeractionbar/images/slot

@@ -29,6 +29,62 @@ GameBottomSplitter < UIGameSplitter
   opacity: 0
   background: #ffffff44
 
+MapStatsLabel < UILabel
+  font: poppins semiboldflat 13
+  color: #f4f7fb
+  text-align: center
+  phantom: true
+  focusable: false
+
+MapStats < UIWidget
+  height: 24
+  padding: 0 10
+  image-source: /modules/game_huntfinder/images/pill
+  image-border: 10
+  image-color: #10151fe0
+  anchors.top: parent.top
+  anchors.left: parent.left
+  visible: false
+  phantom: true
+  focusable: false
+  layout:
+    type: horizontalBox
+    fit-children: true
+
+  MapStatsLabel
+    id: fpsLabel
+    width: 48
+
+  UIWidget
+    id: serverDivider
+    size: 1 12
+    fixed-size: true
+    background-color: #ffffff48
+    margin-left: 9
+    margin-right: 9
+    phantom: true
+    focusable: false
+
+  MapStatsLabel
+    id: serverLabel
+    text-horizontal-auto-resize: true
+    color: #d4dfed
+
+  UIWidget
+    id: pingDot
+    size: 11 11
+    fixed-size: true
+    margin-left: 9
+    image-source: /modules/game_unlockfx/images/dot
+    image-color: #94a3b8
+    phantom: true
+    focusable: false
+
+  MapStatsLabel
+    id: pingLabel
+    width: 43
+    margin-left: 5
+
 GameMapPanel < UIGameMap
   padding: 4
   image-source: /images/general_ui/mappanel
@@ -65,8 +121,11 @@ UIWidget
     anchors.right: gameRightPanels.left
     anchors.top: parent.top
     anchors.bottom: gameBottomPanel.top
-    focusable: false    
-    
+    focusable: false
+
+    MapStats
+      id: mapStats
+
   Panel
     id: gameLeftActions
     focusable: false

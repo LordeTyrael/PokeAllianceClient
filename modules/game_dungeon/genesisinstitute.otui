@@ -1,0 +1,336 @@
+InstituteText < Label
+  text-auto-resize: false
+  font: poppins semibold 13
+  color: #f3f3f3
+  text-align: left
+  height: 22
+  focusable: false
+  phantom: true
+
+InstituteHeading < InstituteText
+  font: poppins boldplain 15
+  height: 44
+  margin-left: 50
+  anchors.left: parent.left
+  anchors.right: parent.right
+
+InstituteNote < InstituteText
+  text-align: topLeft
+  text-wrap: true
+  font: poppins regular 13
+  color: #dfdfdf
+  anchors.left: parent.left
+  anchors.right: parent.right
+  margin: 10 14 0 14
+
+InstituteEntry < UIWidget
+  size: 210 62
+  focusable: false
+  cursor: pointer
+  image-source: /modules/game_dungeon/images/genesis/compendium_entries
+  image-clip: 0 0 210 62
+  $hover !on:
+    image-clip: 0 62 210 62
+  $on:
+    image-clip: 0 124 210 62
+
+  UIWidget
+    id: lock
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 13
+    size: 32 32
+    icon-source: @fa solid 15 f023
+    icon-color: #999999
+    phantom: true
+
+  UICreature
+    id: thumbnail
+    anchors.centerIn: lock
+    size: 36 36
+    new-scaling: true
+    min-scale: 2
+    animate: false
+    phantom: true
+
+  InstituteText
+    id: entryName
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin: 10 6 0 54
+    font: poppins semibold 12
+    text-ellipsis: true
+
+  InstituteText
+    id: entryState
+    anchors.top: entryName.bottom
+    anchors.left: entryName.left
+    anchors.right: entryName.right
+    color: #b5b5b5
+    font: poppins regular 12
+    text-ellipsis: true
+    $on:
+      color: #e3d3ad
+
+InstituteDifficulty < InstituteText
+  text-align: center
+  size: 88 20
+  font: poppins semibold 12
+  anchors.bottom: parent.bottom
+  margin-bottom: 29
+
+InstituteWins < InstituteText
+  text-align: center
+  size: 88 26
+  font: poppins boldplain 18
+  anchors.bottom: parent.bottom
+  margin-bottom: 6
+
+FramedWindow
+  id: genesisInstitute
+  size: 790 506
+  anchors.centerIn: parent
+  window-frame-radius: 13
+  window-frame-color: #303030
+  window-frame-fill-color: #151515
+  window-frame-shadow-color: #000000d0
+  window-frame-shadow-size: 12
+  image-source: /modules/game_dungeon/images/genesis/compendium
+
+  UIWidget
+    id: top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.top: parent.top
+    height: 68
+    phantom: true
+
+  UIWidget
+    id: closeButton
+    size: 30 30
+    anchors.right: top.right
+    anchors.verticalCenter: top.verticalCenter
+    margin-right: 15
+    cursor: pointer
+    icon-source: @fa solid 16 f00d
+    icon-color: #d8d8d8
+    $hover:
+      icon-color: #ff968a
+    $pressed:
+      icon-color: #fb655e
+
+  InstituteText
+    id: title
+    anchors.left: top.left
+    anchors.top: top.top
+    margin-left: 77
+    margin-top: 7
+    size: 300 29
+    font: poppins boldplain 19
+    color: #fafafa
+
+  InstituteText
+    id: summary
+    anchors.left: title.left
+    anchors.top: title.bottom
+    margin-left: 22
+    height: 20
+    font: poppins semibold 12
+    text-horizontal-auto-resize: true
+    color: #eaeaea
+
+  UIWidget
+    anchors.right: summary.left
+    anchors.verticalCenter: summary.verticalCenter
+    margin-right: 4
+    size: 20 20
+    icon-source: @fa solid 13 f5a2
+    icon-color: #f1ca7f
+    phantom: true
+
+  AllianceOkButton
+    id: shopButton
+    anchors.right: closeButton.left
+    anchors.verticalCenter: top.verticalCenter
+    margin-right: 16
+    size: 112 34
+    !text: tr('SHOP')
+    font: poppins boldoutline 12
+    text-offset: 10 0
+    icon-source: @fa solid 14 f07a
+    icon-color: #ffdb8b
+    icon-align: left
+    icon-offset: 15 0
+
+  ScrollablePanel
+    id: records
+    anchors.top: top.bottom
+    anchors.left: parent.left
+    margin: 18 0 0 18
+    size: 210 402
+    vertical-scrollbar: recordsScroll
+    phantom: false
+    layout:
+      type: verticalBox
+      spacing: 6
+
+  VerticalScrollBar
+    id: recordsScroll
+    anchors.left: records.right
+    anchors.top: records.top
+    anchors.bottom: records.bottom
+    margin-left: 2
+    step: 68
+    opacity: 1
+    $!on:
+      opacity: 0
+
+  UIWidget
+    id: specimen
+    anchors.left: records.right
+    anchors.top: records.top
+    anchors.bottom: records.bottom
+    margin-left: 16
+    width: 264
+
+    InstituteText
+      id: name
+      anchors.top: parent.top
+      anchors.left: parent.left
+      anchors.right: parent.right
+      text-align: center
+      margin-top: 2
+      font: poppins boldplain 17
+      color: #f7f7f7
+      height: 42
+
+    UICreature
+      id: portrait
+      size: 154 154
+      anchors.top: parent.top
+      anchors.horizontalCenter: parent.horizontalCenter
+      margin-top: 72
+      new-scaling: true
+      min-scale: 1.45
+      phantom: true
+
+    UIWidget
+      id: unknown
+      anchors.centerIn: portrait
+      size: 80 80
+      image-source: /modules/game_dungeon/images/genesis/compendium_lock
+      phantom: true
+
+    UIWidget
+      id: bonusRibbon
+      anchors.top: parent.top
+      anchors.horizontalCenter: parent.horizontalCenter
+      margin-top: 239
+      size: 180 30
+      image-source: /modules/game_dungeon/images/genesis/compendium_bonus
+      phantom: true
+
+      InstituteText
+        id: bonus
+        anchors.fill: parent
+        text-align: center
+        color: #ffe09a
+        font: poppins boldplain 13
+
+    InstituteText
+      id: victories
+      anchors.top: parent.top
+      anchors.horizontalCenter: parent.horizontalCenter
+      margin-top: 277
+      size: 230 36
+      text-align: center
+      color: #ededed
+      font: poppins boldplain 14
+      !text: tr('Victories')
+
+    InstituteText
+      id: seal
+      anchors.centerIn: victories
+      text-align: center
+      text-offset: 16 0
+      color: #ffdb8b
+      size: 254 36
+      font: poppins semibold 11
+      icon-source: @fa solid 14 f5a2
+      icon-align: left
+      icon-color: #ffda90
+
+    InstituteDifficulty
+      id: difficulty1
+      anchors.horizontalCenter: parent.horizontalCenter
+      color: #ffce7f
+
+    InstituteDifficulty
+      id: difficulty0
+      anchors.right: difficulty1.left
+      color: #75ece6
+
+    InstituteDifficulty
+      id: difficulty2
+      anchors.left: difficulty1.right
+      color: #ff99bb
+
+    InstituteWins
+      id: wins0
+      anchors.horizontalCenter: difficulty0.horizontalCenter
+
+    InstituteWins
+      id: wins1
+      anchors.horizontalCenter: difficulty1.horizontalCenter
+
+    InstituteWins
+      id: wins2
+      anchors.horizontalCenter: difficulty2.horizontalCenter
+
+  UIWidget
+    anchors.left: specimen.right
+    anchors.right: parent.right
+    anchors.top: records.top
+    anchors.bottom: records.bottom
+    margin: 0 18 0 16
+
+    InstituteHeading
+      id: researchHeading
+      anchors.top: parent.top
+      color: #f6f6f6
+
+    InstituteNote
+      id: research
+      anchors.top: researchHeading.bottom
+      anchors.bottom: tipHeading.top
+
+    InstituteHeading
+      id: tipHeading
+      anchors.top: parent.top
+      margin-top: 134
+      color: #f6f6f6
+
+    InstituteNote
+      id: tip
+      anchors.top: tipHeading.bottom
+      anchors.bottom: nextHeading.top
+
+    InstituteHeading
+      id: nextHeading
+      anchors.top: parent.top
+      margin-top: 280
+      color: #ffdb8b
+
+    InstituteNote
+      id: next
+      anchors.top: nextHeading.bottom
+      anchors.bottom: parent.bottom
+
+    InstituteNote
+      id: reward
+      anchors.top: nextHeading.bottom
+      anchors.bottom: parent.bottom
+      margin-top: 34
+      font: poppins semibold 13
+      color: #ffe8b3

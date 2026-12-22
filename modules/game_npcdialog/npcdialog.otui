@@ -91,9 +91,8 @@ UIWindow
 
     UICreature
       id: npcOutfit
-      size: 64 64
+      size: 56 56
       anchors.centerIn: avatarPlate
-      margin-bottom: 8
       old-scaling: true
       phantom: true
 

@@ -678,6 +678,188 @@ effects:
     opacity: 0.7
   1972
     opacity: 0.9
+  3033
+    opacity: 0.8
+  3074
+    opacity: 0.8
+  3075
+    opacity: 0.7
+  3122
+    opacity: 0.7
+  3123
+    opacity: 0.7
+  3139
+    opacity: 0.7
+  3146
+    opacity: 0.7
+  3147
+    opacity: 0.7
+  3148
+    opacity: 0.7
+  3168
+    opacity: 0.8
+  3173
+    opacity: 0.7
+  3174
+    opacity: 0.7
+  3175
+    opacity: 0.7
+  3195
+    opacity: 0.7
+  3196
+    opacity: 0.7
+  3197
+    opacity: 0.7
+  3198
+    opacity: 0.5
+  3240
+    opacity: 0.7
+  3241
+    opacity: 0.7
+  3247
+    opacity: 0.7
+  3251
+    opacity: 0.7
+  3275
+    opacity: 0.7
+  3276
+    opacity: 0.7
+  3277
+    opacity: 0.5
+  3287
+    opacity: 0.8
+  3329
+    opacity: 0.7
+  3346
+    opacity: 0.7
+  3347
+    opacity: 0.7
+  3348
+    opacity: 0.7
+  3349
+    opacity: 0.7
+  3351
+    opacity: 0.7
+  3353
+    opacity: 0.7
+  3355
+    opacity: 0.5
+  3362
+    opacity: 0.7
+  3370
+    opacity: 0.7
+  3374
+    opacity: 0.7
+  3401
+    opacity: 0.6
+  3413
+    opacity: 0.8
+  3414
+    opacity: 0.7
+  3418
+    opacity: 0.7
+  3420
+    opacity: 0.7
+  3421
+    opacity: 0.7
+  3423
+    opacity: 0.5
+  3429
+    opacity: 0.7
+  3431
+    opacity: 0.7
+  3432
+    opacity: 0.7
+  3433
+    opacity: 0.7
+  3462
+    opacity: 0.7
+  3467
+    opacity: 0.7
+  3473
+    opacity: 0.7
+  3474
+    opacity: 0.7
+  3475
+    opacity: 0.7
+  3476
+    opacity: 0.7
+  3477
+    opacity: 0.5
+  3485
+    opacity: 0.7
+  3486
+    opacity: 0.7
+  3488
+    opacity: 0.7
+  3489
+    opacity: 0.7
+  3491
+    opacity: 0.5
+  3492
+    opacity: 0.7
+  3500
+    opacity: 0.7
+  3504
+    opacity: 0.7
+  3511
+    opacity: 0.7
+  3525
+    opacity: 0.8
+  3533
+    opacity: 0.7
+  3572
+    opacity: 0.7
+  3574
+    opacity: 0.7
+  3591
+    opacity: 0.7
+  3595
+    opacity: 0.7
+  3596
+    opacity: 0.7
+  3600
+    opacity: 0.7
+  3622
+    opacity: 0.7
+  3623
+    opacity: 0.7
+  3648
+    opacity: 0.7
+  3655
+    opacity: 0.7
+  3662
+    opacity: 0.7
+  3696
+    opacity: 0.7
+  3698
+    opacity: 0.7
+  3699
+    opacity: 0.7
+  3701
+    opacity: 0.5
+  3707
+    opacity: 0.7
+  3713
+    opacity: 0.6
+  3738
+    opacity: 0.8
+  3739
+    opacity: 0.7
+  3755
+    opacity: 0.8
+  3756
+    opacity: 0.7
+  3763
+    opacity: 0.7
+  3772
+    opacity: 0.8
+  3774
+    opacity: 0.7
+  3824
+    opacity: 0.8
+  3825
+    opacity: 0.7
 missiles:
   4
     opacity: 0.7
@@ -764,6 +946,88 @@ missiles:
   209
   210
   146
+    opacity: 0.7
+  293
+    opacity: 0.7
+  306
+    opacity: 0.7
+  314
+    opacity: 0.7
+  315
+    opacity: 0.7
+  316
+    opacity: 0.7
+  323
+    opacity: 0.7
+  324
+    opacity: 0.7
+  325
+    opacity: 0.7
+  327
+    opacity: 0.7
+  333
+    opacity: 0.7
+  334
+    opacity: 0.7
+  346
+    opacity: 0.7
+  354
+    opacity: 0.7
+  366
+    opacity: 0.7
+  368
+    opacity: 0.7
+  374
+    opacity: 0.7
+  375
+    opacity: 0.7
+  387
+    opacity: 0.7
+  388
+    opacity: 0.7
+  389
+    opacity: 0.7
+  391
+    opacity: 0.7
+  392
+    opacity: 0.7
+  394
+    opacity: 0.7
+  399
+    opacity: 0.7
+  402
+    opacity: 0.7
+  404
+    opacity: 0.7
+  405
+    opacity: 0.7
+  407
+    opacity: 0.7
+  417
+    opacity: 0.7
+  439
+    opacity: 0.7
+  444
+    opacity: 0.7
+  447
+    opacity: 0.7
+  452
+    opacity: 0.7
+  457
+    opacity: 0.7
+  459
+    opacity: 0.7
+  466
+    opacity: 0.7
+  467
+    opacity: 0.7
+  475
+    opacity: 0.7
+  479
+    opacity: 0.7
+  481
+    opacity: 0.7
+  499
     opacity: 0.7
 items:
   775

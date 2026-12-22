@@ -9,6 +9,23 @@ Item < UIItem
   $disabled:
     color: #646464
 
+TmTierBadge < UILabel
+  id: tmTier
+  font: poppins boldoutline 10
+  text-align: center
+  phantom: true
+  focusable: false
+
+EquippedTmIcon < UIItem
+  id: equippedTm
+  size: 16 16
+  anchors.top: parent.top
+  anchors.left: parent.left
+  virtual: true
+  phantom: true
+  focusable: false
+  fixed-item-frame: true
+
 ContainerItem < UIItem
   size: 34 34
   padding: 1

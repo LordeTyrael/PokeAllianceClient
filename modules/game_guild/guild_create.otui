@@ -26,7 +26,6 @@ ShadowedWindow
     anchors.left: windowSurface.left
     anchors.top: windowSurface.top
     anchors.right: windowSurface.right
-    image-source: /images/pka/title_bar
 
   UIWidget
     id: base_name
@@ -157,7 +156,7 @@ ShadowedWindow
 
       Label
         id: costTitle
-        height: 16
+        height: 20
         anchors.top: parent.top
         anchors.left: costIcon.right
         anchors.right: parent.right
@@ -173,7 +172,6 @@ ShadowedWindow
         anchors.top: costTitle.bottom
         anchors.left: costIcon.right
         anchors.right: parent.right
-        margin-top: 4
         margin-left: 12
         margin-right: 16
         font: poppins semibold 14
@@ -199,7 +197,7 @@ ShadowedWindow
 
       Label
         id: balanceTitle
-        height: 16
+        height: 20
         anchors.top: parent.top
         anchors.left: balanceIcon.right
         anchors.right: parent.right
@@ -214,7 +212,6 @@ ShadowedWindow
         anchors.top: balanceTitle.bottom
         anchors.left: balanceIcon.right
         anchors.right: parent.right
-        margin-top: 4
         margin-left: 12
         font: poppins semibold 14
         color: #abffbb
@@ -262,7 +259,7 @@ ShadowedWindow
 
     Label
       id: privItem1
-      height: 16
+      height: 20
       anchors.top: privTitle.bottom
       anchors.left: parent.left
       anchors.right: parent.right
@@ -274,11 +271,11 @@ ShadowedWindow
 
     Label
       id: privItem2
-      height: 16
+      height: 20
       anchors.top: privItem1.bottom
       anchors.left: parent.left
       anchors.right: parent.right
-      margin-top: 8
+      margin-top: 4
       margin-left: 24
       font: poppins semiboldoutline 11
       color: #d0d4d8
@@ -286,11 +283,11 @@ ShadowedWindow
 
     Label
       id: privItem3
-      height: 16
+      height: 20
       anchors.top: privItem2.bottom
       anchors.left: parent.left
       anchors.right: parent.right
-      margin-top: 8
+      margin-top: 4
       margin-left: 24
       font: poppins semiboldoutline 11
       color: #d0d4d8
@@ -298,11 +295,11 @@ ShadowedWindow
 
     UIWidget
       id: warnBox
-      height: 18
+      height: 20
       anchors.top: privItem3.bottom
       anchors.left: parent.left
       anchors.right: parent.right
-      margin-top: 16
+      margin-top: 10
 
       UIWidget
         id: warnIcon

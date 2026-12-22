@@ -13,8 +13,6 @@ NewOpaqueWindow
     anchors.right: parent.right
     anchors.top: parent.top
     height: 36
-    image-source: /images/pka/title_bar
-    phantom: true
 
     Label
       id: titleLabel
