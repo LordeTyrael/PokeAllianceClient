@@ -1,4 +1,4 @@
-# PokeAlliance Client - 22/12/2026 build
+# PokeAlliance Client - 23/12/2026 build
 
 `PokeAlliance 1.0 rev 0 (dev)` · otclient.net · x64 · client-version 854 (protocol 8.54)
 
@@ -18,7 +18,7 @@ Inventory of the decrypted client tree, counted as stored: the SPR is split into
 | .mp4 | 2 | 8.2 MB | intro and gacha videos |
 | .ttf | 16 | 7.3 MB | TrueType files loaded via .otfont |
 | .otui | 251 | 1.3 MB | OTML widget trees, every window and widget in the UI |
-| .pkm | 1 | 789.2 KB | asset pack manifest (`assets.pkm`, PKM1, build 2026122201: 7,763 path/size/SHA-256 entries) |
+| .pkm | 1 | 789.2 KB | asset pack manifest (`assets.pkm`, PKM1, build 2026122202: 7,763 path/size/SHA-256 entries) |
 | .otml | 2 | 202.4 KB | OTML config trees (cursors, per-thing overrides) |
 | .frag | 106 | 95.9 KB | GLSL fragment-shader sources |
 | .svg | 41 | 17.2 KB | vector icons |
@@ -52,5 +52,5 @@ Inventory of the decrypted client tree, counted as stored: the SPR is split into
   executables (since 14/10/26 build), so `modules/` carries only `.otui` trees and images.
 - Version resources are stripped by Themida on `gl`, `dx` and `Launcher`; only
   `Launcher_Console.exe` and `uninstall.exe` report `1.0.0`.
-- `assets.pkm` is new in this build: a PKM1 manifest of the 7,763 shipped files (paths,
-  sizes and SHA-256) tagged with build 2026122201.
+- `assets.pkm` is a PKM1 manifest of the 7,763 shipped files (paths, sizes and SHA-256)
+  tagged with build 2026122202.
