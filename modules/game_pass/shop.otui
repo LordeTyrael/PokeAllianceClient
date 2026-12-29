@@ -97,7 +97,7 @@ Panel
     layout:
       type: grid
       cell-size: 155 130
-      num-columns: 5
+      flow: true
       cell-spacing: 0
 
   AllianceVerticalScrollBar

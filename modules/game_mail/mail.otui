@@ -78,24 +78,31 @@ Mail < UIWidget
     margin-left: 12
     margin-right: 8
     text-align: left
+    text-ellipsis: true
     font: poppins semibold 13
     color: #ffffff
     phantom: true
 
+  // On a sent copy it is "To: <name>", which may be long: it ends before the other date.
   Label
     id: date
     anchors.top: title.bottom
     anchors.left: title.left
+    anchors.right: endDate.left
     margin-top: 6
+    margin-right: 8
+    text-align: left
+    text-ellipsis: true
+    text-vertical-auto-resize: true
     font: poppins semiboldoutline 11
     color: #8fa3bd
-    text-auto-resize: true
     phantom: true
 
   Label
     id: endDate
-    anchors.top: date.top
+    anchors.top: title.bottom
     anchors.right: parent.right
+    margin-top: 6
     margin-right: 14
     font: poppins semiboldoutline 11
     color: #8fa3bd
@@ -173,6 +180,19 @@ ShadowedWindow
     focusable: false
     visible: false
     !text: tr("Write letter")
+
+  AllianceStraightBlueButton
+    id: blocked
+    size: 110 26
+    anchors.verticalCenter: base_name.verticalCenter
+    anchors.right: compose.left
+    margin-right: 8
+    font: poppins semiboldflat 12
+    text-align: center
+    focusable: false
+    visible: false
+    !text: tr("Blocked")
+
   ProfilePanel
     id: mailsPanel
     anchors.top: base_name.bottom
@@ -211,6 +231,75 @@ ShadowedWindow
       anchors.right: parent.right
       anchors.top: inboxTitle.bottom
       margin-top: 12
+
+    // v3 only: the tabs take the place of the title, and the pending count goes to the bar below the list.
+    ProfileTab
+      id: inboxTab
+      width: 168
+      anchors.left: parent.left
+      anchors.bottom: inboxDivider.top
+      margin-left: 12
+      font: poppins semibold 12
+      focusable: false
+      visible: false
+      !text: tr("Inbox")
+
+    ProfileTab
+      id: sentTab
+      anchors.left: inboxTab.right
+      anchors.right: parent.right
+      anchors.bottom: inboxDivider.top
+      margin-left: 8
+      margin-right: 12
+      font: poppins semibold 12
+      focusable: false
+      visible: false
+      !text: tr("Sent")
+
+    UIWidget
+      id: mailsToolbar
+      height: 72
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.bottom: parent.bottom
+      border-width-top: 1
+      border-color-top: #314865
+      visible: false
+
+      Label
+        id: pendingCount
+        anchors.top: parent.top
+        anchors.left: parent.left
+        margin-top: 10
+        margin-left: 16
+        font: poppins semibold 12
+        color: #249ddf
+        text-auto-resize: true
+        phantom: true
+
+      AllianceOkButton
+        id: collectAll
+        height: 30
+        anchors.left: parent.left
+        anchors.right: parent.horizontalCenter
+        anchors.bottom: parent.bottom
+        margin-left: 12
+        margin-right: 4
+        margin-bottom: 10
+        !text: tr("Collect all")
+
+      NewRedButton
+        id: deleteRead
+        height: 30
+        anchors.left: parent.horizontalCenter
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+        margin-left: 4
+        margin-right: 12
+        margin-bottom: 10
+        font: poppins semiboldoutline 11
+        focusable: false
+        !text: tr("Delete read")
 
     UIScrollArea
       id: mails
@@ -336,65 +425,88 @@ ShadowedWindow
       border-color: #314865
       visible: false
 
+    // As tall as what is in it: a subject may take two lines, and the row of buttons is there only when one shows.
     Panel
       id: header
       anchors.top: banner.bottom
       anchors.left: parent.left
       anchors.right: parent.right
       margin-top: 14
-      height: 46
       visible: false
+      layout:
+        type: verticalBox
+        fit-children: true
+        spacing: 2
 
       Label
         id: title
-        height: 24
-        anchors.top: parent.top
-        anchors.left: parent.left
         font: poppins bold 18
         color: #ffffff
         text-align: left
-        text-auto-resize: true
+        text-wrap: true
+        text-vertical-auto-resize: true
 
-      Label
-        id: team
-        anchors.top: title.bottom
-        anchors.left: parent.left
-        margin-top: 2
-        font: poppins semiboldoutline 11
-        color: #8fa3bd
-        text-auto-resize: true
-        !text: tr("PokeAlliance Team")
+      UIWidget
+        id: info
+        height: 18
+        phantom: true
 
-      Label
-        id: date
-        anchors.top: team.top
-        anchors.right: parent.right
-        font: poppins semiboldoutline 11
-        color: #8fa3bd
-        text-align: right
-        text-auto-resize: true
+        Label
+          id: team
+          anchors.top: parent.top
+          anchors.left: parent.left
+          font: poppins semiboldoutline 11
+          color: #8fa3bd
+          text-auto-resize: true
+          !text: tr("PokeAlliance Team")
 
-      NewRedButton
-        id: deleteMail
-        size: 76 24
-        anchors.top: parent.top
-        anchors.right: parent.right
-        font: poppins semiboldoutline 11
-        focusable: false
+        Label
+          id: date
+          anchors.top: parent.top
+          anchors.right: parent.right
+          font: poppins semiboldoutline 11
+          color: #8fa3bd
+          text-align: right
+          text-auto-resize: true
+
+      UIWidget
+        id: actions
+        height: 36
         visible: false
-        !text: tr('Delete')
+        phantom: true
 
-      AllianceStraightBlueButton
-        id: reply
-        size: 76 24
-        anchors.top: parent.top
-        anchors.right: deleteMail.left
-        margin-right: 8
-        font: poppins semiboldflat 11
-        text-align: center
-        focusable: false
-        visible: false
-        !text: tr('Reply')
+        AllianceStraightBlueButton
+          id: reply
+          size: 100 26
+          anchors.left: parent.left
+          anchors.bottom: parent.bottom
+          font: poppins semiboldflat 11
+          text-align: center
+          focusable: false
+          visible: false
+          !text: tr('Reply')
+
+        AllianceStraightBlueButton
+          id: blockSender
+          size: 100 26
+          anchors.left: reply.right
+          anchors.bottom: parent.bottom
+          margin-left: 8
+          font: poppins semiboldflat 11
+          text-align: center
+          focusable: false
+          visible: false
+          !text: tr('Block')
+
+        NewRedButton
+          id: deleteMail
+          size: 100 26
+          anchors.right: parent.right
+          anchors.bottom: parent.bottom
+          font: poppins semiboldoutline 11
+          focusable: false
+          visible: false
+          !text: tr('Delete')
 
     ProfileDivider
       id: headerDivider
@@ -466,4 +578,15 @@ ShadowedWindow
         !text: tr("Claim")
         $on:
           opacity: 0.5
+
+      // A sent copy (v3) has no Claim: this says whether the recipient collected the items.
+      Label
+        id: sentStatus
+        anchors.verticalCenter: parent.verticalCenter
+        anchors.right: parent.right
+        margin-top: 2
+        font: poppins semibold 12
+        color: #8fa3bd
+        text-auto-resize: true
+        visible: false
 

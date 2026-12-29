@@ -412,7 +412,7 @@ ShadowedWindow
     id: sidebar
     phantom: false
     focusable: true
-    width: 214
+    width: 226
     anchors.left: windowSurface.left
     anchors.top: base_name.bottom
     anchors.bottom: windowSurface.bottom
@@ -420,189 +420,208 @@ ShadowedWindow
     margin-top: 16
     margin-bottom: 14
 
-    Label
-      id: lblSearch
-      font: poppins semiboldoutline 11
-      color: #8fa3bd
-      !text: tr("Search")
+    ScrollablePanel
+      id: filters
       anchors.top: parent.top
-      anchors.left: parent.left
-      text-auto-resize: true
-
-    HuntSearchEdit
-      id: searchEdit
-      anchors.top: lblSearch.bottom
+      anchors.bottom: resetButton.top
       anchors.left: parent.left
       anchors.right: parent.right
-      !placeholder: tr('Hunt name...')
+      margin-right: 12
+      margin-bottom: 8
+      vertical-scrollbar: filtersScroll
 
-    Label
-      id: lblLevel
-      font: poppins semiboldoutline 11
-      color: #8fa3bd
-      !text: tr("Level range")
-      anchors.top: searchEdit.bottom
-      anchors.left: parent.left
-      margin-top: 8
-      text-auto-resize: true
+      Label
+        id: lblSearch
+        font: poppins semiboldoutline 11
+        color: #8fa3bd
+        !text: tr("Search")
+        anchors.top: parent.top
+        anchors.left: parent.left
+        text-auto-resize: true
 
-    HuntSearchEdit
-      id: minEdit
-      width: 99
-      anchors.top: lblLevel.bottom
-      anchors.left: parent.left
-      !placeholder: tr('Min')
+      HuntSearchEdit
+        id: searchEdit
+        anchors.top: lblSearch.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        !placeholder: tr('Hunt name...')
 
-    HuntSearchEdit
-      id: maxEdit
-      width: 99
-      anchors.top: lblLevel.bottom
+      Label
+        id: lblLevel
+        font: poppins semiboldoutline 11
+        color: #8fa3bd
+        !text: tr("Level range")
+        anchors.top: searchEdit.bottom
+        anchors.left: parent.left
+        margin-top: 8
+        text-auto-resize: true
+
+      HuntSearchEdit
+        id: minEdit
+        width: 99
+        anchors.top: lblLevel.bottom
+        anchors.left: parent.left
+        !placeholder: tr('Min')
+
+      HuntSearchEdit
+        id: maxEdit
+        width: 99
+        anchors.top: lblLevel.bottom
+        anchors.right: parent.right
+        !placeholder: tr('Max')
+
+      Label
+        id: lblUsed
+        font: poppins semiboldoutline 11
+        color: #8fa3bd
+        !text: tr("Pokemon used")
+        anchors.top: minEdit.bottom
+        anchors.left: parent.left
+        margin-top: 8
+        text-auto-resize: true
+
+      HuntSearchEdit
+        id: usedEdit
+        anchors.top: lblUsed.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        !placeholder: tr('e.g. Magmar')
+
+      Label
+        id: usedHelp
+        font: poppins semiboldoutline 10
+        color: #5c6773
+        height: 28
+        !text: tr("Shows hunts your Pokemon is strong against")
+        anchors.top: usedEdit.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin-top: 4
+        text-wrap: true
+
+      Label
+        id: lblTarget
+        font: poppins semiboldoutline 11
+        color: #8fa3bd
+        !text: tr("Target Pokemon")
+        anchors.top: usedHelp.bottom
+        anchors.left: parent.left
+        margin-top: 8
+        text-auto-resize: true
+
+      HuntSearchEdit
+        id: targetEdit
+        anchors.top: lblTarget.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        !placeholder: tr('e.g. Dratini')
+
+      Label
+        id: lblElement
+        font: poppins semiboldoutline 11
+        color: #8fa3bd
+        !text: tr("Target element")
+        anchors.top: targetEdit.bottom
+        anchors.left: parent.left
+        margin-top: 8
+        text-auto-resize: true
+
+      HuntElementButton
+        id: elementButton
+        anchors.top: lblElement.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin-top: 3
+
+      Label
+        id: lblTier
+        font: poppins semiboldoutline 11
+        color: #8fa3bd
+        !text: tr("Shiny tier")
+        anchors.top: elementButton.bottom
+        anchors.left: parent.left
+        margin-top: 8
+        text-auto-resize: true
+
+      OptionsComboBox
+        font: poppins semiboldplain 12
+        id: tierCombo
+        height: 30
+        anchors.top: lblTier.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin-top: 3
+
+      Label
+        id: lblZone
+        font: poppins semiboldoutline 11
+        color: #8fa3bd
+        !text: tr("Zone")
+        anchors.top: tierCombo.bottom
+        anchors.left: parent.left
+        margin-top: 8
+        text-auto-resize: true
+
+      UIWidget
+        id: zoneToggle
+        height: 72
+        anchors.top: lblZone.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin-top: 3
+        layout:
+          type: horizontalBox
+          spacing: 5
+
+        HuntZoneTile
+          id: zoneNormal
+          !text: tr("Normal")
+          icon-source: /images/ui/zones/normal_32
+          $on:
+            image-source: /modules/game_huntfinder/images/zone_circle_normal
+            icon-source: /images/ui/zones/normal_anim_32
+        HuntZoneTile
+          id: zoneWildscape
+          !text: tr("Wildscape")
+          icon-source: /images/ui/zones/wildscape_32
+          $on:
+            image-source: /modules/game_huntfinder/images/zone_circle_wildscape
+            icon-source: /images/ui/zones/wildscape_anim_32
+        HuntZoneTile
+          id: zonePrimal
+          !text: tr("Primal")
+          icon-source: /images/ui/zones/primal_32
+          $on:
+            image-source: /modules/game_huntfinder/images/zone_circle_primal
+            icon-source: /images/ui/zones/primal_anim_32
+
+      Label
+        id: lblContinent
+        font: poppins semiboldoutline 11
+        color: #8fa3bd
+        !text: tr("Continent")
+        anchors.top: zoneToggle.bottom
+        anchors.left: parent.left
+        margin-top: 8
+        text-auto-resize: true
+
+      OptionsComboBox
+        font: poppins semiboldplain 12
+        id: continentCombo
+        height: 30
+        anchors.top: lblContinent.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin-top: 3
+
+    AllianceVerticalScrollBar
+      id: filtersScroll
+      width: 8
+      anchors.top: filters.top
+      anchors.bottom: filters.bottom
       anchors.right: parent.right
-      !placeholder: tr('Max')
-
-    Label
-      id: lblUsed
-      font: poppins semiboldoutline 11
-      color: #8fa3bd
-      !text: tr("Pokemon used")
-      anchors.top: minEdit.bottom
-      anchors.left: parent.left
-      margin-top: 8
-      text-auto-resize: true
-
-    HuntSearchEdit
-      id: usedEdit
-      anchors.top: lblUsed.bottom
-      anchors.left: parent.left
-      anchors.right: parent.right
-      !placeholder: tr('e.g. Magmar')
-
-    Label
-      id: usedHelp
-      font: poppins semiboldoutline 10
-      color: #5c6773
-      height: 28
-      !text: tr("Shows hunts your Pokemon is strong against")
-      anchors.top: usedEdit.bottom
-      anchors.left: parent.left
-      anchors.right: parent.right
-      margin-top: 4
-      text-wrap: true
-
-    Label
-      id: lblTarget
-      font: poppins semiboldoutline 11
-      color: #8fa3bd
-      !text: tr("Target Pokemon")
-      anchors.top: usedHelp.bottom
-      anchors.left: parent.left
-      margin-top: 8
-      text-auto-resize: true
-
-    HuntSearchEdit
-      id: targetEdit
-      anchors.top: lblTarget.bottom
-      anchors.left: parent.left
-      anchors.right: parent.right
-      !placeholder: tr('e.g. Dratini')
-
-    Label
-      id: lblElement
-      font: poppins semiboldoutline 11
-      color: #8fa3bd
-      !text: tr("Target element")
-      anchors.top: targetEdit.bottom
-      anchors.left: parent.left
-      margin-top: 8
-      text-auto-resize: true
-
-    HuntElementButton
-      id: elementButton
-      anchors.top: lblElement.bottom
-      anchors.left: parent.left
-      anchors.right: parent.right
-      margin-top: 3
-
-    Label
-      id: lblTier
-      font: poppins semiboldoutline 11
-      color: #8fa3bd
-      !text: tr("Shiny tier")
-      anchors.top: elementButton.bottom
-      anchors.left: parent.left
-      margin-top: 8
-      text-auto-resize: true
-
-    OptionsComboBox
-      font: poppins semiboldplain 12
-      id: tierCombo
-      height: 30
-      anchors.top: lblTier.bottom
-      anchors.left: parent.left
-      anchors.right: parent.right
-      margin-top: 3
-
-    Label
-      id: lblZone
-      font: poppins semiboldoutline 11
-      color: #8fa3bd
-      !text: tr("Zone")
-      anchors.top: tierCombo.bottom
-      anchors.left: parent.left
-      margin-top: 8
-      text-auto-resize: true
-
-    UIWidget
-      id: zoneToggle
-      height: 72
-      anchors.top: lblZone.bottom
-      anchors.left: parent.left
-      anchors.right: parent.right
-      margin-top: 3
-      layout:
-        type: horizontalBox
-        spacing: 5
-
-      HuntZoneTile
-        id: zoneNormal
-        !text: tr("Normal")
-        icon-source: /images/ui/zones/normal_32
-        $on:
-          image-source: /modules/game_huntfinder/images/zone_circle_normal
-          icon-source: /images/ui/zones/normal_anim_32
-      HuntZoneTile
-        id: zoneWildscape
-        !text: tr("Wildscape")
-        icon-source: /images/ui/zones/wildscape_32
-        $on:
-          image-source: /modules/game_huntfinder/images/zone_circle_wildscape
-          icon-source: /images/ui/zones/wildscape_anim_32
-      HuntZoneTile
-        id: zonePrimal
-        !text: tr("Primal")
-        icon-source: /images/ui/zones/primal_32
-        $on:
-          image-source: /modules/game_huntfinder/images/zone_circle_primal
-          icon-source: /images/ui/zones/primal_anim_32
-
-    Label
-      id: lblContinent
-      font: poppins semiboldoutline 11
-      color: #8fa3bd
-      !text: tr("Continent")
-      anchors.top: zoneToggle.bottom
-      anchors.left: parent.left
-      margin-top: 8
-      text-auto-resize: true
-
-    OptionsComboBox
-      font: poppins semiboldplain 12
-      id: continentCombo
-      height: 30
-      anchors.top: lblContinent.bottom
-      anchors.left: parent.left
-      anchors.right: parent.right
-      margin-top: 3
+      step: 40
+      pixels-scroll: true
 
     AllianceNeutralButton
       font: poppins semiboldplain 12
@@ -611,6 +630,7 @@ ShadowedWindow
       !text: tr("Reset filters")
       anchors.left: parent.left
       anchors.right: parent.right
+      margin-right: 12
       anchors.bottom: parent.bottom
 
   Label
@@ -620,7 +640,7 @@ ShadowedWindow
     !text: tr("Sort by")
     anchors.left: sidebar.right
     anchors.top: base_name.bottom
-    margin-left: 16
+    margin-left: 4
     margin-top: 22
     text-auto-resize: true
     phantom: true
@@ -641,7 +661,7 @@ ShadowedWindow
     anchors.top: sortCombo.bottom
     anchors.right: windowSurface.right
     anchors.bottom: footerBar.top
-    margin-left: 16
+    margin-left: 4
     margin-top: 12
     margin-right: 28
     margin-bottom: 10
@@ -684,7 +704,7 @@ ShadowedWindow
     anchors.left: sidebar.right
     anchors.right: windowSurface.right
     anchors.bottom: windowSurface.bottom
-    margin-left: 16
+    margin-left: 4
     margin-right: 14
     margin-bottom: 12
 

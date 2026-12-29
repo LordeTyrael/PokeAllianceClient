@@ -5,7 +5,7 @@ MailAttachmentSlot < UIItem
 
 ShadowedWindow
   id: mailCompose
-  size: 460 540
+  size: 460 560
   anchors.centerIn: parent
   draggable: true
   focusable: true
@@ -169,9 +169,10 @@ ShadowedWindow
       type: horizontalBox
       spacing: 8
 
+  // The hint and the status share this place (setComposeStatus): what went wrong shows where the hint was.
   PoppinsSemibold12
     id: hint
-    height: 34
+    height: 36
     anchors.top: attachments.bottom
     anchors.left: windowSurface.left
     anchors.right: windowSurface.right
@@ -207,13 +208,12 @@ ShadowedWindow
 
   PoppinsSemibold12
     id: status
-    height: 34
-    anchors.verticalCenter: send.verticalCenter
-    anchors.left: windowSurface.left
-    anchors.right: cancel.left
-    margin-left: 16
-    margin-right: 12
+    height: 36
+    anchors.top: hint.top
+    anchors.left: hint.left
+    anchors.right: hint.right
     color: #8fa3bd
     text-auto-resize: false
     text-wrap: true
-    text-align: left
+    text-align: topLeft
+    visible: false

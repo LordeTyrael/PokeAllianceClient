@@ -1,0 +1,959 @@
+// Character Bazaar (src/modules/game_bazaar/gamebazaar.cpp).
+//
+// Window: 900 wide = 16 + 868 + 16.
+// 608 tall = title 36 + 12 + tabs 30 + 10 + filters 25 + 10 + list 440 (10 rows of 44, one page) + 8 + pager 22 + 15.
+// Row (868): 6 + outfit 40 + 8 | name 178 | 8 | highlights 212 (6 * 32 + 5 * 4) | 12 | price 124 | 8 |
+//            bids and time 160 | 4 | badge 100 | 8.
+// Details (868 by 545): back row 30 + 10, then a left column of 300 and, 12 to its right, the grid:
+//            14 columns of 34, 4 apart = 528 of the 556 left; 9 lines (338) hold the 120 items of one page.
+// Every width and height that holds text was measured with the client's own font metrics, in the five
+// languages and with the largest numbers: a text changed later has to be measured again.
+// listView, detailView and detailLeft hold text fields, so they take the focus: a field only gets the
+// keys when every widget between it and the window is focused.
+// Sell window: 540 wide = 16 + 508 + 16; its height is summed beside BazaarSellWindow.
+
+BazaarText < Label
+  font: poppins semibold 12
+  color: #dce6f3
+  text-align: left
+  text-auto-resize: false
+  height: 18
+  phantom: true
+  focusable: false
+
+BazaarDim < Label
+  font: poppins semiboldoutline 11
+  color: #8fa3bd
+  text-align: left
+  text-auto-resize: false
+  height: 18
+  phantom: true
+  focusable: false
+
+BazaarTab < NewStraightGrayButton
+  size: 140 30
+  font: poppins semibold 12
+  text-align: center
+  focusable: false
+
+  $on:
+    image-source: /images/pka/buttons/primary
+
+BazaarEdit < EntergameTextEdit
+  size: 86 25
+  font: poppins semibold 12
+  text-offset: 10 2
+  placeholder-offset: 10 2
+  color: white
+  focusable: true
+  image-source: /modules/client_entergame/images/labelbox_noselect
+
+  $focus:
+    image-source: /modules/client_entergame/images/labelbox_select
+
+BazaarDiamond < UIWidget
+  size: 14 14
+  image-source: /images/modules/store_ui/diamond_icon
+  image-smooth: true
+  phantom: true
+  focusable: false
+
+// Virtual: a picture of what the character keeps, not a slot to drag from or to use.
+BazaarSlot < UIItem
+  size: 32 32
+  virtual: true
+  focusable: false
+
+BazaarCell < UIItem
+  size: 34 34
+  virtual: true
+  focusable: false
+  background-color: #0000002e
+
+// One outfit of the character: how it looks in its colors, and its name.
+BazaarOutfitCell < UIWidget
+  size: 129 110
+  focusable: false
+  background-color: #0000002e
+
+  UICreature
+    id: outfit
+    size: 64 64
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 4
+    fixed-creature-size: true
+    old-scaling: true
+    phantom: true
+    focusable: false
+
+  // Two lines of the name (36 px): every outfit a character can own fits them in the 123 px left by the margins.
+  BazaarDim
+    id: name
+    height: 36
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin-left: 3
+    margin-right: 3
+    margin-bottom: 3
+    text-align: center
+    text-wrap: true
+
+BazaarRow < UIWidget
+  size: 868 44
+  focusable: false
+  cursor: pointer
+  background-color: #00000000
+
+  $hover:
+    background-color: #ffffff0a
+
+  UICreature
+    id: outfit
+    size: 40 40
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 6
+    fixed-creature-size: true
+    old-scaling: true
+    phantom: true
+    focusable: false
+
+  BazaarText
+    id: name
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 54
+    margin-top: 4
+    width: 178
+    font: poppins semibold 13
+    color: #ffffff
+
+  BazaarDim
+    id: info
+    anchors.left: name.left
+    anchors.top: name.bottom
+    width: 178
+
+  UIWidget
+    id: highlights
+    size: 212 32
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 240
+    phantom: true
+    focusable: false
+    layout:
+      type: horizontalBox
+      spacing: 4
+
+  BazaarDim
+    id: priceLabel
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 464
+    margin-top: 4
+    width: 124
+
+  BazaarDiamond
+    id: priceIcon
+    anchors.left: priceLabel.left
+    anchors.top: priceLabel.bottom
+    margin-top: 2
+
+  BazaarText
+    id: price
+    anchors.left: priceIcon.right
+    anchors.verticalCenter: priceIcon.verticalCenter
+    margin-left: 5
+    width: 105
+    font: poppins semibold 13
+    color: #ffffff
+
+  BazaarDim
+    id: offers
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 596
+    margin-top: 4
+    width: 160
+
+  BazaarText
+    id: timeLeft
+    anchors.left: offers.left
+    anchors.top: offers.bottom
+    width: 160
+
+  BazaarDim
+    id: badge
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 8
+    width: 100
+    text-align: right
+    color: #7cfc00
+
+  UIWidget
+    height: 1
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    background-color: #1f3652
+    phantom: true
+    focusable: false
+
+BazaarEmptyRow < Label
+  focusable: false
+  phantom: true
+  height: 80
+  font: poppins semibold 12
+  color: #8fa3bd
+  text-align: center
+  text-auto-resize: false
+
+// One line of the details: what it is on the left, its value on the right. 284 = 300 - 2 * 8 = 120 + 2 + 162.
+BazaarFact < UIWidget
+  size: 284 18
+  phantom: true
+  focusable: false
+
+  BazaarDim
+    id: label
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    width: 120
+
+  BazaarText
+    id: value
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    width: 162
+    text-align: right
+    color: #ffffff
+
+// One requirement to offer a character: met or not, and the text the server wrote for it.
+BazaarRule < UIWidget
+  size: 508 18
+  phantom: true
+  focusable: false
+
+  // No glyph here: the code sets the check or the cross, and a glyph set over another one is drawn inside
+  // the box of the first.
+  UIWidget
+    id: mark
+    size: 14 14
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    phantom: true
+    focusable: false
+
+  BazaarText
+    id: text
+    anchors.left: mark.right
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 8
+
+// 540 tall = title 36 + 12 + intro 36 (2 lines) + 10 + "Requirements" 18 + 4 + rules 126 (7 of 18) + 10 + type 30 +
+// 10 + price 28 + 10 + duration 25 + 12 + summary 54 (3 of 18) + 8 + message 54 (3 lines) + 10 + buttons 32 + 15.
+BazaarSellWindow < NewOpaqueWindow
+  id: characterBazaarSellWindow
+  size: 540 540
+  anchors.centerIn: parent
+  focusable: true
+  // It holds the keyboard and not the mouse: the keypad of the security password, which the server opens when
+  // the password is locked, has to be clickable over it.
+  modal-grab-mouse: false
+
+  AllianceTitleBar
+    id: titleBarBackground
+    height: 36
+    anchors.left: parent.left
+    anchors.top: parent.top
+    anchors.right: parent.right
+
+  Label
+    id: title
+    color: #ffffff
+    text-auto-resize: true
+    anchors.left: parent.left
+    anchors.verticalCenter: titleBarBackground.verticalCenter
+    margin-left: 15
+    margin-top: 2
+    font: poppins semiboldoutline 16
+    phantom: true
+    focusable: false
+    !text: tr('Sell this character')
+
+  NewRedCloseButton
+    id: closeButton
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin-top: 13
+    margin-right: 16
+
+  ScrollablePanel
+    id: sellBody
+    anchors.top: titleBarBackground.bottom
+    anchors.bottom: message.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-bottom: 6
+    vertical-scrollbar: sellScroll
+
+    BazaarText
+      id: intro
+      height: 36
+      anchors.top: parent.top
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 12
+      margin-left: 16
+      margin-right: 16
+      text-wrap: true
+      text-align: topLeft
+      !text: tr('The character you are playing is offered to the players of every world. It leaves the game at once.')
+
+    BazaarDim
+      id: rulesTitle
+      anchors.top: intro.bottom
+      anchors.left: intro.left
+      margin-top: 10
+      width: 300
+      !text: tr('Requirements')
+
+    UIWidget
+      id: rules
+      height: 126
+      anchors.top: rulesTitle.bottom
+      anchors.left: intro.left
+      anchors.right: intro.right
+      margin-top: 4
+      phantom: true
+      focusable: false
+      layout:
+        type: verticalBox
+
+    BazaarTab
+      id: typeAuction
+      size: 250 30
+      anchors.top: rules.bottom
+      anchors.left: intro.left
+      margin-top: 10
+      !text: tr('Auction')
+
+    BazaarTab
+      id: typeBuyout
+      size: 250 30
+      anchors.top: typeAuction.top
+      anchors.right: intro.right
+      !text: tr('Fixed price')
+
+    BazaarText
+      id: priceLabel
+      anchors.left: intro.left
+      anchors.verticalCenter: price.verticalCenter
+      width: 160
+
+    BazaarEdit
+      id: price
+      size: 130 28
+      anchors.top: typeAuction.bottom
+      anchors.left: intro.left
+      margin-top: 10
+      margin-left: 168
+      max-length: 9
+
+    BazaarDiamond
+      id: priceIcon
+      anchors.left: price.right
+      anchors.verticalCenter: price.verticalCenter
+      margin-left: 8
+
+    BazaarDim
+      id: priceHint
+      anchors.left: priceIcon.right
+      anchors.right: intro.right
+      anchors.verticalCenter: price.verticalCenter
+      margin-left: 10
+
+    BazaarText
+      id: durationLabel
+      anchors.left: intro.left
+      anchors.verticalCenter: duration.verticalCenter
+      width: 160
+      !text: tr('Duration')
+
+    OptionsComboBox
+      id: duration
+      size: 130 25
+      font: poppins semibold 12
+      anchors.top: price.bottom
+      anchors.left: price.left
+      margin-top: 10
+      focusable: false
+
+    BazaarText
+      id: feeLine
+      anchors.top: duration.bottom
+      anchors.left: intro.left
+      anchors.right: intro.right
+      margin-top: 12
+
+    BazaarText
+      id: taxLine
+      anchors.top: feeLine.bottom
+      anchors.left: intro.left
+      anchors.right: intro.right
+
+    BazaarText
+      id: receiveLine
+      anchors.top: taxLine.bottom
+      anchors.left: intro.left
+      anchors.right: intro.right
+      color: #ffffff
+
+  AllianceVerticalScrollBar
+    id: sellScroll
+    width: 8
+    anchors.top: sellBody.top
+    anchors.bottom: sellBody.bottom
+    anchors.right: parent.right
+    margin-right: 4
+    step: 40
+    pixels-scroll: true
+
+  BazaarText
+    id: message
+    height: 54
+    anchors.bottom: sellConfirm.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-left: 16
+    margin-right: 16
+    margin-bottom: 21
+    text-wrap: true
+    text-align: topLeft
+    color: #ffb347
+
+  AllianceStraightBlueButton
+    id: sellConfirm
+    size: 250 32
+    font: poppins semibold 12
+    text-align: center
+    anchors.left: parent.left
+    margin-left: 16
+    anchors.bottom: parent.bottom
+    margin-bottom: 15
+    focusable: false
+    !text: tr('Sell')
+
+  NewRedButton
+    id: sellCancel
+    size: 250 32
+    font: poppins semibold 12
+    text-align: center
+    anchors.right: parent.right
+    margin-right: 16
+    anchors.bottom: parent.bottom
+    margin-bottom: 15
+    focusable: false
+    !text: tr('Cancel')
+
+NewOpaqueWindow
+  id: characterBazaarWindow
+  size: 900 608
+  anchors.centerIn: parent
+  visible: false
+  focusable: true
+
+  AllianceTitleBar
+    id: titleBarBackground
+    height: 36
+    anchors.left: parent.left
+    anchors.top: parent.top
+    anchors.right: parent.right
+
+  Label
+    id: title
+    color: #ffffff
+    text-auto-resize: true
+    anchors.left: parent.left
+    anchors.verticalCenter: titleBarBackground.verticalCenter
+    margin-left: 15
+    margin-top: 2
+    font: poppins semiboldoutline 16
+    phantom: true
+    focusable: false
+    !text: tr('Character Bazaar')
+
+  NewRedCloseButton
+    id: closeButton
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin-top: 13
+    margin-right: 16
+
+  // The diamonds of the account: what a bid is taken from.
+  Label
+    id: balance
+    color: #ffffff
+    text-auto-resize: true
+    anchors.right: closeButton.left
+    anchors.verticalCenter: titleBarBackground.verticalCenter
+    margin-right: 16
+    margin-top: 2
+    font: poppins semibold 13
+    focusable: false
+    // A label is phantom unless told otherwise, and a phantom widget shows no tooltip.
+    phantom: false
+    !tooltip: tr('The diamonds of your account')
+
+  BazaarDiamond
+    id: balanceIcon
+    size: 16 16
+    anchors.right: balance.left
+    anchors.verticalCenter: titleBarBackground.verticalCenter
+    margin-right: 6
+
+  UIWidget
+    id: listView
+    anchors.top: titleBarBackground.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin-top: 12
+    margin-left: 16
+    margin-right: 16
+    margin-bottom: 15
+    phantom: true
+
+    BazaarTab
+      id: tabRunning
+      anchors.top: parent.top
+      anchors.left: parent.left
+      !text: tr('Auctions')
+
+    BazaarTab
+      id: tabMine
+      anchors.top: parent.top
+      anchors.left: tabRunning.right
+      margin-left: 6
+      !text: tr('My auctions')
+
+    BazaarTab
+      id: tabBids
+      anchors.top: parent.top
+      anchors.left: tabMine.right
+      margin-left: 6
+      !text: tr('My bids')
+
+    AllianceStraightBlueButton
+      id: sellButton
+      size: 210 30
+      font: poppins semibold 12
+      text-align: center
+      anchors.top: parent.top
+      anchors.right: parent.right
+      focusable: false
+      enabled: false
+      !text: tr('Sell this character')
+
+    // Filters: 160 + 6 + 144 + 6 + 164 + 6 + 94 + 6 + 94 + 6 + 174 = 866 of 868. A combo box holds its width
+    // less 32 of text (the offset and the arrow), a field its width less 20.
+    OptionsComboBox
+      id: worldFilter
+      size: 160 25
+      font: poppins semibold 12
+      anchors.top: tabRunning.bottom
+      anchors.left: parent.left
+      margin-top: 10
+      focusable: false
+
+    OptionsComboBox
+      id: typeFilter
+      size: 144 25
+      font: poppins semibold 12
+      anchors.top: worldFilter.top
+      anchors.left: worldFilter.right
+      margin-left: 6
+      focusable: false
+
+    OptionsComboBox
+      id: sortFilter
+      size: 164 25
+      font: poppins semibold 12
+      anchors.top: worldFilter.top
+      anchors.left: typeFilter.right
+      margin-left: 6
+      focusable: false
+
+    BazaarEdit
+      id: minLevelFilter
+      size: 94 25
+      anchors.top: worldFilter.top
+      anchors.left: sortFilter.right
+      margin-left: 6
+      max-length: 4
+      !placeholder: tr('Min level')
+      !tooltip: tr('Type and press Enter')
+
+    BazaarEdit
+      id: maxLevelFilter
+      size: 94 25
+      anchors.top: worldFilter.top
+      anchors.left: minLevelFilter.right
+      margin-left: 6
+      max-length: 4
+      !placeholder: tr('Max level')
+      !tooltip: tr('Type and press Enter')
+
+    BazaarEdit
+      id: nameFilter
+      size: 174 25
+      anchors.top: worldFilter.top
+      anchors.left: maxLevelFilter.right
+      margin-left: 6
+      max-length: 30
+      !placeholder: tr('Character name')
+      !tooltip: tr('Type and press Enter')
+
+    // In place of the filters on the two tabs of the account: they list everything, newest first.
+    BazaarText
+      id: scopeHint
+      height: 25
+      anchors.top: worldFilter.top
+      anchors.left: parent.left
+      anchors.right: parent.right
+      color: #8fa3bd
+      visible: false
+
+    UIWidget
+      id: auctionList
+      anchors.top: worldFilter.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.bottom: pagination.top
+      margin-top: 10
+      margin-bottom: 8
+      phantom: true
+      focusable: false
+      layout:
+        type: verticalBox
+
+    BazaarDim
+      id: statusLabel
+      height: 22
+      anchors.left: parent.left
+      anchors.right: refreshButton.left
+      anchors.verticalCenter: pagination.verticalCenter
+      margin-right: 12
+      color: #a0b0c0
+
+    UIWidget
+      id: refreshButton
+      size: 16 16
+      anchors.right: pagination.left
+      anchors.verticalCenter: pagination.verticalCenter
+      margin-right: 12
+      icon-source: @fa solid 13 f2f1
+      icon-color: #8fa3bd
+      cursor: pointer
+      focusable: false
+      !tooltip: tr('Refresh')
+
+      $hover:
+        icon-color: #ffffff
+
+    AlliancePagination
+      id: pagination
+      width: 200
+      anchors.right: parent.right
+      anchors.bottom: parent.bottom
+
+  UIWidget
+    id: detailView
+    anchors.top: titleBarBackground.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin-top: 12
+    margin-left: 16
+    margin-right: 4
+    margin-bottom: 15
+    phantom: true
+    visible: false
+
+    NewStraightGrayButton
+      id: backButton
+      size: 110 30
+      font: poppins semibold 12
+      text-align: center
+      anchors.top: parent.top
+      anchors.left: parent.left
+      focusable: false
+      !text: tr('Back')
+
+    Label
+      id: detailName
+      color: #ffffff
+      text-auto-resize: true
+      anchors.left: backButton.right
+      anchors.verticalCenter: backButton.verticalCenter
+      margin-left: 14
+      font: poppins semiboldoutline 16
+      phantom: true
+      focusable: false
+
+    BazaarDim
+      id: detailNumber
+      anchors.right: parent.right
+      margin-right: 12
+      anchors.verticalCenter: backButton.verticalCenter
+      width: 220
+      text-align: right
+
+    ScrollablePanel
+      id: detailBody
+      anchors.top: backButton.bottom
+      anchors.bottom: parent.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 10
+      margin-right: 12
+      vertical-scrollbar: detailScroll
+
+      // Left column, 300 wide and 507 tall: character 104 (five lines of 18 from 9), 6 facts of 18 (to 212),
+      // limit 6 + 18 (236), bid row 6 + 30 (272), hint 6 + 50 (3 lines, 328), message 6 + 90 (5 lines, 424) and the
+      // bids of this account in what is left: 6 + 69 + 8, a title and three bids (65).
+      UIWidget
+        id: detailLeft
+        width: 300
+        height: 507
+        anchors.top: parent.top
+        anchors.left: parent.left
+        background-color: #0000002e
+        phantom: true
+
+        UICreature
+          id: detailOutfit
+          size: 88 88
+          anchors.top: parent.top
+          anchors.left: parent.left
+          margin-top: 9
+          margin-left: 8
+          fixed-creature-size: true
+          old-scaling: true
+          phantom: true
+          focusable: false
+
+        BazaarText
+          id: detailLevel
+          anchors.top: parent.top
+          anchors.left: parent.left
+          margin-top: 9
+          margin-left: 106
+          width: 186
+          color: #ffffff
+
+        BazaarText
+          id: detailWorld
+          anchors.top: detailLevel.bottom
+          anchors.left: detailLevel.left
+          width: 186
+
+        BazaarDim
+          id: detailMoney
+          anchors.top: detailWorld.bottom
+          anchors.left: detailLevel.left
+          width: 186
+
+        BazaarDim
+          id: detailDex
+          anchors.top: detailMoney.bottom
+          anchors.left: detailLevel.left
+          width: 186
+
+        BazaarDim
+          id: detailCaught
+          anchors.top: detailDex.bottom
+          anchors.left: detailLevel.left
+          width: 186
+
+        UIWidget
+          id: facts
+          size: 284 108
+          anchors.top: parent.top
+          anchors.left: parent.left
+          margin-top: 104
+          margin-left: 8
+          phantom: true
+          focusable: false
+          layout:
+            type: verticalBox
+
+        BazaarText
+          id: yourLimit
+          anchors.top: facts.bottom
+          anchors.left: facts.left
+          margin-top: 6
+          width: 284
+          color: #7cfc00
+
+        BazaarEdit
+          id: bidAmount
+          size: 136 30
+          anchors.top: yourLimit.bottom
+          anchors.left: facts.left
+          margin-top: 6
+          max-length: 9
+          !tooltip: tr('The most you accept to pay')
+
+        AllianceStraightBlueButton
+          id: bidButton
+          size: 140 30
+          font: poppins semibold 12
+          text-align: center
+          anchors.top: bidAmount.top
+          anchors.right: facts.right
+          focusable: false
+
+        // Where the bid field and its button are, for the two cases that have no amount to type.
+        AllianceStraightBlueButton
+          id: buyButton
+          size: 284 30
+          font: poppins semibold 12
+          text-align: center
+          anchors.top: bidAmount.top
+          anchors.left: facts.left
+          focusable: false
+          visible: false
+
+        NewRedButton
+          id: cancelButton
+          size: 284 30
+          font: poppins semibold 12
+          text-align: center
+          anchors.top: bidAmount.top
+          anchors.left: facts.left
+          focusable: false
+          visible: false
+          !text: tr('Cancel auction')
+
+        BazaarDim
+          id: bidHint
+          height: 50
+          anchors.top: bidAmount.bottom
+          anchors.left: facts.left
+          margin-top: 6
+          width: 284
+          text-wrap: true
+          text-align: topLeft
+
+        BazaarText
+          id: detailMessage
+          height: 90
+          anchors.top: bidHint.bottom
+          anchors.left: facts.left
+          margin-top: 6
+          width: 284
+          text-wrap: true
+          text-align: topLeft
+          color: #ffb347
+
+        BazaarDim
+          id: ownOffers
+          anchors.top: detailMessage.bottom
+          anchors.left: facts.left
+          anchors.bottom: parent.bottom
+          margin-top: 6
+          margin-bottom: 8
+          width: 284
+          text-wrap: true
+          text-align: topLeft
+
+      BazaarTab
+        id: tabPokemon
+        size: 170 28
+        anchors.top: detailLeft.top
+        anchors.left: detailLeft.right
+        margin-left: 12
+
+      BazaarTab
+        id: tabItems
+        size: 170 28
+        anchors.top: detailLeft.top
+        anchors.left: tabPokemon.right
+        margin-left: 6
+
+      BazaarTab
+        id: tabOutfits
+        size: 170 28
+        anchors.top: detailLeft.top
+        anchors.left: tabItems.right
+        margin-left: 6
+
+      UIWidget
+        id: thingGrid
+        size: 528 338
+        anchors.top: tabPokemon.bottom
+        anchors.left: tabPokemon.left
+        margin-top: 10
+        phantom: true
+        focusable: false
+        layout:
+          type: grid
+          cell-size: 34 34
+          cell-spacing: 4
+          num-columns: 14
+
+      // In the place of thingGrid while the outfits are shown: four to a row, three rows (a page of the server).
+      UIWidget
+        id: outfitGrid
+        size: 528 338
+        anchors.top: tabPokemon.bottom
+        anchors.left: tabPokemon.left
+        margin-top: 10
+        phantom: true
+        focusable: false
+        visible: false
+        layout:
+          type: grid
+          cell-size: 129 110
+          cell-spacing: 4
+          num-columns: 4
+
+      BazaarDim
+        id: thingNote
+        height: 35
+        anchors.top: thingGrid.bottom
+        anchors.left: tabPokemon.left
+        anchors.right: parent.right
+        margin-top: 10
+        text-wrap: true
+        text-align: topLeft
+
+      BazaarDim
+        id: detailStatus
+        height: 22
+        anchors.left: tabPokemon.left
+        anchors.right: detailPagination.left
+        anchors.verticalCenter: detailPagination.verticalCenter
+        margin-right: 12
+        color: #a0b0c0
+
+      AlliancePagination
+        id: detailPagination
+        width: 200
+        anchors.right: parent.right
+        anchors.bottom: detailLeft.bottom
+
+    AllianceVerticalScrollBar
+      id: detailScroll
+      width: 8
+      anchors.top: detailBody.top
+      anchors.bottom: detailBody.bottom
+      anchors.right: parent.right
+      step: 40
+      pixels-scroll: true

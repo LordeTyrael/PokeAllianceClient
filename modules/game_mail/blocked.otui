@@ -1,0 +1,151 @@
+MailBlockedRow < UIWidget
+  height: 40
+  border-width-bottom: 1
+  border-color: #314865
+
+  Label
+    id: name
+    anchors.left: parent.left
+    anchors.right: unblock.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 12
+    margin-right: 8
+    font: poppins semibold 13
+    color: #ffffff
+    text-align: left
+    phantom: true
+
+  AllianceStraightBlueButton
+    id: unblock
+    size: 96 26
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 8
+    font: poppins semiboldflat 11
+    text-align: center
+    focusable: false
+    !text: tr("Unblock")
+
+ShadowedWindow
+  id: mailBlocked
+  size: 460 440
+  anchors.centerIn: parent
+  draggable: true
+  focusable: true
+  opacity: 1
+  visible: false
+
+  UIWidget
+    id: windowSurface
+    anchors.fill: parent
+    margin-top: 16
+    margin-left: 20
+    margin-right: 20
+    margin-bottom: 24
+    image-source: /images/pka/theme/window/newui/window_fill
+    image-border: 15
+    phantom: true
+    focusable: false
+
+  AllianceTitleBar
+    id: titleBarBackground
+    height: 36
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    anchors.right: windowSurface.right
+
+  UIWidget
+    id: base_name
+    anchors.left: windowSurface.left
+    anchors.top: windowSurface.top
+    size: 260 36
+
+    UIWidget
+      id: titleIcon
+      size: 16 16
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: parent.left
+      margin-left: 12
+      icon-source: @fa solid 16 f05e
+      icon-color: #ffffff
+      phantom: true
+
+    Label
+      id: titleName
+      anchors.left: titleIcon.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 8
+      font: poppins semiboldflatoutline 16
+      color: #ffffff
+      text-auto-resize: true
+      !text: tr('Blocked players')
+
+  NewRedCloseButton
+    id: closeBtn
+    anchors.verticalCenter: base_name.verticalCenter
+    anchors.right: windowSurface.right
+    size: 20 20
+    margin-right: 10
+    !tooltip: tr("Close")
+
+  // One row per blocked player; the whole list comes back after every block and unblock.
+  ProfilePanel
+    id: listPanel
+    anchors.top: base_name.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    anchors.bottom: status.top
+    margin-top: 12
+    margin-left: 16
+    margin-right: 16
+    margin-bottom: 8
+
+    UIScrollArea
+      id: list
+      anchors.top: parent.top
+      anchors.bottom: parent.bottom
+      anchors.left: parent.left
+      anchors.right: listScrollBar.left
+      margin-top: 4
+      margin-bottom: 4
+      margin-right: 4
+      vertical-scrollbar: listScrollBar
+      layout:
+        type: verticalBox
+        spacing: 0
+
+    AllianceVerticalScrollBar
+      id: listScrollBar
+      width: 10
+      anchors.top: parent.top
+      anchors.bottom: parent.bottom
+      anchors.right: parent.right
+      margin-top: 8
+      margin-bottom: 8
+      margin-right: 6
+      step: 40
+      pixels-scroll: true
+
+    Label
+      id: empty
+      anchors.centerIn: parent
+      font: poppins semibold 12
+      color: #8fa3bd
+      text-auto-resize: true
+      visible: false
+      phantom: true
+      !text: tr("No blocked players.")
+
+  PoppinsSemibold12
+    id: status
+    height: 36
+    anchors.bottom: windowSurface.bottom
+    anchors.left: windowSurface.left
+    anchors.right: windowSurface.right
+    margin-bottom: 12
+    margin-left: 16
+    margin-right: 16
+    color: #8fa3bd
+    text-auto-resize: false
+    text-wrap: true
+    text-align: left

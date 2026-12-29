@@ -62,10 +62,27 @@ UIMiniWindow
     size: 11 11
     image-source: /images/newui/miniwindow/close
 
+  NewButton
+    id: minimizeButton
+    anchors.right: closeButton.left
+    anchors.verticalCenter: closeButton.verticalCenter
+    margin-right: 5
+    size: 11 7
+    image-source: /images/newui/miniwindow/arrows
+    image-clip: 0 0 11 7
+    opacity: 1.0
+    !tooltip: tr('Minimize/restore window')
+
+    $hover:
+      opacity: 0.5
+
+    $on:
+      image-clip: 0 7 11 7
+
   DockableOptionsButton
     id: optionsButton
     anchors.verticalCenter: closeButton.verticalCenter
-    anchors.right: closeButton.left
+    anchors.right: minimizeButton.left
     margin-right: 7
 
   UIWidget
@@ -95,7 +112,7 @@ UIMiniWindow
       font: poppins semibold 12
       !text: tr("Session: ")
       textColor: "#9fb1c6"
-      width: 68
+      text-horizontal-auto-resize: true
       text-align: left
 
     Label
@@ -137,7 +154,7 @@ UIMiniWindow
       font: poppins semibold 12
       !text: tr("Total XP: ")
       textColor: "#9fb1c6"
-      width: 68
+      text-horizontal-auto-resize: true
       text-align: left
 
     Label
@@ -179,7 +196,7 @@ UIMiniWindow
       font: poppins semibold 12
       !text: tr("Loot: ")
       textColor: "#9fb1c6"
-      width: 68
+      text-horizontal-auto-resize: true
       text-align: left
 
     Label
@@ -222,7 +239,7 @@ UIMiniWindow
       font: poppins semibold 12
       !text: tr("Spent: ")
       textColor: "#9fb1c6"
-      width: 68
+      text-horizontal-auto-resize: true
       text-align: left
 
     Label
@@ -265,7 +282,7 @@ UIMiniWindow
       font: poppins semibold 12
       !text: tr("Balance: ")
       textColor: "#9fb1c6"
-      width: 68
+      text-horizontal-auto-resize: true
       text-align: left
 
     Label
@@ -307,7 +324,7 @@ UIMiniWindow
       font: poppins semibold 12
       !text: tr("Damage: ")
       textColor: "#9fb1c6"
-      width: 68
+      text-horizontal-auto-resize: true
       text-align: left
 
     Label

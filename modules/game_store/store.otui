@@ -575,9 +575,12 @@ ShadowedWindow
 
     UIWidget
       id: title_background
-      size: 600 84
-      anchors.horizontalCenter: parent.horizontalCenter
+      height: 84
       anchors.top: parent.top
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-left: 5
+      margin-right: 5
       image-source: /images/modules/store_ui/shop_title_background
       image-clip: 0 26 604 84
 

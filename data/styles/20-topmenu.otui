@@ -9,6 +9,23 @@ TopToggleButton < UIButton
   image-source: /images/ui/button_top
   image-clip: 0 0 26 26
   cursor: pointer
+
+// The count over a top bar button's corner (setTopMenuButtonBadge). The red disc is a glyph
+// stretched over the whole widget, so two or three digits widen it into an oval.
+TopMenuButtonBadge < UIWidget
+  size: 16 16
+  anchors.top: parent.top
+  anchors.right: parent.right
+  margin-top: -5
+  margin-right: -6
+  icon-source: @fa solid 16 f111
+  icon-rect: 0 0 16 16
+  icon-color: #e03b3b
+  font: poppins bold 9
+  color: #ffffff
+  text-align: center
+  phantom: true
+  focusable: false
     
 // Divisor vertical entre os grupos da topbar (fixos da esquerda | customizaveis | fixos da direita).
 // NAO e phantom de proposito: TopMenu e TopMenuButtonsPanel sao os dois phantom, entao um clique

@@ -1204,6 +1204,73 @@ MarketSellConfigDialog < MarketModal
     id: cancelSellButton
     !text: tr("Cancel")
 
+MarketLowPriceDialog < MarketModal
+  id: lowPriceWindow
+  size: 440 400
+  image-rect: -24 -20 488 448
+
+  MarketModalTitleBar
+    id: lowPriceTitleBar
+
+    MarketModalTitle
+      id: lowPriceTitle
+      !text: tr("Confirm Sale")
+
+  MarketModalClose
+    id: closeLowPriceButton
+
+  MarketModalCard
+    id: lowPriceItemCard
+    anchors.top: lowPriceTitleBar.bottom
+
+  MarketModalItemTile
+    id: lowPriceItemTile
+    anchors.left: lowPriceItemCard.left
+    anchors.verticalCenter: lowPriceItemCard.verticalCenter
+
+  UIItem
+    id: lowPriceItem
+    virtual: true
+    size: 40 40
+    anchors.centerIn: lowPriceItemTile
+
+  MarketModalItemName
+    id: lowPriceItemName
+    anchors.left: lowPriceItemTile.right
+    anchors.right: lowPriceItemCard.right
+    anchors.verticalCenter: lowPriceItemCard.verticalCenter
+    text-wrap: true
+    text-auto-resize: false
+    height: 44
+
+  Label
+    id: lowPriceMessage
+    anchors.top: lowPriceItemCard.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 18
+    margin-left: 24
+    margin-right: 24
+    font: poppins semibold 13
+    text-auto-resize: true
+    text-wrap: true
+    text-align: left
+    color: #ff5555
+
+  MarketModalFooter
+
+  MarketModalTotal
+    id: lowPriceTotalLabel
+    text: $0
+
+  MarketModalPrimary
+    id: confirmLowPriceButton
+    !text: tr("Sell")
+
+  MarketModalSecondary
+    id: changeLowPriceButton
+    !text: tr("Change price")
+
 MarketCreateRequestDialog < MarketModal
   id: createRequestWindow
   draggable: false

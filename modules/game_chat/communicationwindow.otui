@@ -23,7 +23,7 @@ IgnoreListLabel < Label
 
 NewOpaqueWindow
   id: communicationWindow
-  size: 380 420
+  size: 380 460
   anchors.centerIn: parent
   focusable: true
 
@@ -103,16 +103,48 @@ NewOpaqueWindow
     $focus:
       border: 1 #468cebbf
 
+  TextEdit
+    id: ignoreLevelEdit
+    size: 70 30
+    font: poppins semiboldoutline 12
+    color: white
+    text-offset: 8 0
+    max-length: 5
+    image-source: ""
+    background-color: #0d1220
+    border: 1 #7896dc29
+    anchors.right: parent.right
+    anchors.bottom: buttonIgnoreAdd.top
+    margin-right: 15
+    margin-bottom: 16
+
+    $focus:
+      border: 1 #468cebbf
+
+  PoppinsSemibold12
+    id: ignoreLevelLabel
+    color: #a0b0c0
+    height: 54
+    text-auto-resize: false
+    text-wrap: true
+    text-align: left
+    anchors.left: parent.left
+    anchors.right: ignoreLevelEdit.left
+    anchors.verticalCenter: ignoreLevelEdit.verticalCenter
+    margin-left: 15
+    margin-right: 8
+    !text: tr("Ignore private messages from players up to level (0 = off):")
+
   // Scrollbar anchored to the WINDOW, not to the list it serves: the list already points at it
   // through vertical-scrollbar, and anchoring back would close the loop.
   AllianceVerticalScrollBar
     id: ignoreListScrollBar
     anchors.top: listLabel.bottom
-    anchors.bottom: buttonIgnoreAdd.top
+    anchors.bottom: ignoreLevelEdit.top
     anchors.right: parent.right
     margin-top: 8
     margin-right: 15
-    margin-bottom: 10
+    margin-bottom: 16
     step: 14
     pixels-scroll: true
 
@@ -121,10 +153,10 @@ NewOpaqueWindow
     anchors.top: listLabel.bottom
     anchors.left: parent.left
     anchors.right: ignoreListScrollBar.left
-    anchors.bottom: buttonIgnoreAdd.top
+    anchors.bottom: ignoreLevelEdit.top
     margin-top: 8
     margin-left: 15
-    margin-bottom: 10
+    margin-bottom: 16
     vertical-scrollbar: ignoreListScrollBar
     padding: 2
     background-color: #0d1220

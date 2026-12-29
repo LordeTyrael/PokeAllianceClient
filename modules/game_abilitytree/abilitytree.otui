@@ -40,6 +40,7 @@ AbilityItemWidget < UIWidget
   margin-right: 14
   image-source: /images/pka/theme/indigo/card
   image-border: 12
+  border-width-left: 0
   focusable: false
   cursor: pointer
   change-cursor-image: true

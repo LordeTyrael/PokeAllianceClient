@@ -57,6 +57,22 @@ PreyWidget < UIWidget
       icon-source: @fa solid 14 f023
       icon-color: #249ddf
   UIWidget
+    id: pauseButton
+    size: 20 20
+    anchors.right: lockButton.left
+    anchors.verticalCenter: closeButton.verticalCenter
+    margin-right: 6
+    icon-source: @fa solid 14 f04c
+    icon-color: #8fa3bd
+    visible: false
+    cursor: pointer
+    change-cursor-image: true
+    $hover !on:
+      icon-color: #ffffff
+    $on:
+      icon-source: @fa solid 14 f04b
+      icon-color: #e8c66a
+  UIWidget
     id: closeButton
     size: 20 20
     anchors.top: parent.top

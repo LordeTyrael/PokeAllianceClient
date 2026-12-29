@@ -24,10 +24,10 @@ TrainingDummySwitch < SwitchBox
     opacity: 0.4
 
 // Width: 20 + 4 * 119 + 3 * 8 + 20. Height: 36 title, 14, 62 plate, 16, 30 version,
-// 10, 30 prey, 10, 32 hazard, 8, 36 status, 10, 32 buttons, 14.
+// 10, 30 prey, 10, 30 critical, 10, 32 hazard, 8, 36 status, 10, 32 buttons, 14.
 NewOpaqueWindow
   id: trainingDummyWindow
-  size: 540 340
+  size: 540 380
   anchors.centerIn: parent
   focusable: true
 
@@ -155,11 +155,24 @@ NewOpaqueWindow
     anchors.right: parent.right
     margin-right: 20
 
-  // Narrower than the other two: the note beside it needs the room in German.
+  TrainingDummyRowLabel
+    id: criticalLabel
+    anchors.top: preyLabel.bottom
+    anchors.left: plate.left
+    margin-top: 10
+    !text: tr('Critical hits')
+
+  TrainingDummySwitch
+    id: criticalSwitch
+    anchors.verticalCenter: criticalLabel.verticalCenter
+    anchors.right: parent.right
+    margin-right: 20
+
+  // Narrower than the other three: the note beside it needs the room in German.
   TrainingDummyRowLabel
     id: hazardLabel
     size: 130 32
-    anchors.top: preyLabel.bottom
+    anchors.top: criticalLabel.bottom
     anchors.left: plate.left
     margin-top: 10
     !text: tr('Hazard level')
